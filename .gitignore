@@ -1,0 +1,90 @@
+### Node ###
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### Build outputs ###
+dist/
+build/
+out/
+public/build/
+/.cache/
+
+### Production ###
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+### Misc ###
+.DS_Store
+.env.*.local
+*.log
+
+### Logs ###
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### Editor directories and files ###
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+### OS generated files ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+Icon
+
+### Mac ###
+.Spotlight-V100
+.Trashes
+
+### TypeScript ###
+*.tsbuildinfo
+
+### Testing ###
+coverage/
+coverage-final.json
+
+### Service worker ###
+service-worker.js
+sw.js
+
+### Yarn v2+ ###
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.pnp.*
+
+### Parcel ###
+.parcel-cache
+
+### Next.js ###
+.next/
+
+### React Native ###
+android/
+ios/
+
+### Storybook ###
+storybook-static/
+
+### Misc binaries ###
+*.exe
+*.dll
+*.so
+*.dylib
+
+### OneDrive ###
+~$*

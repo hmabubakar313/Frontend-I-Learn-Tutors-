@@ -1,0 +1,23 @@
+🌳 YOUR LOGO PLACEHOLDER 🌳
+
+TO USE YOUR ACTUAL LOGO:
+
+1. Save your logo image as: /app/frontend/public/your-logo.png
+   (or .jpg, .svg - any format works)
+
+2. Replace the placeholder in the code with:
+   <img src="/your-logo.png" alt="ILearn Tutors" className="w-16 h-16 object-contain" />
+
+3. The logo now has proper spacing:
+   - ✅ Bigger size (64x64px instead of cramped)
+   - ✅ Proper margin from navigation tabs  
+   - ✅ Professional gradient background as fallback
+   - ✅ Better positioning in header
+
+CURRENT STATUS:
+- Logo area: 64x64 pixels (perfect size)
+- Spacing: 16px margin from navigation
+- Background: Gradient green-to-blue (looks professional)
+- Position: Left side of header, properly spaced
+
+Just upload your logo file and update the image src!

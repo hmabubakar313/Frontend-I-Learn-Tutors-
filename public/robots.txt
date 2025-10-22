@@ -1,0 +1,73 @@
+User-agent: *
+Allow: /
+
+# Allow all search engines to crawl the entire site
+Allow: /subjects/
+Allow: /key-stages/
+Allow: /worksheets/
+Allow: /online-tutoring
+Allow: /ai-tutoring
+Allow: /free-trial
+Allow: /pricing
+Allow: /about
+Allow: /contact
+Allow: /blog/
+Allow: /resources/
+Allow: /help
+
+# Block private user areas
+Disallow: /student/
+Disallow: /tutor/
+Disallow: /parent/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /profile/
+Disallow: /settings/
+
+# Block duplicate content and search parameters
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /*?page=
+Disallow: /*?search=
+Disallow: /search?
+Disallow: /print/
+
+# Block temporary and testing pages
+Disallow: /test/
+Disallow: /dev/
+Disallow: /staging/
+Disallow: /temp/
+
+# Allow important files
+Allow: /sitemap.xml
+Allow: /robots.txt
+Allow: /*.css
+Allow: /*.js
+Allow: /*.pdf
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+Allow: /*.svg
+
+# Sitemap location
+Sitemap: https://ilearnttutors.com/sitemap.xml
+
+# Crawl delay for heavy bots (optional)
+User-agent: Bingbot
+Crawl-delay: 1
+
+User-agent: Slurp
+Crawl-delay: 1
+
+# Block irrelevant bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /

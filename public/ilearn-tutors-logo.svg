@@ -1,0 +1,49 @@
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- White background for visibility -->
+  <rect width="300" height="200" fill="white" stroke="#e5e5e5" stroke-width="2" rx="15"/>
+  
+  <defs>
+    <linearGradient id="brainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#22c55e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="trunkGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Tree trunk -->
+  <path d="M145 140 L155 140 L158 180 L142 180 Z" fill="url(#trunkGradient)"/>
+  
+  <!-- Brain-tree canopy with organic brain-like curves -->
+  <path d="M150 45 C130 40, 110 50, 100 70 C95 85, 100 100, 110 115 C120 130, 140 135, 150 130 C160 135, 180 130, 190 115 C200 100, 205 85, 200 70 C190 50, 170 40, 150 45 Z" fill="url(#brainGradient)" opacity="0.9"/>
+  
+  <!-- Brain convolutions/folds -->
+  <path d="M115 65 C125 60, 135 65, 130 75 C125 80, 115 75, 115 65" fill="url(#brainGradient)" opacity="0.8"/>
+  <path d="M170 65 C180 60, 185 70, 180 75 C175 80, 165 75, 170 65" fill="url(#brainGradient)" opacity="0.8"/>
+  <path d="M125 85 C135 80, 145 85, 140 95 C135 100, 125 95, 125 85" fill="url(#brainGradient)" opacity="0.8"/>
+  <path d="M165 85 C175 80, 180 90, 175 95 C170 100, 160 95, 165 85" fill="url(#brainGradient)" opacity="0.8"/>
+  <path d="M140 105 C150 100, 160 105, 155 115 C150 120, 140 115, 140 105" fill="url(#brainGradient)" opacity="0.8"/>
+  
+  <!-- iLearn text (blue) -->
+  <text x="95" y="85" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e40af">i</text>
+  <text x="108" y="85" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e40af">Learn</text>
+  
+  <!-- Tutors text (green) -->
+  <text x="95" y="110" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#059669">Tutors</text>
+  
+  <!-- Additional brain details -->
+  <circle cx="120" cy="75" r="3" fill="#3b82f6" opacity="0.7"/>
+  <circle cx="180" cy="75" r="3" fill="#3b82f6" opacity="0.7"/>
+  <circle cx="140" cy="90" r="2" fill="#10b981" opacity="0.7"/>
+  <circle cx="160" cy="90" r="2" fill="#10b981" opacity="0.7"/>
+  <circle cx="150" cy="105" r="2" fill="#22c55e" opacity="0.7"/>
+  
+  <!-- Tree-like veins in the brain -->
+  <path d="M130 70 L140 80 L135 90" stroke="#059669" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M170 70 L160 80 L165 90" stroke="#059669" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M150 75 L150 85 L145 95" stroke="#047857" stroke-width="1" fill="none" opacity="0.6"/>
+</svg>
