@@ -1,25 +1,25 @@
-import BrandUpdater from './components/BrandUpdater';
-import { convertToUKStandards } from './utils/britishEnglish';
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Toaster } from './components/ui/toaster';
-import { LanguageProvider } from './contexts/LanguageContext';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
-import LandingPage from './components/LandingPage';
-import AuthPage from './components/AuthPage';
-import EnhancedAuthPage from './components/EnhancedAuthPage';
-import TutorApplicationManager from './components/TutorApplicationManager';
-import VideoTestQuick from './components/VideoTestQuick';
-import RealVideoCall from './components/RealVideoCall';
+import BrandUpdater from "./components/BrandUpdater";
+import { convertToUKStandards } from "./utils/britishEnglish";
+import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "./components/ui/toaster";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
+import LandingPage from "./components/LandingPage";
+import AuthPage from "./components/AuthPage";
+import EnhancedAuthPage from "./components/EnhancedAuthPage";
+import TutorApplicationManager from "./components/TutorApplicationManager";
+import VideoTestQuick from "./components/VideoTestQuick";
+import RealVideoCall from "./components/RealVideoCall";
 import TestComponent from "./components/TestComponent";
 import CompleteWorkingVideoCall from "./components/CompleteWorkingVideoCall";
-import TutorDashboard from './components/TutorDashboard';
+import TutorDashboard from "./components/TutorDashboard";
 // Removed duplicate video call components - using only essential ones
-import ParentDashboard from './components/ParentDashboard';
-import AdminDashboard from './components/Admin/AdminDashboard';
+import ParentDashboard from "./components/ParentDashboard";
+import AdminDashboard from "./components/Admin/AdminDashboard";
 // Removed AdminLogin - component doesn't exist
-import ProtectedRoute from './components/ProtectedRoute';
-import AdminProtectedRoute from './components/AdminProtectedRoute';
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminProtectedRoute from "./components/AdminProtectedRoute";
 // Removed missing worksheet components
 import GDPRConsentPopup from "./components/GDPRConsentPopup";
 import ExamBoards from "./components/ExamBoards";
@@ -44,16 +44,16 @@ import PaymentSuccess from "./components/PaymentSuccess";
 import PaymentCancelled from "./components/PaymentCancelled";
 import AssignmentHelpCenter from "./components/AssignmentHelpCenter";
 import BritishCurriculumWorksheets from "./components/BritishCurriculumWorksheets";
-import RegistrationForm from './components/WaitingList/components/RegistrationForm';
-import WaitingList from './components/WaitingList/page';
-import JotFormQuiz from './components/Quiz/page';
-import { SidebarProvider } from './components/ui/sidebar';
-import { AppSidebar } from './components/app-sidebar';
-import StudentDashboard from './components/student-dashboard';
-import UserProfile from './pages/UserProfile/UserProfile';
-import TutorApplicationForm from './components/ApplicationForms/TutorApplicationForm';
-import ParentApplicationForm from './components/ApplicationForms/ParentApplicationForm';
-import StudentApplicationForm from './components/ApplicationForms/StudentApplicationForm';
+import RegistrationForm from "./components/WaitingList/components/RegistrationForm";
+import WaitingList from "./components/WaitingList/page";
+import JotFormQuiz from "./components/Quiz/page";
+import { SidebarProvider } from "./components/ui/sidebar";
+import { AppSidebar } from "./components/app-sidebar";
+import StudentDashboard from "./components/student-dashboard";
+import UserProfile from "./pages/UserProfile/UserProfile";
+import TutorApplicationForm from "./components/ApplicationForms/TutorApplicationForm";
+import ParentApplicationForm from "./components/ApplicationForms/ParentApplicationForm";
+import StudentApplicationForm from "./components/ApplicationForms/StudentApplicationForm";
 
 // Add ad demo route back for testing
 const AdSystemDemo = () => (
@@ -68,8 +68,12 @@ const AdSystemDemo = () => (
               📚
             </div>
             <div className="flex-1">
-              <h4 className="font-semibold text-gray-800 mb-1">Educational Partner Content</h4>
-              <p className="text-sm text-gray-600 mb-2">Discover more learning resources from our trusted partners</p>
+              <h4 className="font-semibold text-gray-800 mb-1">
+                Educational Partner Content
+              </h4>
+              <p className="text-sm text-gray-600 mb-2">
+                Discover more learning resources from our trusted partners
+              </p>
               <button className="text-blue-600 hover:text-blue-800 text-sm font-medium">
                 Learn More →
               </button>
@@ -82,7 +86,9 @@ const AdSystemDemo = () => (
       </div>
 
       <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-        <h3 className="font-semibold text-yellow-800 mb-2">⚠️ Important Notes</h3>
+        <h3 className="font-semibold text-yellow-800 mb-2">
+          ⚠️ Important Notes
+        </h3>
         <ul className="text-sm text-yellow-700 space-y-1">
           <li>• Ads are never shown to premium subscribers</li>
           <li>• Ads are never shown during active learning sessions</li>
@@ -100,8 +106,8 @@ function App() {
 
   useEffect(() => {
     // Only show GDPR consent for landing page visitors, not authenticated users
-    const isAuthenticated = localStorage.getItem('ilearnttutors_user');
-    const hasConsent = localStorage.getItem('ilearnttutors_gdpr_consent');
+    const isAuthenticated = localStorage.getItem("ilearnttutors_user");
+    const hasConsent = localStorage.getItem("ilearnttutors_gdpr_consent");
 
     // Only show GDPR popup if not authenticated and no consent given
     if (!isAuthenticated && !hasConsent) {
@@ -114,12 +120,12 @@ function App() {
 
   const handleGDPRConsent = (consents) => {
     setShowGDPRConsent(false);
-    console.log('GDPR consents granted:', consents);
+    console.log("GDPR consents granted:", consents);
   };
 
   const handleGDPRDeclined = () => {
     setShowGDPRConsent(false);
-    console.log('GDPR consent declined');
+    console.log("GDPR consent declined");
   };
 
   return (
@@ -130,26 +136,53 @@ function App() {
             <BrowserRouter
               future={{
                 v7_startTransition: true,
-                v7_relativeSplatPath: true
+                v7_relativeSplatPath: true,
               }}
-            >            
-            <Routes>
+            >
+              <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/auth/:userType" element={<AuthPage />} />
-                <Route path="/signup/:userType" element={<EnhancedAuthPage />} />
+                <Route
+                  path="/signup/:userType"
+                  element={<EnhancedAuthPage />}
+                />
                 <Route path="/signup" element={<EnhancedAuthPage />} />
                 <Route path="/signin" element={<EnhancedAuthPage />} />
                 <Route path="/apply-tutor" element={<TutorApplicationForm />} />
-                <Route path="/apply-student" element={<StudentApplicationForm/>} />
-                <Route path="/admin/tutors" element={<TutorApplicationManager />} />
-                <Route path="/reset-password" element={<QuickPasswordReset />} />
-                <Route path="/reset-password/:token" element={<PasswordResetPage />} />
+                <Route
+                  path="/apply-student"
+                  element={<StudentApplicationForm />}
+                />
+                <Route
+                  path="/admin/tutors"
+                  element={<TutorApplicationManager />}
+                />
+                <Route
+                  path="/reset-password"
+                  element={<QuickPasswordReset />}
+                />
+                <Route
+                  path="/reset-password/:token"
+                  element={<PasswordResetPage />}
+                />
                 <Route path="/subscription" element={<SubscriptionTiers />} />
                 <Route path="/donate" element={<CharityDonation />} />
-                <Route path="/printable-worksheets" element={<PrintableWorksheets />} />
-                <Route path="/british-curriculum" element={<BritishCurriculumWorksheets />} />
-                <Route path="/student/homework" element={<FixedHomeworkUpload />} />
-                <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />
+                <Route
+                  path="/printable-worksheets"
+                  element={<PrintableWorksheets />}
+                />
+                <Route
+                  path="/british-curriculum"
+                  element={<BritishCurriculumWorksheets />}
+                />
+                <Route
+                  path="/student/homework"
+                  element={<FixedHomeworkUpload />}
+                />
+                <Route
+                  path="/student/quizzes"
+                  element={<EnhancedQuizSystem />}
+                />
                 <Route path="/student/profile" element={<ProfileSettings />} />
                 <Route path="/profile" element={<ProfileSettings />} />
                 <Route path="/plans" element={<SubscriptionTiers />} />
@@ -157,26 +190,76 @@ function App() {
                 <Route path="/privacy" element={<PrivacyPolicy />} />
                 <Route path="/terms" element={<TermsOfService />} />
                 <Route path="/cookies" element={<CookiePolicy />} />
-                <Route path="/visual-learning" element={<VisualLearningWorksheets />} />
-                <Route path="/assignment-help" element={<AssignmentHelpCenter />} />
+                <Route
+                  path="/visual-learning"
+                  element={<VisualLearningWorksheets />}
+                />
+                <Route
+                  path="/assignment-help"
+                  element={<AssignmentHelpCenter />}
+                />
                 <Route path="/waiting-list" element={<WaitingList />} />
-                <Route path="/waiting-list/register" element={<RegistrationForm />} />
+                <Route
+                  path="/waiting-list/register"
+                  element={<RegistrationForm />}
+                />
                 <Route path="/quiz" element={<JotFormQuiz />} />
                 <Route path="/ad-dashboard" element={<AdDashboard />} />
                 <Route path="/ad-demo" element={<AdSystemDemo />} />
-                <Route path="/student/*" element={<ProtectedRoute><StudentDashboard /></ProtectedRoute>} />
-                <Route path="/tutor/*" element={<ProtectedRoute><TutorDashboard /></ProtectedRoute>} />
-                <Route path="/parent/*" element={<ProtectedRoute><ParentDashboard /></ProtectedRoute>} />
+                <Route
+                  path="/student/*"
+                  element={
+                    <ProtectedRoute>
+                      <StudentDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/tutor/*"
+                  element={
+                    <ProtectedRoute>
+                      <TutorDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/parent/*"
+                  element={
+                    <ProtectedRoute>
+                      <ParentDashboard />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="/video-test" element={<VideoTestQuick />} />
                 <Route path="/video-call" element={<RealVideoCall />} />
                 <Route path="/UserProfile" element={<UserProfile />} />
                 {/* Removed duplicate video call routes - using only essential ones */}
                 <Route path="/test" element={<TestComponent />} />
-                <Route path="/video-complete" element={<CompleteWorkingVideoCall />} />
+                <Route
+                  path="/video-complete"
+                  element={<CompleteWorkingVideoCall />}
+                />
                 <Route path="/payment-success" element={<PaymentSuccess />} />
-                <Route path="/payment-cancelled" element={<PaymentCancelled />} />
-                <Route path="/admin" element={<AdminProtectedRoute><AdminDashboard /></AdminProtectedRoute>} />
-                <Route path="/admin/*" element={<AdminProtectedRoute><AdminDashboard /></AdminProtectedRoute>} />
+                <Route
+                  path="/payment-cancelled"
+                  element={<PaymentCancelled />}
+                />
+                <Route
+                  path="/admin"
+                  element={
+                    <AdminProtectedRoute>
+                      <AdminDashboard />
+                    </AdminProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/*"
+                  element={
+                    <AdminProtectedRoute>
+                      <AdminDashboard />
+                    </AdminProtectedRoute>
+                  }
+                />
               </Routes>
             </BrowserRouter>
             <BrandUpdater />

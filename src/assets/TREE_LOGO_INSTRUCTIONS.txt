@@ -1,0 +1,23 @@
+🌳 TREE LOGO INSTRUCTIONS 🌳
+
+To complete the ILearn Tutors branding, please:
+
+1. Save your beautiful tree logo as: /app/frontend/public/logo.png
+2. The logo should be in PNG format with transparent background
+3. Recommended size: 200x200 pixels or larger for crisp display
+
+Your tree logo will automatically appear in:
+✅ Navigation header (currently showing 🌳 placeholder)
+✅ Footer section
+✅ All branding locations throughout the app
+
+Current placeholder: 🌳 emoji (will be replaced with your actual logo once uploaded)
+
+The app is now fully branded as "ILearn Tutors" with:
+- Tree logo integration points ready
+- All "MindMentor" references replaced
+- Complete Key Stage support (KS1, KS2, KS3, KS4, A-Levels)  
+- Unlimited worksheets for Arabic, French, Spanish, English Language
+- Real audio and video API integration
+- Professional pronunciation guides
+- Cultural content and immersive learning
