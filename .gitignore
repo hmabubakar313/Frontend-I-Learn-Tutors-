@@ -70,13 +70,6 @@ sw.js
 ### Parcel ###
 .parcel-cache
 
-### Next.js ###
-.next/
-
-### React Native ###
-android/
-ios/
-
 ### Storybook ###
 storybook-static/
 

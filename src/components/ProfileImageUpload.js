@@ -1,21 +1,25 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useAuth } from '../contexts/AuthContext';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
-import { 
-  Upload, 
-  Camera, 
-  X, 
-  User, 
-  Check, 
+import {
   AlertCircle,
+  Camera,
+  Check,
+  Edit,
   Trash2,
-  Edit
-} from 'lucide-react';
-import { BACKEND_URL } from '../services/api';
+  Upload,
+  User,
+  X,
+} from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { BACKEND_URL } from "../services/api";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
-const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "large" }) => {
+const ProfileImageUpload = ({
+  onProfileUpdate = null,
+  showTitle = true,
+  size = "large",
+}) => {
   const { user, updateUser } = useAuth();
   const [profileImage, setProfileImage] = useState(null);
   const [uploading, setUploading] = useState(false);
@@ -29,7 +33,7 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
     small: { avatar: "w-12 h-12", upload: "w-12 h-12", text: "text-xs" },
     medium: { avatar: "w-20 h-20", upload: "w-20 h-20", text: "text-sm" },
     large: { avatar: "w-32 h-32", upload: "w-32 h-32", text: "text-base" },
-    xlarge: { avatar: "w-48 h-48", upload: "w-48 h-48", text: "text-lg" }
+    xlarge: { avatar: "w-48 h-48", upload: "w-48 h-48", text: "text-lg" },
   };
 
   const config = sizeConfigs[size] || sizeConfigs.large;
@@ -53,7 +57,7 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
         }
       }
     } catch (error) {
-      console.error('Error fetching profile image:', error);
+      console.error("Error fetching profile image:", error);
     }
   };
 
@@ -66,14 +70,14 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
 
   const processFile = (file) => {
     // Validate file type
-    if (!file.type.startsWith('image/')) {
-      alert('Please select an image file (JPEG, PNG, GIF)');
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file (JPEG, PNG, GIF)");
       return;
     }
 
     // Validate file size (max 5MB)
     if (file.size > 5 * 1024 * 1024) {
-      alert('Image file too large. Please choose a file smaller than 5MB.');
+      alert("Image file too large. Please choose a file smaller than 5MB.");
       return;
     }
 
@@ -95,14 +99,14 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
     try {
       // Create FormData for file upload
       const formData = new FormData();
-      formData.append('files', file);
-      formData.append('user_id', user.id);
+      formData.append("files", file);
+      formData.append("user_id", user.id);
 
       setUploadProgress(30);
 
       const response = await fetch(`${BACKEND_URL}/profile/upload-image`, {
-        method: 'POST',
-        body: formData
+        method: "POST",
+        body: formData,
       });
 
       setUploadProgress(90);
@@ -110,7 +114,7 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
       if (response.ok) {
         const result = await response.json();
         setUploadProgress(100);
-        
+
         setTimeout(() => {
           setProfileImage(result.image_url);
           setHasProfilePicture(true);
@@ -122,7 +126,7 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
           if (updateUser) {
             updateUser({
               ...user,
-              profile_picture_url: result.image_url
+              profile_picture_url: result.image_url,
             });
           }
 
@@ -131,15 +135,14 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
             onProfileUpdate(result.image_url);
           }
 
-          alert('Profile picture updated successfully!');
+          alert("Profile picture updated successfully!");
         }, 500);
       } else {
         const errorData = await response.json();
-        throw new Error(errorData.detail || 'Upload failed');
+        throw new Error(errorData.detail || "Upload failed");
       }
-
     } catch (error) {
-      console.error('Upload error:', error);
+      console.error("Upload error:", error);
       alert(`Upload failed: ${error.message}. Please try again.`);
       setPreviewImage(null);
       setUploading(false);
@@ -148,13 +151,15 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
   };
 
   const deleteProfileImage = async () => {
-    if (!window.confirm('Are you sure you want to remove your profile picture?')) {
+    if (
+      !window.confirm("Are you sure you want to remove your profile picture?")
+    ) {
       return;
     }
 
     try {
       const response = await fetch(`${BACKEND_URL}/profile/image/${user.id}`, {
-        method: 'DELETE'
+        method: "DELETE",
       });
 
       if (response.ok) {
@@ -166,7 +171,7 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
         if (updateUser) {
           updateUser({
             ...user,
-            profile_picture_url: null
+            profile_picture_url: null,
           });
         }
 
@@ -175,13 +180,13 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
           onProfileUpdate(null);
         }
 
-        alert('Profile picture removed successfully!');
+        alert("Profile picture removed successfully!");
       } else {
         const errorData = await response.json();
-        throw new Error(errorData.detail || 'Delete failed');
+        throw new Error(errorData.detail || "Delete failed");
       }
     } catch (error) {
-      console.error('Delete error:', error);
+      console.error("Delete error:", error);
       alert(`Delete failed: ${error.message}. Please try again.`);
     }
   };
@@ -193,14 +198,18 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
   const getDisplayImage = () => {
     if (previewImage) return previewImage;
     if (profileImage) return profileImage;
-    return `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || user?.id || 'user'}`;
+    return `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || user?.id || "user"}`;
   };
 
   const getDisplayName = () => {
     if (user?.name) {
-      return user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+      return user.name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase();
     }
-    return user?.email?.[0]?.toUpperCase() || 'U';
+    return user?.email?.[0]?.toUpperCase() || "U";
   };
 
   return (
@@ -222,16 +231,18 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
         <div className="flex justify-center">
           <div className="relative">
             <Avatar className={`${config.avatar} border-2 border-gray-200`}>
-              <AvatarImage 
-                src={getDisplayImage()} 
+              <AvatarImage
+                src={getDisplayImage()}
                 alt="Profile picture"
                 className="object-cover"
               />
-              <AvatarFallback className={`${config.text} font-bold bg-blue-100 text-blue-600`}>
+              <AvatarFallback
+                className={`${config.text} font-bold bg-blue-100 text-blue-600`}
+              >
                 {getDisplayName()}
               </AvatarFallback>
             </Avatar>
-            
+
             {/* Upload Progress Overlay */}
             {uploading && (
               <div className="absolute inset-0 bg-black bg-opacity-50 rounded-full flex items-center justify-center">
@@ -244,8 +255,8 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
         </div>
 
         {/* Upload Area */}
-        <div 
-          className={`border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 transition-colors ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
+        <div
+          className={`border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}
           onClick={openFileSelector}
         >
           <input
@@ -255,15 +266,13 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
             onChange={handleFileSelect}
             className="hidden"
           />
-          
+
           <div className="space-y-2">
             <Camera className="w-8 h-8 mx-auto text-gray-400" />
             <p className="text-gray-600">
               <strong>Click to upload</strong> or drag and drop
             </p>
-            <p className="text-xs text-gray-500">
-              PNG, JPG, GIF up to 5MB
-            </p>
+            <p className="text-xs text-gray-500">PNG, JPG, GIF up to 5MB</p>
           </div>
         </div>
 
@@ -275,7 +284,7 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
               <span>{uploadProgress}%</span>
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
-              <div 
+              <div
                 className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                 style={{ width: `${uploadProgress}%` }}
               ></div>
@@ -292,9 +301,9 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
             className="flex-1"
           >
             <Upload className="w-4 h-4 mr-2" />
-            {hasProfilePicture ? 'Change Picture' : 'Upload Picture'}
+            {hasProfilePicture ? "Change Picture" : "Upload Picture"}
           </Button>
-          
+
           {hasProfilePicture && (
             <Button
               onClick={deleteProfileImage}
@@ -309,7 +318,9 @@ const ProfileImageUpload = ({ onProfileUpdate = null, showTitle = true, size = "
 
         {/* Tips */}
         <div className="bg-blue-50 p-3 rounded-lg text-sm text-blue-700">
-          <h4 className="font-semibold mb-1">Tips for a great profile picture:</h4>
+          <h4 className="font-semibold mb-1">
+            Tips for a great profile picture:
+          </h4>
           <ul className="text-xs space-y-1">
             <li>• Use a clear, well-lit photo of your face</li>
             <li>• Square images work best (1:1 ratio)</li>

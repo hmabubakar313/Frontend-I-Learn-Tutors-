@@ -1,21 +1,21 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { XCircle, ArrowLeft, Home, RefreshCw } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { ArrowLeft, Home, RefreshCw, XCircle } from "lucide-react";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const PaymentCancelled = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
   const handleBackToDashboard = () => {
-    if (user?.user_type === 'student') {
-      navigate('/student');
-    } else if (user?.user_type === 'tutor') {
-      navigate('/tutor');
+    if (user?.user_type === "student") {
+      navigate("/student");
+    } else if (user?.user_type === "tutor") {
+      navigate("/tutor");
     } else {
-      navigate('/');
+      navigate("/");
     }
   };
 
@@ -35,13 +35,16 @@ const PaymentCancelled = () => {
           <div className="mx-auto w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
             <XCircle className="w-8 h-8 text-red-600" />
           </div>
-          <CardTitle className="text-2xl text-red-800">Payment Cancelled</CardTitle>
+          <CardTitle className="text-2xl text-red-800">
+            Payment Cancelled
+          </CardTitle>
         </CardHeader>
 
         <CardContent className="p-6">
           <div className="text-center mb-6">
             <p className="text-gray-600 mb-4">
-              Your payment was cancelled. No charges have been made to your account.
+              Your payment was cancelled. No charges have been made to your
+              account.
             </p>
           </div>
 
@@ -62,7 +65,7 @@ const PaymentCancelled = () => {
               <RefreshCw className="w-4 h-4 mr-2" />
               Try Payment Again
             </Button>
-            
+
             <Button
               onClick={handleBackToDashboard}
               variant="outline"
@@ -71,10 +74,10 @@ const PaymentCancelled = () => {
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Dashboard
             </Button>
-            
+
             <Button
               variant="ghost"
-              onClick={() => navigate('/')}
+              onClick={() => navigate("/")}
               className="w-full"
             >
               <Home className="w-4 h-4 mr-2" />
@@ -84,8 +87,11 @@ const PaymentCancelled = () => {
 
           <div className="mt-6 pt-4 border-t border-gray-200 text-center">
             <p className="text-xs text-gray-500">
-              Need help? Contact our support team at{' '}
-              <a href="mailto:support@ilearnttutors.com" className="text-blue-600 hover:underline">
+              Need help? Contact our support team at{" "}
+              <a
+                href="mailto:support@ilearnttutors.com"
+                className="text-blue-600 hover:underline"
+              >
                 support@ilearnttutors.com
               </a>
             </p>

@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { X, ExternalLink } from 'lucide-react';
-import { BACKEND_URL } from '../services/api';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from "@clerk/clerk-react";
+import { ExternalLink, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BACKEND_URL } from "../services/api";
 
-const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
+const AdSystem = ({ placement = "banner", maxAds = 1, className = "" }) => {
   const { user } = useUser();
   const [ads, setAds] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -13,7 +13,11 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
   // Check if user should see ads
   const shouldShowAds = () => {
     // Never show ads to premium/paid subscribers
-    if (user?.subscription_status === 'active' || user?.isPremium || user?.user_type === 'premium') {
+    if (
+      user?.subscription_status === "active" ||
+      user?.isPremium ||
+      user?.user_type === "premium"
+    ) {
       return false;
     }
 
@@ -44,48 +48,52 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
   const isInLearningSession = () => {
     const currentPath = window.location.pathname;
     const learningPaths = [
-      '/student/ai-tutor',
-      '/student/worksheets',
-      '/student/video-call',
-      '/student/lesson',
-      '/student/language-worksheets',
-      '/worksheet-preview',
-      '/language-worksheets',
-      '/printable-worksheets',
-      '/visual-learning'
+      "/student/ai-tutor",
+      "/student/worksheets",
+      "/student/video-call",
+      "/student/lesson",
+      "/student/language-worksheets",
+      "/worksheet-preview",
+      "/language-worksheets",
+      "/printable-worksheets",
+      "/visual-learning",
     ];
-    
-    return learningPaths.some(path => currentPath.includes(path));
+
+    return learningPaths.some((path) => currentPath.includes(path));
   };
 
   // Check if user is in live teaching
   const isInLiveTeaching = () => {
     const currentPath = window.location.pathname;
-    return currentPath.includes('/video-call') || 
-           currentPath.includes('/live-session') ||
-           document.querySelector('[data-teaching-session="active"]') !== null;
+    return (
+      currentPath.includes("/video-call") ||
+      currentPath.includes("/live-session") ||
+      document.querySelector('[data-teaching-session="active"]') !== null
+    );
   };
 
   // Check if user is in a video call
   const isInVideoCall = () => {
-    return document.querySelector('video[autoplay]') !== null ||
-           window.location.pathname.includes('/video');
+    return (
+      document.querySelector("video[autoplay]") !== null ||
+      window.location.pathname.includes("/video")
+    );
   };
 
   // Check if on sensitive pages where ads shouldn't appear
   const isOnSensitivePage = () => {
     const currentPath = window.location.pathname;
     const sensitivePaths = [
-      '/payment',
-      '/checkout',
-      '/subscription',
-      '/profile',
-      '/settings',
-      '/privacy',
-      '/terms'
+      "/payment",
+      "/checkout",
+      "/subscription",
+      "/profile",
+      "/settings",
+      "/privacy",
+      "/terms",
     ];
-    
-    return sensitivePaths.some(path => currentPath.includes(path));
+
+    return sensitivePaths.some((path) => currentPath.includes(path));
   };
 
   // Fetch ads from backend
@@ -98,14 +106,16 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
     setLoading(true);
     try {
       const response = await fetch(
-        `${BACKEND_URL}/ads/active-ads?placement=${placement}&targetAudience=students&category=educational`
+        `${BACKEND_URL}/ads/active-ads?placement=${placement}&targetAudience=students&category=educational`,
       );
 
       if (response.ok) {
         const data = await response.json();
         if (data.success && data.ads && data.ads.length > 0) {
           // Filter out dismissed ads
-          const availableAds = data.ads.filter(ad => !dismissedAds.has(ad.id));
+          const availableAds = data.ads.filter(
+            (ad) => !dismissedAds.has(ad.id),
+          );
           setAds(availableAds.slice(0, maxAds));
           setShowAds(availableAds.length > 0);
         } else {
@@ -113,7 +123,7 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
         }
       }
     } catch (error) {
-      console.error('Error fetching ads:', error);
+      console.error("Error fetching ads:", error);
       setShowAds(false);
     } finally {
       setLoading(false);
@@ -124,18 +134,18 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
   const trackImpression = async (adId) => {
     try {
       await fetch(`${BACKEND_URL}/ads/track-impression`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           adId,
-          userId: user?.id || 'anonymous',
-          placement
-        })
+          userId: user?.id || "anonymous",
+          placement,
+        }),
       });
     } catch (error) {
-      console.error('Error tracking impression:', error);
+      console.error("Error tracking impression:", error);
     }
   };
 
@@ -143,47 +153,51 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
   const trackClick = async (adId) => {
     try {
       await fetch(`${BACKEND_URL}/ads/track-click`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           adId,
-          userId: user?.id || 'anonymous',
-          placement
-        })
+          userId: user?.id || "anonymous",
+          placement,
+        }),
       });
     } catch (error) {
-      console.error('Error tracking click:', error);
+      console.error("Error tracking click:", error);
     }
   };
 
   // Handle ad click
   const handleAdClick = (ad) => {
     trackClick(ad.id);
-    window.open(ad.link, '_blank', 'noopener,noreferrer');
+    window.open(ad.link, "_blank", "noopener,noreferrer");
   };
 
   // Handle ad dismissal
   const handleDismiss = (adId) => {
-    setDismissedAds(prev => new Set([...prev, adId]));
-    setAds(prev => prev.filter(ad => ad.id !== adId));
-    
+    setDismissedAds((prev) => new Set([...prev, adId]));
+    setAds((prev) => prev.filter((ad) => ad.id !== adId));
+
     // Store dismissed ads in localStorage (expires after 24 hours)
-    const dismissed = JSON.parse(localStorage.getItem('dismissed_ads') || '{}');
-    dismissed[adId] = Date.now() + (24 * 60 * 60 * 1000); // 24 hours
-    localStorage.setItem('dismissed_ads', JSON.stringify(dismissed));
+    const dismissed = JSON.parse(localStorage.getItem("dismissed_ads") || "{}");
+    dismissed[adId] = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
+    localStorage.setItem("dismissed_ads", JSON.stringify(dismissed));
   };
 
   // Load dismissed ads from localStorage
   const loadDismissedAds = () => {
     try {
-      const dismissed = JSON.parse(localStorage.getItem('dismissed_ads') || '{}');
+      const dismissed = JSON.parse(
+        localStorage.getItem("dismissed_ads") || "{}",
+      );
       const now = Date.now();
-      const activeDismissed = Object.keys(dismissed).filter(adId => dismissed[adId] > now);
+      const activeDismissed = Object.keys(dismissed).filter(
+        (adId) => dismissed[adId] > now,
+      );
       setDismissedAds(new Set(activeDismissed));
     } catch (error) {
-      console.error('Error loading dismissed ads:', error);
+      console.error("Error loading dismissed ads:", error);
     }
   };
 
@@ -198,7 +212,7 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
 
   useEffect(() => {
     // Track impressions for loaded ads
-    ads.forEach(ad => {
+    ads.forEach((ad) => {
       trackImpression(ad.id);
     });
   }, [ads]);
@@ -221,7 +235,7 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
       >
         <X size={16} />
       </button>
-      
+
       <div className="flex items-center space-x-4">
         {ad.imageUrl && (
           <img
@@ -229,7 +243,7 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
             alt={ad.title}
             className="w-16 h-16 object-cover rounded-lg"
             onError={(e) => {
-              e.target.style.display = 'none';
+              e.target.style.display = "none";
             }}
           />
         )}
@@ -240,23 +254,19 @@ const AdSystem = ({ placement = 'banner', maxAds = 1, className = '' }) => {
             onClick={() => handleAdClick(ad)}
             className="inline-flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium"
           >
-            {ad.ctaText || 'Learn More'}
+            {ad.ctaText || "Learn More"}
             <ExternalLink size={14} className="ml-1" />
           </button>
         </div>
       </div>
-      
+
       <div className="text-xs text-gray-400 mt-2">
         Educational Partnership • I Learn Tutors
       </div>
     </div>
   );
 
-  return (
-    <div className="ad-system">
-      {ads.map(ad => renderBannerAd(ad))}
-    </div>
-  );
+  return <div className="ad-system">{ads.map((ad) => renderBannerAd(ad))}</div>;
 };
 
 export default AdSystem;

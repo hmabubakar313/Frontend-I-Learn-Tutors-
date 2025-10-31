@@ -1,5 +1,5 @@
-import * as React from "react";
 import { cva } from "class-variance-authority";
+import * as React from "react";
 import { cn } from "../../lib/utils"; // make sure you have a utils file for cn()
 
 // Dialog Root Component
@@ -8,7 +8,9 @@ const Dialog = ({ open, onOpenChange, children }) => {
     <div
       className={cn(
         "fixed inset-0 z-50 flex items-center justify-center",
-        open ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"
+        open
+          ? "visible opacity-100"
+          : "invisible opacity-0 pointer-events-none",
       )}
       onClick={onOpenChange}
     >
@@ -42,7 +44,7 @@ const DialogTitle = ({ className, children }) => {
     <h2
       className={cn(
         "text-xl font-semibold leading-none tracking-tight text-gray-800",
-        className
+        className,
       )}
     >
       {children}
@@ -52,11 +54,7 @@ const DialogTitle = ({ className, children }) => {
 
 // Dialog Description
 const DialogDescription = ({ className, children }) => {
-  return (
-    <p className={cn("text-sm text-gray-500", className)}>
-      {children}
-    </p>
-  );
+  return <p className={cn("text-sm text-gray-500", className)}>{children}</p>;
 };
 
 // Exporting Components

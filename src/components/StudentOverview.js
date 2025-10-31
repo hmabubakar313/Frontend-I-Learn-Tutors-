@@ -1,61 +1,71 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card"
-import { Badge } from './ui/badge';
-import { Button } from './ui/button';
-import { Progress } from './ui/progress';
-import { 
-  Calendar, 
-  Clock, 
-  BookOpen, 
-  TrendingUp, 
-  Users, 
-  Star,
+import {
+  ArrowRight,
   Award,
-  Target,
   Book,
+  BookOpen,
+  Brain,
+  Calendar,
+  CheckCircle,
+  Clock,
+  FileText,
+  PlayCircle,
+  Star,
+  Target,
+  TrendingUp,
+  Users,
   Video,
   Zap,
-  PlayCircle,
-  FileText,
-  CheckCircle,
-  ArrowRight,
-  Brain
-} from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import { SidebarTrigger } from './ui/sidebar';
-import { Separator } from "./ui/separator"
-import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbPage } from './ui/breadcrumb'
-import { BACKEND_URL } from '../services/api';
-import { useNavigate } from 'react-router-dom';
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { BACKEND_URL } from "../services/api";
+import { Badge } from "./ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from "./ui/breadcrumb";
+import { Button } from "./ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
+import { Progress } from "./ui/progress";
+import { Separator } from "./ui/separator";
+import { SidebarTrigger } from "./ui/sidebar";
 
 const StudentOverview = () => {
   const { user } = useAuth();
   const [upcomingSessions, setUpcomingSessions] = useState([]);
   const [recentActivities, setRecentActivities] = useState([]);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate()
-  const [timeRemaining, setTimeRemaining] = useState("")
+  const navigate = useNavigate();
+  const [timeRemaining, setTimeRemaining] = useState("");
   const [stats, setStats] = useState({
     totalSessions: 0,
     completedAssignments: 0,
     averageScore: 0,
     studyStreak: 0,
-  })
-
+  });
 
   // Fetch real-time user stats
   const fetchUserStats = async () => {
-    if (!user?.id) return
+    if (!user?.id) return;
 
     try {
       const response = await fetch(`${BACKEND_URL}/student/stats/${user.id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("authToken")}`,
         },
-      })
+      });
 
       if (response.ok) {
-        const data = await response.json()
+        const data = await response.json();
         setStats(
           data.stats || {
             totalSessions: 0,
@@ -63,30 +73,33 @@ const StudentOverview = () => {
             averageScore: 0,
             studyStreak: 0,
           },
-        )
+        );
       }
     } catch (error) {
-      console.error("Error fetching user stats:", error)
+      console.error("Error fetching user stats:", error);
     }
-  }
+  };
 
   // Fetch recent activities
   const fetchRecentActivities = async () => {
-    if (!user?.id) return
+    if (!user?.id) return;
 
     try {
-      const response = await fetch(`${BACKEND_URL}/student/activities/${user.id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+      const response = await fetch(
+        `${BACKEND_URL}/student/activities/${user.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          },
         },
-      })
+      );
 
       if (response.ok) {
-        const data = await response.json()
-        setRecentActivities(data.activities || [])
+        const data = await response.json();
+        setRecentActivities(data.activities || []);
       }
     } catch (error) {
-      console.error("Error fetching recent activities:", error)
+      console.error("Error fetching recent activities:", error);
       // Set fallback data
       setRecentActivities([
         {
@@ -112,27 +125,30 @@ const StudentOverview = () => {
           progress: 60,
           date: "Yesterday",
         },
-      ])
+      ]);
     }
-  }
+  };
 
   // Fetch upcoming sessions
   const fetchUpcomingSessions = async () => {
-    if (!user?.id) return
+    if (!user?.id) return;
 
     try {
-      const response = await fetch(`${BACKEND_URL}/student/sessions/upcoming/${user.id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+      const response = await fetch(
+        `${BACKEND_URL}/student/sessions/upcoming/${user.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          },
         },
-      })
+      );
 
       if (response.ok) {
-        const data = await response.json()
-        setUpcomingSessions(data.sessions || [])
+        const data = await response.json();
+        setUpcomingSessions(data.sessions || []);
       }
     } catch (error) {
-      console.error("Error fetching upcoming sessions:", error)
+      console.error("Error fetching upcoming sessions:", error);
       // Set fallback data
       setUpcomingSessions([
         {
@@ -151,59 +167,65 @@ const StudentOverview = () => {
           duration: "45 min",
           type: "Group",
         },
-      ])
+      ]);
     }
-  }
+  };
 
   // Calculate time remaining for trial
   useEffect(() => {
-    if (!user?.trial_end_date) return
+    if (!user?.trial_end_date) return;
 
     const calculateTimeRemaining = () => {
-      const endDate = new Date(user.trial_end_date)
-      const now = new Date()
-      const diff = endDate.getTime() - now.getTime()
+      const endDate = new Date(user.trial_end_date);
+      const now = new Date();
+      const diff = endDate.getTime() - now.getTime();
 
       if (diff > 0) {
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24))
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
-        setTimeRemaining(`${days}d ${hours}h remaining`)
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        setTimeRemaining(`${days}d ${hours}h remaining`);
       } else {
-        setTimeRemaining("Trial expired")
+        setTimeRemaining("Trial expired");
       }
-    }
+    };
 
-    calculateTimeRemaining()
-    const interval = setInterval(calculateTimeRemaining, 60000) // Update every minute
+    calculateTimeRemaining();
+    const interval = setInterval(calculateTimeRemaining, 60000); // Update every minute
 
-    return () => clearInterval(interval)
-  }, [user?.trial_end_date])
+    return () => clearInterval(interval);
+  }, [user?.trial_end_date]);
 
   // Fetch all data on component mount
   useEffect(() => {
     const fetchAllData = async () => {
-      setLoading(true)
-      await Promise.all([fetchUserStats(), fetchRecentActivities(), fetchUpcomingSessions()])
-      setLoading(false)
-    }
+      setLoading(true);
+      await Promise.all([
+        fetchUserStats(),
+        fetchRecentActivities(),
+        fetchUpcomingSessions(),
+      ]);
+      setLoading(false);
+    };
 
     if (user?.id) {
-      fetchAllData()
+      fetchAllData();
     }
-  }, [user?.id])
+  }, [user?.id]);
 
   // Real-time updates every 30 seconds
   useEffect(() => {
-    if (!user?.id) return
+    if (!user?.id) return;
 
     const interval = setInterval(() => {
-      fetchUserStats()
-      fetchRecentActivities()
-      fetchUpcomingSessions()
-    }, 30000) // Update every 30 seconds
+      fetchUserStats();
+      fetchRecentActivities();
+      fetchUpcomingSessions();
+    }, 30000); // Update every 30 seconds
 
-    return () => clearInterval(interval)
-  }, [user?.id])
+    return () => clearInterval(interval);
+  }, [user?.id]);
 
   const quickActions = [
     {
@@ -234,23 +256,32 @@ const StudentOverview = () => {
       color: "from-orange-500 to-red-500",
       href: "/student/printables",
     },
-  ]
+  ];
 
   if (!user) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center p-8 max-w-md mx-auto">
           <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-red-800 mb-2">🔒 Authentication Required</h2>
-            <p className="text-red-600 mb-4">You must create an account to access the student dashboard.</p>
-            <p className="text-red-500 text-sm mb-4">✅ 3-day FREE trial included</p>
-            <Button onClick={() => navigate("/auth/student")} className="bg-blue-600 hover:bg-blue-700 text-white">
+            <h2 className="text-xl font-semibold text-red-800 mb-2">
+              🔒 Authentication Required
+            </h2>
+            <p className="text-red-600 mb-4">
+              You must create an account to access the student dashboard.
+            </p>
+            <p className="text-red-500 text-sm mb-4">
+              ✅ 3-day FREE trial included
+            </p>
+            <Button
+              onClick={() => navigate("/auth/student")}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
               Create Account & Start Trial
             </Button>
           </div>
         </div>
       </div>
-    )
+    );
   }
 
   if (loading) {
@@ -270,7 +301,6 @@ const StudentOverview = () => {
 
   return (
     <div className="p-8 bg-white min-h-screen">
-
       {/* Header */}
       <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
         <SidebarTrigger className="-ml-1" />
@@ -278,7 +308,9 @@ const StudentOverview = () => {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbPage className="font-semibold">Dashboard</BreadcrumbPage>
+              <BreadcrumbPage className="font-semibold">
+                Dashboard
+              </BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -289,11 +321,19 @@ const StudentOverview = () => {
         {/* Welcome Section */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Welcome back, {user.name}! 👋</h1>
-            <p className="text-gray-600 mt-1">Ready to continue your learning journey? Let's make today productive!</p>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Welcome back, {user.name}! 👋
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Ready to continue your learning journey? Let's make today
+              productive!
+            </p>
           </div>
           <div className="flex items-center gap-3">
-            <Badge variant="secondary" className="bg-blue-100 text-blue-700 border-blue-200">
+            <Badge
+              variant="secondary"
+              className="bg-blue-100 text-blue-700 border-blue-200"
+            >
               {user.keyStage || "All Levels"}
             </Badge>
             {user.subscription_status === "trial" && (
@@ -309,11 +349,15 @@ const StudentOverview = () => {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <Card className="border-0 shadow-lg bg-gradient-to-br from-blue-50 to-blue-100">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-blue-700">Total Sessions</CardTitle>
+              <CardTitle className="text-sm font-medium text-blue-700">
+                Total Sessions
+              </CardTitle>
               <Video className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-900">{stats.totalSessions}</div>
+              <div className="text-2xl font-bold text-blue-900">
+                {stats.totalSessions}
+              </div>
               <p className="text-xs text-blue-600 mt-1">
                 <TrendingUp className="inline h-3 w-3 mr-1" />
                 +2 this week
@@ -323,11 +367,15 @@ const StudentOverview = () => {
 
           <Card className="border-0 shadow-lg bg-gradient-to-br from-green-50 to-green-100">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-green-700">Completed Work</CardTitle>
+              <CardTitle className="text-sm font-medium text-green-700">
+                Completed Work
+              </CardTitle>
               <CheckCircle className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-900">{stats.completedAssignments}</div>
+              <div className="text-2xl font-bold text-green-900">
+                {stats.completedAssignments}
+              </div>
               <p className="text-xs text-green-600 mt-1">
                 <Target className="inline h-3 w-3 mr-1" />
                 Great progress!
@@ -337,11 +385,15 @@ const StudentOverview = () => {
 
           <Card className="border-0 shadow-lg bg-gradient-to-br from-purple-50 to-purple-100">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-purple-700">Average Score</CardTitle>
+              <CardTitle className="text-sm font-medium text-purple-700">
+                Average Score
+              </CardTitle>
               <Award className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-900">{stats.averageScore}%</div>
+              <div className="text-2xl font-bold text-purple-900">
+                {stats.averageScore}%
+              </div>
               <p className="text-xs text-purple-600 mt-1">
                 <Star className="inline h-3 w-3 mr-1" />
                 Excellent work!
@@ -351,11 +403,15 @@ const StudentOverview = () => {
 
           <Card className="border-0 shadow-lg bg-gradient-to-br from-orange-50 to-orange-100">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-orange-700">Study Streak</CardTitle>
+              <CardTitle className="text-sm font-medium text-orange-700">
+                Study Streak
+              </CardTitle>
               <Zap className="h-4 w-4 text-orange-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-orange-900">{stats.studyStreak} days</div>
+              <div className="text-2xl font-bold text-orange-900">
+                {stats.studyStreak} days
+              </div>
               <p className="text-xs text-orange-600 mt-1">
                 <TrendingUp className="inline h-3 w-3 mr-1" />
                 Keep it up!
@@ -366,7 +422,9 @@ const StudentOverview = () => {
 
         {/* Quick Actions */}
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            Quick Actions
+          </h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {quickActions.map((action, index) => (
               <Card
@@ -380,9 +438,16 @@ const StudentOverview = () => {
                   >
                     <action.icon className="size-6 text-white" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{action.title}</h3>
-                  <p className="text-sm text-gray-600 mb-4">{action.description}</p>
-                  <Button variant="ghost" className="w-full justify-between group-hover:bg-gray-50">
+                  <h3 className="font-semibold text-gray-900 mb-2">
+                    {action.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    {action.description}
+                  </p>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-between group-hover:bg-gray-50"
+                  >
                     Get Started
                     <ArrowRight className="size-4" />
                   </Button>
@@ -402,7 +467,9 @@ const StudentOverview = () => {
                   <Clock className="size-5 text-blue-600" />
                   Recent Activity
                 </CardTitle>
-                <CardDescription>Your latest learning activities and progress</CardDescription>
+                <CardDescription>
+                  Your latest learning activities and progress
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {loading ? (
@@ -435,25 +502,40 @@ const StudentOverview = () => {
                           )}
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900">{activity.title}</p>
-                          <p className="text-sm text-gray-600">{activity.date}</p>
+                          <p className="font-medium text-gray-900">
+                            {activity.title}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            {activity.date}
+                          </p>
                         </div>
                       </div>
                       <div className="text-right">
                         {activity.status === "completed" && activity.score && (
-                          <Badge className="bg-green-500 text-white">{activity.score}%</Badge>
+                          <Badge className="bg-green-500 text-white">
+                            {activity.score}%
+                          </Badge>
                         )}
                         {activity.status === "scheduled" && (
-                          <Badge variant="outline" className="border-blue-500 text-blue-600">
+                          <Badge
+                            variant="outline"
+                            className="border-blue-500 text-blue-600"
+                          >
                             Scheduled
                           </Badge>
                         )}
-                        {activity.status === "in_progress" && activity.progress && (
-                          <div className="w-20">
-                            <Progress value={activity.progress} className="h-2" />
-                            <p className="text-xs text-gray-600 mt-1">{activity.progress}%</p>
-                          </div>
-                        )}
+                        {activity.status === "in_progress" &&
+                          activity.progress && (
+                            <div className="w-20">
+                              <Progress
+                                value={activity.progress}
+                                className="h-2"
+                              />
+                              <p className="text-xs text-gray-600 mt-1">
+                                {activity.progress}%
+                              </p>
+                            </div>
+                          )}
                       </div>
                     </div>
                   ))
@@ -461,7 +543,9 @@ const StudentOverview = () => {
                   <div className="text-center py-8">
                     <Clock className="size-12 text-gray-400 mx-auto mb-4" />
                     <p className="text-gray-600">No recent activities</p>
-                    <p className="text-sm text-gray-500">Start learning to see your progress here!</p>
+                    <p className="text-sm text-gray-500">
+                      Start learning to see your progress here!
+                    </p>
                   </div>
                 )}
               </CardContent>
@@ -476,13 +560,17 @@ const StudentOverview = () => {
                   <Calendar className="size-5 text-green-600" />
                   Upcoming Sessions
                 </CardTitle>
-                <CardDescription>Your scheduled tutoring sessions</CardDescription>
+                <CardDescription>
+                  Your scheduled tutoring sessions
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {loading ? (
                   <div className="text-center py-8">
                     <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600 mx-auto"></div>
-                    <p className="text-gray-600 mt-2 text-sm">Loading sessions...</p>
+                    <p className="text-gray-600 mt-2 text-sm">
+                      Loading sessions...
+                    </p>
                   </div>
                 ) : upcomingSessions.length > 0 ? (
                   upcomingSessions.map((session) => (
@@ -491,14 +579,18 @@ const StudentOverview = () => {
                       className="p-4 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors"
                     >
                       <div className="flex items-start justify-between mb-2">
-                        <h4 className="font-semibold text-gray-900">{session.subject}</h4>
+                        <h4 className="font-semibold text-gray-900">
+                          {session.subject}
+                        </h4>
                         <Badge variant="outline" className="text-xs">
                           {session.type}
                         </Badge>
                       </div>
                       <div className="flex items-center gap-2 mb-2">
                         <Avatar className="size-6">
-                          <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${session.tutor}`} />
+                          <AvatarImage
+                            src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${session.tutor}`}
+                          />
                           <AvatarFallback className="text-xs">
                             {session.tutor
                               .split(" ")
@@ -510,9 +602,15 @@ const StudentOverview = () => {
                       </div>
                       <div className="flex items-center justify-between text-sm">
                         <span className="text-gray-600">{session.time}</span>
-                        <span className="text-gray-600">{session.duration}</span>
+                        <span className="text-gray-600">
+                          {session.duration}
+                        </span>
                       </div>
-                      <Button size="sm" className="w-full mt-3 bg-transparent" variant="outline">
+                      <Button
+                        size="sm"
+                        className="w-full mt-3 bg-transparent"
+                        variant="outline"
+                      >
                         <PlayCircle className="size-4 mr-2" />
                         Join Session
                       </Button>
@@ -522,12 +620,20 @@ const StudentOverview = () => {
                   <div className="text-center py-8">
                     <Calendar className="size-12 text-gray-400 mx-auto mb-4" />
                     <p className="text-gray-600">No upcoming sessions</p>
-                    <Button size="sm" className="mt-3" onClick={() => navigate("/student/booking")}>
+                    <Button
+                      size="sm"
+                      className="mt-3"
+                      onClick={() => navigate("/student/booking")}
+                    >
                       Book a Session
                     </Button>
                   </div>
                 )}
-                <Button className="w-full" variant="ghost" onClick={() => navigate("/student/sessions")}>
+                <Button
+                  className="w-full"
+                  variant="ghost"
+                  onClick={() => navigate("/student/sessions")}
+                >
                   <Calendar className="size-4 mr-2" />
                   View All Sessions
                 </Button>
@@ -535,8 +641,8 @@ const StudentOverview = () => {
             </Card>
           </div>
         </div>
-        </div>
-        </div>
+      </div>
+    </div>
   );
 };
 

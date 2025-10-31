@@ -1,55 +1,61 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Button } from './ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Input } from './ui/input';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { Badge } from './ui/badge';
-import { 
-  Send, 
-  Search, 
-  Phone, 
-  Video, 
-  MoreVertical, 
-  Paperclip,
-  Smile,
-  MessageCircle,
-  Clock,
+import {
   Check,
-  CheckCheck
-} from 'lucide-react';
-import { mockMessages, mockTutors } from '../data/mock';
-import { useAuth } from '../contexts/AuthContext';
+  CheckCheck,
+  Clock,
+  MessageCircle,
+  MoreVertical,
+  Paperclip,
+  Phone,
+  Search,
+  Send,
+  Smile,
+  Video,
+} from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { mockMessages, mockTutors } from "../data/mock";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Input } from "./ui/input";
 
 const MessagingSystem = () => {
   const { user } = useAuth();
   const [selectedChat, setSelectedChat] = useState(null);
   const [messages, setMessages] = useState(mockMessages);
-  const [newMessage, setNewMessage] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
+  const [newMessage, setNewMessage] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const messagesEndRef = useRef(null);
 
   // Create chat conversations from messages
   const conversations = React.useMemo(() => {
     const convos = {};
-    messages.forEach(message => {
-      const partnerId = message.senderType === 'student' ? message.receiverId : message.senderId;
-      const partnerName = message.senderType === 'student' ? message.senderName : 
-        mockTutors.find(t => t.id === message.senderId)?.name || 'Unknown';
-      
+    messages.forEach((message) => {
+      const partnerId =
+        message.senderType === "student"
+          ? message.receiverId
+          : message.senderId;
+      const partnerName =
+        message.senderType === "student"
+          ? message.senderName
+          : mockTutors.find((t) => t.id === message.senderId)?.name ||
+            "Unknown";
+
       if (!convos[partnerId]) {
         convos[partnerId] = {
           id: partnerId,
           name: partnerName,
-          type: message.senderType === 'student' ? 'tutor' : 'student',
+          type: message.senderType === "student" ? "tutor" : "student",
           lastMessage: message.message,
           timestamp: message.timestamp,
           unread: Math.floor(Math.random() * 3),
           online: Math.random() > 0.5,
-          messages: []
+          messages: [],
         };
       }
       convos[partnerId].messages.push(message);
-      
+
       // Update last message if this is more recent
       if (new Date(message.timestamp) > new Date(convos[partnerId].timestamp)) {
         convos[partnerId].lastMessage = message.message;
@@ -58,15 +64,19 @@ const MessagingSystem = () => {
     });
 
     // Sort messages within each conversation
-    Object.values(convos).forEach(convo => {
-      convo.messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+    Object.values(convos).forEach((convo) => {
+      convo.messages.sort(
+        (a, b) => new Date(a.timestamp) - new Date(b.timestamp),
+      );
     });
 
-    return Object.values(convos).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    return Object.values(convos).sort(
+      (a, b) => new Date(b.timestamp) - new Date(a.timestamp),
+    );
   }, [messages]);
 
-  const filteredConversations = conversations.filter(convo =>
-    convo.name.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredConversations = conversations.filter((convo) =>
+    convo.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   const scrollToBottom = () => {
@@ -87,11 +97,11 @@ const MessagingSystem = () => {
       message: newMessage,
       timestamp: new Date().toISOString(),
       senderName: user.name,
-      senderType: user.userType
+      senderType: user.userType,
     };
 
-    setMessages(prev => [...prev, message]);
-    setNewMessage('');
+    setMessages((prev) => [...prev, message]);
+    setNewMessage("");
 
     // Simulate response after 2 seconds
     setTimeout(() => {
@@ -102,9 +112,9 @@ const MessagingSystem = () => {
         message: getAutoResponse(newMessage),
         timestamp: new Date().toISOString(),
         senderName: selectedChat.name,
-        senderType: selectedChat.type
+        senderType: selectedChat.type,
       };
-      setMessages(prev => [...prev, response]);
+      setMessages((prev) => [...prev, response]);
     }, 2000);
   };
 
@@ -114,7 +124,7 @@ const MessagingSystem = () => {
       "That's a great question! Let me prepare a detailed explanation for you.",
       "I appreciate you reaching out. I'll review this and respond soon.",
       "Perfect! I'll look into this and provide you with comprehensive help.",
-      "Great to hear from you! I'll make sure to address all your concerns."
+      "Great to hear from you! I'll make sure to address all your concerns.",
     ];
     return responses[Math.floor(Math.random() * responses.length)];
   };
@@ -123,8 +133,8 @@ const MessagingSystem = () => {
     const date = new Date(timestamp);
     const now = new Date();
     const diff = now - date;
-    
-    if (diff < 60000) return 'Just now';
+
+    if (diff < 60000) return "Just now";
     if (diff < 3600000) return `${Math.floor(diff / 60000)}m`;
     if (diff < 86400000) return `${Math.floor(diff / 3600000)}h`;
     return date.toLocaleDateString();
@@ -134,7 +144,9 @@ const MessagingSystem = () => {
     <div className="p-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Messages</h1>
-        <p className="text-gray-600">Connect with your tutors and get instant help</p>
+        <p className="text-gray-600">
+          Connect with your tutors and get instant help
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[700px]">
@@ -169,14 +181,23 @@ const MessagingSystem = () => {
                     key={conversation.id}
                     onClick={() => setSelectedChat(conversation)}
                     className={`p-4 border-b cursor-pointer hover:bg-gray-50 transition-colours ${
-                      selectedChat?.id === conversation.id ? 'bg-blue-50 border-r-4 border-r-blue-600' : ''
+                      selectedChat?.id === conversation.id
+                        ? "bg-blue-50 border-r-4 border-r-blue-600"
+                        : ""
                     }`}
                   >
                     <div className="flex items-center space-x-3">
                       <div className="relative">
                         <Avatar className="w-10 h-10">
-                          <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${conversation.name}`} />
-                          <AvatarFallback>{conversation.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                          <AvatarImage
+                            src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${conversation.name}`}
+                          />
+                          <AvatarFallback>
+                            {conversation.name
+                              .split(" ")
+                              .map((n) => n[0])
+                              .join("")}
+                          </AvatarFallback>
                         </Avatar>
                         {conversation.online && (
                           <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
@@ -196,13 +217,16 @@ const MessagingSystem = () => {
                             {conversation.lastMessage}
                           </div>
                           {conversation.unread > 0 && (
-                            <Badge variant="destructive" className="text-xs px-2 py-1">
+                            <Badge
+                              variant="destructive"
+                              className="text-xs px-2 py-1"
+                            >
                               {conversation.unread}
                             </Badge>
                           )}
                         </div>
                         <Badge variant="outline" className="text-xs mt-1">
-                          {conversation.type === 'tutor' ? 'Tutor' : 'Student'}
+                          {conversation.type === "tutor" ? "Tutor" : "Student"}
                         </Badge>
                       </div>
                     </div>
@@ -223,17 +247,26 @@ const MessagingSystem = () => {
                   <div className="flex items-center space-x-3">
                     <div className="relative">
                       <Avatar className="w-10 h-10">
-                        <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${selectedChat.name}`} />
-                        <AvatarFallback>{selectedChat.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                        <AvatarImage
+                          src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${selectedChat.name}`}
+                        />
+                        <AvatarFallback>
+                          {selectedChat.name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")}
+                        </AvatarFallback>
                       </Avatar>
                       {selectedChat.online && (
                         <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
                       )}
                     </div>
                     <div>
-                      <div className="font-medium text-gray-900">{selectedChat.name}</div>
+                      <div className="font-medium text-gray-900">
+                        {selectedChat.name}
+                      </div>
                       <div className="text-sm text-gray-500">
-                        {selectedChat.online ? 'Online' : 'Last seen recently'}
+                        {selectedChat.online ? "Online" : "Last seen recently"}
                       </div>
                     </div>
                   </div>
@@ -256,23 +289,25 @@ const MessagingSystem = () => {
                 {selectedChat.messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex ${message.senderType === user.userType ? 'justify-end' : 'justify-start'}`}
+                    className={`flex ${message.senderType === user.userType ? "justify-end" : "justify-start"}`}
                   >
-                    <div className={`max-w-[70%] ${message.senderType === user.userType ? 'order-2' : 'order-1'}`}>
+                    <div
+                      className={`max-w-[70%] ${message.senderType === user.userType ? "order-2" : "order-1"}`}
+                    >
                       <div
                         className={`p-3 rounded-2xl ${
                           message.senderType === user.userType
-                            ? 'bg-blue-600 text-white ml-2'
-                            : 'bg-gray-100 text-gray-800 mr-2'
+                            ? "bg-blue-600 text-white ml-2"
+                            : "bg-gray-100 text-gray-800 mr-2"
                         }`}
                       >
-                        <div className="break-words">
-                          {message.message}
-                        </div>
+                        <div className="break-words">{message.message}</div>
                       </div>
                       <div
                         className={`text-xs text-gray-500 mt-1 flex items-center ${
-                          message.senderType === user.userType ? 'justify-end' : 'justify-start'
+                          message.senderType === user.userType
+                            ? "justify-end"
+                            : "justify-start"
                         }`}
                       >
                         <span>{formatTimestamp(message.timestamp)}</span>
@@ -281,10 +316,20 @@ const MessagingSystem = () => {
                         )}
                       </div>
                     </div>
-                    
-                    <Avatar className={`w-8 h-8 ${message.senderType === user.userType ? 'order-1 mr-2' : 'order-2 ml-2'}`}>
-                      <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${message.senderName}`} />
-                      <AvatarFallback className={message.senderType === user.userType ? 'bg-blue-600 text-white' : 'bg-gray-300'}>
+
+                    <Avatar
+                      className={`w-8 h-8 ${message.senderType === user.userType ? "order-1 mr-2" : "order-2 ml-2"}`}
+                    >
+                      <AvatarImage
+                        src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${message.senderName}`}
+                      />
+                      <AvatarFallback
+                        className={
+                          message.senderType === user.userType
+                            ? "bg-blue-600 text-white"
+                            : "bg-gray-300"
+                        }
+                      >
                         {message.senderName.charAt(0)}
                       </AvatarFallback>
                     </Avatar>
@@ -303,13 +348,13 @@ const MessagingSystem = () => {
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Type your message..."
-                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                    onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
                     className="flex-1"
                   />
                   <Button variant="ghost" size="sm">
                     <Smile className="w-4 h-4" />
                   </Button>
-                  <Button 
+                  <Button
                     onClick={handleSendMessage}
                     disabled={!newMessage.trim()}
                     className="bg-blue-600 hover:bg-blue-700"

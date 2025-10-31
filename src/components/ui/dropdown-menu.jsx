@@ -1,5 +1,5 @@
-import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import * as React from "react";
 import { cn } from "../../lib/utils";
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
@@ -15,12 +15,12 @@ const DropdownMenuContent = React.forwardRef(
         sideOffset={sideOffset}
         className={cn(
           "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-white p-1 text-gray-700 shadow-md animate-in fade-in",
-          className
+          className,
         )}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>
-  )
+  ),
 );
 DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
 
@@ -31,11 +31,11 @@ const DropdownMenuItem = React.forwardRef(
       className={cn(
         "relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2 text-sm outline-none focus:bg-gray-100",
         inset && "pl-8",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  ),
 );
 DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
 
@@ -46,11 +46,11 @@ const DropdownMenuLabel = React.forwardRef(
       className={cn(
         "px-2 py-1.5 text-xs font-semibold text-gray-500",
         inset && "pl-8",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  ),
 );
 DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
 
@@ -61,7 +61,7 @@ const DropdownMenuSeparator = React.forwardRef(
       className={cn("my-1 h-px bg-gray-200", className)}
       {...props}
     />
-  )
+  ),
 );
 DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
 

@@ -1,9 +1,8 @@
-
-import { useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import api from '../services/api';
+import { useUser } from "@clerk/clerk-react";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import api from "../services/api";
 
 export const useRedirectBasedOnRole = () => {
   const { user, isSignedIn } = useUser();
@@ -13,7 +12,7 @@ export const useRedirectBasedOnRole = () => {
     const redirect = async () => {
       if (!isSignedIn || !user) return;
       const waitingUser = await api.waitingList.getWaitingListUser();
-      console.log('Waiting List User:', waitingUser);
+      console.log("Waiting List User:", waitingUser);
       const userType = waitingUser.exists ? waitingUser.userType : null;
 
       if (user.publicMetadata?.role) {
@@ -22,18 +21,18 @@ export const useRedirectBasedOnRole = () => {
       } else {
         // No role found → force to signup page
         try {
-          console.log('Redirecting based on user type:', userType);
-          if (userType === 'student') {
-            navigate('/apply-student');
-          } else if (userType === 'tutor') {
-            navigate('/apply-tutor');
-          } else if (userType === 'parent') {
-            navigate('/parent/');
+          console.log("Redirecting based on user type:", userType);
+          if (userType === "student") {
+            navigate("/apply-student");
+          } else if (userType === "tutor") {
+            navigate("/apply-tutor");
+          } else if (userType === "parent") {
+            navigate("/parent/");
           } else {
-            navigate('/signup');
+            navigate("/signup");
           }
         } catch (err) {
-          navigate('/signup');
+          navigate("/signup");
         }
       }
     };

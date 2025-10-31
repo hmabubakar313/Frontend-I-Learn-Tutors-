@@ -1,63 +1,63 @@
-import React, { useState } from 'react';
-import { Button } from './ui/button.jsx';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card.jsx';
-import { BACKEND_URL } from '../services/api.js';
+import React, { useState } from "react";
+import { BACKEND_URL } from "../services/api.js";
+import { Button } from "./ui/button.jsx";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card.jsx";
 
 const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
-  const [selectedTier, setSelectedTier] = useState('essential');
-  const [billingCycle, setBillingCycle] = useState('monthly');
+  const [selectedTier, setSelectedTier] = useState("essential");
+  const [billingCycle, setBillingCycle] = useState("monthly");
   const [isLoading, setIsLoading] = useState(false);
 
   const subscriptionTiers = {
     essential: {
-      name: 'AI Tutor Essential',
+      name: "AI Tutor Essential",
       monthlyPrice: 8.99,
       yearlyPrice: 89.99,
-      description: 'Perfect for individual students',
+      description: "Perfect for individual students",
       features: [
-        '10 AI tutoring sessions per month',
-        'Basic homework help',
-        'Study materials access',
-        'Email support',
-        'Progress tracking'
+        "10 AI tutoring sessions per month",
+        "Basic homework help",
+        "Study materials access",
+        "Email support",
+        "Progress tracking",
       ],
-      color: 'from-blue-500 to-blue-600'
+      color: "from-blue-500 to-blue-600",
     },
     unlimited: {
-      name: 'AI Tutor Unlimited',
+      name: "AI Tutor Unlimited",
       monthlyPrice: 14.99,
       yearlyPrice: 149.99,
-      description: 'For serious learners',
+      description: "For serious learners",
       popular: true,
       features: [
-        'Unlimited AI tutoring sessions',
-        'Priority homework help',
-        'Advanced study materials',
-        'Live chat support',
-        'Detailed progress analytics',
-        'Exam preparation tools'
+        "Unlimited AI tutoring sessions",
+        "Priority homework help",
+        "Advanced study materials",
+        "Live chat support",
+        "Detailed progress analytics",
+        "Exam preparation tools",
       ],
-      color: 'from-purple-500 to-purple-600'
+      color: "from-purple-500 to-purple-600",
     },
     family: {
-      name: 'AI Tutor Family',
+      name: "AI Tutor Family",
       monthlyPrice: 24.99,
       yearlyPrice: 249.99,
-      description: 'Best value for families',
+      description: "Best value for families",
       features: [
-        'Everything in Unlimited',
-        'Up to 5 student accounts',
-        'Parent dashboard',
-        'Family progress reports',
-        'Priority support',
-        'Custom learning paths'
+        "Everything in Unlimited",
+        "Up to 5 student accounts",
+        "Parent dashboard",
+        "Family progress reports",
+        "Priority support",
+        "Custom learning paths",
       ],
-      color: 'from-green-500 to-green-600'
-    }
+      color: "from-green-500 to-green-600",
+    },
   };
 
   const getCurrentPrice = (tier) => {
-    return billingCycle === 'monthly' ? tier.monthlyPrice : tier.yearlyPrice;
+    return billingCycle === "monthly" ? tier.monthlyPrice : tier.yearlyPrice;
   };
 
   const getSavings = (tier) => {
@@ -70,12 +70,15 @@ const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
     setIsLoading(true);
     try {
       // Use our direct payment endpoints that work!
-      const response = await fetch(`${BACKEND_URL}/payments/direct-subscription?plan=${selectedTier}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        }
-      });
+      const response = await fetch(
+        `${BACKEND_URL}/payments/direct-subscription?plan=${selectedTier}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        },
+      );
 
       if (response.ok) {
         const result = await response.json();
@@ -83,15 +86,15 @@ const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
           // Direct redirect to Stripe - NO FORMS!
           window.location.href = result.checkout_url;
         } else {
-          throw new Error('Invalid subscription response');
+          throw new Error("Invalid subscription response");
         }
       } else {
         const errorData = await response.json();
-        throw new Error(errorData.detail || 'Failed to create subscription');
+        throw new Error(errorData.detail || "Failed to create subscription");
       }
     } catch (error) {
-      console.error('Subscription error:', error);
-      alert('Unable to process subscription. Please try again.');
+      console.error("Subscription error:", error);
+      alert("Unable to process subscription. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -106,10 +109,12 @@ const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
       <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-bold text-gray-900">Choose Your Plan</h2>
-            <Button 
+            <h2 className="text-3xl font-bold text-gray-900">
+              Choose Your Plan
+            </h2>
+            <Button
               onClick={onClose}
-              variant="outline" 
+              variant="outline"
               size="sm"
               className="text-gray-500 hover:text-gray-700"
             >
@@ -120,37 +125,40 @@ const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
           <div className="flex justify-center mb-8">
             <div className="bg-gray-100 p-1 rounded-lg flex">
               <button
-                onClick={() => setBillingCycle('monthly')}
+                onClick={() => setBillingCycle("monthly")}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  billingCycle === 'monthly'
-                    ? 'bg-white text-gray-900 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900'
+                  billingCycle === "monthly"
+                    ? "bg-white text-gray-900 shadow-sm"
+                    : "text-gray-600 hover:text-gray-900"
                 }`}
               >
                 Monthly
               </button>
               <button
-                onClick={() => setBillingCycle('yearly')}
+                onClick={() => setBillingCycle("yearly")}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  billingCycle === 'yearly'
-                    ? 'bg-white text-gray-900 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900'
+                  billingCycle === "yearly"
+                    ? "bg-white text-gray-900 shadow-sm"
+                    : "text-gray-600 hover:text-gray-900"
                 }`}
               >
-                Yearly <span className="text-green-600 text-xs ml-1">(Save up to 17%)</span>
+                Yearly{" "}
+                <span className="text-green-600 text-xs ml-1">
+                  (Save up to 17%)
+                </span>
               </button>
             </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {Object.entries(subscriptionTiers).map(([tierKey, tier]) => (
-              <Card 
+              <Card
                 key={tierKey}
                 className={`relative cursor-pointer transition-all duration-200 ${
-                  selectedTier === tierKey 
-                    ? 'ring-2 ring-blue-500 shadow-lg' 
-                    : 'hover:shadow-md'
-                } ${tier.popular ? 'border-purple-200' : ''}`}
+                  selectedTier === tierKey
+                    ? "ring-2 ring-blue-500 shadow-lg"
+                    : "hover:shadow-md"
+                } ${tier.popular ? "border-purple-200" : ""}`}
                 onClick={() => setSelectedTier(tierKey)}
               >
                 {tier.popular && (
@@ -160,28 +168,34 @@ const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
                     </span>
                   </div>
                 )}
-                
-                <CardHeader className={`text-white bg-gradient-to-r ${tier.color} rounded-t-lg`}>
+
+                <CardHeader
+                  className={`text-white bg-gradient-to-r ${tier.color} rounded-t-lg`}
+                >
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg">{tier.name}</CardTitle>
                     {selectedTier === tierKey && <span>✓</span>}
                   </div>
                   <p className="text-sm opacity-90">{tier.description}</p>
                 </CardHeader>
-                
+
                 <CardContent className="p-6">
                   <div className="mb-4">
                     <div className="flex items-baseline">
-                      <span className="text-3xl font-bold">£{getCurrentPrice(tier)}</span>
-                      <span className="text-gray-500 ml-1">/{billingCycle}</span>
+                      <span className="text-3xl font-bold">
+                        £{getCurrentPrice(tier)}
+                      </span>
+                      <span className="text-gray-500 ml-1">
+                        /{billingCycle}
+                      </span>
                     </div>
-                    {billingCycle === 'yearly' && (
+                    {billingCycle === "yearly" && (
                       <p className="text-sm text-green-600 font-medium">
                         Save £{getSavings(tier)} per year
                       </p>
                     )}
                   </div>
-                  
+
                   <ul className="space-y-2 text-sm">
                     {tier.features.map((feature, index) => (
                       <li key={index} className="flex items-start">
@@ -196,15 +210,18 @@ const SubscriptionPayment = ({ isOpen, onClose, userId }) => {
           </div>
 
           <div className="text-center">
-            <Button 
+            <Button
               onClick={handleSubscribe}
               disabled={isLoading}
               className={`bg-gradient-to-r ${selectedTierData.color} text-white px-8 py-3 text-lg font-semibold hover:opacity-90 transition-opacity`}
             >
-              {isLoading ? 'Processing...' : `Subscribe to ${selectedTierData.name}`}
+              {isLoading
+                ? "Processing..."
+                : `Subscribe to ${selectedTierData.name}`}
             </Button>
             <p className="text-xs text-gray-500 mt-2">
-              🔒 Secure payment powered by Stripe • ✅ Instant access • 🏆 Best value guarantee
+              🔒 Secure payment powered by Stripe • ✅ Instant access • 🏆 Best
+              value guarantee
             </p>
           </div>
         </div>

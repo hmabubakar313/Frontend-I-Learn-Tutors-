@@ -1,19 +1,49 @@
-import React, { useState, useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
-import { keyStages, countriesList } from '../../lib/common-utils';
-import api from '../../services/api';
+import { useUser } from "@clerk/clerk-react";
+import { useEffect, useState } from "react";
+import { countriesList, keyStages } from "../../lib/common-utils";
+import api from "../../services/api";
 
-const LOGO = '/ilearn-tutors-logo.png'; // or '/ilearn-tutors-logo.png' if you prefer
+const LOGO = "/ilearn-tutors-logo.png"; // or '/ilearn-tutors-logo.png' if you prefer
 
 const StepIndicator = ({ step }) => (
   <div className="flex items-center justify-center mb-8">
-    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${step === 1 ? 'bg-blue-600' : 'bg-gray-300'}`}>1</div>
-    <div className={`h-1 w-8 ${step > 1 ? 'bg-blue-600' : 'bg-gray-300'}`}></div>
-    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${step === 2 ? 'bg-blue-600' : 'bg-gray-300'}`}>2</div>
-    <div className={`h-1 w-8 ${step > 2 ? 'bg-blue-600' : 'bg-gray-300'}`}></div>
-    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${step === 3 ? 'bg-blue-600' : 'bg-gray-300'}`}>3</div>
-    <div className={`h-1 w-8 ${step > 3 ? 'bg-blue-600' : 'bg-gray-300'}`}></div>
-    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${step === 4 ? 'bg-blue-600' : 'bg-gray-300'}`}>4</div>
+    <div
+      className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${
+        step === 1 ? "bg-blue-600" : "bg-gray-300"
+      }`}
+    >
+      1
+    </div>
+    <div
+      className={`h-1 w-8 ${step > 1 ? "bg-blue-600" : "bg-gray-300"}`}
+    ></div>
+    <div
+      className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${
+        step === 2 ? "bg-blue-600" : "bg-gray-300"
+      }`}
+    >
+      2
+    </div>
+    <div
+      className={`h-1 w-8 ${step > 2 ? "bg-blue-600" : "bg-gray-300"}`}
+    ></div>
+    <div
+      className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${
+        step === 3 ? "bg-blue-600" : "bg-gray-300"
+      }`}
+    >
+      3
+    </div>
+    <div
+      className={`h-1 w-8 ${step > 3 ? "bg-blue-600" : "bg-gray-300"}`}
+    ></div>
+    <div
+      className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${
+        step === 4 ? "bg-blue-600" : "bg-gray-300"
+      }`}
+    >
+      4
+    </div>
   </div>
 );
 
@@ -22,19 +52,19 @@ const TutorApplicationForm = () => {
   const { user } = useUser();
   const [form, setForm] = useState({
     // Personal Info
-    name: '',
-    city: '',
-    country: '',
-    otherCountry: '',
-    phone: '',
-    dob: '',
+    name: "",
+    city: "",
+    country: "",
+    otherCountry: "",
+    phone: "",
+    dob: "",
 
     // Tutor Qualifications
-    qualifications: '',
-    experience: '',
-    availability: '',
-    gradeLevel: '',
-    experienceLevel: 'beginner',
+    qualifications: "",
+    experience: "",
+    availability: "",
+    gradeLevel: "",
+    experienceLevel: "beginner",
 
     // Documents
     selfie: null,
@@ -43,12 +73,12 @@ const TutorApplicationForm = () => {
 
     // References
     references: [
-      { name: '', email: '', phone: '', relationship: '', organization: '' },
-      { name: '', email: '', phone: '', relationship: '', organization: '' }
+      { name: "", email: "", phone: "", relationship: "", organization: "" },
+      { name: "", email: "", phone: "", relationship: "", organization: "" },
     ],
 
     // Additional notes
-    notes: ''
+    notes: "",
   });
 
   const [showTerms, setShowTerms] = useState(false);
@@ -56,7 +86,7 @@ const TutorApplicationForm = () => {
   const [documentPreviews, setDocumentPreviews] = useState({
     selfie: null,
     idCard: null,
-    cv: null
+    cv: null,
   });
 
   // Populate form if user exists in waiting list
@@ -72,19 +102,19 @@ const TutorApplicationForm = () => {
 
           setForm((prev) => ({
             ...prev,
-            name: (p.firstName || '') + (p.lastName ? ' ' + p.lastName : ''),
-            city: p.city || '',
-            country: p.country || '',
-            phone: p.phone || '',
-            dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : '',
-            gradeLevel: g.gradeLevel || '',
-            experienceLevel: g.experienceLevel || 'beginner',
-            qualifications: t?.qualifications || '',
-            availability: t?.availableHours || '',
+            name: (p.firstName || "") + (p.lastName ? " " + p.lastName : ""),
+            city: p.city || "",
+            country: p.country || "",
+            phone: p.phone || "",
+            dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : "",
+            gradeLevel: g.gradeLevel || "",
+            experienceLevel: g.experienceLevel || "beginner",
+            qualifications: t?.qualifications || "",
+            availability: t?.availableHours || "",
           }));
         }
       } catch (error) {
-        console.error('Error fetching waiting list user:', error);
+        console.error("Error fetching waiting list user:", error);
       }
     };
     getWaitingListUser();
@@ -95,25 +125,25 @@ const TutorApplicationForm = () => {
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
-    if (files && files[0]) {
+    if (files?.[0]) {
       const file = files[0];
       setForm((prev) => ({ ...prev, [name]: file }));
 
       // Create preview for images
-      if (file.type.startsWith('image/')) {
+      if (file.type.startsWith("image/")) {
         const reader = new FileReader();
         reader.onload = (e) => {
-          setDocumentPreviews(prev => ({
+          setDocumentPreviews((prev) => ({
             ...prev,
-            [name]: { type: 'image', url: e.target.result, name: file.name }
+            [name]: { type: "image", url: e.target.result, name: file.name },
           }));
         };
         reader.readAsDataURL(file);
       } else {
         // For non-image files, just show file info
-        setDocumentPreviews(prev => ({
+        setDocumentPreviews((prev) => ({
           ...prev,
-          [name]: { type: 'file', name: file.name, size: file.size }
+          [name]: { type: "file", name: file.name, size: file.size },
         }));
       }
     } else {
@@ -125,8 +155,8 @@ const TutorApplicationForm = () => {
     setForm((prev) => ({
       ...prev,
       references: prev.references.map((ref, i) =>
-        i === index ? { ...ref, [field]: value } : ref
-      )
+        i === index ? { ...ref, [field]: value } : ref,
+      ),
     }));
   };
 
@@ -149,18 +179,25 @@ const TutorApplicationForm = () => {
       case 1:
         return form.name && form.city && form.country && form.phone && form.dob;
       case 2:
-        return form.qualifications && form.qualifications.length >= 10 &&
-          form.experience && form.experience.length >= 10 &&
-          form.availability && form.gradeLevel;
+        return (
+          form.qualifications &&
+          form.qualifications.length >= 10 &&
+          form.experience &&
+          form.experience.length >= 10 &&
+          form.availability &&
+          form.gradeLevel
+        );
       case 3:
         return form.selfie && form.idCard && form.cv;
       case 4:
-        return form.references.every(ref =>
-          ref.name &&
-          ref.email &&
-          ref.relationship &&
-          ref.organization && ref.organization.length >= 2 &&
-          (!ref.phone || ref.phone.length >= 10)
+        return form.references.every(
+          (ref) =>
+            ref.name &&
+            ref.email &&
+            ref.relationship &&
+            ref.organization &&
+            ref.organization.length >= 2 &&
+            (!ref.phone || ref.phone.length >= 10),
         );
       default:
         return true;
@@ -172,10 +209,12 @@ const TutorApplicationForm = () => {
     setSubmitting(true);
 
     // Get email and Clerk user id
-    const email = (typeof user?.primaryEmailAddress === 'object' && user?.primaryEmailAddress?.emailAddress)
-      ? user.primaryEmailAddress.emailAddress
-      : user?.primaryEmailAddress || '';
-    const clerk_user_id = user?.id || '';
+    const email =
+      typeof user?.primaryEmailAddress === "object" &&
+      user?.primaryEmailAddress?.emailAddress
+        ? user.primaryEmailAddress.emailAddress
+        : user?.primaryEmailAddress || "";
+    const clerk_user_id = user?.id || "";
 
     // Helper to encode file to base64
     const encodeFile = (file) => {
@@ -183,12 +222,12 @@ const TutorApplicationForm = () => {
         if (!file) return resolve(null);
         const reader = new FileReader();
         reader.onload = () => {
-          const base64 = reader.result.split(',')[1];
+          const base64 = reader.result.split(",")[1];
           resolve({
             filename: file.name,
             file_data: base64,
             file_type: file.type,
-            file_size: file.size
+            file_size: file.size,
           });
         };
         reader.onerror = reject;
@@ -202,24 +241,32 @@ const TutorApplicationForm = () => {
       // Note: idCard is not in the API schema, but keeping for completeness
 
       // Split name into first and last
-      let firstName = '', lastName = '';
+      let firstName = "",
+        lastName = "";
       if (form.name) {
-        const parts = form.name.trim().split(' ');
+        const parts = form.name.trim().split(" ");
         firstName = parts[0];
-        lastName = parts.slice(1).join(' ');
+        lastName = parts.slice(1).join(" ");
       }
 
       // Filter out empty references and ensure required fields
-      const validReferences = form.references.filter(ref =>
-        ref.name && ref.email && ref.relationship && ref.organization && ref.organization.length >= 2
-      ).map(ref => ({
-        ...ref,
-        phone: ref.phone || '0000000000' // Provide default if empty
-      }));
+      const validReferences = form.references
+        .filter(
+          (ref) =>
+            ref.name &&
+            ref.email &&
+            ref.relationship &&
+            ref.organization &&
+            ref.organization.length >= 2,
+        )
+        .map((ref) => ({
+          ...ref,
+          phone: ref.phone || "0000000000", // Provide default if empty
+        }));
 
       // Compose API payload
       const payload = {
-        user_type: 'tutor',
+        user_type: "tutor",
         clerk_user_id,
         selfie: selfieEncoded,
         cv: cvEncoded,
@@ -234,16 +281,16 @@ const TutorApplicationForm = () => {
           lastName,
           email,
           phone: form.phone,
-          country: form.country === 'Other' ? form.otherCountry : form.country,
+          country: form.country === "Other" ? form.otherCountry : form.country,
           city: form.city,
-          dateOfBirth: form.dob ? new Date(form.dob).toISOString() : '',
+          dateOfBirth: form.dob ? new Date(form.dob).toISOString() : "",
         },
         user_classification: {
-          userType: 'tutor',
+          userType: "tutor",
           gradeLevel: form.gradeLevel,
           experienceLevel: form.experienceLevel,
         },
-        notes: form.notes || '',
+        notes: form.notes || "",
       };
 
       console.log("Payload for submission:", payload);
@@ -252,46 +299,64 @@ const TutorApplicationForm = () => {
       setSubmitted(true);
     } catch (err) {
       setSubmitting(false);
-      console.error('Submission error:', err);
-      alert('Submission failed. Please try again.');
+      console.error("Submission error:", err);
+      alert("Submission failed. Please try again.");
     }
   };
 
   const experienceLevels = [
-    { value: 'beginner', label: 'Beginner (0-1 years)' },
-    { value: 'intermediate', label: 'Intermediate (2-5 years)' },
-    { value: 'experienced', label: 'Experienced (5+ years)' }
+    { value: "beginner", label: "Beginner (0-1 years)" },
+    { value: "intermediate", label: "Intermediate (2-5 years)" },
+    { value: "experienced", label: "Experienced (5+ years)" },
   ];
 
   const relationshipTypes = [
-    'Former Student',
-    'Colleague',
-    'Supervisor',
-    'Academic Advisor',
-    'Principal/Head Teacher',
-    'Department Head',
-    'Mentor',
-    'Other'
+    "Former Student",
+    "Colleague",
+    "Supervisor",
+    "Academic Advisor",
+    "Principal/Head Teacher",
+    "Department Head",
+    "Mentor",
+    "Other",
   ];
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-purple-50 to-blue-200 py-8 px-2">
       <div className="flex flex-col items-center mb-6">
-        <img src={LOGO} alt="iLearn Tutors Logo" className="w-24 h-24 mb-2 drop-shadow-xl" />
-        <h1 className="text-3xl font-extrabold text-purple-700 mb-1 tracking-tight">Tutor Application</h1>
-        <p className="text-gray-600 text-lg text-center">Join our team of expert tutors and inspire students!</p>
+        <img
+          src={LOGO}
+          alt="iLearn Tutors Logo"
+          className="w-24 h-24 mb-2 drop-shadow-xl"
+        />
+        <h1 className="text-3xl font-extrabold text-purple-700 mb-1 tracking-tight">
+          Tutor Application
+        </h1>
+        <p className="text-gray-600 text-lg text-center">
+          Join our team of expert tutors and inspire students!
+        </p>
       </div>
 
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-2xl">
         {submitted ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <img src={LOGO} alt="iLearn Tutors Logo" className="w-20 h-20 mb-4" />
-            <h2 className="text-2xl font-bold text-green-600 mb-2">Application Received!</h2>
+            <img
+              src={LOGO}
+              alt="iLearn Tutors Logo"
+              className="w-20 h-20 mb-4"
+            />
+            <h2 className="text-2xl font-bold text-green-600 mb-2">
+              Application Received!
+            </h2>
             <p className="text-gray-700 text-center mb-4">
-              Thank you for applying to become a tutor. Your application has been received and is under review.
-              <br />You will receive approval notification within 2-3 business days.
+              Thank you for applying to become a tutor. Your application has
+              been received and is under review.
+              <br />
+              You will receive approval notification within 2-3 business days.
             </p>
-            <div className="text-purple-700 font-semibold">Team iLearn Tutors</div>
+            <div className="text-purple-700 font-semibold">
+              Team iLearn Tutors
+            </div>
           </div>
         ) : (
           <form onSubmit={step === 4 ? handleSubmit : handleNext}>
@@ -300,10 +365,17 @@ const TutorApplicationForm = () => {
             {/* Step 1: Personal Information */}
             {step === 1 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">Personal Information</h2>
+                <h2 className="text-xl font-bold text-gray-800 mb-4">
+                  Personal Information
+                </h2>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Full Name *</label>
+                  <label
+                    htmlFor="full-name"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Full Name *
+                  </label>
                   <input
                     type="text"
                     name="name"
@@ -317,7 +389,12 @@ const TutorApplicationForm = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">City *</label>
+                    <label
+                      htmlFor="city"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      City *
+                    </label>
                     <input
                       type="text"
                       name="city"
@@ -329,7 +406,12 @@ const TutorApplicationForm = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">Country *</label>
+                    <label
+                      htmlFor="country"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      Country *
+                    </label>
                     <select
                       name="country"
                       value={form.country}
@@ -339,10 +421,12 @@ const TutorApplicationForm = () => {
                     >
                       <option value="">Select country</option>
                       {countriesList.map((country) => (
-                        <option key={country} value={country}>{country}</option>
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
                       ))}
                     </select>
-                    {form.country === 'Other' && (
+                    {form.country === "Other" && (
                       <input
                         type="text"
                         name="otherCountry"
@@ -358,7 +442,12 @@ const TutorApplicationForm = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">Phone Number *</label>
+                    <label
+                      htmlFor="phone-number"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      Phone Number *
+                    </label>
                     <input
                       type="tel"
                       name="phone"
@@ -370,7 +459,12 @@ const TutorApplicationForm = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">Date of Birth *</label>
+                    <label
+                      htmlFor="dob"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      Date of Birth *
+                    </label>
                     <input
                       type="date"
                       name="dob"
@@ -395,10 +489,17 @@ const TutorApplicationForm = () => {
             {/* Step 2: Qualifications & Experience */}
             {step === 2 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">Teaching Qualifications & Experience</h2>
+                <h2 className="text-xl font-bold text-gray-800 mb-4">
+                  Teaching Qualifications & Experience
+                </h2>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Educational Qualifications *</label>
+                  <label
+                    htmlFor="educational-qualifications"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Educational Qualifications *
+                  </label>
                   <textarea
                     name="qualifications"
                     value={form.qualifications}
@@ -414,7 +515,12 @@ const TutorApplicationForm = () => {
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Teaching Experience *</label>
+                  <label
+                    htmlFor="teaching-experience"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Teaching Experience *
+                  </label>
                   <textarea
                     name="experience"
                     value={form.experience}
@@ -431,7 +537,12 @@ const TutorApplicationForm = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">Preferred Grade Level *</label>
+                    <label
+                      htmlFor="grade-level"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      Preferred Grade Level *
+                    </label>
                     <select
                       name="gradeLevel"
                       value={form.gradeLevel}
@@ -441,12 +552,19 @@ const TutorApplicationForm = () => {
                     >
                       <option value="">Select grade level</option>
                       {keyStages.map((ks) => (
-                        <option key={ks.value} value={ks.value}>{ks.label}</option>
+                        <option key={ks.value} value={ks.value}>
+                          {ks.label}
+                        </option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">Experience Level</label>
+                    <label
+                      htmlFor="experience-level"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      Experience Level
+                    </label>
                     <select
                       name="experienceLevel"
                       value={form.experienceLevel}
@@ -454,14 +572,21 @@ const TutorApplicationForm = () => {
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
                     >
                       {experienceLevels.map((level) => (
-                        <option key={level.value} value={level.value}>{level.label}</option>
+                        <option key={level.value} value={level.value}>
+                          {level.label}
+                        </option>
                       ))}
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Availability *</label>
+                  <label
+                    htmlFor="availablility"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Availability *
+                  </label>
                   <textarea
                     name="availability"
                     value={form.availability}
@@ -495,13 +620,20 @@ const TutorApplicationForm = () => {
             {/* Step 3: Document Upload */}
             {step === 3 && (
               <div className="space-y-6">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">Document Upload</h2>
+                <h2 className="text-xl font-bold text-gray-800 mb-4">
+                  Document Upload
+                </h2>
 
                 <div className="grid grid-cols-1 gap-6">
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-2">
+                    <label
+                      htmlFor="selfie-photo"
+                      className="block text-gray-700 font-semibold mb-2"
+                    >
                       Selfie Photo *
-                      <span className="text-sm text-gray-500 font-normal ml-2">(Clear photo of your face, max 5MB)</span>
+                      <span className="text-sm text-gray-500 font-normal ml-2">
+                        (Clear photo of your face, max 5MB)
+                      </span>
                     </label>
                     <input
                       type="file"
@@ -513,26 +645,35 @@ const TutorApplicationForm = () => {
                     />
                     {documentPreviews.selfie && (
                       <div className="mt-3 p-3 bg-gray-50 rounded-lg border">
-                        {documentPreviews.selfie.type === 'image' ? (
+                        {documentPreviews.selfie.type === "image" ? (
                           <div>
                             <img
                               src={documentPreviews.selfie.url}
                               alt="Selfie preview"
                               className="w-32 h-32 object-cover rounded-lg mx-auto"
                             />
-                            <p className="text-sm text-gray-600 text-center mt-2">{documentPreviews.selfie.name}</p>
+                            <p className="text-sm text-gray-600 text-center mt-2">
+                              {documentPreviews.selfie.name}
+                            </p>
                           </div>
                         ) : (
-                          <p className="text-sm text-gray-600">{documentPreviews.selfie.name}</p>
+                          <p className="text-sm text-gray-600">
+                            {documentPreviews.selfie.name}
+                          </p>
                         )}
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-2">
+                    <label
+                      htmlFor="government-id-card"
+                      className="block text-gray-700 font-semibold mb-2"
+                    >
                       Government ID Card *
-                      <span className="text-sm text-gray-500 font-normal ml-2">(jpg, png, pdf, max 5MB)</span>
+                      <span className="text-sm text-gray-500 font-normal ml-2">
+                        (jpg, png, pdf, max 5MB)
+                      </span>
                     </label>
                     <input
                       type="file"
@@ -544,25 +685,46 @@ const TutorApplicationForm = () => {
                     />
                     {documentPreviews.idCard && (
                       <div className="mt-3 p-3 bg-gray-50 rounded-lg border">
-                        {documentPreviews.idCard.type === 'image' ? (
+                        {documentPreviews.idCard.type === "image" ? (
                           <div>
                             <img
                               src={documentPreviews.idCard.url}
                               alt="ID Card preview"
                               className="w-48 h-32 object-cover rounded-lg mx-auto"
                             />
-                            <p className="text-sm text-gray-600 text-center mt-2">{documentPreviews.idCard.name}</p>
+                            <p className="text-sm text-gray-600 text-center mt-2">
+                              {documentPreviews.idCard.name}
+                            </p>
                           </div>
                         ) : (
                           <div className="flex items-center">
                             <div className="bg-red-100 p-2 rounded mr-3">
-                              <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                              <svg
+                                className="w-6 h-6 text-red-600"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
+                                  d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                                ></path>
                               </svg>
                             </div>
                             <div>
-                              <p className="text-sm font-medium text-gray-900">{documentPreviews.idCard.name}</p>
-                              <p className="text-xs text-gray-500">{(documentPreviews.idCard.size / 1024 / 1024).toFixed(2)} MB</p>
+                              <p className="text-sm font-medium text-gray-900">
+                                {documentPreviews.idCard.name}
+                              </p>
+                              <p className="text-xs text-gray-500">
+                                {(
+                                  documentPreviews.idCard.size /
+                                  1024 /
+                                  1024
+                                ).toFixed(2)}{" "}
+                                MB
+                              </p>
                             </div>
                           </div>
                         )}
@@ -571,9 +733,14 @@ const TutorApplicationForm = () => {
                   </div>
 
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-2">
+                    <label
+                      htmlFor="resume"
+                      className="block text-gray-700 font-semibold mb-2"
+                    >
                       CV/Resume *
-                      <span className="text-sm text-gray-500 font-normal ml-2">(pdf, doc, docx, max 10MB)</span>
+                      <span className="text-sm text-gray-500 font-normal ml-2">
+                        (pdf, doc, docx, max 10MB)
+                      </span>
                     </label>
                     <input
                       type="file"
@@ -587,13 +754,30 @@ const TutorApplicationForm = () => {
                       <div className="mt-3 p-3 bg-gray-50 rounded-lg border">
                         <div className="flex items-center">
                           <div className="bg-blue-100 p-2 rounded mr-3">
-                            <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            <svg
+                              className="w-6 h-6 text-blue-600"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                              ></path>
                             </svg>
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-900">{documentPreviews.cv.name}</p>
-                            <p className="text-xs text-gray-500">{(documentPreviews.cv.size / 1024 / 1024).toFixed(2)} MB</p>
+                            <p className="text-sm font-medium text-gray-900">
+                              {documentPreviews.cv.name}
+                            </p>
+                            <p className="text-xs text-gray-500">
+                              {(documentPreviews.cv.size / 1024 / 1024).toFixed(
+                                2,
+                              )}{" "}
+                              MB
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -603,7 +787,8 @@ const TutorApplicationForm = () => {
 
                 <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
                   <p className="text-sm text-blue-700">
-                    <strong>Note:</strong> All documents will be reviewed by our team. Please ensure they are clear, readable, and authentic.
+                    <strong>Note:</strong> All documents will be reviewed by our
+                    team. Please ensure they are clear, readable, and authentic.
                   </p>
                 </div>
 
@@ -629,20 +814,37 @@ const TutorApplicationForm = () => {
             {/* Step 4: References */}
             {step === 4 && (
               <div className="space-y-6">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">Professional References</h2>
-                <p className="text-gray-600 mb-6">Please provide at least 2 professional references who can vouch for your teaching abilities.</p>
+                <h2 className="text-xl font-bold text-gray-800 mb-4">
+                  Professional References
+                </h2>
+                <p className="text-gray-600 mb-6">
+                  Please provide at least 2 professional references who can
+                  vouch for your teaching abilities.
+                </p>
 
                 {form.references.map((reference, index) => (
-                  <div key={index} className="p-6 border-2 border-gray-200 rounded-lg bg-gray-50">
-                    <h3 className="text-lg font-semibold text-gray-800 mb-4">Reference {index + 1}</h3>
+                  <div
+                    key={index}
+                    className="p-6 border-2 border-gray-200 rounded-lg bg-gray-50"
+                  >
+                    <h3 className="text-lg font-semibold text-gray-800 mb-4">
+                      Reference {index + 1}
+                    </h3>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-gray-700 font-semibold mb-1">Full Name *</label>
+                        <label
+                          htmlFor="full-name"
+                          className="block text-gray-700 font-semibold mb-1"
+                        >
+                          Full Name *
+                        </label>
                         <input
                           type="text"
                           value={reference.name}
-                          onChange={(e) => handleReferenceChange(index, 'name', e.target.value)}
+                          onChange={(e) =>
+                            handleReferenceChange(index, "name", e.target.value)
+                          }
                           required
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
                           placeholder="Reference full name"
@@ -650,11 +852,22 @@ const TutorApplicationForm = () => {
                       </div>
 
                       <div>
-                        <label className="block text-gray-700 font-semibold mb-1">Email *</label>
+                        <label
+                          htmlFor="email"
+                          className="block text-gray-700 font-semibold mb-1"
+                        >
+                          Email *
+                        </label>
                         <input
                           type="email"
                           value={reference.email}
-                          onChange={(e) => handleReferenceChange(index, 'email', e.target.value)}
+                          onChange={(e) =>
+                            handleReferenceChange(
+                              index,
+                              "email",
+                              e.target.value,
+                            )
+                          }
                           required
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
                           placeholder="reference@example.com"
@@ -662,54 +875,99 @@ const TutorApplicationForm = () => {
                       </div>
 
                       <div>
-                        <label className="block text-gray-700 font-semibold mb-1">Phone</label>
+                        <label
+                          htmlFor="phone"
+                          className="block text-gray-700 font-semibold mb-1"
+                        >
+                          Phone
+                        </label>
                         <input
                           type="tel"
                           value={reference.phone}
-                          onChange={(e) => handleReferenceChange(index, 'phone', e.target.value)}
+                          onChange={(e) =>
+                            handleReferenceChange(
+                              index,
+                              "phone",
+                              e.target.value,
+                            )
+                          }
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
                           placeholder="Phone number (10+ digits)"
                         />
                         {reference.phone && reference.phone.length < 10 && (
-                          <p className="text-xs text-red-500 mt-1">Phone must be at least 10 characters</p>
+                          <p className="text-xs text-red-500 mt-1">
+                            Phone must be at least 10 characters
+                          </p>
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-gray-700 font-semibold mb-1">Relationship *</label>
+                        <label
+                          htmlFor="relationship"
+                          className="block text-gray-700 font-semibold mb-1"
+                        >
+                          Relationship *
+                        </label>
                         <select
                           value={reference.relationship}
-                          onChange={(e) => handleReferenceChange(index, 'relationship', e.target.value)}
+                          onChange={(e) =>
+                            handleReferenceChange(
+                              index,
+                              "relationship",
+                              e.target.value,
+                            )
+                          }
                           required
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
                         >
                           <option value="">Select relationship</option>
                           {relationshipTypes.map((type) => (
-                            <option key={type} value={type}>{type}</option>
+                            <option key={type} value={type}>
+                              {type}
+                            </option>
                           ))}
                         </select>
                       </div>
 
                       <div className="md:col-span-2">
-                        <label className="block text-gray-700 font-semibold mb-1">Organization *</label>
+                        <label
+                          htmlFor="organization"
+                          className="block text-gray-700 font-semibold mb-1"
+                        >
+                          Organization *
+                        </label>
                         <input
                           type="text"
                           value={reference.organization}
-                          onChange={(e) => handleReferenceChange(index, 'organization', e.target.value)}
+                          onChange={(e) =>
+                            handleReferenceChange(
+                              index,
+                              "organization",
+                              e.target.value,
+                            )
+                          }
                           required
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
                           placeholder="School, institution, or company name (minimum 2 characters)"
                         />
-                        {reference.organization && reference.organization.length < 2 && (
-                          <p className="text-xs text-red-500 mt-1">Organization must be at least 2 characters</p>
-                        )}
+                        {reference.organization &&
+                          reference.organization.length < 2 && (
+                            <p className="text-xs text-red-500 mt-1">
+                              Organization must be at least 2 characters
+                            </p>
+                          )}
                       </div>
                     </div>
                   </div>
                 ))}
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Additional Notes</label>
+                  <label
+                    htmlFor="additonal-notes"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Additional Notes
+                  </label>
                   <textarea
                     name="notes"
                     value={form.notes}
@@ -722,7 +980,9 @@ const TutorApplicationForm = () => {
 
                 <div className="bg-green-50 p-4 rounded-lg border border-green-200">
                   <p className="text-sm text-green-700">
-                    <strong>Final Step:</strong> Review all your information and submit your application. We'll contact your references as part of our verification process.
+                    <strong>Final Step:</strong> Review all your information and
+                    submit your application. We'll contact your references as
+                    part of our verification process.
                   </p>
                 </div>
 
@@ -754,65 +1014,134 @@ const TutorApplicationForm = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
             <div className="p-6 border-b border-gray-200">
-              <h3 className="text-2xl font-bold text-gray-900">Terms and Conditions</h3>
-              <p className="text-gray-600 mt-1">Please read and accept our terms before submitting your application</p>
+              <h3 className="text-2xl font-bold text-gray-900">
+                Terms and Conditions
+              </h3>
+              <p className="text-gray-600 mt-1">
+                Please read and accept our terms before submitting your
+                application
+              </p>
             </div>
 
             <div className="p-6 overflow-y-auto max-h-96">
               <div className="space-y-4 text-sm text-gray-700">
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">1. Application Process</h4>
-                  <p>By submitting this application, you agree that all information provided is accurate and truthful. Any false information may result in immediate disqualification.</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    1. Application Process
+                  </h4>
+                  <p>
+                    By submitting this application, you agree that all
+                    information provided is accurate and truthful. Any false
+                    information may result in immediate disqualification.
+                  </p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">2. Background Verification</h4>
-                  <p>We reserve the right to conduct background checks and verify all information provided, including contacting your references and previous employers.</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    2. Background Verification
+                  </h4>
+                  <p>
+                    We reserve the right to conduct background checks and verify
+                    all information provided, including contacting your
+                    references and previous employers.
+                  </p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">3. Document Requirements</h4>
-                  <p>All uploaded documents must be authentic and belong to you. Submitting fraudulent documents will result in permanent disqualification.</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    3. Document Requirements
+                  </h4>
+                  <p>
+                    All uploaded documents must be authentic and belong to you.
+                    Submitting fraudulent documents will result in permanent
+                    disqualification.
+                  </p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">4. Privacy Policy</h4>
-                  <p>Your personal information will be handled in accordance with our privacy policy. We will not share your information with third parties except for verification purposes.</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    4. Privacy Policy
+                  </h4>
+                  <p>
+                    Your personal information will be handled in accordance with
+                    our privacy policy. We will not share your information with
+                    third parties except for verification purposes.
+                  </p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">5. Application Review</h4>
-                  <p>Application review may take 2-3 business days. We will contact you via email regarding the status of your application.</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    5. Application Review
+                  </h4>
+                  <p>
+                    Application review may take 2-3 business days. We will
+                    contact you via email regarding the status of your
+                    application.
+                  </p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">6. Teaching Standards</h4>
-                  <p>If accepted, you agree to maintain high teaching standards, professional conduct, and adhere to our code of conduct at all times.</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">
+                    6. Teaching Standards
+                  </h4>
+                  <p>
+                    If accepted, you agree to maintain high teaching standards,
+                    professional conduct, and adhere to our code of conduct at
+                    all times.
+                  </p>
                 </div>
               </div>
-              <h2 className="text-2xl font-semibold text-red-900 mb-4">🚨 TUTOR CONTACT SHARING - STRICT PROHIBITION</h2>
+              <h2 className="text-2xl font-semibold text-red-900 mb-4">
+                🚨 TUTOR CONTACT SHARING - STRICT PROHIBITION
+              </h2>
               <div className="bg-red-50 border-2 border-red-300 rounded-lg p-6 mb-6">
                 <div className="bg-red-100 p-4 rounded-lg mb-4">
-                  <h4 className="font-bold text-red-900 mb-2">⛔ ABSOLUTE PROHIBITION</h4>
-                  <p className="text-red-800 font-semibold">Tutors are STRICTLY FORBIDDEN from sharing ANY contact information with students, including:</p>
+                  <h4 className="font-bold text-red-900 mb-2">
+                    ⛔ ABSOLUTE PROHIBITION
+                  </h4>
+                  <p className="text-red-800 font-semibold">
+                    Tutors are STRICTLY FORBIDDEN from sharing ANY contact
+                    information with students, including:
+                  </p>
                 </div>
                 <ul className="space-y-2 text-red-800 font-medium text-sm">
-                  <li>• <strong>NO PHONE NUMBERS</strong> to be shared with students outside this app</li>
-                  <li>• <strong>NO EMAIL ADDRESSES</strong> to be shared with students outside this app</li>
-                  <li>• <strong>NO SOCIAL MEDIA</strong> contacts to be shared with students</li>
-                  <li>• <strong>NO PERSONAL CONTACT</strong> details of any form</li>
-                  <li>• <strong>NO EXTERNAL PLATFORMS</strong> (WhatsApp, Discord, Telegram, etc.)</li>
+                  <li>
+                    • <strong>NO PHONE NUMBERS</strong> to be shared with
+                    students outside this app
+                  </li>
+                  <li>
+                    • <strong>NO EMAIL ADDRESSES</strong> to be shared with
+                    students outside this app
+                  </li>
+                  <li>
+                    • <strong>NO SOCIAL MEDIA</strong> contacts to be shared
+                    with students
+                  </li>
+                  <li>
+                    • <strong>NO PERSONAL CONTACT</strong> details of any form
+                  </li>
+                  <li>
+                    • <strong>NO EXTERNAL PLATFORMS</strong> (WhatsApp, Discord,
+                    Telegram, etc.)
+                  </li>
                 </ul>
                 <div className="mt-4 p-4 bg-red-600 text-white rounded text-center">
-                  <p className="font-bold text-lg">⚠️ IMMEDIATE CONSEQUENCES ⚠️</p>
-                  <p className="text-sm mt-2">Sharing ANY contact information will result in:</p>
-                  <p className="font-bold text-xl">PERMANENT ACCOUNT SUSPENSION</p>
-                  <p className="text-sm mt-2">• IMMEDIATE termination of all sessions</p>
+                  <p className="font-bold text-lg">
+                    ⚠️ IMMEDIATE CONSEQUENCES ⚠️
+                  </p>
+                  <p className="text-sm mt-2">
+                    Sharing ANY contact information will result in:
+                  </p>
+                  <p className="font-bold text-xl">
+                    PERMANENT ACCOUNT SUSPENSION
+                  </p>
+                  <p className="text-sm mt-2">
+                    • IMMEDIATE termination of all sessions
+                  </p>
                   <p className="text-sm">• NO REFUND of any fees paid</p>
                   <p className="text-sm">• PERMANENT BAN from platform</p>
                 </div>
               </div>
-
             </div>
 
             <div className="p-6 border-t border-gray-200">
@@ -824,7 +1153,10 @@ const TutorApplicationForm = () => {
                   onChange={(e) => setTermsAccepted(e.target.checked)}
                   className="w-4 h-4 text-purple-600 bg-gray-100 border-gray-300 rounded focus:ring-purple-500 focus:ring-2"
                 />
-                <label htmlFor="termsAccepted" className="ml-2 text-sm text-gray-900">
+                <label
+                  htmlFor="termsAccepted"
+                  className="ml-2 text-sm text-gray-900"
+                >
                   I have read and agree to the terms and conditions
                 </label>
               </div>
@@ -848,14 +1180,30 @@ const TutorApplicationForm = () => {
                 >
                   {submitting ? (
                     <span className="flex items-center">
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      <svg
+                        className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
                       </svg>
                       Submitting...
                     </span>
                   ) : (
-                    'Submit Application'
+                    "Submit Application"
                   )}
                 </button>
               </div>

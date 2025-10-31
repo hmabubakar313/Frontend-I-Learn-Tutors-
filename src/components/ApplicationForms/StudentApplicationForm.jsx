@@ -1,17 +1,30 @@
+import { useUser } from "@clerk/clerk-react";
+import { useEffect, useState } from "react";
+import { countries } from "../../data/countries";
+import { keyStages } from "../../lib/common-utils";
+import api from "../../services/api";
 
-import React, { useState, useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
-import { keyStages, countriesList } from '../../lib/common-utils';
-import api from '../../services/api';
-import { countries } from '../../data/countries';
-
-const LOGO = '/main_logo.png'; // or '/ilearn-tutors-logo.png' if you prefer
+const LOGO = "/main_logo.png"; // or '/ilearn-tutors-logo.png' if you prefer
 
 const StepIndicator = ({ step }) => (
   <div className="flex items-center justify-center mb-8">
-    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-lg ${step === 1 ? 'bg-blue-600' : 'bg-gray-300'}`}>1</div>
-    <div className={`h-1 w-12 ${step > 1 ? 'bg-blue-600' : 'bg-gray-300'}`}></div>
-    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-lg ${step === 2 ? 'bg-blue-600' : 'bg-gray-300'}`}>2</div>
+    <div
+      className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-lg ${
+        step === 1 ? "bg-blue-600" : "bg-gray-300"
+      }`}
+    >
+      1
+    </div>
+    <div
+      className={`h-1 w-12 ${step > 1 ? "bg-blue-600" : "bg-gray-300"}`}
+    ></div>
+    <div
+      className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-lg ${
+        step === 2 ? "bg-blue-600" : "bg-gray-300"
+      }`}
+    >
+      2
+    </div>
   </div>
 );
 
@@ -19,13 +32,13 @@ const StudentApplicationForm = () => {
   const [step, setStep] = useState(1);
   const { user } = useUser();
   const [form, setForm] = useState({
-    name: '',
-    stage: '',
-    city: '',
-    country: '',
-    otherCountry: '',
-    phone: '',
-    dob: '',
+    name: "",
+    stage: "",
+    city: "",
+    country: "",
+    otherCountry: "",
+    phone: "",
+    dob: "",
     selfie: null,
     idCard: null,
   });
@@ -35,22 +48,22 @@ const StudentApplicationForm = () => {
     const getWaitingListUser = async () => {
       const waitingListUser = await api.waitingList.getWaitingListUser();
 
-      if (waitingListUser && waitingListUser.profile) {
+      if (waitingListUser?.profile) {
         const p = waitingListUser.profile.personalInfo;
         const g = waitingListUser.profile.userClassification;
         setForm((prev) => ({
           ...prev,
-          name: (p.firstName || '') + (p.lastName ? ' ' + p.lastName : ''),
-          city: p.city || '',
-          country: p.country || '',
-          phone: p.phone || '',
-          dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : '',
-          stage: g.gradeLevel || '',
+          name: (p.firstName || "") + (p.lastName ? ` ${p.lastName}` : ""),
+          city: p.city || "",
+          country: p.country || "",
+          phone: p.phone || "",
+          dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : "",
+          stage: g.gradeLevel || "",
         }));
       }
-    }
+    };
     getWaitingListUser();
-    }, []);
+  }, []);
 
   // countriesList imported from common-utils
   const [submitting, setSubmitting] = useState(false);
@@ -79,10 +92,12 @@ const StudentApplicationForm = () => {
     e.preventDefault();
     setSubmitting(true);
     // Get email and Clerk user id
-    const email = (typeof user?.primaryEmailAddress === 'object' && user?.primaryEmailAddress?.emailAddress)
-      ? user.primaryEmailAddress.emailAddress
-      : user?.primaryEmailAddress || '';
-    const clerk_user_id = user?.id || '';
+    const email =
+      typeof user?.primaryEmailAddress === "object" &&
+      user?.primaryEmailAddress?.emailAddress
+        ? user.primaryEmailAddress.emailAddress
+        : user?.primaryEmailAddress || "";
+    const clerk_user_id = user?.id || "";
 
     // Helper to encode file to base64
     const encodeFile = (file) => {
@@ -90,12 +105,12 @@ const StudentApplicationForm = () => {
         if (!file) return resolve(null);
         const reader = new FileReader();
         reader.onload = () => {
-          const base64 = reader.result.split(',')[1];
+          const base64 = reader.result.split(",")[1];
           resolve({
             filename: file.name,
             file_data: base64,
             file_type: file.type,
-            file_size: file.size
+            file_size: file.size,
           });
         };
         reader.onerror = reject;
@@ -109,16 +124,17 @@ const StudentApplicationForm = () => {
       // const idCardEncoded = await encodeFile(form.idCard);
 
       // Split name into first and last
-      let firstName = '', lastName = '';
+      let firstName = "",
+        lastName = "";
       if (form.name) {
-        const parts = form.name.trim().split(' ');
+        const parts = form.name.trim().split(" ");
         firstName = parts[0];
-        lastName = parts.slice(1).join(' ');
+        lastName = parts.slice(1).join(" ");
       }
 
       // Compose API payload
       const payload = {
-        user_type: 'student',
+        user_type: "student",
         clerk_user_id,
         selfie: selfieEncoded,
         personal_info: {
@@ -126,40 +142,60 @@ const StudentApplicationForm = () => {
           lastName,
           email,
           phone: form.phone,
-          country: form.country === 'Other' ? form.otherCountry : form.country,
+          country: form.country === "Other" ? form.otherCountry : form.country,
           city: form.city,
-          dateOfBirth: form.dob ? new Date(form.dob).toISOString() : '',
+          dateOfBirth: form.dob ? new Date(form.dob).toISOString() : "",
         },
         user_classification: {
-          userType: 'student',
+          userType: "student",
           gradeLevel: form.stage,
-          experienceLevel: 'beginner',
+          experienceLevel: "beginner",
         },
       };
       console.log("Payload for submission:", payload);
       await api.verification.submitVerification(payload);
       setSubmitting(false);
       setSubmitted(true);
-    } catch (err) {
+    } catch {
       setSubmitting(false);
-      alert('Submission failed. Please try again.');
+      alert("Submission failed. Please try again.");
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-200 py-8 px-2">
       <div className="flex flex-col items-center mb-6">
-        <img src={LOGO} alt="iLearn Tutors Logo" className="w-24 h-24 mb-2 drop-shadow-xl" />
-        <h1 className="text-3xl font-extrabold text-blue-700 mb-1 tracking-tight">Student Signup</h1>
-        <p className="text-gray-600 text-lg">Join iLearn Tutors and unlock your learning journey!</p>
+        <img
+          src={LOGO}
+          alt="iLearn Tutors Logo"
+          className="w-24 h-24 mb-2 drop-shadow-xl"
+        />
+        <h1 className="text-3xl font-extrabold text-blue-700 mb-1 tracking-tight">
+          Student Signup
+        </h1>
+        <p className="text-gray-600 text-lg">
+          Join iLearn Tutors and unlock your learning journey!
+        </p>
       </div>
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-lg">
         {submitted ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <img src={LOGO} alt="iLearn Tutors Logo" className="w-20 h-20 mb-4" />
-            <h2 className="text-2xl font-bold text-green-600 mb-2">Request Received!</h2>
-            <p className="text-gray-700 text-center mb-4">Thank you for applying. Your request has been received.<br />You will get your account approval within one day.</p>
-            <div className="text-blue-700 font-semibold">Team iLearn Tutors</div>
+            <img
+              src={LOGO}
+              alt="iLearn Tutors Logo"
+              className="w-20 h-20 mb-4"
+            />
+            <h2 className="text-2xl font-bold text-green-600 mb-2">
+              Request Received!
+            </h2>
+            <p className="text-gray-700 text-center mb-4">
+              Thank you for applying. Your request has been received.
+              <br />
+              You will get your account approval within one day.
+            </p>
+            <div className="text-blue-700 font-semibold">
+              Team iLearn Tutors
+            </div>
           </div>
         ) : (
           <form onSubmit={step === 1 ? handleNext : handleSubmit}>
@@ -167,7 +203,12 @@ const StudentApplicationForm = () => {
             {step === 1 && (
               <div className="space-y-5">
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Full Name</label>
+                  <label
+                    htmlFor="full-name"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Full Name
+                  </label>
                   <input
                     type="text"
                     name="name"
@@ -179,7 +220,12 @@ const StudentApplicationForm = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Stage</label>
+                  <label
+                    htmlFor="stage"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Stage
+                  </label>
                   <select
                     name="stage"
                     value={form.stage}
@@ -189,13 +235,20 @@ const StudentApplicationForm = () => {
                   >
                     <option value="">Select your stage</option>
                     {keyStages.map((ks) => (
-                      <option key={ks.value} value={ks.value}>{ks.label}</option>
+                      <option key={ks.value} value={ks.value}>
+                        {ks.label}
+                      </option>
                     ))}
                   </select>
                 </div>
                 <div className="grid grid-cols-1 gap-4">
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">City</label>
+                    <label
+                      htmlFor="city"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      City
+                    </label>
                     <input
                       type="text"
                       name="city"
@@ -207,7 +260,12 @@ const StudentApplicationForm = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-gray-700 font-semibold mb-1">Country</label>
+                    <label
+                      htmlFor="country"
+                      className="block text-gray-700 font-semibold mb-1"
+                    >
+                      Country
+                    </label>
                     <select
                       name="country"
                       value={form.country}
@@ -217,10 +275,12 @@ const StudentApplicationForm = () => {
                     >
                       <option value="">Select country</option>
                       {countries.map((country) => (
-                        <option key={country.code} value={country.name}>{country.name}</option>
+                        <option key={country.code} value={country.name}>
+                          {country.name}
+                        </option>
                       ))}
                     </select>
-                    {form.country === 'Other' && (
+                    {form.country === "Other" && (
                       <input
                         type="text"
                         name="otherCountry"
@@ -234,7 +294,12 @@ const StudentApplicationForm = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Phone Number</label>
+                  <label
+                    htmlFor="phone-number"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Phone Number
+                  </label>
                   <input
                     type="tel"
                     name="phone"
@@ -246,7 +311,12 @@ const StudentApplicationForm = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Date of Birth</label>
+                  <label
+                    htmlFor="date-of-birth"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Date of Birth
+                  </label>
                   <input
                     type="date"
                     name="dob"
@@ -267,7 +337,15 @@ const StudentApplicationForm = () => {
             {step === 2 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Upload Selfie <span className="text-xs text-gray-500">(jpg, png, max 5MB)</span></label>
+                  <label
+                    htmlFor="upload-selfie"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Upload Selfie{" "}
+                    <span className="text-xs text-gray-500">
+                      (jpg, png, max 5MB)
+                    </span>
+                  </label>
                   <input
                     type="file"
                     name="selfie"
@@ -278,7 +356,15 @@ const StudentApplicationForm = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-1">Upload ID Card <span className="text-xs text-gray-500">(jpg, png, pdf, max 5MB)</span></label>
+                  <label
+                    htmlFor="upload-id-card"
+                    className="block text-gray-700 font-semibold mb-1"
+                  >
+                    Upload ID Card{" "}
+                    <span className="text-xs text-gray-500">
+                      (jpg, png, pdf, max 5MB)
+                    </span>
+                  </label>
                   <input
                     type="file"
                     name="idCard"
@@ -301,7 +387,7 @@ const StudentApplicationForm = () => {
                     disabled={submitting}
                     className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded-lg shadow-md transition-colors disabled:opacity-60"
                   >
-                    {submitting ? 'Submitting...' : 'Submit Application'}
+                    {submitting ? "Submitting..." : "Submit Application"}
                   </button>
                 </div>
               </div>

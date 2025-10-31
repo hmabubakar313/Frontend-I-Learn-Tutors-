@@ -1,8 +1,19 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Button } from './ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Video, VideoOff, Mic, MicOff, Play, Square, CheckCircle, XCircle, Volume2, VolumeX } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import {
+  CheckCircle,
+  Mic,
+  MicOff,
+  Play,
+  Square,
+  Video,
+  VideoOff,
+  Volume2,
+  VolumeX,
+  XCircle,
+} from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const VideoTestQuick = () => {
   const { user } = useAuth();
@@ -11,25 +22,25 @@ const VideoTestQuick = () => {
   const [videoStream, setVideoStream] = useState(null);
   const [audioLevel, setAudioLevel] = useState(0);
   const [deviceStatus, setDeviceStatus] = useState({
-    video: 'not-tested',
-    audio: 'not-tested',
-    speakers: 'not-tested'
+    video: "not-tested",
+    audio: "not-tested",
+    speakers: "not-tested",
   });
   const [availableDevices, setAvailableDevices] = useState({
     videoInputs: [],
     audioInputs: [],
-    audioOutputs: []
+    audioOutputs: [],
   });
   const [selectedDevices, setSelectedDevices] = useState({
-    videoInput: '',
-    audioInput: '',
-    audioOutput: ''
+    videoInput: "",
+    audioInput: "",
+    audioOutput: "",
   });
   const [isTestInProgress, setIsTestInProgress] = useState(false);
   const [testResults, setTestResults] = useState({
     video: null,
     audio: null,
-    speakers: null
+    speakers: null,
   });
 
   const videoRef = useRef(null);
@@ -44,28 +55,43 @@ const VideoTestQuick = () => {
     const getDevices = async () => {
       try {
         const devices = await navigator.mediaDevices.enumerateDevices();
-        const videoInputs = devices.filter(device => device.kind === 'videoinput');
-        const audioInputs = devices.filter(device => device.kind === 'audioinput');
-        const audioOutputs = devices.filter(device => device.kind === 'audiooutput');
-        
+        const videoInputs = devices.filter(
+          (device) => device.kind === "videoinput",
+        );
+        const audioInputs = devices.filter(
+          (device) => device.kind === "audioinput",
+        );
+        const audioOutputs = devices.filter(
+          (device) => device.kind === "audiooutput",
+        );
+
         setAvailableDevices({
           videoInputs,
           audioInputs,
-          audioOutputs
+          audioOutputs,
         });
 
         // Set default devices
         if (videoInputs.length > 0) {
-          setSelectedDevices(prev => ({ ...prev, videoInput: videoInputs[0].deviceId }));
+          setSelectedDevices((prev) => ({
+            ...prev,
+            videoInput: videoInputs[0].deviceId,
+          }));
         }
         if (audioInputs.length > 0) {
-          setSelectedDevices(prev => ({ ...prev, audioInput: audioInputs[0].deviceId }));
+          setSelectedDevices((prev) => ({
+            ...prev,
+            audioInput: audioInputs[0].deviceId,
+          }));
         }
         if (audioOutputs.length > 0) {
-          setSelectedDevices(prev => ({ ...prev, audioOutput: audioOutputs[0].deviceId }));
+          setSelectedDevices((prev) => ({
+            ...prev,
+            audioOutput: audioOutputs[0].deviceId,
+          }));
         }
       } catch (error) {
-        console.error('Error getting devices:', error);
+        console.error("Error getting devices:", error);
       }
     };
 
@@ -78,16 +104,19 @@ const VideoTestQuick = () => {
       audioContextRef.current.close();
     }
 
-    audioContextRef.current = new (window.AudioContext || window.webkitAudioContext)();
+    audioContextRef.current = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
     analyserRef.current = audioContextRef.current.createAnalyser();
-    microphoneRef.current = audioContextRef.current.createMediaStreamSource(stream);
-    
+    microphoneRef.current =
+      audioContextRef.current.createMediaStreamSource(stream);
+
     microphoneRef.current.connect(analyserRef.current);
     analyserRef.current.fftSize = 256;
-    
+
     const bufferLength = analyserRef.current.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
-    
+
     const updateAudioLevel = () => {
       if (analyserRef.current) {
         analyserRef.current.getByteFrequencyData(dataArray);
@@ -96,7 +125,7 @@ const VideoTestQuick = () => {
       }
       animationRef.current = requestAnimationFrame(updateAudioLevel);
     };
-    
+
     updateAudioLevel();
   };
 
@@ -104,31 +133,39 @@ const VideoTestQuick = () => {
   const startVideoTest = async () => {
     try {
       setIsTestInProgress(true);
-      setDeviceStatus(prev => ({ ...prev, video: 'testing' }));
-      
+      setDeviceStatus((prev) => ({ ...prev, video: "testing" }));
+
       const constraints = {
         video: {
-          deviceId: selectedDevices.videoInput ? { exact: selectedDevices.videoInput } : undefined,
+          deviceId: selectedDevices.videoInput
+            ? { exact: selectedDevices.videoInput }
+            : undefined,
           width: { ideal: 1280 },
-          height: { ideal: 720 }
+          height: { ideal: 720 },
         },
-        audio: false
+        audio: false,
       };
 
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
       setVideoStream(stream);
-      
+
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
       }
-      
+
       setIsVideoOn(true);
-      setDeviceStatus(prev => ({ ...prev, video: 'success' }));
-      setTestResults(prev => ({ ...prev, video: 'Video is working correctly' }));
+      setDeviceStatus((prev) => ({ ...prev, video: "success" }));
+      setTestResults((prev) => ({
+        ...prev,
+        video: "Video is working correctly",
+      }));
     } catch (error) {
-      console.error('Video test failed:', error);
-      setDeviceStatus(prev => ({ ...prev, video: 'failed' }));
-      setTestResults(prev => ({ ...prev, video: `Video test failed: ${error.message}` }));
+      console.error("Video test failed:", error);
+      setDeviceStatus((prev) => ({ ...prev, video: "failed" }));
+      setTestResults((prev) => ({
+        ...prev,
+        video: `Video test failed: ${error.message}`,
+      }));
     } finally {
       setIsTestInProgress(false);
     }
@@ -138,33 +175,41 @@ const VideoTestQuick = () => {
   const startAudioTest = async () => {
     try {
       setIsTestInProgress(true);
-      setDeviceStatus(prev => ({ ...prev, audio: 'testing' }));
-      
+      setDeviceStatus((prev) => ({ ...prev, audio: "testing" }));
+
       const constraints = {
         audio: {
-          deviceId: selectedDevices.audioInput ? { exact: selectedDevices.audioInput } : undefined,
+          deviceId: selectedDevices.audioInput
+            ? { exact: selectedDevices.audioInput }
+            : undefined,
           echoCancellation: true,
           noiseSuppression: true,
-          sampleRate: 44100
+          sampleRate: 44100,
         },
-        video: false
+        video: false,
       };
 
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
       startAudioLevelMonitoring(stream);
-      
+
       setIsAudioOn(true);
-      setDeviceStatus(prev => ({ ...prev, audio: 'success' }));
-      setTestResults(prev => ({ ...prev, audio: 'Microphone is working correctly' }));
-      
+      setDeviceStatus((prev) => ({ ...prev, audio: "success" }));
+      setTestResults((prev) => ({
+        ...prev,
+        audio: "Microphone is working correctly",
+      }));
+
       // Auto-stop audio test after 10 seconds
       setTimeout(() => {
         stopAudioTest();
       }, 10000);
     } catch (error) {
-      console.error('Audio test failed:', error);
-      setDeviceStatus(prev => ({ ...prev, audio: 'failed' }));
-      setTestResults(prev => ({ ...prev, audio: `Audio test failed: ${error.message}` }));
+      console.error("Audio test failed:", error);
+      setDeviceStatus((prev) => ({ ...prev, audio: "failed" }));
+      setTestResults((prev) => ({
+        ...prev,
+        audio: `Audio test failed: ${error.message}`,
+      }));
     } finally {
       setIsTestInProgress(false);
     }
@@ -174,23 +219,29 @@ const VideoTestQuick = () => {
   const testSpeakers = async () => {
     try {
       setIsTestInProgress(true);
-      setDeviceStatus(prev => ({ ...prev, speakers: 'testing' }));
-      
+      setDeviceStatus((prev) => ({ ...prev, speakers: "testing" }));
+
       if (testAudioRef.current) {
         if (selectedDevices.audioOutput) {
           await testAudioRef.current.setSinkId(selectedDevices.audioOutput);
         }
-        
+
         testAudioRef.current.volume = 0.5;
         await testAudioRef.current.play();
-        
-        setDeviceStatus(prev => ({ ...prev, speakers: 'success' }));
-        setTestResults(prev => ({ ...prev, speakers: 'Speaker test completed. Did you hear the sound?' }));
+
+        setDeviceStatus((prev) => ({ ...prev, speakers: "success" }));
+        setTestResults((prev) => ({
+          ...prev,
+          speakers: "Speaker test completed. Did you hear the sound?",
+        }));
       }
     } catch (error) {
-      console.error('Speaker test failed:', error);
-      setDeviceStatus(prev => ({ ...prev, speakers: 'failed' }));
-      setTestResults(prev => ({ ...prev, speakers: `Speaker test failed: ${error.message}` }));
+      console.error("Speaker test failed:", error);
+      setDeviceStatus((prev) => ({ ...prev, speakers: "failed" }));
+      setTestResults((prev) => ({
+        ...prev,
+        speakers: `Speaker test failed: ${error.message}`,
+      }));
     } finally {
       setIsTestInProgress(false);
     }
@@ -199,11 +250,11 @@ const VideoTestQuick = () => {
   // Stop video test
   const stopVideoTest = () => {
     if (videoStream) {
-      videoStream.getTracks().forEach(track => track.stop());
+      videoStream.getTracks().forEach((track) => track.stop());
       setVideoStream(null);
     }
     setIsVideoOn(false);
-    setDeviceStatus(prev => ({ ...prev, video: 'not-tested' }));
+    setDeviceStatus((prev) => ({ ...prev, video: "not-tested" }));
   };
 
   // Stop audio test
@@ -217,14 +268,14 @@ const VideoTestQuick = () => {
     }
     setIsAudioOn(false);
     setAudioLevel(0);
-    setDeviceStatus(prev => ({ ...prev, audio: 'not-tested' }));
+    setDeviceStatus((prev) => ({ ...prev, audio: "not-tested" }));
   };
 
   // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (videoStream) {
-        videoStream.getTracks().forEach(track => track.stop());
+        videoStream.getTracks().forEach((track) => track.stop());
       }
       if (audioContextRef.current) {
         audioContextRef.current.close();
@@ -237,27 +288,31 @@ const VideoTestQuick = () => {
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'success':
+      case "success":
         return <CheckCircle className="w-5 h-5 text-green-500" />;
-      case 'failed':
+      case "failed":
         return <XCircle className="w-5 h-5 text-red-500" />;
-      case 'testing':
-        return <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />;
+      case "testing":
+        return (
+          <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        );
       default:
-        return <div className="w-5 h-5 border-2 border-gray-300 rounded-full" />;
+        return (
+          <div className="w-5 h-5 border-2 border-gray-300 rounded-full" />
+        );
     }
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'success':
-        return 'border-green-500 bg-green-50';
-      case 'failed':
-        return 'border-red-500 bg-red-50';
-      case 'testing':
-        return 'border-blue-500 bg-blue-50';
+      case "success":
+        return "border-green-500 bg-green-50";
+      case "failed":
+        return "border-red-500 bg-red-50";
+      case "testing":
+        return "border-blue-500 bg-blue-50";
       default:
-        return 'border-gray-300 bg-gray-50';
+        return "border-gray-300 bg-gray-50";
     }
   };
 
@@ -265,12 +320,17 @@ const VideoTestQuick = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Video & Audio Test</h1>
-          <p className="text-gray-600">Test your camera, microphone, and speakers before joining a session</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Video & Audio Test
+          </h1>
+          <p className="text-gray-600">
+            Test your camera, microphone, and speakers before joining a session
+          </p>
           {user && (
             <div className="mt-4 p-3 bg-blue-100 rounded-lg inline-block">
               <p className="text-sm text-blue-800">
-                Welcome, {user.name}! Let's make sure everything is working properly.
+                Welcome, {user.name}! Let's make sure everything is working
+                properly.
               </p>
             </div>
           )}
@@ -311,14 +371,20 @@ const VideoTestQuick = () => {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Camera Device
                     </label>
-                    <select 
+                    <select
                       value={selectedDevices.videoInput}
-                      onChange={(e) => setSelectedDevices(prev => ({ ...prev, videoInput: e.target.value }))}
+                      onChange={(e) =>
+                        setSelectedDevices((prev) => ({
+                          ...prev,
+                          videoInput: e.target.value,
+                        }))
+                      }
                       className="w-full p-2 border border-gray-300 rounded-md text-sm"
                     >
-                      {availableDevices.videoInputs.map(device => (
+                      {availableDevices.videoInputs.map((device) => (
                         <option key={device.deviceId} value={device.deviceId}>
-                          {device.label || `Camera ${device.deviceId.slice(0, 5)}...`}
+                          {device.label ||
+                            `Camera ${device.deviceId.slice(0, 5)}...`}
                         </option>
                       ))}
                     </select>
@@ -331,7 +397,7 @@ const VideoTestQuick = () => {
                       className="flex-1"
                     >
                       <Play className="w-4 h-4 mr-2" />
-                      {isVideoOn ? 'Video Running' : 'Start Video Test'}
+                      {isVideoOn ? "Video Running" : "Start Video Test"}
                     </Button>
                     <Button
                       onClick={stopVideoTest}
@@ -346,9 +412,13 @@ const VideoTestQuick = () => {
                 </div>
 
                 {testResults.video && (
-                  <div className={`p-3 rounded-lg text-sm ${
-                    deviceStatus.video === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                  }`}>
+                  <div
+                    className={`p-3 rounded-lg text-sm ${
+                      deviceStatus.video === "success"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-800"
+                    }`}
+                  >
                     {testResults.video}
                   </div>
                 )}
@@ -372,19 +442,19 @@ const VideoTestQuick = () => {
                     <Mic className="w-16 h-16 mx-auto mb-2 opacity-50" />
                     <p>Speak into your microphone</p>
                   </div>
-                  
+
                   <div className="bg-gray-800 rounded-lg p-4">
                     <div className="flex items-center justify-center mb-2">
                       <div className="text-white text-sm">Audio Level</div>
                     </div>
                     <div className="w-full bg-gray-700 rounded-full h-2">
-                      <div 
+                      <div
                         className="bg-green-500 h-2 rounded-full transition-all duration-100"
                         style={{ width: `${Math.min(audioLevel * 2, 100)}%` }}
                       />
                     </div>
                     <div className="text-xs text-gray-400 mt-1">
-                      {audioLevel > 5 ? 'Good signal' : 'Speak louder'}
+                      {audioLevel > 5 ? "Good signal" : "Speak louder"}
                     </div>
                   </div>
                 </div>
@@ -394,14 +464,20 @@ const VideoTestQuick = () => {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Microphone Device
                     </label>
-                    <select 
+                    <select
                       value={selectedDevices.audioInput}
-                      onChange={(e) => setSelectedDevices(prev => ({ ...prev, audioInput: e.target.value }))}
+                      onChange={(e) =>
+                        setSelectedDevices((prev) => ({
+                          ...prev,
+                          audioInput: e.target.value,
+                        }))
+                      }
                       className="w-full p-2 border border-gray-300 rounded-md text-sm"
                     >
-                      {availableDevices.audioInputs.map(device => (
+                      {availableDevices.audioInputs.map((device) => (
                         <option key={device.deviceId} value={device.deviceId}>
-                          {device.label || `Microphone ${device.deviceId.slice(0, 5)}...`}
+                          {device.label ||
+                            `Microphone ${device.deviceId.slice(0, 5)}...`}
                         </option>
                       ))}
                     </select>
@@ -414,7 +490,7 @@ const VideoTestQuick = () => {
                       className="flex-1"
                     >
                       <Play className="w-4 h-4 mr-2" />
-                      {isAudioOn ? 'Recording...' : 'Start Audio Test'}
+                      {isAudioOn ? "Recording..." : "Start Audio Test"}
                     </Button>
                     <Button
                       onClick={stopAudioTest}
@@ -429,9 +505,13 @@ const VideoTestQuick = () => {
                 </div>
 
                 {testResults.audio && (
-                  <div className={`p-3 rounded-lg text-sm ${
-                    deviceStatus.audio === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                  }`}>
+                  <div
+                    className={`p-3 rounded-lg text-sm ${
+                      deviceStatus.audio === "success"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-800"
+                    }`}
+                  >
                     {testResults.audio}
                   </div>
                 )}
@@ -456,14 +536,20 @@ const VideoTestQuick = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Speaker Device
                   </label>
-                  <select 
+                  <select
                     value={selectedDevices.audioOutput}
-                    onChange={(e) => setSelectedDevices(prev => ({ ...prev, audioOutput: e.target.value }))}
+                    onChange={(e) =>
+                      setSelectedDevices((prev) => ({
+                        ...prev,
+                        audioOutput: e.target.value,
+                      }))
+                    }
                     className="w-full p-2 border border-gray-300 rounded-md text-sm"
                   >
-                    {availableDevices.audioOutputs.map(device => (
+                    {availableDevices.audioOutputs.map((device) => (
                       <option key={device.deviceId} value={device.deviceId}>
-                        {device.label || `Speaker ${device.deviceId.slice(0, 5)}...`}
+                        {device.label ||
+                          `Speaker ${device.deviceId.slice(0, 5)}...`}
                       </option>
                     ))}
                   </select>
@@ -481,13 +567,17 @@ const VideoTestQuick = () => {
 
               <div className="space-y-4">
                 {testResults.speakers && (
-                  <div className={`p-3 rounded-lg text-sm ${
-                    deviceStatus.speakers === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                  }`}>
+                  <div
+                    className={`p-3 rounded-lg text-sm ${
+                      deviceStatus.speakers === "success"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-800"
+                    }`}
+                  >
                     {testResults.speakers}
                   </div>
                 )}
-                
+
                 <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
                   <p className="font-medium mb-1">Speaker Test Instructions:</p>
                   <ul className="list-disc pl-5 space-y-1">
@@ -512,42 +602,59 @@ const VideoTestQuick = () => {
                 <div className="mb-2">{getStatusIcon(deviceStatus.video)}</div>
                 <div className="font-medium">Camera</div>
                 <div className="text-sm text-gray-600">
-                  {deviceStatus.video === 'success' ? 'Working' : 
-                   deviceStatus.video === 'failed' ? 'Failed' : 
-                   deviceStatus.video === 'testing' ? 'Testing...' : 'Not tested'}
+                  {deviceStatus.video === "success"
+                    ? "Working"
+                    : deviceStatus.video === "failed"
+                      ? "Failed"
+                      : deviceStatus.video === "testing"
+                        ? "Testing..."
+                        : "Not tested"}
                 </div>
               </div>
               <div className="text-center">
                 <div className="mb-2">{getStatusIcon(deviceStatus.audio)}</div>
                 <div className="font-medium">Microphone</div>
                 <div className="text-sm text-gray-600">
-                  {deviceStatus.audio === 'success' ? 'Working' : 
-                   deviceStatus.audio === 'failed' ? 'Failed' : 
-                   deviceStatus.audio === 'testing' ? 'Testing...' : 'Not tested'}
+                  {deviceStatus.audio === "success"
+                    ? "Working"
+                    : deviceStatus.audio === "failed"
+                      ? "Failed"
+                      : deviceStatus.audio === "testing"
+                        ? "Testing..."
+                        : "Not tested"}
                 </div>
               </div>
               <div className="text-center">
-                <div className="mb-2">{getStatusIcon(deviceStatus.speakers)}</div>
+                <div className="mb-2">
+                  {getStatusIcon(deviceStatus.speakers)}
+                </div>
                 <div className="font-medium">Speakers</div>
                 <div className="text-sm text-gray-600">
-                  {deviceStatus.speakers === 'success' ? 'Working' : 
-                   deviceStatus.speakers === 'failed' ? 'Failed' : 
-                   deviceStatus.speakers === 'testing' ? 'Testing...' : 'Not tested'}
+                  {deviceStatus.speakers === "success"
+                    ? "Working"
+                    : deviceStatus.speakers === "failed"
+                      ? "Failed"
+                      : deviceStatus.speakers === "testing"
+                        ? "Testing..."
+                        : "Not tested"}
                 </div>
               </div>
             </div>
-            
+
             <div className="mt-6 text-center">
-              <Button 
+              <Button
                 onClick={() => window.history.back()}
                 variant="outline"
                 className="mr-4"
               >
                 Go Back
               </Button>
-              <Button 
-                onClick={() => window.location.href = '/student/video-call'}
-                disabled={deviceStatus.video !== 'success' || deviceStatus.audio !== 'success'}
+              <Button
+                onClick={() => (window.location.href = "/student/video-call")}
+                disabled={
+                  deviceStatus.video !== "success" ||
+                  deviceStatus.audio !== "success"
+                }
               >
                 Start Video Call
               </Button>

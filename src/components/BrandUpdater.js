@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { convertToUKStandards } from '../utils/britishEnglish';
+import { useEffect } from "react";
+import { convertToUKStandards } from "../utils/britishEnglish";
 
 // Component to update all text content to UK standards
 const BrandUpdater = () => {
@@ -10,18 +10,19 @@ const BrandUpdater = () => {
         document.body,
         NodeFilter.SHOW_TEXT,
         null,
-        false
+        false,
       );
 
       const textNodes = [];
-      let node;
-      while ((node = walker.nextNode())) {
+      let node = walker.nextNode();
+      while (node) {
         if (node.nodeValue.trim()) {
           textNodes.push(node);
         }
+        node = walker.nextNode();
       }
 
-      textNodes.forEach(textNode => {
+      textNodes.forEach((textNode) => {
         const originalText = textNode.nodeValue;
         const updatedText = convertToUKStandards(originalText);
         if (originalText !== updatedText) {
@@ -30,8 +31,10 @@ const BrandUpdater = () => {
       });
 
       // Update placeholder attributes
-      const inputElements = document.querySelectorAll('input[placeholder], textarea[placeholder]');
-      inputElements.forEach(element => {
+      const inputElements = document.querySelectorAll(
+        "input[placeholder], textarea[placeholder]",
+      );
+      inputElements.forEach((element) => {
         const originalPlaceholder = element.placeholder;
         const updatedPlaceholder = convertToUKStandards(originalPlaceholder);
         if (originalPlaceholder !== updatedPlaceholder) {
@@ -40,8 +43,8 @@ const BrandUpdater = () => {
       });
 
       // Update title attributes
-      const elementsWithTitle = document.querySelectorAll('[title]');
-      elementsWithTitle.forEach(element => {
+      const elementsWithTitle = document.querySelectorAll("[title]");
+      elementsWithTitle.forEach((element) => {
         const originalTitle = element.title;
         const updatedTitle = convertToUKStandards(originalTitle);
         if (originalTitle !== updatedTitle) {
@@ -50,8 +53,8 @@ const BrandUpdater = () => {
       });
 
       // Update alt attributes
-      const elementsWithAlt = document.querySelectorAll('[alt]');
-      elementsWithAlt.forEach(element => {
+      const elementsWithAlt = document.querySelectorAll("[alt]");
+      elementsWithAlt.forEach((element) => {
         const originalAlt = element.alt;
         const updatedAlt = convertToUKStandards(originalAlt);
         if (originalAlt !== updatedAlt) {
@@ -67,7 +70,7 @@ const BrandUpdater = () => {
     const observer = new MutationObserver((mutations) => {
       let shouldUpdate = false;
       mutations.forEach((mutation) => {
-        if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+        if (mutation.type === "childList" && mutation.addedNodes.length > 0) {
           shouldUpdate = true;
         }
       });
@@ -78,7 +81,7 @@ const BrandUpdater = () => {
 
     observer.observe(document.body, {
       childList: true,
-      subtree: true
+      subtree: true,
     });
 
     return () => {

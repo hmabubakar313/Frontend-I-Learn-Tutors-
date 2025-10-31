@@ -1,77 +1,90 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
 import {
-  Users,
-  Brain,
-  Video,
-  FileText,
-  TrendingUp,
-  MessageCircle,
-  Shield,
+  ArrowRight,
   Award,
   BookOpen,
-  Volume2,
-  Globe,
-  Zap,
-  Star,
-  ArrowRight,
+  Brain,
   Clock,
-  Upload
-} from 'lucide-react';
-import { Button } from './ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
-import { Badge } from './ui/badge';
-import CharityDonation from './CharityDonation';
-import SubscriptionPayment from './SubscriptionPayment';
-import MainFooter from './MainFooter';
-import FloatingSocialButton from './FloatingSocialButton';
-import { BACKEND_URL } from '../services/api';
-import Navbar from './Navigation/Navbar';
-import { useRedirectBasedOnRole } from '../hooks/useRedirectBasedOnRole';
+  FileText,
+  Globe,
+  MessageCircle,
+  Shield,
+  Star,
+  TrendingUp,
+  Upload,
+  Users,
+  Video,
+  Volume2,
+  Zap,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useLanguage } from "../contexts/LanguageContext";
+import { useRedirectBasedOnRole } from "../hooks/useRedirectBasedOnRole";
+import { BACKEND_URL } from "../services/api";
+import CharityDonation from "./CharityDonation";
+import FloatingSocialButton from "./FloatingSocialButton";
+import MainFooter from "./MainFooter";
+import Navbar from "./Navigation/Navbar";
+import SubscriptionPayment from "./SubscriptionPayment";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 
 const LandingPage = () => {
   const navigate = useNavigate();
   useRedirectBasedOnRole();
   const { t } = useLanguage();
-  const [animatedStats, setAnimatedStats] = useState({ students: 0, tutors: 0, sessions: 0 });
+  const [animatedStats, setAnimatedStats] = useState({
+    students: 0,
+    tutors: 0,
+    sessions: 0,
+  });
   const [showModal, setShowModal] = useState(false);
-  const [modalContent, setModalContent] = useState({ title: '', content: '' });
+  const [modalContent, setModalContent] = useState({ title: "", content: "" });
   const [showDonationModal, setShowDonationModal] = useState(false);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
 
   const handleDonationClick = async (amount) => {
-    if (amount === 'custom') {
+    if (amount === "custom") {
       // Open modal for custom amount
       setShowDonationModal(true);
     } else {
       // Process fixed amount donation directly
       try {
-        const response = await fetch(`${BACKEND_URL}/donations/create-payment`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount: amount,
-            currency: 'gbp',
-            donation_type: 'one-time',
-            donor_message: `Quick donation of £${amount}`
-          })
-        });
+        const response = await fetch(
+          `${BACKEND_URL}/donations/create-payment`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              amount: amount,
+              currency: "gbp",
+              donation_type: "one-time",
+              donor_message: `Quick donation of £${amount}`,
+            }),
+          },
+        );
 
         if (response.ok) {
           const result = await response.json();
           if (result.success && result.checkout_url) {
             window.location.href = result.checkout_url;
           } else {
-            throw new Error('Invalid payment response');
+            throw new Error("Invalid payment response");
           }
         } else {
           const errorData = await response.json();
-          throw new Error(errorData.detail || 'Payment creation failed');
+          throw new Error(errorData.detail || "Payment creation failed");
         }
       } catch (error) {
-        console.error('Donation error:', error);
-        alert('Unable to process donation. Please try again.');
+        console.error("Donation error:", error);
+        alert("Unable to process donation. Please try again.");
       }
     }
   };
@@ -84,7 +97,7 @@ const LandingPage = () => {
     const increment = {
       students: targets.students / steps,
       tutors: targets.tutors / steps,
-      sessions: targets.sessions / steps
+      sessions: targets.sessions / steps,
     };
 
     let currentStep = 0;
@@ -93,7 +106,7 @@ const LandingPage = () => {
         setAnimatedStats({
           students: Math.floor(increment.students * currentStep),
           tutors: Math.floor(increment.tutors * currentStep),
-          sessions: Math.floor(increment.sessions * currentStep)
+          sessions: Math.floor(increment.sessions * currentStep),
         });
         currentStep++;
       } else {
@@ -112,7 +125,7 @@ const LandingPage = () => {
 
   const closeModal = () => {
     setShowModal(false);
-    setModalContent({ title: '', content: '' });
+    setModalContent({ title: "", content: "" });
   };
 
   // Comprehensive Policy Content
@@ -566,8 +579,8 @@ const LandingPage = () => {
   `;
 
   const platformInfo = {
-    'Find Tutors': {
-      title: '🔍 Find Expert Tutors',
+    "Find Tutors": {
+      title: "🔍 Find Expert Tutors",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-blue-600 mb-3">How to Find the Perfect Tutor:</h4>
@@ -582,10 +595,10 @@ const LandingPage = () => {
             <strong>Free Features:</strong> Advanced search filters, tutor profiles, scheduling calendar, and instant messaging
           </div>
         </div>
-      `
+      `,
     },
-    'AI Assistant': {
-      title: '🤖 24/7 AI Learning Assistant',
+    "AI Assistant": {
+      title: "🤖 24/7 AI Learning Assistant",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-purple-600 mb-3">AI Assistant Capabilities:</h4>
@@ -600,10 +613,10 @@ const LandingPage = () => {
             <strong>Always Available:</strong> 24/7 access, no scheduling required, instant responses for urgent homework questions
           </div>
         </div>
-      `
+      `,
     },
-    'Study Materials': {
-      title: '📚 Comprehensive Study Resources',
+    "Study Materials": {
+      title: "📚 Comprehensive Study Resources",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-green-600 mb-3">Available Study Materials:</h4>
@@ -618,10 +631,10 @@ const LandingPage = () => {
             <strong>All Subjects Covered:</strong> Mathematics, English, Science, Languages, Humanities, and more
           </div>
         </div>
-      `
+      `,
     },
-    'Practice Tests': {
-      title: '📝 Practice Tests & Assessments',
+    "Practice Tests": {
+      title: "📝 Practice Tests & Assessments",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-orange-600 mb-3">Test Preparation Tools:</h4>
@@ -636,13 +649,13 @@ const LandingPage = () => {
             <strong>Exam Ready:</strong> Prepare for SATs, GCSEs, A-Levels, and entrance exams with confidence
           </div>
         </div>
-      `
-    }
+      `,
+    },
   };
 
   const supportInfo = {
-    'Help Center': {
-      title: '📞 Comprehensive Help & Support',
+    "Help Center": {
+      title: "📞 Comprehensive Help & Support",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-blue-600 mb-3">Get Help When You Need It:</h4>
@@ -657,10 +670,10 @@ const LandingPage = () => {
             <strong>Response Times:</strong> Technical issues: 12 hours | General queries: 24 hours | Emergency: Immediate
           </div>
         </div>
-      `
+      `,
     },
-    'Contact Us': {
-      title: '📧 Contact Information',
+    "Contact Us": {
+      title: "📧 Contact Information",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-green-600 mb-3">Get in Touch:</h4>
@@ -675,10 +688,10 @@ const LandingPage = () => {
             <strong>Business Hours:</strong> Support available Monday-Saturday. Tutoring available 7 days a week through booking calendar.
           </div>
         </div>
-      `
+      `,
     },
-    'Safety': {
-      title: '🛡️ Student Safety Protocols',
+    Safety: {
+      title: "🛡️ Student Safety Protocols",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-red-600 mb-3">Your Child's Safety is Our Priority:</h4>
@@ -693,10 +706,10 @@ const LandingPage = () => {
             <strong>Emergency Contact:</strong> For immediate safeguarding concerns, contact <a href="mailto:safeguarding@ilearn-tutor.com" className="text-red-600 hover:underline font-semibold">safeguarding@ilearn-tutor.com</a> or call 999
           </div>
         </div>
-      `
+      `,
     },
-    'Community': {
-      title: '👥 Learning Community Guidelines',
+    Community: {
+      title: "👥 Learning Community Guidelines",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-purple-600 mb-3">Building a Positive Learning Environment:</h4>
@@ -715,10 +728,10 @@ const LandingPage = () => {
             <strong>Worldwide Impact:</strong> From UK classrooms to Morocco (Fez) communities, and soon Gaza and Africa - our Live Tutors are changing lives globally to develop the next generation of Leaders and Entrepreneurs.
           </div>
         </div>
-      `
+      `,
     },
-    'Partnerships': {
-      title: '🤝 Partnership Opportunities',
+    Partnerships: {
+      title: "🤝 Partnership Opportunities",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-blue-600 mb-3">Join Our Educational Network:</h4>
@@ -736,10 +749,10 @@ const LandingPage = () => {
             <strong>Get Started:</strong> Contact our partnerships team at <a href="mailto:partnerships@ilearn-tutor.com" className="text-blue-600 hover:underline">partnerships@ilearn-tutor.com</a> to explore collaboration opportunities
           </div>
         </div>
-      `
+      `,
     },
-    'About Us': {
-      title: '🎓 About I Learn Tutors',
+    "About Us": {
+      title: "🎓 About I Learn Tutors",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-blue-600 mb-3">Transforming Education Through Innovation:</h4>
@@ -758,10 +771,10 @@ const LandingPage = () => {
             <strong>Our Impact:</strong> 85% of students improve by at least one grade level within 6 months. Over 500+ students supported with 50+ verified expert tutors.
           </div>
         </div>
-      `
+      `,
     },
-    'Quality Standards': {
-      title: '⭐ Quality Standards & Accreditation',
+    "Quality Standards": {
+      title: "⭐ Quality Standards & Accreditation",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-green-600 mb-3">Maintaining Excellence in Education:</h4>
@@ -779,10 +792,10 @@ const LandingPage = () => {
             <strong>Continuous Improvement:</strong> We regularly review and update our practices based on student feedback, educational research, and industry best practices.
           </div>
         </div>
-      `
+      `,
     },
-    'Work with us': {
-      title: 'Join ILearn Tutors - Terms & Conditions for Tutors',
+    "Work with us": {
+      title: "Join ILearn Tutors - Terms & Conditions for Tutors",
       content: `
         <div class="space-y-6">
           <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
@@ -1190,10 +1203,10 @@ const LandingPage = () => {
             <p><strong>By applying, you confirm:</strong> Understanding of 20% commission deduction, agreement to GDPR compliance, commitment to safeguarding standards, acceptance of Enhanced DBS requirement, and <strong class="text-red-600">STRICT ADHERENCE TO NO-CONTACT POLICY</strong> (sharing any contact details = permanent ban).</p>
           </div>
         </div>
-      `
+      `,
     },
-    'Support Vulnerable Students': {
-      title: '❤️ Support Vulnerable Students - Education for All',
+    "Support Vulnerable Students": {
+      title: "❤️ Support Vulnerable Students - Education for All",
       content: `
         <div class="space-y-4">
           <h4 class="font-semibold text-red-600 mb-3">Help Us Make Education Accessible to Everyone:</h4>
@@ -1232,49 +1245,71 @@ const LandingPage = () => {
             <strong>Transparency Promise:</strong> 100% of donations go directly to student support. All administrative costs are covered separately to ensure maximum impact.
           </div>
         </div>
-      `
-    }
+      `,
+    },
   };
 
   const features = [
     {
       icon: <Users className="w-8 h-8 text-blue-600" />,
       title: "Expert Tutors",
-      description: "Qualified teachers specialising in UK curriculum from Key Stage 1 to A-Levels"
+      description:
+        "Qualified teachers specialising in UK curriculum from Key Stage 1 to A-Levels",
     },
     {
       icon: <Brain className="w-8 h-8 text-purple-600" />,
       title: "AI Assistant",
-      description: "24/7 AI tutoring support for instant help with homework and concept clarification"
+      description:
+        "24/7 AI tutoring support for instant help with homework and concept clarification",
     },
     {
       icon: <Video className="w-8 h-8 text-green-600" />,
       title: "Video Sessions",
-      description: "One-on-one video tutoring sessions with interactive whiteboard and screen sharing"
+      description:
+        "One-on-one video tutoring sessions with interactive whiteboard and screen sharing",
     },
     {
       icon: <FileText className="w-8 h-8 text-orange-600" />,
       title: "Study Materials",
-      description: "Comprehensive library of UK curriculum-aligned resources and practice exercises"
+      description:
+        "Comprehensive library of UK curriculum-aligned resources and practice exercises",
     },
     {
       icon: <TrendingUp className="w-8 h-8 text-red-600" />,
       title: "Progress Tracking",
-      description: "Real-time analytics and progress reports for students and parents"
+      description:
+        "Real-time analytics and progress reports for students and parents",
     },
     {
       icon: <MessageCircle className="w-8 h-8 text-indigo-600" />,
       title: "Messaging",
-      description: "Secure in-app messaging between students, tutors, and parents"
-    }
+      description:
+        "Secure in-app messaging between students, tutors, and parents",
+    },
   ];
 
   const keyStages = [
-    { name: "Key Stage 1", ages: "Ages 5-7", subjects: "Reading, Writing, Maths" },
-    { name: "Key Stage 2", ages: "Ages 7-11", subjects: "Core subjects + Science" },
-    { name: "Key Stage 3", ages: "Ages 11-14", subjects: "Extended curriculum" },
+    {
+      name: "Key Stage 1",
+      ages: "Ages 5-7",
+      subjects: "Reading, Writing, Maths",
+    },
+    {
+      name: "Key Stage 2",
+      ages: "Ages 7-11",
+      subjects: "Core subjects + Science",
+    },
+    {
+      name: "Key Stage 3",
+      ages: "Ages 11-14",
+      subjects: "Extended curriculum",
+    },
     { name: "Key Stage 4", ages: "Ages 14-16", subjects: "GCSE preparation" },
-    { name: "A-Levels", ages: "Ages 16-18", subjects: "University preparation" }
+    {
+      name: "A-Levels",
+      ages: "Ages 16-18",
+      subjects: "University preparation",
+    },
   ];
 
   return (
@@ -1288,7 +1323,10 @@ const LandingPage = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-purple-600/5 to-pink-600/10"></div>
         <div className="relative max-w-7xl mx-auto">
           <div className="text-center">
-            <Badge variant="secondary" className="mb-6 px-4 py-2 text-sm font-medium">
+            <Badge
+              variant="secondary"
+              className="mb-6 px-4 py-2 text-sm font-medium"
+            >
               <Zap className="w-4 h-4 mr-2" />
               UK Curriculum Specialists • Ages 5-16
             </Badge>
@@ -1302,13 +1340,14 @@ const LandingPage = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              {t('welcomeSubtitle') || 'Expert tutors, AI assistance, and comprehensive UK curriculum support from Key Stage 1 to A-Levels. Transform your child\'s academic potential with personalised learning.'}
+              {t("welcomeSubtitle") ||
+                "Expert tutors, AI assistance, and comprehensive UK curriculum support from Key Stage 1 to A-Levels. Transform your child's academic potential with personalised learning."}
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Button
                 size="lg"
                 className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white px-8 py-4 text-lg font-bold"
-                onClick={() => navigate('/signup/student')}
+                onClick={() => navigate("/signup/student")}
               >
                 🎉 Start FREE 3-Day Trial
               </Button>
@@ -1316,7 +1355,7 @@ const LandingPage = () => {
                 size="lg"
                 variant="outline"
                 className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg"
-                onClick={() => navigate('/apply-tutor')}
+                onClick={() => navigate("/apply-tutor")}
               >
                 📝 Apply as Tutor
               </Button>
@@ -1326,28 +1365,44 @@ const LandingPage = () => {
           {/* Stats */}
           <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 mb-2">{animatedStats.students.toLocaleString()}+</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">
+                {animatedStats.students.toLocaleString()}+
+              </div>
               <div className="text-gray-600">Students Learning</div>
-              <div className="text-xs text-blue-500 mt-1">🇬🇧 UK & 🇲🇦 Morocco (Fez)</div>
+              <div className="text-xs text-blue-500 mt-1">
+                🇬🇧 UK & 🇲🇦 Morocco (Fez)
+              </div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-purple-600 mb-2">{animatedStats.tutors.toLocaleString()}+</div>
+              <div className="text-4xl font-bold text-purple-600 mb-2">
+                {animatedStats.tutors.toLocaleString()}+
+              </div>
               <div className="text-gray-600">Expert Tutors</div>
-              <div className="text-xs text-purple-500 mt-1">Creating Future Leaders</div>
+              <div className="text-xs text-purple-500 mt-1">
+                Creating Future Leaders
+              </div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-pink-600 mb-2">{animatedStats.sessions.toLocaleString()}+</div>
+              <div className="text-4xl font-bold text-pink-600 mb-2">
+                {animatedStats.sessions.toLocaleString()}+
+              </div>
               <div className="text-gray-600">Sessions Completed</div>
-              <div className="text-xs text-pink-500 mt-1">🌍 Expanding to Gaza & Africa</div>
+              <div className="text-xs text-pink-500 mt-1">
+                🌍 Expanding to Gaza & Africa
+              </div>
             </div>
           </div>
 
           {/* Global Mission Banner */}
           <div className="mt-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-6 text-white text-center">
-            <h3 className="text-xl font-semibold mb-2">Our Global Educational Mission</h3>
+            <h3 className="text-xl font-semibold mb-2">
+              Our Global Educational Mission
+            </h3>
             <p className="text-blue-100">
-              Currently transforming lives in <strong>Morocco (Fez)</strong> • Expanding to <strong>Gaza, Africa</strong> and other regions •
-              Our Live Tutors are creating the next generation of <strong>Leaders and Entrepreneurs</strong> worldwide
+              Currently transforming lives in <strong>Morocco (Fez)</strong> •
+              Expanding to <strong>Gaza, Africa</strong> and other regions • Our
+              Live Tutors are creating the next generation of{" "}
+              <strong>Leaders and Entrepreneurs</strong> worldwide
             </p>
           </div>
         </div>
@@ -1364,7 +1419,9 @@ const LandingPage = () => {
               Supporting Vulnerable Students Worldwide
             </h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Your donations directly fund free education for children facing hardship. We're transforming lives in Morocco, expanding to Gaza, Africa, and supporting vulnerable UK students.
+              Your donations directly fund free education for children facing
+              hardship. We're transforming lives in Morocco, expanding to Gaza,
+              Africa, and supporting vulnerable UK students.
             </p>
           </div>
 
@@ -1375,8 +1432,13 @@ const LandingPage = () => {
                   <span className="text-2xl">🇲🇦</span>
                 </div>
                 <h3 className="font-bold text-lg mb-2">Morocco (Fez)</h3>
-                <p className="text-gray-600 text-sm mb-3">Currently supporting 80+ students with free education and digital literacy programs</p>
-                <Badge className="bg-red-100 text-red-700">Active Program</Badge>
+                <p className="text-gray-600 text-sm mb-3">
+                  Currently supporting 80+ students with free education and
+                  digital literacy programs
+                </p>
+                <Badge className="bg-red-100 text-red-700">
+                  Active Program
+                </Badge>
               </CardContent>
             </Card>
 
@@ -1386,8 +1448,13 @@ const LandingPage = () => {
                   <span className="text-2xl">🇵🇸</span>
                 </div>
                 <h3 className="font-bold text-lg mb-2">Gaza Support</h3>
-                <p className="text-gray-600 text-sm mb-3">Preparing emergency education support for displaced children and families</p>
-                <Badge className="bg-green-100 text-green-700">Launching Soon</Badge>
+                <p className="text-gray-600 text-sm mb-3">
+                  Preparing emergency education support for displaced children
+                  and families
+                </p>
+                <Badge className="bg-green-100 text-green-700">
+                  Launching Soon
+                </Badge>
               </CardContent>
             </Card>
 
@@ -1397,8 +1464,12 @@ const LandingPage = () => {
                   <span className="text-2xl">🌍</span>
                 </div>
                 <h3 className="font-bold text-lg mb-2">Africa Expansion</h3>
-                <p className="text-gray-600 text-sm mb-3">Building educational partnerships across sub-Saharan Africa</p>
-                <Badge className="bg-orange-100 text-orange-700">In Development</Badge>
+                <p className="text-gray-600 text-sm mb-3">
+                  Building educational partnerships across sub-Saharan Africa
+                </p>
+                <Badge className="bg-orange-100 text-orange-700">
+                  In Development
+                </Badge>
               </CardContent>
             </Card>
 
@@ -1408,8 +1479,13 @@ const LandingPage = () => {
                   <span className="text-2xl">🇬🇧</span>
                 </div>
                 <h3 className="font-bold text-lg mb-2">UK Hardship Fund</h3>
-                <p className="text-gray-600 text-sm mb-3">Supporting 70+ vulnerable UK students with free tutoring and resources</p>
-                <Badge className="bg-blue-100 text-blue-700">Active Program</Badge>
+                <p className="text-gray-600 text-sm mb-3">
+                  Supporting 70+ vulnerable UK students with free tutoring and
+                  resources
+                </p>
+                <Badge className="bg-blue-100 text-blue-700">
+                  Active Program
+                </Badge>
               </CardContent>
             </Card>
           </div>
@@ -1417,41 +1493,65 @@ const LandingPage = () => {
           <div className="bg-white rounded-xl p-8 shadow-lg">
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">Your Impact in Numbers</h3>
+                <h3 className="text-2xl font-bold mb-4 text-gray-900">
+                  Your Impact in Numbers
+                </h3>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Students supported monthly:</span>
-                    <span className="font-bold text-lg text-blue-600">150+</span>
+                    <span className="text-gray-600">
+                      Students supported monthly:
+                    </span>
+                    <span className="font-bold text-lg text-blue-600">
+                      150+
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Free tutoring hours provided:</span>
-                    <span className="font-bold text-lg text-green-600">500+ hours</span>
+                    <span className="text-gray-600">
+                      Free tutoring hours provided:
+                    </span>
+                    <span className="font-bold text-lg text-green-600">
+                      500+ hours
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Countries with active programs:</span>
-                    <span className="font-bold text-lg text-purple-600">2+ expanding</span>
+                    <span className="text-gray-600">
+                      Countries with active programs:
+                    </span>
+                    <span className="font-bold text-lg text-purple-600">
+                      2+ expanding
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Scholarship recipients (full year):</span>
-                    <span className="font-bold text-lg text-red-600">25+ students</span>
+                    <span className="text-gray-600">
+                      Scholarship recipients (full year):
+                    </span>
+                    <span className="font-bold text-lg text-red-600">
+                      25+ students
+                    </span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">Donation Impact</h3>
+                <h3 className="text-2xl font-bold mb-4 text-gray-900">
+                  Donation Impact
+                </h3>
                 <div className="space-y-3">
                   <div className="bg-red-50 p-3 rounded-lg">
-                    <span className="font-bold text-red-700">£5</span> = 1 hour of tutoring for a vulnerable student
+                    <span className="font-bold text-red-700">£5</span> = 1 hour
+                    of tutoring for a vulnerable student
                   </div>
                   <div className="bg-blue-50 p-3 rounded-lg">
-                    <span className="font-bold text-blue-700">£25</span> = Full week of AI assistant access
+                    <span className="font-bold text-blue-700">£25</span> = Full
+                    week of AI assistant access
                   </div>
                   <div className="bg-green-50 p-3 rounded-lg">
-                    <span className="font-bold text-green-700">£100</span> = Exam prep materials for 10 students
+                    <span className="font-bold text-green-700">£100</span> =
+                    Exam prep materials for 10 students
                   </div>
                   <div className="bg-purple-50 p-3 rounded-lg">
-                    <span className="font-bold text-purple-700">£500</span> = Full scholarship for one student per term
+                    <span className="font-bold text-purple-700">£500</span> =
+                    Full scholarship for one student per term
                   </div>
                 </div>
 
@@ -1459,16 +1559,19 @@ const LandingPage = () => {
                   <button
                     onClick={async () => {
                       try {
-                        const response = await fetch(`${BACKEND_URL}/payments/direct-donation?amount=2500`, {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' }
-                        });
+                        const response = await fetch(
+                          `${BACKEND_URL}/payments/direct-donation?amount=2500`,
+                          {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                          },
+                        );
                         const result = await response.json();
                         if (result.success) {
                           window.location.href = result.checkout_url;
                         }
                       } catch (e) {
-                        console.error('Payment error:', e);
+                        console.error("Payment error:", e);
                       }
                     }}
                     className="w-full bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white py-3 px-6 rounded-lg font-bold text-lg transition-all duration-200 transform hover:scale-105 shadow-lg"
@@ -1476,7 +1579,7 @@ const LandingPage = () => {
                     ❤️ Donate £25 - Transform a Life
                   </button>
                   <button
-                    onClick={() => navigate('/donate')}
+                    onClick={() => navigate("/donate")}
                     className="w-full border-2 border-red-500 text-red-600 hover:bg-red-50 py-3 px-6 rounded-lg font-semibold transition-all duration-200"
                   >
                     🌍 View All Charity Causes
@@ -1487,7 +1590,9 @@ const LandingPage = () => {
 
             <div className="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
               <p className="text-sm text-yellow-800 text-center">
-                <strong>100% Transparency Promise:</strong> All donations go directly to student support. Administrative costs are covered separately to ensure maximum impact for vulnerable students.
+                <strong>100% Transparency Promise:</strong> All donations go
+                directly to student support. Administrative costs are covered
+                separately to ensure maximum impact for vulnerable students.
               </p>
             </div>
           </div>
@@ -1506,7 +1611,12 @@ const LandingPage = () => {
             </h2>
             <div className="max-w-4xl mx-auto space-y-6">
               <p className="text-xl text-gray-700 leading-relaxed">
-                <strong>Our Mission:</strong> I Learn Tutors is dedicated to unlocking the intellectual potential of every student and nurturing the next generation of innovators, entrepreneurs, and academic achievers. We believe that quality education is the foundation for creating future changemakers who will drive progress and innovation in our world.
+                <strong>Our Mission:</strong> I Learn Tutors is dedicated to
+                unlocking the intellectual potential of every student and
+                nurturing the next generation of innovators, entrepreneurs, and
+                academic achievers. We believe that quality education is the
+                foundation for creating future changemakers who will drive
+                progress and innovation in our world.
               </p>
 
               <div className="grid md:grid-cols-2 gap-8 mt-12">
@@ -1515,10 +1625,16 @@ const LandingPage = () => {
                     <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
                       <TrendingUp className="w-6 h-6 text-blue-600" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900">Empowering Knowledge</h3>
+                    <h3 className="text-xl font-semibold text-gray-900">
+                      Empowering Knowledge
+                    </h3>
                   </div>
                   <p className="text-gray-600">
-                    We provide comprehensive, curriculum-aligned education that goes beyond traditional learning. Our platform combines expert Real time tutoring with cutting-edge AI technology to create personalised learning experiences that adapt to each student's unique needs and learning style.
+                    We provide comprehensive, curriculum-aligned education that
+                    goes beyond traditional learning. Our platform combines
+                    expert Real time tutoring with cutting-edge AI technology to
+                    create personalised learning experiences that adapt to each
+                    student's unique needs and learning style.
                   </p>
                 </div>
 
@@ -1527,36 +1643,49 @@ const LandingPage = () => {
                     <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
                       <Brain className="w-6 h-6 text-purple-600" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900">Building Future Leaders</h3>
+                    <h3 className="text-xl font-semibold text-gray-900">
+                      Building Future Leaders
+                    </h3>
                   </div>
                   <p className="text-gray-600">
-                    We cultivate critical thinking, creativity, and entrepreneurial mindset in students. Our tutors don't just teach subjects—they inspire confidence, foster innovation, and help students develop the skills needed to become tomorrow's entrepreneurs and industry leaders.
+                    We cultivate critical thinking, creativity, and
+                    entrepreneurial mindset in students. Our tutors don't just
+                    teach subjects—they inspire confidence, foster innovation,
+                    and help students develop the skills needed to become
+                    tomorrow's entrepreneurs and industry leaders.
                   </p>
                 </div>
               </div>
 
               <div className="mt-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-8 text-white">
-                <h3 className="text-2xl font-bold mb-4 text-center">Why I Learn Tutors is Ideal for Everyone</h3>
+                <h3 className="text-2xl font-bold mb-4 text-center">
+                  Why I Learn Tutors is Ideal for Everyone
+                </h3>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="text-center">
                     <Shield className="w-8 h-8 mx-auto mb-3 text-blue-200" />
                     <h4 className="font-semibold mb-2">For Students</h4>
                     <p className="text-blue-100 text-sm">
-                      Personalised learning paths, 24/7 AI support, and expert tutors who understand your unique goals and challenges.
+                      Personalised learning paths, 24/7 AI support, and expert
+                      tutors who understand your unique goals and challenges.
                     </p>
                   </div>
                   <div className="text-center">
                     <Users className="w-8 h-8 mx-auto mb-3 text-purple-200" />
                     <h4 className="font-semibold mb-2">For Parents</h4>
                     <p className="text-purple-100 text-sm">
-                      Complete transparency with progress tracking, Enhanced DBS-checked tutors, and curriculum-aligned learning that supports school success.
+                      Complete transparency with progress tracking, Enhanced
+                      DBS-checked tutors, and curriculum-aligned learning that
+                      supports school success.
                     </p>
                   </div>
                   <div className="text-center">
                     <Award className="w-8 h-8 mx-auto mb-3 text-pink-200" />
                     <h4 className="font-semibold mb-2">For Educators</h4>
                     <p className="text-pink-100 text-sm">
-                      Join our community of verified professionals, share your expertise, earn competitive rates, and make a lasting impact on student success.
+                      Join our community of verified professionals, share your
+                      expertise, earn competitive rates, and make a lasting
+                      impact on student success.
                     </p>
                   </div>
                 </div>
@@ -1564,10 +1693,17 @@ const LandingPage = () => {
 
               <div className="mt-8 text-center">
                 <p className="text-lg text-gray-700 font-medium">
-                  "Education is the most powerful weapon which you can use to change the world." - Nelson Mandela
+                  "Education is the most powerful weapon which you can use to
+                  change the world." - Nelson Mandela
                 </p>
                 <p className="text-gray-600 mt-4">
-                  At I Learn Tutors, we're not just teaching subjects, we're shaping minds, inspiring innovation, and building the foundation for a brighter future. Whether you're a student seeking academic excellence, a parent supporting your child's journey, or an educator passionate about making a difference, I Learn Tutors provides the tools, expertise, and community to achieve extraordinary results.
+                  At I Learn Tutors, we're not just teaching subjects, we're
+                  shaping minds, inspiring innovation, and building the
+                  foundation for a brighter future. Whether you're a student
+                  seeking academic excellence, a parent supporting your child's
+                  journey, or an educator passionate about making a difference,
+                  I Learn Tutors provides the tools, expertise, and community to
+                  achieve extraordinary results.
                 </p>
               </div>
             </div>
@@ -1579,15 +1715,21 @@ const LandingPage = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Everything Your Child Needs to Excel</h2>
+            <h2 className="text-4xl font-bold mb-4">
+              Everything Your Child Needs to Excel
+            </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive learning platform combining human expertise with AI technology
+              Comprehensive learning platform combining human expertise with AI
+              technology
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-0 shadow-lg">
+              <Card
+                key={index}
+                className="group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-0 shadow-lg"
+              >
                 <CardHeader>
                   <div className="mb-4 group-hover:scale-110 transition-transform duration-200">
                     {feature.icon}
@@ -1613,13 +1755,17 @@ const LandingPage = () => {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">UK Curriculum Expertise</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive support for every stage of your child's educational journey
+              Comprehensive support for every stage of your child's educational
+              journey
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             {keyStages.map((stage, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+              <Card
+                key={index}
+                className="group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+              >
                 <CardHeader className="text-center">
                   <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-4 group-hover:scale-110 transition-transform duration-200">
                     {index + 1}
@@ -1650,14 +1796,17 @@ const LandingPage = () => {
                 alt="I Learn Tutors"
                 className="w-16 h-16 object-contain mr-4"
                 onError={(e) => {
-                  e.target.src = '/ilearn-tutors-logo.svg';
+                  e.target.src = "/ilearn-tutors-logo.svg";
                   e.target.onerror = null;
                 }}
               />
-              <h2 className="text-4xl font-bold">Key Stage Practice Sessions & Unlimited Worksheets</h2>
+              <h2 className="text-4xl font-bold">
+                Key Stage Practice Sessions & Unlimited Worksheets
+              </h2>
             </div>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive practice materials for every Key Stage - Unlimited access for subscribers
+              Comprehensive practice materials for every Key Stage - Unlimited
+              access for subscribers
             </p>
           </div>
 
@@ -1669,7 +1818,9 @@ const LandingPage = () => {
                 <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <BookOpen className="w-8 h-8" />
                 </div>
-                <CardTitle className="text-2xl">Key Stage Practice Sessions</CardTitle>
+                <CardTitle className="text-2xl">
+                  Key Stage Practice Sessions
+                </CardTitle>
                 <CardDescription className="text-blue-100">
                   Interactive practice for all UK curriculum levels
                 </CardDescription>
@@ -1677,20 +1828,57 @@ const LandingPage = () => {
               <CardContent className="p-8">
                 <div className="space-y-6">
                   {[
-                    { stage: "Key Stage 1 (Ages 5-7)", subjects: "Phonics, Number bonds, Basic writing", sessions: "50+ sessions" },
-                    { stage: "Key Stage 2 (Ages 7-11)", subjects: "Times tables, Reading comprehension, Science basics", sessions: "75+ sessions" },
-                    { stage: "Key Stage 3 (Ages 11-14)", subjects: "Algebra, Literature analysis, Science concepts", sessions: "100+ sessions" },
-                    { stage: "Key Stage 4 (Ages 14-16)", subjects: "GCSE preparation, Advanced topics", sessions: "120+ sessions" },
-                    { stage: "A-Levels (Ages 16-18)", subjects: "University preparation, Specialist subjects", sessions: "150+ sessions" }
+                    {
+                      stage: "Key Stage 1 (Ages 5-7)",
+                      subjects: "Phonics, Number bonds, Basic writing",
+                      sessions: "50+ sessions",
+                    },
+                    {
+                      stage: "Key Stage 2 (Ages 7-11)",
+                      subjects:
+                        "Times tables, Reading comprehension, Science basics",
+                      sessions: "75+ sessions",
+                    },
+                    {
+                      stage: "Key Stage 3 (Ages 11-14)",
+                      subjects:
+                        "Algebra, Literature analysis, Science concepts",
+                      sessions: "100+ sessions",
+                    },
+                    {
+                      stage: "Key Stage 4 (Ages 14-16)",
+                      subjects: "GCSE preparation, Advanced topics",
+                      sessions: "120+ sessions",
+                    },
+                    {
+                      stage: "A-Levels (Ages 16-18)",
+                      subjects: "University preparation, Specialist subjects",
+                      sessions: "150+ sessions",
+                    },
                   ].map((ks, index) => (
-                    <div key={index} className="bg-gray-50 rounded-lg p-4 hover:bg-blue-50 transition-colours">
-                      <h4 className="font-bold text-lg text-blue-600">{ks.stage}</h4>
-                      <p className="text-gray-600 text-sm mb-2">{ks.subjects}</p>
-                      <Badge variant="outline" className="bg-green-100 text-green-800">{ks.sessions}</Badge>
+                    <div
+                      key={index}
+                      className="bg-gray-50 rounded-lg p-4 hover:bg-blue-50 transition-colours"
+                    >
+                      <h4 className="font-bold text-lg text-blue-600">
+                        {ks.stage}
+                      </h4>
+                      <p className="text-gray-600 text-sm mb-2">
+                        {ks.subjects}
+                      </p>
+                      <Badge
+                        variant="outline"
+                        className="bg-green-100 text-green-800"
+                      >
+                        {ks.sessions}
+                      </Badge>
                     </div>
                   ))}
                 </div>
-                <Button className="w-full mt-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700" onClick={() => navigate('/exam-boards')}>
+                <Button
+                  className="w-full mt-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  onClick={() => navigate("/exam-boards")}
+                >
                   🎓 Edexcel, AQA, OCR Exam Prep
                 </Button>
               </CardContent>
@@ -1710,23 +1898,61 @@ const LandingPage = () => {
               <CardContent className="p-8">
                 <div className="space-y-6">
                   {[
-                    { language: "Arabic Language", icon: "🇸🇦", worksheets: "500+ worksheets", features: "Audio pronunciation, Cultural content" },
-                    { language: "French Language", icon: "🇫🇷", worksheets: "400+ worksheets", features: "Native audio, Grammar focus" },
-                    { language: "Spanish Language", icon: "🇪🇸", worksheets: "400+ worksheets", features: "Pronunciation guides, Culture" },
-                    { language: "English Language", icon: "🇬🇧", worksheets: "600+ worksheets", features: "Phonics, Grammar, Writing" },
-                    { language: "All Key Stage Subjects", icon: "📚", worksheets: "1000+ worksheets", features: "Math, Science, History, Geography" }
+                    {
+                      language: "Arabic Language",
+                      icon: "🇸🇦",
+                      worksheets: "500+ worksheets",
+                      features: "Audio pronunciation, Cultural content",
+                    },
+                    {
+                      language: "French Language",
+                      icon: "🇫🇷",
+                      worksheets: "400+ worksheets",
+                      features: "Native audio, Grammar focus",
+                    },
+                    {
+                      language: "Spanish Language",
+                      icon: "🇪🇸",
+                      worksheets: "400+ worksheets",
+                      features: "Pronunciation guides, Culture",
+                    },
+                    {
+                      language: "English Language",
+                      icon: "🇬🇧",
+                      worksheets: "600+ worksheets",
+                      features: "Phonics, Grammar, Writing",
+                    },
+                    {
+                      language: "All Key Stage Subjects",
+                      icon: "📚",
+                      worksheets: "1000+ worksheets",
+                      features: "Math, Science, History, Geography",
+                    },
                   ].map((lang, index) => (
-                    <div key={index} className="bg-gray-50 rounded-lg p-4 hover:bg-green-50 transition-colours">
+                    <div
+                      key={index}
+                      className="bg-gray-50 rounded-lg p-4 hover:bg-green-50 transition-colours"
+                    >
                       <div className="flex items-center space-x-3 mb-2">
                         <span className="text-2xl">{lang.icon}</span>
-                        <h4 className="font-bold text-lg text-green-600">{lang.language}</h4>
+                        <h4 className="font-bold text-lg text-green-600">
+                          {lang.language}
+                        </h4>
                       </div>
-                      <Badge variant="outline" className="bg-orange-100 text-orange-800 mb-2">{lang.worksheets}</Badge>
+                      <Badge
+                        variant="outline"
+                        className="bg-orange-100 text-orange-800 mb-2"
+                      >
+                        {lang.worksheets}
+                      </Badge>
                       <p className="text-gray-600 text-sm">{lang.features}</p>
                     </div>
                   ))}
                 </div>
-                <Button className="w-full mt-6 bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700" onClick={() => navigate('/exam-boards')}>
+                <Button
+                  className="w-full mt-6 bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700"
+                  onClick={() => navigate("/exam-boards")}
+                >
                   🎯 UK Exam Board Practice
                 </Button>
               </CardContent>
@@ -1736,33 +1962,50 @@ const LandingPage = () => {
           {/* Audio & Video Features */}
           <Card className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
             <CardContent className="p-8">
-              <h3 className="text-3xl font-bold text-center mb-8">🎯 Real Audio & Video APIs Included</h3>
+              <h3 className="text-3xl font-bold text-center mb-8">
+                🎯 Real Audio & Video APIs Included
+              </h3>
               <div className="grid md:grid-cols-3 gap-8">
                 <div className="text-center">
                   <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Volume2 className="w-8 h-8" />
                   </div>
                   <h4 className="text-xl font-bold mb-2">Professional Audio</h4>
-                  <p className="text-purple-100">Native pronunciation for Arabic, French, Spanish, English with multiple accent options</p>
+                  <p className="text-purple-100">
+                    Native pronunciation for Arabic, French, Spanish, English
+                    with multiple accent options
+                  </p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Video className="w-8 h-8" />
                   </div>
                   <h4 className="text-xl font-bold mb-2">Educational Videos</h4>
-                  <p className="text-purple-100">AI-generated educational content with cultural context and interactive elements</p>
+                  <p className="text-purple-100">
+                    AI-generated educational content with cultural context and
+                    interactive elements
+                  </p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Globe className="w-8 h-8" />
                   </div>
-                  <h4 className="text-xl font-bold mb-2">Multi-Language Support</h4>
-                  <p className="text-purple-100">Complete support for 7+ languages with cultural immersion content</p>
+                  <h4 className="text-xl font-bold mb-2">
+                    Multi-Language Support
+                  </h4>
+                  <p className="text-purple-100">
+                    Complete support for 7+ languages with cultural immersion
+                    content
+                  </p>
                 </div>
               </div>
 
               <div className="text-center mt-8">
-                <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100 font-bold text-wrap" onClick={() => navigate('/unlimited-worksheets')}>
+                <Button
+                  size="lg"
+                  className="bg-white text-purple-600 hover:bg-gray-100 font-bold text-wrap"
+                  onClick={() => navigate("/unlimited-worksheets")}
+                >
                   🚀 Subscribe for Unlimited Access - Start Learning Now!
                 </Button>
               </div>
@@ -1790,7 +2033,11 @@ const LandingPage = () => {
               "Be the Future of Your Future."
             </p>
             <p className="text-gray-600">
-              Support students who can't afford tutoring. Currently assisting education in Morocco (Fez), with plans to expand to Gaza, Africa, and other destitute countries. Your donation helps our Live Tutors change lives and develop the next generation of Leaders and Entrepreneurs.
+              Support students who can't afford tutoring. Currently assisting
+              education in Morocco (Fez), with plans to expand to Gaza, Africa,
+              and other destitute countries. Your donation helps our Live Tutors
+              change lives and develop the next generation of Leaders and
+              Entrepreneurs.
             </p>
           </div>
 
@@ -1806,7 +2053,10 @@ const LandingPage = () => {
               </div>
               <div className="text-2xl mb-2">🇲🇦</div>
               <h3 className="font-semibold text-blue-600">Morocco (Fez)</h3>
-              <p className="text-gray-600">Currently providing educational support and tutoring - Real photos from our April 2025 village school visits</p>
+              <p className="text-gray-600">
+                Currently providing educational support and tutoring - Real
+                photos from our April 2025 village school visits
+              </p>
             </div>
             <div className="bg-white rounded-lg p-4 shadow-md">
               <div className="mb-3">
@@ -1818,7 +2068,9 @@ const LandingPage = () => {
               </div>
               <div className="text-2xl mb-2">🌍</div>
               <h3 className="font-semibold text-green-600">Gaza & Africa</h3>
-              <p className="text-gray-600">Expanding to support education in challenging regions</p>
+              <p className="text-gray-600">
+                Expanding to support education in challenging regions
+              </p>
             </div>
             <div className="bg-white rounded-lg p-4 shadow-md">
               <div className="mb-3">
@@ -1842,8 +2094,13 @@ const LandingPage = () => {
                 alt="Students engaged in learning activities"
                 className="w-full h-48 object-cover rounded-lg mb-4"
               />
-              <h4 className="font-semibold text-gray-900 mb-2">Real Impact - Your Donations at Work</h4>
-              <p className="text-gray-600 text-sm">Actual photos from our educational programs showing students engaged in transformative learning experiences</p>
+              <h4 className="font-semibold text-gray-900 mb-2">
+                Real Impact - Your Donations at Work
+              </h4>
+              <p className="text-gray-600 text-sm">
+                Actual photos from our educational programs showing students
+                engaged in transformative learning experiences
+              </p>
             </div>
             <div className="bg-white rounded-lg p-4 shadow-md">
               <img
@@ -1851,8 +2108,13 @@ const LandingPage = () => {
                 alt="Students participating in educational activities"
                 className="w-full h-48 object-cover rounded-lg mb-4"
               />
-              <h4 className="font-semibold text-gray-900 mb-2">Building Future Leaders</h4>
-              <p className="text-gray-600 text-sm">Empowering students worldwide to become tomorrow's entrepreneurs and changemakers through quality education</p>
+              <h4 className="font-semibold text-gray-900 mb-2">
+                Building Future Leaders
+              </h4>
+              <p className="text-gray-600 text-sm">
+                Empowering students worldwide to become tomorrow's entrepreneurs
+                and changemakers through quality education
+              </p>
             </div>
           </div>
 
@@ -1871,9 +2133,14 @@ const LandingPage = () => {
                 🚀 Subscribe Now - Premium Access
               </Button>
               <div className="text-sm text-gray-600">
-                <span className="font-semibold">150+ students</span> currently supported • <span className="font-semibold">100%</span> goes to education
+                <span className="font-semibold">150+ students</span> currently
+                supported • <span className="font-semibold">100%</span> goes to
+                education
                 <br />
-                <span className="text-blue-600 font-medium">🌍 Currently active in Morocco (Fez) • Expanding to Gaza & Africa</span>
+                <span className="text-blue-600 font-medium">
+                  🌍 Currently active in Morocco (Fez) • Expanding to Gaza &
+                  Africa
+                </span>
               </div>
             </div>
           </div>
@@ -1885,7 +2152,9 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">What Parents Are Saying</h2>
-            <p className="text-xl text-gray-600">Real stories from families using I Learn Tutors</p>
+            <p className="text-xl text-gray-600">
+              Real stories from families using I Learn Tutors
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -1893,27 +2162,36 @@ const LandingPage = () => {
               {
                 name: "Sarah Johnson",
                 role: "Parent of Emma, Year 10",
-                content: "I Learn Tutors has transformed Emma's confidence in Mathematics. Her GCSE preparation is going brilliantly!",
-                rating: 5
+                content:
+                  "I Learn Tutors has transformed Emma's confidence in Mathematics. Her GCSE preparation is going brilliantly!",
+                rating: 5,
               },
               {
                 name: "David Chen",
                 role: "Parent of Alex, Year 8",
-                content: "The AI assistant helps Alex with homework every evening. It's like having a tutor available 24/7.",
-                rating: 5
+                content:
+                  "The AI assistant helps Alex with homework every evening. It's like having a tutor available 24/7.",
+                rating: 5,
               },
               {
                 name: "Lisa Williams",
                 role: "Parent of Sophie, Year 12",
-                content: "The A-Level Physics tutor is exceptional. Sophie's grades have improved dramatically.",
-                rating: 5
-              }
+                content:
+                  "The A-Level Physics tutor is exceptional. Sophie's grades have improved dramatically.",
+                rating: 5,
+              },
             ].map((testimonial, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300">
+              <Card
+                key={index}
+                className="group hover:shadow-xl transition-all duration-300"
+              >
                 <CardHeader>
                   <div className="flex items-center space-x-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                      <Star
+                        key={i}
+                        className="w-5 h-5 fill-yellow-400 text-yellow-400"
+                      />
                     ))}
                   </div>
                   <CardDescription className="text-base leading-relaxed italic">
@@ -1922,7 +2200,9 @@ const LandingPage = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="font-semibold">{testimonial.name}</div>
-                  <div className="text-sm text-gray-600">{testimonial.role}</div>
+                  <div className="text-sm text-gray-600">
+                    {testimonial.role}
+                  </div>
                 </CardContent>
               </Card>
             ))}
@@ -1933,15 +2213,18 @@ const LandingPage = () => {
       {/* CTA Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Child's Learning?</h2>
+          <h2 className="text-4xl font-bold mb-6">
+            Ready to Transform Your Child's Learning?
+          </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join thousands of families already using I Learn Tutors to achieve academic excellence
+            Join thousands of families already using I Learn Tutors to achieve
+            academic excellence
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Button
               size="lg"
               variant="secondary"
-              onClick={() => navigate('/auth/student')}
+              onClick={() => navigate("/auth/student")}
               className="px-8 py-4 text-lg font-semibold bg-white text-blue-600 hover:bg-gray-100 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
             >
               🎉 Start FREE 3-Day Trial
@@ -1975,12 +2258,18 @@ const LandingPage = () => {
                   src="/ilearn-tutors-logo.png"
                   alt="I Learn Tutors - Professional Education Logo"
                   className="w-12 h-12 object-contain bg-white rounded-md p-1"
-                  style={{ display: 'block', filter: 'drop-shadow(0 2px 4px rgba(255,255,255,0.1))' }}
+                  style={{
+                    display: "block",
+                    filter: "drop-shadow(0 2px 4px rgba(255,255,255,0.1))",
+                  }}
                 />
-                <span className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">I Learn Tutors</span>
+                <span className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                  I Learn Tutors
+                </span>
               </div>
               <p className="text-gray-400 text-sm">
-                Empowering UK and international students with expert tutoring and AI-powered learning support across all Key Stages.
+                Empowering UK and international students with expert tutoring
+                and AI-powered learning support across all Key Stages.
               </p>
             </div>
             <div>
@@ -1988,7 +2277,12 @@ const LandingPage = () => {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
                   <button
-                    onClick={() => openModal(platformInfo['Find Tutors'].title, platformInfo['Find Tutors'].content)}
+                    onClick={() =>
+                      openModal(
+                        platformInfo["Find Tutors"].title,
+                        platformInfo["Find Tutors"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Find Tutors
@@ -1996,7 +2290,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(platformInfo['AI Assistant'].title, platformInfo['AI Assistant'].content)}
+                    onClick={() =>
+                      openModal(
+                        platformInfo["AI Assistant"].title,
+                        platformInfo["AI Assistant"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     AI Assistant
@@ -2004,7 +2303,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(platformInfo['Study Materials'].title, platformInfo['Study Materials'].content)}
+                    onClick={() =>
+                      openModal(
+                        platformInfo["Study Materials"].title,
+                        platformInfo["Study Materials"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Study Materials
@@ -2012,7 +2316,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(platformInfo['Practice Tests'].title, platformInfo['Practice Tests'].content)}
+                    onClick={() =>
+                      openModal(
+                        platformInfo["Practice Tests"].title,
+                        platformInfo["Practice Tests"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Practice Tests
@@ -2025,7 +2334,12 @@ const LandingPage = () => {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Help Center'].title, supportInfo['Help Center'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Help Center"].title,
+                        supportInfo["Help Center"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Help Center
@@ -2033,7 +2347,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Contact Us'].title, supportInfo['Contact Us'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Contact Us"].title,
+                        supportInfo["Contact Us"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Contact Us
@@ -2041,7 +2360,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Safety'].title, supportInfo['Safety'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Safety"].title,
+                        supportInfo["Safety"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Safety
@@ -2049,7 +2373,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Community'].title, supportInfo['Community'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Community"].title,
+                        supportInfo["Community"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Community
@@ -2062,7 +2391,9 @@ const LandingPage = () => {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
                   <button
-                    onClick={() => openModal('🛡️ Safeguarding Policy', safeguardingPolicy)}
+                    onClick={() =>
+                      openModal("🛡️ Safeguarding Policy", safeguardingPolicy)
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Safeguarding Policy
@@ -2070,7 +2401,9 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal('🔒 GDPR Privacy Policy', gdprPolicy)}
+                    onClick={() =>
+                      openModal("🔒 GDPR Privacy Policy", gdprPolicy)
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     GDPR Privacy Policy
@@ -2078,7 +2411,7 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal('❌ Refund Policy', refundPolicy)}
+                    onClick={() => openModal("❌ Refund Policy", refundPolicy)}
                     className="hover:text-white transition-colours text-left"
                   >
                     Refund Policy
@@ -2086,7 +2419,9 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal('📜 Terms & Conditions', termsConditions)}
+                    onClick={() =>
+                      openModal("📜 Terms & Conditions", termsConditions)
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Terms & Conditions
@@ -2094,7 +2429,9 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal('🤝 Hardship Funds', hardshipFunds)}
+                    onClick={() =>
+                      openModal("🤝 Hardship Funds", hardshipFunds)
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Hardship Funds
@@ -2107,7 +2444,12 @@ const LandingPage = () => {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['About Us'].title, supportInfo['About Us'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["About Us"].title,
+                        supportInfo["About Us"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     About Us
@@ -2115,7 +2457,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Work with us'].title, supportInfo['Work with us'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Work with us"].title,
+                        supportInfo["Work with us"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left flex items-center"
                   >
                     <Upload className="w-4 h-4 mr-2" />
@@ -2124,7 +2471,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Quality Standards'].title, supportInfo['Quality Standards'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Quality Standards"].title,
+                        supportInfo["Quality Standards"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Quality Standards
@@ -2132,7 +2484,12 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => openModal(supportInfo['Partnerships'].title, supportInfo['Partnerships'].content)}
+                    onClick={() =>
+                      openModal(
+                        supportInfo["Partnerships"].title,
+                        supportInfo["Partnerships"].content,
+                      )
+                    }
                     className="hover:text-white transition-colours text-left"
                   >
                     Partnerships
@@ -2144,8 +2501,14 @@ const LandingPage = () => {
           <div className="border-t border-gray-800 mt-8 pt-8">
             {/* Copyright */}
             <div className="text-center text-sm text-gray-400 border-t border-gray-800 pt-6">
-              <p>&copy; 2025 I Learn Tutors. All rights reserved. | Registered in England & Wales</p>
-              <p className="mt-1">DBS Checked Tutors | Enhanced Safeguarding Standards | ICO Registered: ZB908996</p>
+              <p>
+                &copy; 2025 I Learn Tutors. All rights reserved. | Registered in
+                England & Wales
+              </p>
+              <p className="mt-1">
+                DBS Checked Tutors | Enhanced Safeguarding Standards | ICO
+                Registered: ZB908996
+              </p>
             </div>
           </div>
         </div>
@@ -2157,7 +2520,9 @@ const LandingPage = () => {
           <div className="bg-white rounded-lg max-w-6xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border-2 border-gray-200">
             <div className="p-4 sm:p-6 lg:p-8 bg-white">
               <div className="flex justify-between items-start mb-6 sticky top-0 bg-white pb-4 border-b">
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 pr-4 leading-tight">{modalContent.title}</h2>
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 pr-4 leading-tight">
+                  {modalContent.title}
+                </h2>
                 <button
                   onClick={closeModal}
                   className="text-gray-400 hover:text-gray-600 text-2xl sm:text-3xl font-bold p-2 hover:bg-gray-100 rounded-full transition-colors flex-shrink-0"
@@ -2186,18 +2551,24 @@ const LandingPage = () => {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">🤝 Support Education for All</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              🤝 Support Education for All
+            </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Help us provide free tutoring to disadvantaged students across the UK and internationally
+              Help us provide free tutoring to disadvantaged students across the
+              UK and internationally
             </p>
             <p className="text-lg text-gray-500 max-w-2xl mx-auto mt-3">
-              Supporting vulnerable learners in Morocco (Fez), expanding to Gaza, Africa, and underserved communities worldwide
+              Supporting vulnerable learners in Morocco (Fez), expanding to
+              Gaza, Africa, and underserved communities worldwide
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-2xl font-bold mb-6">Make a Difference Today</h3>
+              <h3 className="text-2xl font-bold mb-6">
+                Make a Difference Today
+              </h3>
               <ul className="space-y-4 text-gray-600">
                 <li className="flex items-start">
                   <span className="text-green-500 mr-3">✓</span>
@@ -2219,7 +2590,9 @@ const LandingPage = () => {
             </div>
 
             <div className="bg-gray-50 p-8 rounded-lg">
-              <h4 className="text-xl font-bold mb-6 text-center">Choose Your Donation</h4>
+              <h4 className="text-xl font-bold mb-6 text-center">
+                Choose Your Donation
+              </h4>
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <Button
                   className="h-16 text-lg font-bold bg-blue-500 hover:bg-blue-600"
@@ -2248,7 +2621,7 @@ const LandingPage = () => {
               </div>
               <Button
                 className="w-full h-12 bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white font-bold"
-                onClick={() => handleDonationClick('custom')}
+                onClick={() => handleDonationClick("custom")}
               >
                 Custom Amount
               </Button>

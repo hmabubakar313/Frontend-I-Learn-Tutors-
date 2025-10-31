@@ -1,21 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { 
-  Video, 
-  VideoOff,
+import {
+  MessageCircle,
   Mic,
   MicOff,
   Phone,
   PhoneOff,
   Settings,
+  Share,
   Users,
-  MessageCircle,
-  Share
-} from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import { useToast } from '../hooks/use-toast';
+  Video,
+  VideoOff,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { useToast } from "../hooks/use-toast";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 
 const RealVideoCall = () => {
   const { user } = useAuth();
@@ -28,7 +34,7 @@ const RealVideoCall = () => {
   useEffect(() => {
     // Initialize video call
     initializeVideoCall();
-    
+
     return () => {
       // Cleanup
       endCall();
@@ -38,13 +44,13 @@ const RealVideoCall = () => {
   const initializeVideoCall = async () => {
     try {
       // Mock initialization
-      console.log('Initializing video call...');
+      console.log("Initializing video call...");
       toast({
         title: "Video Call Ready",
         description: "Your video call is ready to start.",
       });
     } catch (error) {
-      console.error('Error initializing video call:', error);
+      console.error("Error initializing video call:", error);
       toast({
         title: "Video Call Error",
         description: "Failed to initialize video call.",
@@ -73,7 +79,7 @@ const RealVideoCall = () => {
     setIsVideoOn(!isVideoOn);
     toast({
       title: isVideoOn ? "Video Off" : "Video On",
-      description: `Video has been turned ${isVideoOn ? 'off' : 'on'}.`,
+      description: `Video has been turned ${isVideoOn ? "off" : "on"}.`,
     });
   };
 
@@ -81,7 +87,7 @@ const RealVideoCall = () => {
     setIsAudioOn(!isAudioOn);
     toast({
       title: isAudioOn ? "Audio Off" : "Audio On",
-      description: `Audio has been turned ${isAudioOn ? 'off' : 'on'}.`,
+      description: `Audio has been turned ${isAudioOn ? "off" : "on"}.`,
     });
   };
 
@@ -93,15 +99,12 @@ const RealVideoCall = () => {
           <div className="flex items-center space-x-3">
             <Video className="w-6 h-6 text-blue-400" />
             <h1 className="text-xl font-semibold">Video Call</h1>
-            {isCallActive && (
-              <Badge className="bg-green-500">
-                Live
-              </Badge>
-            )}
+            {isCallActive && <Badge className="bg-green-500">Live</Badge>}
           </div>
           <div className="flex items-center space-x-2">
             <Badge variant="outline" className="text-gray-300 border-gray-600">
-              {participants.length} participant{participants.length !== 1 ? 's' : ''}
+              {participants.length} participant
+              {participants.length !== 1 ? "s" : ""}
             </Badge>
           </div>
         </div>
@@ -118,10 +121,12 @@ const RealVideoCall = () => {
                   <div className="text-center">
                     <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mb-4 mx-auto">
                       <span className="text-2xl font-bold">
-                        {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+                        {user?.name?.charAt(0)?.toUpperCase() || "U"}
                       </span>
                     </div>
-                    <p className="text-white font-medium">{user?.name || 'You'}</p>
+                    <p className="text-white font-medium">
+                      {user?.name || "You"}
+                    </p>
                   </div>
                 </div>
               ) : (
@@ -133,7 +138,7 @@ const RealVideoCall = () => {
             </div>
             <div className="absolute bottom-4 left-4">
               <Badge className="bg-black/50">
-                You {!isAudioOn && '(Muted)'}
+                You {!isAudioOn && "(Muted)"}
               </Badge>
             </div>
           </div>
@@ -171,7 +176,11 @@ const RealVideoCall = () => {
             size="lg"
             className="rounded-full w-14 h-14"
           >
-            {isAudioOn ? <Mic className="w-6 h-6" /> : <MicOff className="w-6 h-6" />}
+            {isAudioOn ? (
+              <Mic className="w-6 h-6" />
+            ) : (
+              <MicOff className="w-6 h-6" />
+            )}
           </Button>
 
           {/* Video Toggle */}
@@ -181,7 +190,11 @@ const RealVideoCall = () => {
             size="lg"
             className="rounded-full w-14 h-14"
           >
-            {isVideoOn ? <Video className="w-6 h-6" /> : <VideoOff className="w-6 h-6" />}
+            {isVideoOn ? (
+              <Video className="w-6 h-6" />
+            ) : (
+              <VideoOff className="w-6 h-6" />
+            )}
           </Button>
 
           {/* Call Control */}
@@ -191,7 +204,11 @@ const RealVideoCall = () => {
             size="lg"
             className="rounded-full w-16 h-16"
           >
-            {isCallActive ? <PhoneOff className="w-8 h-8" /> : <Phone className="w-8 h-8" />}
+            {isCallActive ? (
+              <PhoneOff className="w-8 h-8" />
+            ) : (
+              <Phone className="w-8 h-8" />
+            )}
           </Button>
 
           {/* Settings */}
@@ -225,7 +242,7 @@ const RealVideoCall = () => {
         {/* Status */}
         <div className="text-center mt-4">
           <p className="text-gray-400 text-sm">
-            {isCallActive ? 'Call in progress' : 'Ready to start call'}
+            {isCallActive ? "Call in progress" : "Ready to start call"}
           </p>
         </div>
       </div>

@@ -1,7 +1,24 @@
-
-import { Avatar, Typography, Paper, Grid, Divider, Chip, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
-import { Email, Phone, VerifiedUser, Person, CalendarToday, Lock } from '@mui/icons-material';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from "@clerk/clerk-react";
+import {
+  CalendarToday,
+  Email,
+  Lock,
+  Person,
+  Phone,
+  VerifiedUser,
+} from "@mui/icons-material";
+import {
+  Avatar,
+  Chip,
+  Divider,
+  Grid,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Paper,
+  Typography,
+} from "@mui/material";
 
 export default function UserProfile() {
   const { user } = useUser();
@@ -18,7 +35,7 @@ export default function UserProfile() {
           <Grid item>
             <Avatar
               src={user.imageUrl}
-              alt={user.fullName || 'User'}
+              alt={user.fullName || "User"}
               sx={{ width: 120, height: 120 }}
             />
           </Grid>
@@ -69,7 +86,9 @@ export default function UserProfile() {
                 </ListItemIcon>
                 <ListItemText
                   primary="Phone Number"
-                  secondary={user.primaryPhoneNumber?.phoneNumber || 'Not provided'}
+                  secondary={
+                    user.primaryPhoneNumber?.phoneNumber || "Not provided"
+                  }
                 />
               </ListItem>
             </List>
@@ -82,7 +101,9 @@ export default function UserProfile() {
                 </ListItemIcon>
                 <ListItemText
                   primary="Account Created"
-                  secondary={new Date(user.createdAt || Date.now()).toLocaleDateString()}
+                  secondary={new Date(
+                    user.createdAt || Date.now(),
+                  ).toLocaleDateString()}
                 />
               </ListItem>
               <ListItem>
@@ -91,7 +112,7 @@ export default function UserProfile() {
                 </ListItemIcon>
                 <ListItemText
                   primary="Two-Factor Authentication"
-                  secondary={user.twoFactorEnabled ? 'Enabled' : 'Disabled'}
+                  secondary={user.twoFactorEnabled ? "Enabled" : "Disabled"}
                 />
               </ListItem>
             </List>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const QuickAIChat = ({ isMinimized = false, onToggleMinimize, onClose }) => {
   if (isMinimized) {
@@ -19,12 +19,25 @@ const QuickAIChat = ({ isMinimized = false, onToggleMinimize, onClose }) => {
       <div className="flex items-center justify-between p-4 bg-blue-600 text-white rounded-t-lg">
         <h3 className="font-semibold">AI Tutor Chat</h3>
         <div className="flex gap-2">
-          <button onClick={onToggleMinimize} className="text-white hover:bg-white/20 px-2 py-1 rounded">_</button>
-          <button onClick={onClose} className="text-white hover:bg-white/20 px-2 py-1 rounded">×</button>
+          <button
+            onClick={onToggleMinimize}
+            className="text-white hover:bg-white/20 px-2 py-1 rounded"
+          >
+            _
+          </button>
+          <button
+            onClick={onClose}
+            className="text-white hover:bg-white/20 px-2 py-1 rounded"
+          >
+            ×
+          </button>
         </div>
       </div>
       <div className="p-4 h-full">
-        <p className="text-gray-600">AI Chat functionality coming soon! Your real APIs are integrated and ready.</p>
+        <p className="text-gray-600">
+          AI Chat functionality coming soon! Your real APIs are integrated and
+          ready.
+        </p>
       </div>
     </div>
   );

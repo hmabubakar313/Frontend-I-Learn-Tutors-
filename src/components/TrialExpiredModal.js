@@ -1,46 +1,46 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Lock, Clock, CreditCard, Star, CheckCircle } from 'lucide-react';
-import { BACKEND_URL } from '../services/api';
+import { CheckCircle, Clock, CreditCard, Lock, Star } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { BACKEND_URL } from "../services/api";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const TrialExpiredModal = ({ user, onSubscribe, onClose }) => {
-  const [selectedPlan, setSelectedPlan] = useState('monthly');
+  const [selectedPlan, setSelectedPlan] = useState("monthly");
 
   const plans = [
     {
-      id: 'monthly',
-      name: 'Monthly Plan',
-      price: '£29.99',
-      period: '/month',
+      id: "monthly",
+      name: "Monthly Plan",
+      price: "£29.99",
+      period: "/month",
       features: [
-        'Unlimited AI tutoring sessions',
-        'All subject worksheets',
-        'Video call with live tutors',
-        'Progress tracking',
-        'All languages supported',
-        'Priority support'
+        "Unlimited AI tutoring sessions",
+        "All subject worksheets",
+        "Video call with live tutors",
+        "Progress tracking",
+        "All languages supported",
+        "Priority support",
       ],
-      popular: false
+      popular: false,
     },
     {
-      id: 'yearly',
-      name: 'Yearly Plan',
-      price: '£299.99',
-      period: '/year',
-      originalPrice: '£359.88',
-      savings: 'Save £59.89',
+      id: "yearly",
+      name: "Yearly Plan",
+      price: "£299.99",
+      period: "/year",
+      originalPrice: "£359.88",
+      savings: "Save £59.89",
       features: [
-        'Everything in Monthly Plan',
-        'Advanced AI features',
-        'Unlimited live tutor sessions',
-        'Personalised study plans',
-        'Exam preparation materials',
-        'Family sharing (up to 3 students)'
+        "Everything in Monthly Plan",
+        "Advanced AI features",
+        "Unlimited live tutor sessions",
+        "Personalised study plans",
+        "Exam preparation materials",
+        "Family sharing (up to 3 students)",
       ],
-      popular: true
-    }
+      popular: true,
+    },
   ];
 
   return (
@@ -54,15 +54,20 @@ const TrialExpiredModal = ({ user, onSubscribe, onClose }) => {
                 <Lock className="w-8 h-8 text-red-600" />
               </div>
             </div>
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Trial Expired</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
+              Trial Expired
+            </h2>
             <p className="text-lg text-gray-600">
-              Your 3-day free trial has ended. Subscribe now to continue learning!
+              Your 3-day free trial has ended. Subscribe now to continue
+              learning!
             </p>
           </div>
 
           {/* Trial Summary */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-            <h3 className="text-lg font-semibold text-blue-900 mb-3">What you experienced during your trial:</h3>
+            <h3 className="text-lg font-semibold text-blue-900 mb-3">
+              What you experienced during your trial:
+            </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center">
                 <CheckCircle className="w-8 h-8 text-green-500 mx-auto mb-2" />
@@ -90,11 +95,13 @@ const TrialExpiredModal = ({ user, onSubscribe, onClose }) => {
           {/* Subscription Plans */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             {plans.map((plan) => (
-              <Card 
+              <Card
                 key={plan.id}
                 className={`cursor-pointer transition-all hover:shadow-lg ${
-                  selectedPlan === plan.id ? 'ring-2 ring-blue-500 bg-blue-50' : ''
-                } ${plan.popular ? 'border-green-500' : ''}`}
+                  selectedPlan === plan.id
+                    ? "ring-2 ring-blue-500 bg-blue-50"
+                    : ""
+                } ${plan.popular ? "border-green-500" : ""}`}
                 onClick={() => setSelectedPlan(plan.id)}
               >
                 <CardHeader className="text-center relative">
@@ -112,8 +119,12 @@ const TrialExpiredModal = ({ user, onSubscribe, onClose }) => {
                     </div>
                     {plan.originalPrice && (
                       <div className="mt-2">
-                        <span className="text-sm text-gray-500 line-through">{plan.originalPrice}</span>
-                        <span className="text-sm text-green-600 ml-2 font-medium">{plan.savings}</span>
+                        <span className="text-sm text-gray-500 line-through">
+                          {plan.originalPrice}
+                        </span>
+                        <span className="text-sm text-green-600 ml-2 font-medium">
+                          {plan.savings}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -134,23 +145,30 @@ const TrialExpiredModal = ({ user, onSubscribe, onClose }) => {
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="bg-green-600 hover:bg-green-700 text-white px-8 py-3"
               onClick={async () => {
                 try {
                   // Create Stripe checkout session for the selected plan
-                  const response = await fetch(`${BACKEND_URL}/pricing/create-advanced-checkout`, {
-                    method: 'POST',
-                    headers: {
-                      'Content-Type': 'application/json',
+                  const response = await fetch(
+                    `${BACKEND_URL}/pricing/create-advanced-checkout`,
+                    {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/json",
+                      },
+                      body: JSON.stringify({
+                        user_id: user?.id,
+                        pricing_tier:
+                          selectedPlan === "yearly"
+                            ? "premium_plus"
+                            : "unlimited_with_lock",
+                        duration:
+                          selectedPlan === "yearly" ? "yearly" : "monthly",
+                      }),
                     },
-                    body: JSON.stringify({
-                      user_id: user?.id,
-                      pricing_tier: selectedPlan === 'yearly' ? 'premium_plus' : 'unlimited_with_lock',
-                      duration: selectedPlan === 'yearly' ? 'yearly' : 'monthly'
-                    })
-                  });
+                  );
 
                   if (response.ok) {
                     const data = await response.json();
@@ -158,23 +176,27 @@ const TrialExpiredModal = ({ user, onSubscribe, onClose }) => {
                       // Redirect to Stripe checkout
                       window.location.href = data.checkout_url;
                     } else {
-                      throw new Error(data.message || 'Payment setup failed');
+                      throw new Error(data.message || "Payment setup failed");
                     }
                   } else {
                     const errorData = await response.json();
-                    throw new Error(errorData.detail || 'Payment request failed');
+                    throw new Error(
+                      errorData.detail || "Payment request failed",
+                    );
                   }
                 } catch (error) {
-                  console.error('Subscription error:', error);
-                  alert(`Subscription setup failed: ${error.message}. Please try again.`);
+                  console.error("Subscription error:", error);
+                  alert(
+                    `Subscription setup failed: ${error.message}. Please try again.`,
+                  );
                 }
               }}
             >
               <CreditCard className="w-5 h-5 mr-2" />
               Subscribe Now - Continue Learning!
             </Button>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="lg"
               onClick={onClose}
               className="px-8 py-3"
@@ -198,7 +220,7 @@ export const useTrialChecker = (user) => {
   const [timeRemaining, setTimeRemaining] = useState(null);
 
   useEffect(() => {
-    if (user?.subscription_status === 'trial' && user?.trial_ends) {
+    if (user?.subscription_status === "trial" && user?.trial_ends) {
       const checkTrialStatus = () => {
         const now = new Date();
         const expiry = new Date(user.trial_ends);
@@ -224,14 +246,14 @@ export const useTrialChecker = (user) => {
   }, [user]);
 
   const formatTimeRemaining = (ms) => {
-    if (!ms || ms <= 0) return 'Expired';
-    
+    if (!ms || ms <= 0) return "Expired";
+
     const hours = Math.floor(ms / (1000 * 60 * 60));
     const minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
-    
+
     if (hours > 24) {
       const days = Math.floor(hours / 24);
-      return `${days} day${days > 1 ? 's' : ''} left`;
+      return `${days} day${days > 1 ? "s" : ""} left`;
     } else if (hours > 0) {
       return `${hours}h ${minutes}m left`;
     } else {
@@ -242,7 +264,7 @@ export const useTrialChecker = (user) => {
   return {
     isTrialExpired,
     timeRemaining,
-    formatTimeRemaining: () => formatTimeRemaining(timeRemaining)
+    formatTimeRemaining: () => formatTimeRemaining(timeRemaining),
   };
 };
 

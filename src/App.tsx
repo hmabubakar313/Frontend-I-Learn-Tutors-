@@ -1,59 +1,55 @@
-import BrandUpdater from "./components/BrandUpdater";
-import { convertToUKStandards } from "./utils/britishEnglish";
-import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Toaster } from "./components/ui/toaster";
-import { LanguageProvider } from "./contexts/LanguageContext";
-import { AuthProvider, useAuth } from "./contexts/AuthContext";
-import LandingPage from "./components/LandingPage";
-import AuthPage from "./components/AuthPage";
-import EnhancedAuthPage from "./components/EnhancedAuthPage";
-import TutorApplicationManager from "./components/TutorApplicationManager";
-import VideoTestQuick from "./components/VideoTestQuick";
-import RealVideoCall from "./components/RealVideoCall";
-import TestComponent from "./components/TestComponent";
-import CompleteWorkingVideoCall from "./components/CompleteWorkingVideoCall";
-import TutorDashboard from "./components/TutorDashboard";
-// Removed duplicate video call components - using only essential ones
-import ParentDashboard from "./components/ParentDashboard";
-import AdminDashboard from "./components/Admin/AdminDashboard";
-// Removed AdminLogin - component doesn't exist
-import ProtectedRoute from "./components/ProtectedRoute";
-import AdminProtectedRoute from "./components/AdminProtectedRoute";
-// Removed missing worksheet components
-import GDPRConsentPopup from "./components/GDPRConsentPopup";
-import ExamBoards from "./components/ExamBoards";
-// Removed TutorApplicationForm - component doesn't exist
-import SubscriptionTiers from "./components/SubscriptionTiers";
-import CharityDonation from "./components/CharityDonation";
-import PrintableWorksheets from "./components/PrintableWorksheets";
-import QuickPasswordReset from "./components/QuickPasswordReset";
-import PasswordResetPage from "./components/PasswordResetPage";
-import PrivacyPolicy from "./components/PrivacyPolicy";
-import TermsOfService from "./components/TermsOfService";
-import CookiePolicy from "./components/CookiePolicy";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AdDashboard from "./components/AdDashboard";
-import VisualLearningWorksheets from "./components/VisualLearningWorksheets";
-import OakWorksheetViewer from "./components/OakWorksheetViewer";
+import AdminDashboard from "./components/Admin/AdminDashboard";
+import AdminProtectedRoute from "./components/AdminProtectedRoute";
+import StudentApplicationForm from "./components/ApplicationForms/StudentApplicationForm";
+import TutorApplicationForm from "./components/ApplicationForms/TutorApplicationForm";
+import AssignmentHelpCenter from "./components/AssignmentHelpCenter";
+import AuthPage from "./components/AuthPage";
+import BrandUpdater from "./components/BrandUpdater";
+import BritishCurriculumWorksheets from "./components/BritishCurriculumWorksheets";
+import CharityDonation from "./components/CharityDonation";
+import CompleteWorkingVideoCall from "./components/CompleteWorkingVideoCall";
+import CookiePolicy from "./components/CookiePolicy";
+import EnhancedAuthPage from "./components/EnhancedAuthPage";
+import EnhancedQuizSystem from "./components/EnhancedQuizSystem";
+import ExamBoards from "./components/ExamBoards";
 // Removed FixedUnlimitedPrintables - component doesn't exist
 import FixedHomeworkUpload from "./components/FixedHomeworkUpload";
-import EnhancedQuizSystem from "./components/EnhancedQuizSystem";
-import ProfileSettings from "./components/ProfileSettings";
+// Removed missing worksheet components
+import GDPRConsentPopup from "./components/GDPRConsentPopup";
+import LandingPage from "./components/LandingPage";
+// Removed duplicate video call components - using only essential ones
+import ParentDashboard from "./components/ParentDashboard";
+import PasswordResetPage from "./components/PasswordResetPage";
+import PaymentCancelled from "./components/PaymentCancelled";
 // Removed EnhancedAIHomeworkHelper - component doesn't exist
 import PaymentSuccess from "./components/PaymentSuccess";
-import PaymentCancelled from "./components/PaymentCancelled";
-import AssignmentHelpCenter from "./components/AssignmentHelpCenter";
-import BritishCurriculumWorksheets from "./components/BritishCurriculumWorksheets";
+import PrintableWorksheets from "./components/PrintableWorksheets";
+import PrivacyPolicy from "./components/PrivacyPolicy";
+import ProfileSettings from "./components/ProfileSettings";
+// Removed AdminLogin - component doesn't exist
+import ProtectedRoute from "./components/ProtectedRoute";
+import QuickPasswordReset from "./components/QuickPasswordReset";
+import JotFormQuiz from "./components/Quiz/page";
+import RealVideoCall from "./components/RealVideoCall";
+// Removed TutorApplicationForm - component doesn't exist
+import SubscriptionTiers from "./components/SubscriptionTiers";
+import StudentDashboard from "./components/student-dashboard";
+import TermsOfService from "./components/TermsOfService";
+import TestComponent from "./components/TestComponent";
+import TutorApplicationManager from "./components/TutorApplicationManager";
+import TutorDashboard from "./components/TutorDashboard";
+import { SidebarProvider } from "./components/ui/sidebar";
+import { Toaster } from "./components/ui/toaster";
+import VideoTestQuick from "./components/VideoTestQuick";
+import VisualLearningWorksheets from "./components/VisualLearningWorksheets";
 import RegistrationForm from "./components/WaitingList/components/RegistrationForm";
 import WaitingList from "./components/WaitingList/page";
-import JotFormQuiz from "./components/Quiz/page";
-import { SidebarProvider } from "./components/ui/sidebar";
-import { AppSidebar } from "./components/app-sidebar";
-import StudentDashboard from "./components/student-dashboard";
+import { AuthProvider } from "./contexts/AuthContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
 import UserProfile from "./pages/UserProfile/UserProfile";
-import TutorApplicationForm from "./components/ApplicationForms/TutorApplicationForm";
-import ParentApplicationForm from "./components/ApplicationForms/ParentApplicationForm";
-import StudentApplicationForm from "./components/ApplicationForms/StudentApplicationForm";
 
 // Add ad demo route back for testing
 const AdSystemDemo = () => (
@@ -118,9 +114,9 @@ function App() {
     }
   }, []);
 
-  const handleGDPRConsent = (consents) => {
+  const handleGDPRConsent = () => {
     setShowGDPRConsent(false);
-    console.log("GDPR consents granted:", consents);
+    // console.log("GDPR consents granted:", consents);
   };
 
   const handleGDPRDeclined = () => {

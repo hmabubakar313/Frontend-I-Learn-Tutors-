@@ -1,13 +1,14 @@
-import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { 
-  TestTube,
-  CheckCircle,
-  AlertCircle,
-  Info
-} from 'lucide-react';
+import { AlertCircle, CheckCircle, Info, TestTube } from "lucide-react";
+import React from "react";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 
 const TestComponent = () => {
   return (
@@ -41,7 +42,7 @@ const TestComponent = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="space-y-4">
               <h3 className="text-lg font-semibold">Test Actions</h3>
               <div className="space-y-2">
@@ -57,7 +58,7 @@ const TestComponent = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Test Badges</h3>
             <div className="flex flex-wrap gap-2">
@@ -67,27 +68,31 @@ const TestComponent = () => {
               <Badge variant="destructive">Destructive Badge</Badge>
             </div>
           </div>
-          
+
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <div className="flex items-start space-x-3">
               <Info className="w-5 h-5 text-blue-600 mt-0.5" />
               <div>
                 <h4 className="font-medium text-blue-900">Test Information</h4>
                 <p className="text-blue-700 text-sm mt-1">
-                  This component is used for testing UI elements and ensuring all components are working correctly.
-                  It can be accessed at /test route for development purposes.
+                  This component is used for testing UI elements and ensuring
+                  all components are working correctly. It can be accessed at
+                  /test route for development purposes.
                 </p>
               </div>
             </div>
           </div>
-          
+
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
             <div className="flex items-start space-x-3">
               <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
               <div>
-                <h4 className="font-medium text-yellow-900">Development Only</h4>
+                <h4 className="font-medium text-yellow-900">
+                  Development Only
+                </h4>
                 <p className="text-yellow-700 text-sm mt-1">
-                  This component should only be used in development environments and should be removed or hidden in production.
+                  This component should only be used in development environments
+                  and should be removed or hidden in production.
                 </p>
               </div>
             </div>

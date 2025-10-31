@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
+import api from "../../../services/api";
 import { Badge } from "../../ui/badge";
 import { Card, CardContent } from "../../ui/card";
-import api from "../../../services/api";
 
 export default function StatsOverview() {
   const [stats, setStats] = useState({
-          totalSubmissions: 0,
-          recentSubmissions: 0,
-          submissionsByType: { student: 0, tutor: 0, parent: 0 },
-          lastUpdated: new Date().toISOString(),
-        });
+    totalSubmissions: 0,
+    recentSubmissions: 0,
+    submissionsByType: { student: 0, tutor: 0, parent: 0 },
+    lastUpdated: new Date().toISOString(),
+  });
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        
         const response = await api.waitingList.getStats();
         setStats(response);
       } catch (error) {
@@ -37,14 +36,18 @@ export default function StatsOverview() {
       <Card className="bg-gradient-to-r from-indigo-100 to-indigo-50">
         <CardContent className="p-4">
           <div className="text-sm text-gray-600 mb-1">Total Submissions</div>
-          <div className="text-3xl font-bold text-indigo-700">{stats.totalSubmissions}</div>
+          <div className="text-3xl font-bold text-indigo-700">
+            {stats.totalSubmissions}
+          </div>
         </CardContent>
       </Card>
 
       <Card className="bg-gradient-to-r from-green-100 to-green-50">
         <CardContent className="p-4">
           <div className="text-sm text-gray-600 mb-1">Recent Submissions</div>
-          <div className="text-3xl font-bold text-green-700">{stats.recentSubmissions}</div>
+          <div className="text-3xl font-bold text-green-700">
+            {stats.recentSubmissions}
+          </div>
         </CardContent>
       </Card>
 

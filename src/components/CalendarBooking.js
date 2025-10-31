@@ -1,77 +1,101 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Calendar, Clock, User, BookOpen, ChevronLeft, ChevronRight, Video } from 'lucide-react';
-import { useToast } from '../hooks/use-toast';
-import { useAuth } from '../contexts/AuthContext';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useLocation } from 'react-router-dom';
+import { Calendar, ChevronLeft, ChevronRight, Video } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { useToast } from "../hooks/use-toast";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
-const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => {
-  const { user } = useAuth();
-  const { t } = useLanguage();
+const CalendarBooking = ({
+  selectedTutor = null,
+  onBookingComplete = null,
+}) => {
   const { toast } = useToast();
   const location = useLocation();
-  
+
   // Get pre-selected tutor from navigation state
   const navigationState = location.state;
   const preSelectedTutor = navigationState?.selectedTutor || selectedTutor;
-  
+
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(null);
-  const [selectedTime, setSelectedTime] = useState('');
-  const [selectedSubject, setSelectedSubject] = useState('');
-  const [sessionType, setSessionType] = useState('regular');
+  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedSubject, setSelectedSubject] = useState("");
+  const [sessionType, setSessionType] = useState("regular");
   const [duration, setDuration] = useState(60);
   const [availableTutors, setAvailableTutors] = useState([]);
-  const [selectedTutorId, setSelectedTutorId] = useState(preSelectedTutor?.id || '');
+  const [selectedTutorId, setSelectedTutorId] = useState(
+    preSelectedTutor?.id || "",
+  );
   const [availableSlots, setAvailableSlots] = useState([]);
-  const [userSessions, setUserSessions] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [bookingLoading, setBookingLoading] = useState(false);
 
   // Add Rouma Begum and other tutors to the available tutors list
   const defaultTutors = [
     {
-      id: '1',
-      name: 'Dr. Sarah Johnson',
-      subjects: ['Mathematics', 'Further Mathematics'],
+      id: "1",
+      name: "Dr. Sarah Johnson",
+      subjects: ["Mathematics", "Further Mathematics"],
       rating: 4.9,
       hourlyRate: 45,
-      experience: '8 years',
-      status: 'online'
+      experience: "8 years",
+      status: "online",
     },
     {
-      id: '2', 
-      name: 'Prof. Michael Chen',
-      subjects: ['Physics', 'Chemistry'],
+      id: "2",
+      name: "Prof. Michael Chen",
+      subjects: ["Physics", "Chemistry"],
       rating: 4.8,
       hourlyRate: 50,
-      experience: '12 years',
-      status: 'online'
+      experience: "12 years",
+      status: "online",
     },
     {
-      id: '3',
-      name: 'Rouma Begum',
-      subjects: ['English Language', 'English Literature', 'Science'],
+      id: "3",
+      name: "Rouma Begum",
+      subjects: ["English Language", "English Literature", "Science"],
       rating: 4.7,
       hourlyRate: 45,
-      experience: '9 years',
-      status: 'online'
-    }
+      experience: "9 years",
+      status: "online",
+    },
   ];
 
   const subjects = [
-    'Mathematics', 'English Literature', 'English Language', 'Physics', 
-    'Chemistry', 'Biology', 'History', 'Geography', 'French', 'Spanish', 
-    'Arabic', 'Computer Science', 'Art', 'Music'
+    "Mathematics",
+    "English Literature",
+    "English Language",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "History",
+    "Geography",
+    "French",
+    "Spanish",
+    "Arabic",
+    "Computer Science",
+    "Art",
+    "Music",
   ];
 
   const sessionTypes = [
-    { id: 'trial', name: 'Trial Session (30 min - £5)', duration: 30, price: 5 },
-    { id: 'regular', name: 'Regular Session (60 min)', duration: 60, price: 45 },
-    { id: 'extended', name: 'Extended Session (90 min)', duration: 90, price: 65 }
+    {
+      id: "trial",
+      name: "Trial Session (30 min - £5)",
+      duration: 30,
+      price: 5,
+    },
+    {
+      id: "regular",
+      name: "Regular Session (60 min)",
+      duration: 60,
+      price: 45,
+    },
+    {
+      id: "extended",
+      name: "Extended Session (90 min)",
+      duration: 90,
+      price: 65,
+    },
   ];
 
   // Generate available time slots for the selected date
@@ -79,10 +103,12 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
     const slots = [];
     for (let hour = 9; hour <= 20; hour++) {
       for (let minute = 0; minute < 60; minute += 30) {
-        const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+        const timeString = `${hour.toString().padStart(2, "0")}:${minute
+          .toString()
+          .padStart(2, "0")}`;
         slots.push({
           time: timeString,
-          available: Math.random() > 0.3 // 70% availability
+          available: Math.random() > 0.3, // 70% availability
         });
       }
     }
@@ -97,55 +123,61 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
   }, [selectedDate]);
 
   useEffect(() => {
-    const selectedSessionType = sessionTypes.find(type => type.id === sessionType);
+    const selectedSessionType = sessionTypes.find(
+      (type) => type.id === sessionType,
+    );
     if (selectedSessionType) {
       setDuration(selectedSessionType.duration);
     }
   }, [sessionType]);
 
   const handleBookSession = async () => {
-    if (!selectedDate || !selectedTime || !selectedSubject || !selectedTutorId) {
+    if (
+      !selectedDate ||
+      !selectedTime ||
+      !selectedSubject ||
+      !selectedTutorId
+    ) {
       toast({
         title: "Missing Information",
         description: "Please select date, time, subject, and tutor",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
 
     try {
       setBookingLoading(true);
-      
+
       // Simulate booking process
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
       toast({
         title: "Session Booked Successfully! 🎉",
         description: `Your ${selectedSubject} session is scheduled for ${selectedDate.toLocaleDateString()} at ${selectedTime}`,
-        variant: "default"
+        variant: "default",
       });
 
       // Reset form
       setSelectedDate(null);
-      setSelectedTime('');
-      setSelectedSubject('');
-      
+      setSelectedTime("");
+      setSelectedSubject("");
+
       if (onBookingComplete) {
         onBookingComplete({
-          tutor: availableTutors.find(t => t.id === selectedTutorId),
+          tutor: availableTutors.find((t) => t.id === selectedTutorId),
           subject: selectedSubject,
           date: selectedDate,
           time: selectedTime,
-          type: sessionType
+          type: sessionType,
         });
       }
-
     } catch (error) {
-      console.error('Booking error:', error);
+      console.error("Booking error:", error);
       toast({
         title: "Booking Failed",
         description: "Something went wrong while booking",
-        variant: "destructive"
+        variant: "destructive",
       });
     } finally {
       setBookingLoading(false);
@@ -178,9 +210,14 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
 
     // Days of the month
     for (let day = 1; day <= daysInMonth; day++) {
-      const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+      const date = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        day,
+      );
       const isToday = date.getTime() === today.getTime();
-      const isSelected = selectedDate && date.getTime() === selectedDate.getTime();
+      const isSelected =
+        selectedDate && date.getTime() === selectedDate.getTime();
       const isPast = date < today;
 
       days.push(
@@ -190,23 +227,26 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
           disabled={isPast}
           className={`h-10 w-10 rounded-lg text-sm font-medium transition-colours ${
             isPast
-              ? 'text-gray-300 cursor-not-allowed'
+              ? "text-gray-300 cursor-not-allowed"
               : isSelected
-              ? 'bg-blue-600 text-white'
-              : isToday
-              ? 'bg-blue-100 text-blue-800 border border-blue-300'
-              : 'hover:bg-blue-50 text-gray-700'
+                ? "bg-blue-600 text-white"
+                : isToday
+                  ? "bg-blue-100 text-blue-800 border border-blue-300"
+                  : "hover:bg-blue-50 text-gray-700"
           }`}
         >
           {day}
-        </button>
+        </button>,
       );
     }
 
     return (
       <div className="grid grid-cols-7 gap-1">
-        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(day => (
-          <div key={day} className="h-10 flex items-center justify-center text-sm font-medium text-gray-500">
+        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
+          <div
+            key={day}
+            className="h-10 flex items-center justify-center text-sm font-medium text-gray-500"
+          >
             {day}
           </div>
         ))}
@@ -221,7 +261,7 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
     setCurrentDate(newDate);
   };
 
-  const selectedSessionType = sessionTypes.find(st => st.id === sessionType);
+  const selectedSessionType = sessionTypes.find((st) => st.id === sessionType);
 
   return (
     <div className="max-w-6xl mx-auto p-6 bg-white">
@@ -238,7 +278,10 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold">
-                  {currentDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+                  {currentDate.toLocaleDateString("en-GB", {
+                    month: "long",
+                    year: "numeric",
+                  })}
                 </h3>
                 <div className="flex gap-2">
                   <Button
@@ -265,16 +308,22 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
               {/* Tutor Selection */}
               {!selectedTutor && (
                 <div>
-                  <label className="block text-sm font-medium mb-2">Select Tutor</label>
+                  <label
+                    htmlFor="select-tutor"
+                    className="block text-sm font-medium mb-2"
+                  >
+                    Select Tutor
+                  </label>
                   <select
                     value={selectedTutorId}
                     onChange={(e) => setSelectedTutorId(e.target.value)}
                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="">Choose a tutor...</option>
-                    {availableTutors.map(tutor => (
+                    {availableTutors.map((tutor) => (
                       <option key={tutor.id} value={tutor.id}>
-                        {tutor.name} - {tutor.subjects?.join(', ')} (£{tutor.hourlyRate}/hr)
+                        {tutor.name} - {tutor.subjects?.join(", ")} (£
+                        {tutor.hourlyRate}/hr)
                       </option>
                     ))}
                   </select>
@@ -283,24 +332,36 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
 
               {/* Subject Selection */}
               <div>
-                <label className="block text-sm font-medium mb-2">Subject</label>
+                <label
+                  htmlFor="subject"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Subject
+                </label>
                 <select
                   value={selectedSubject}
                   onChange={(e) => setSelectedSubject(e.target.value)}
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">Select subject...</option>
-                  {subjects.map(subject => (
-                    <option key={subject} value={subject}>{subject}</option>
+                  {subjects.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
                   ))}
                 </select>
               </div>
 
               {/* Session Type */}
               <div>
-                <label className="block text-sm font-medium mb-2">Session Type</label>
+                <label
+                  htmlFor="session-type"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Session Type
+                </label>
                 <div className="space-y-2">
-                  {sessionTypes.map(type => (
+                  {sessionTypes.map((type) => (
                     <label key={type.id} className="flex items-center">
                       <input
                         type="radio"
@@ -312,7 +373,11 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
                       />
                       <span className="text-sm">
                         {type.name}
-                        {type.price && <span className="text-green-600 ml-1">£{type.price}</span>}
+                        {type.price && (
+                          <span className="text-green-600 ml-1">
+                            £{type.price}
+                          </span>
+                        )}
                       </span>
                     </label>
                   ))}
@@ -322,19 +387,24 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
               {/* Available Times */}
               {selectedDate && selectedTutorId && (
                 <div>
-                  <label className="block text-sm font-medium mb-2">Available Times</label>
+                  <label
+                    htmlFor="available-times"
+                    className="block text-sm font-medium mb-2"
+                  >
+                    Available Times
+                  </label>
                   <div className="grid grid-cols-3 gap-2 max-h-64 overflow-y-auto">
-                    {availableSlots.map(slot => (
+                    {availableSlots.map((slot) => (
                       <button
                         key={slot.time}
                         onClick={() => setSelectedTime(slot.time)}
                         disabled={!slot.available}
                         className={`p-2 text-sm rounded-lg border transition-colours ${
-                          !slot.available 
-                            ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
+                          !slot.available
+                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                             : selectedTime === slot.time
-                              ? 'bg-blue-600 text-white border-blue-600'
-                              : 'border-gray-300 hover:border-blue-300 hover:bg-blue-50'
+                              ? "bg-blue-600 text-white border-blue-600"
+                              : "border-gray-300 hover:border-blue-300 hover:bg-blue-50"
                         }`}
                       >
                         {slot.time}
@@ -345,25 +415,49 @@ const CalendarBooking = ({ selectedTutor = null, onBookingComplete = null }) => 
               )}
 
               {/* Booking Summary */}
-              {selectedDate && selectedTime && selectedSubject && selectedTutorId && (
-                <div className="bg-blue-50 p-4 rounded-lg">
-                  <h4 className="font-medium mb-2">Booking Summary</h4>
-                  <div className="space-y-1 text-sm">
-                    <p><span className="font-medium">Date:</span> {selectedDate.toLocaleDateString()}</p>
-                    <p><span className="font-medium">Time:</span> {selectedTime}</p>
-                    <p><span className="font-medium">Subject:</span> {selectedSubject}</p>
-                    <p><span className="font-medium">Duration:</span> {duration} minutes</p>
-                    {selectedSessionType && selectedSessionType.price && (
-                      <p><span className="font-medium">Price:</span> £{selectedSessionType.price}</p>
-                    )}
+              {selectedDate &&
+                selectedTime &&
+                selectedSubject &&
+                selectedTutorId && (
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2">Booking Summary</h4>
+                    <div className="space-y-1 text-sm">
+                      <p>
+                        <span className="font-medium">Date:</span>{" "}
+                        {selectedDate.toLocaleDateString()}
+                      </p>
+                      <p>
+                        <span className="font-medium">Time:</span>{" "}
+                        {selectedTime}
+                      </p>
+                      <p>
+                        <span className="font-medium">Subject:</span>{" "}
+                        {selectedSubject}
+                      </p>
+                      <p>
+                        <span className="font-medium">Duration:</span>{" "}
+                        {duration} minutes
+                      </p>
+                      {selectedSessionType?.price && (
+                        <p>
+                          <span className="font-medium">Price:</span> £
+                          {selectedSessionType.price}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
               {/* Book Button */}
               <Button
                 onClick={handleBookSession}
-                disabled={!selectedDate || !selectedTime || !selectedSubject || !selectedTutorId || bookingLoading}
+                disabled={
+                  !selectedDate ||
+                  !selectedTime ||
+                  !selectedSubject ||
+                  !selectedTutorId ||
+                  bookingLoading
+                }
                 className="w-full bg-blue-600 hover:bg-blue-700"
               >
                 {bookingLoading ? (
