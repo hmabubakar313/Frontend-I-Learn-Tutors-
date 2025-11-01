@@ -1,25 +1,20 @@
 import {
-  AlertCircle,
   BookOpen,
-  Camera,
-  CheckCircle,
   Clock,
   File,
   FileText,
   History,
   Image,
-  Paperclip,
   Send,
   Upload,
   X,
 } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { BACKEND_URL } from "../services/api";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Input } from "./ui/input";
 import { Progress } from "./ui/progress";
 import { Textarea } from "./ui/textarea";
 
@@ -141,7 +136,7 @@ const FixedHomeworkUpload = () => {
     const k = 1024;
     const sizes = ["Bytes", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / k ** i).toFixed(2)) + " " + sizes[i];
+    return `${parseFloat((bytes / k ** i).toFixed(2))} ${sizes[i]}`;
   };
 
   const getFileIcon = (fileType) => {
@@ -336,7 +331,10 @@ const FixedHomeworkUpload = () => {
 
           {/* Subject Selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label
+              htmlFor="subject"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
               Subject *
             </label>
             <select
@@ -356,7 +354,10 @@ const FixedHomeworkUpload = () => {
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label
+              htmlFor="description-&-questions"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
               Description & Questions *
             </label>
             <Textarea
@@ -371,7 +372,10 @@ const FixedHomeworkUpload = () => {
 
           {/* Urgency Level */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label
+              htmlFor="urgency-level"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
               Urgency Level
             </label>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -400,11 +404,14 @@ const FixedHomeworkUpload = () => {
 
           {/* File Upload */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label
+              htmlFor="upload-files"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
               Upload Files * (Images, PDFs, Word docs)
             </label>
 
-            <div
+            <button
               onClick={() => fileInputRef.current?.click()}
               className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 cursor-pointer transition-colors"
             >
@@ -418,7 +425,7 @@ const FixedHomeworkUpload = () => {
               <p className="text-xs text-gray-400 mt-1">
                 Supported: JPG, PNG, PDF, Word documents
               </p>
-            </div>
+            </button>
 
             <input
               ref={fileInputRef}

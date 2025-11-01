@@ -2,7 +2,6 @@
   "name": "frontend-i-learn-tutors",
   "version": "1.0.0",
   "homepage": "https://636ed05a-4de9-40cf-9335-cd095114af0d.preview.emergentagent.com",
-  "type": "module",
   "private": true,
   "scripts": {
     "dev": "vite",
@@ -67,6 +66,7 @@
     "@types/react-dom": "^19.2.2",
     "autoprefixer": "^10.4.14",
     "globals": "^16.3.0",
+    "lefthook": "^2.0.2",
     "postcss": "^8.4.24",
     "tailwindcss": "^3.3.2",
     "typescript": "^5.9.3"

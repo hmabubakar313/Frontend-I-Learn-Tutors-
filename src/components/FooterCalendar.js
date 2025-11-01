@@ -1,13 +1,5 @@
-import {
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Eye,
-  User,
-  Video,
-} from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { Calendar, ChevronLeft, ChevronRight, Clock, Eye } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../hooks/use-toast";
 import { BACKEND_URL } from "../services/api";
@@ -20,8 +12,8 @@ const FooterCalendar = ({ userType = "student" }) => {
   const { toast } = useToast();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [sessions, setSessions] = useState([]);
-  const [selectedSession, setSelectedSession] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [_selectedSession, setSelectedSession] = useState(null);
+  const [_loading, setLoading] = useState(false);
 
   useEffect(() => {
     fetchSessions();
@@ -120,7 +112,11 @@ const FooterCalendar = ({ userType = "student" }) => {
     setSelectedSession(session);
     toast({
       title: "Session Details",
-      description: `${session.subject} session ${userType === "student" ? "with " + session.tutor_name : "with " + session.student_name}`,
+      description: `${session.subject} session ${
+        userType === "student"
+          ? `with ${session.tutor_name}`
+          : `with ${session.student_name}`
+      }`,
     });
   };
 
@@ -195,11 +191,15 @@ const FooterCalendar = ({ userType = "student" }) => {
               day.getFullYear() === today.getFullYear();
 
             return (
-              <div
+              <button
                 key={index}
                 className={`
                   min-h-[80px] p-1 border rounded-lg relative
-                  ${day ? "bg-white hover:bg-gray-50 cursor-pointer" : "bg-gray-50"}
+                  ${
+                    day
+                      ? "bg-white hover:bg-gray-50 cursor-pointer"
+                      : "bg-gray-50"
+                  }
                   ${isToday ? "border-blue-500 bg-blue-50" : "border-gray-200"}
                   ${dayStions.length > 0 ? "border-green-300 bg-green-50" : ""}
                 `}
@@ -212,14 +212,16 @@ const FooterCalendar = ({ userType = "student" }) => {
                 {day && (
                   <>
                     <div
-                      className={`text-sm font-medium ${isToday ? "text-blue-700" : "text-gray-900"}`}
+                      className={`text-sm font-medium ${
+                        isToday ? "text-blue-700" : "text-gray-900"
+                      }`}
                     >
                       {day.getDate()}
                     </div>
                     {dayStions.length > 0 && (
                       <div className="space-y-1 mt-1">
                         {dayStions.slice(0, 2).map((session, idx) => (
-                          <div
+                          <button
                             key={idx}
                             className="text-xs p-1 rounded bg-blue-500 text-white truncate cursor-pointer hover:bg-blue-600"
                             onClick={(e) => {
@@ -232,7 +234,7 @@ const FooterCalendar = ({ userType = "student" }) => {
                               {session.time}
                             </div>
                             <div className="truncate">{session.subject}</div>
-                          </div>
+                          </button>
                         ))}
                         {dayStions.length > 2 && (
                           <div className="text-xs text-center text-gray-600">
@@ -243,7 +245,7 @@ const FooterCalendar = ({ userType = "student" }) => {
                     )}
                   </>
                 )}
-              </div>
+              </button>
             );
           })}
         </div>
@@ -280,7 +282,7 @@ const FooterCalendar = ({ userType = "student" }) => {
                 .filter((s) => new Date(s.scheduled_date) >= today)
                 .slice(0, 3)
                 .map((session) => (
-                  <div
+                  <button
                     key={session.id}
                     className="flex items-center justify-between p-2 bg-gray-50 rounded cursor-pointer hover:bg-gray-100"
                     onClick={() => handleSessionClick(session)}
@@ -304,7 +306,7 @@ const FooterCalendar = ({ userType = "student" }) => {
                       </span>
                       <Eye className="w-4 h-4 text-gray-400" />
                     </div>
-                  </div>
+                  </button>
                 ))}
             </div>
           </div>

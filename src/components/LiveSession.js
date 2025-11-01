@@ -1,6 +1,4 @@
 import {
-  ChevronDown,
-  ChevronUp,
   Clock,
   Expand,
   MessageCircle,
@@ -8,24 +6,19 @@ import {
   MicOff,
   Minimize,
   Monitor,
-  Paperclip,
-  Phone,
   PhoneOff,
   Send,
-  Settings,
-  Users,
   Video,
   VideoOff,
   X,
 } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../hooks/use-toast";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const LiveSession = () => {
   const { sessionId } = useParams();
@@ -46,7 +39,6 @@ const LiveSession = () => {
   const [isConnected, setIsConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(true);
 
-  const videoRef = useRef(null);
   const callTimer = useRef(null);
   const token = searchParams.get("token");
 
@@ -69,7 +61,9 @@ const LiveSession = () => {
           student: {
             id: user?.id || "student_1",
             name: user?.name || "Student",
-            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || "student"}`,
+            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${
+              user?.name || "student"
+            }`,
           },
           subject: "Mathematics",
           startTime: new Date().toISOString(),
@@ -116,9 +110,13 @@ const LiveSession = () => {
     const secs = seconds % 60;
 
     if (hours > 0) {
-      return `${hours}:${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+      return `${hours}:${mins.toString().padStart(2, "0")}:${secs
+        .toString()
+        .padStart(2, "0")}`;
     }
-    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+    return `${mins.toString().padStart(2, "0")}:${secs
+      .toString()
+      .padStart(2, "0")}`;
   };
 
   const endCall = () => {
@@ -218,7 +216,9 @@ const LiveSession = () => {
 
   return (
     <div
-      className={`${isFullscreen ? "fixed inset-0 z-50" : "min-h-screen"} bg-blue-50 text-gray-800`}
+      className={`${
+        isFullscreen ? "fixed inset-0 z-50" : "min-h-screen"
+      } bg-blue-50 text-gray-800`}
     >
       <div className="h-full flex flex-col">
         {/* Session Header */}
@@ -349,7 +349,11 @@ const LiveSession = () => {
                 {chatMessages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`flex ${msg.senderId === user?.id ? "justify-end" : "justify-start"}`}
+                    className={`flex ${
+                      msg.senderId === user?.id
+                        ? "justify-end"
+                        : "justify-start"
+                    }`}
                   >
                     <div
                       className={`max-w-xs p-3 rounded-lg ${

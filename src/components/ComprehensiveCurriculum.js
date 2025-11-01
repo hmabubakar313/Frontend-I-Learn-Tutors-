@@ -2,34 +2,25 @@ import {
   Award,
   BookOpen,
   Brain,
-  Building,
   Calculator,
-  Camera,
   CheckCircle2,
   Clock,
   Cpu,
   Dumbbell,
   FlaskConical,
-  Gamepad2,
   Globe,
-  Heart,
   Languages,
   Lightbulb,
   MapPin,
-  Microscope,
   Music,
   Palette,
   PenTool,
   Play,
-  Star,
   Target,
-  TreePine,
-  TrendingUp,
   Trophy,
   Users,
-  Video,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../hooks/use-toast";
 import { Badge } from "./ui/badge";
@@ -42,7 +33,6 @@ const ComprehensiveCurriculum = () => {
   const { toast } = useToast();
   const [selectedKeyStage, setSelectedKeyStage] = useState("all");
   const [selectedSubject, setSelectedSubject] = useState("mathematics");
-  const [userProgress, setUserProgress] = useState({});
 
   // UK Key Stages structure
   const keyStages = [
@@ -1957,7 +1947,9 @@ const ComprehensiveCurriculum = () => {
               <Lightbulb className="w-5 h-5 mr-2" />
               {comprehensiveSubjects[selectedSubject].name} Study Sessions
               {selectedKeyStage !== "all" &&
-                ` - ${keyStages.find((ks) => ks.id === selectedKeyStage)?.name}`}
+                ` - ${
+                  keyStages.find((ks) => ks.id === selectedKeyStage)?.name
+                }`}
             </div>
             <Button
               onClick={() =>

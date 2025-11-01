@@ -1,19 +1,17 @@
 import {
   CheckCircle,
   Clock,
-  ExternalLink,
   Loader2,
   MessageCircle,
   Video,
   XCircle,
   Zap,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../hooks/use-toast";
 import api from "../services/api";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import {
@@ -82,7 +80,7 @@ const LiveTutoringRequest = () => {
     try {
       setIsRequesting(true);
 
-      const response = await api.liveRequests.create(user.id, requestData);
+      await api.liveRequests.create(user.id, requestData);
 
       toast({
         title: "Live tutoring requested!",

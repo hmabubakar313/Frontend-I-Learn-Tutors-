@@ -6,7 +6,6 @@ import {
   CheckCircle,
   Clock,
   History,
-  Lock,
   Play,
   RotateCcw,
   Star,
@@ -16,7 +15,7 @@ import {
   XCircle,
   Zap,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { BACKEND_URL } from "../services/api";
 import { Badge } from "./ui/badge";
@@ -101,7 +100,9 @@ const EnhancedQuizSystem = () => {
 
     try {
       const response = await fetch(
-        `${BACKEND_URL}/quizzes/key-stages/${encodeURIComponent(selectedSubject)}`,
+        `${BACKEND_URL}/quizzes/key-stages/${encodeURIComponent(
+          selectedSubject,
+        )}`,
       );
       if (response.ok) {
         const data = await response.json();
@@ -120,7 +121,9 @@ const EnhancedQuizSystem = () => {
 
     try {
       const response = await fetch(
-        `${BACKEND_URL}/quizzes/${encodeURIComponent(selectedSubject)}/${selectedKeyStage}/topics`,
+        `${BACKEND_URL}/quizzes/${encodeURIComponent(
+          selectedSubject,
+        )}/${selectedKeyStage}/topics`,
       );
       if (response.ok) {
         const data = await response.json();
@@ -170,6 +173,7 @@ const EnhancedQuizSystem = () => {
     if (!isSubscriber) {
       const freeQuizzesToday = parseInt(
         localStorage.getItem("freeQuizzesToday") || "0",
+        10,
       );
       if (freeQuizzesToday >= 2) {
         setShowPaymentModal(true);
@@ -206,6 +210,7 @@ const EnhancedQuizSystem = () => {
           if (!isSubscriber) {
             const current = parseInt(
               localStorage.getItem("freeQuizzesToday") || "0",
+              10,
             );
             localStorage.setItem("freeQuizzesToday", (current + 1).toString());
           }
@@ -450,7 +455,9 @@ const EnhancedQuizSystem = () => {
                 Take Another Quiz
               </Button>
               <Button
-                onClick={() => (window.location.href = "/student")}
+                onClick={() => {
+                  window.location.href = "/student";
+                }}
                 className="flex-1"
               >
                 Back to Dashboard
@@ -717,7 +724,10 @@ const EnhancedQuizSystem = () => {
 
           {/* Subject Selection */}
           <div>
-            <label className="block text-lg font-semibold text-gray-800 mb-3">
+            <label
+              htmlFor="choose-subject"
+              className="block text-lg font-semibold text-gray-800 mb-3"
+            >
               📚 Choose Subject
             </label>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -744,7 +754,10 @@ const EnhancedQuizSystem = () => {
           {/* Key Stage Selection */}
           {availableKeyStages.length > 0 && (
             <div>
-              <label className="block text-lg font-semibold text-gray-800 mb-3">
+              <label
+                htmlFor="key-stage"
+                className="block text-lg font-semibold text-gray-800 mb-3"
+              >
                 🎓 Key Stage
               </label>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -769,7 +782,10 @@ const EnhancedQuizSystem = () => {
           {/* Topic Selection */}
           {availableTopics.length > 0 && (
             <div>
-              <label className="block text-lg font-semibold text-gray-800 mb-3">
+              <label
+                htmlFor="topic"
+                className="block text-lg font-semibold text-gray-800 mb-3"
+              >
                 📖 Topic (Optional)
               </label>
               <select
@@ -862,7 +878,9 @@ const EnhancedQuizSystem = () => {
                 Maybe Later
               </Button>
               <Button
-                onClick={() => (window.location.href = "/subscription")}
+                onClick={() => {
+                  window.location.href = "/subscription";
+                }}
                 className="flex-1 bg-blue-600 hover:bg-blue-700"
               >
                 Upgrade Now

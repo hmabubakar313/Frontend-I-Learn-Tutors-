@@ -20,7 +20,7 @@ import {
   Video,
   XCircle,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useToast } from "../hooks/use-toast";
 import { Badge } from "./ui/badge";
@@ -62,26 +62,36 @@ const InteractiveLessonPlayer = () => {
           {
             type: "explanation",
             title: "Understanding the Standard Form",
-            content: `
-              <div class="space-y-4">
-                <h3 class="text-lg font-semibold">Standard Form: ax² + bx + c = 0</h3>
-                <div class="bg-blue-50 p-4 rounded-lg">
-                  <p><strong>Where:</strong></p>
-                  <ul class="list-disc ml-6 space-y-1">
-                    <li><strong>a</strong> ≠ 0 (coefficient of x²)</li>
-                    <li><strong>b</strong> = coefficient of x</li>
-                    <li><strong>c</strong> = constant term</li>
+            content: (
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold">
+                  Standard Form: ax² + bx + c = 0
+                </h3>
+                <div className="bg-blue-50 p-4 rounded-lg">
+                  <p>
+                    <strong>Where:</strong>
+                  </p>
+                  <ul className="list-disc ml-6 space-y-1">
+                    <li>
+                      <strong>a</strong> ≠ 0 (coefficient of x²)
+                    </li>
+                    <li>
+                      <strong>b</strong> = coefficient of x
+                    </li>
+                    <li>
+                      <strong>c</strong> = constant term
+                    </li>
                   </ul>
                 </div>
-                <div class="space-y-2">
-                  <h4 class="font-medium">Examples:</h4>
-                  <div class="bg-gray-50 p-3 rounded">
+                <div className="space-y-2">
+                  <h4 className="font-medium">Examples:</h4>
+                  <div className="bg-gray-50 p-3 rounded">
                     <p>x² + 5x + 6 = 0 → a=1, b=5, c=6</p>
                     <p>2x² - 3x + 1 = 0 → a=2, b=-3, c=1</p>
                   </div>
                 </div>
               </div>
-            `,
+            ),
           },
           {
             type: "practice",
@@ -173,23 +183,28 @@ const InteractiveLessonPlayer = () => {
           {
             type: "explanation",
             title: "Variables and Expressions",
-            content: `
-              <div class="space-y-4">
-                <h3 class="text-lg font-semibold">Understanding Variables</h3>
-                <div class="bg-green-50 p-4 rounded-lg">
-                  <p>A <strong>variable</strong> is a letter that represents an unknown number.</p>
-                  <p class="mt-2">Common variables: x, y, z, a, b, c</p>
+            content: (
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold">
+                  Understanding Variables
+                </h3>
+                <div className="bg-green-50 p-4 rounded-lg">
+                  <p>
+                    A <strong>variable</strong> is a letter that represents an
+                    unknown number.
+                  </p>
+                  <p className="mt-2">Common variables: x, y, z, a, b, c</p>
                 </div>
-                <div class="space-y-2">
-                  <h4 class="font-medium">Examples of Expressions:</h4>
-                  <div class="bg-gray-50 p-3 rounded space-y-1">
+                <div className="space-y-2">
+                  <h4 className="font-medium">Examples of Expressions:</h4>
+                  <div className="bg-gray-50 p-3 rounded space-y-1">
                     <p>3x + 5 (3 times x plus 5)</p>
                     <p>2y - 7 (2 times y minus 7)</p>
                     <p>x² + 4x + 1 (x squared plus 4x plus 1)</p>
                   </div>
                 </div>
               </div>
-            `,
+            ),
           },
           {
             type: "practice",
@@ -302,10 +317,7 @@ const InteractiveLessonPlayer = () => {
       case "explanation":
         return (
           <div className="space-y-6">
-            <div
-              className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: currentStepData.content }}
-            />
+            <div className="prose max-w-none">{currentStepData.content}</div>
             <div className="text-center">
               <Button
                 onClick={handleNext}

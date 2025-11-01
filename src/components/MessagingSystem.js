@@ -1,7 +1,5 @@
 import {
-  Check,
   CheckCheck,
-  Clock,
   MessageCircle,
   MoreVertical,
   Paperclip,
@@ -118,7 +116,7 @@ const MessagingSystem = () => {
     }, 2000);
   };
 
-  const getAutoResponse = (message) => {
+  const getAutoResponse = () => {
     const responses = [
       "Thanks for your message! I'll get back to you shortly.",
       "That's a great question! Let me prepare a detailed explanation for you.",
@@ -177,7 +175,7 @@ const MessagingSystem = () => {
                 </div>
               ) : (
                 filteredConversations.map((conversation) => (
-                  <div
+                  <button
                     key={conversation.id}
                     onClick={() => setSelectedChat(conversation)}
                     className={`p-4 border-b cursor-pointer hover:bg-gray-50 transition-colours ${
@@ -230,7 +228,7 @@ const MessagingSystem = () => {
                         </Badge>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 ))
               )}
             </div>
@@ -289,10 +287,18 @@ const MessagingSystem = () => {
                 {selectedChat.messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex ${message.senderType === user.userType ? "justify-end" : "justify-start"}`}
+                    className={`flex ${
+                      message.senderType === user.userType
+                        ? "justify-end"
+                        : "justify-start"
+                    }`}
                   >
                     <div
-                      className={`max-w-[70%] ${message.senderType === user.userType ? "order-2" : "order-1"}`}
+                      className={`max-w-[70%] ${
+                        message.senderType === user.userType
+                          ? "order-2"
+                          : "order-1"
+                      }`}
                     >
                       <div
                         className={`p-3 rounded-2xl ${
@@ -318,7 +324,11 @@ const MessagingSystem = () => {
                     </div>
 
                     <Avatar
-                      className={`w-8 h-8 ${message.senderType === user.userType ? "order-1 mr-2" : "order-2 ml-2"}`}
+                      className={`w-8 h-8 ${
+                        message.senderType === user.userType
+                          ? "order-1 mr-2"
+                          : "order-2 ml-2"
+                      }`}
                     >
                       <AvatarImage
                         src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${message.senderName}`}
