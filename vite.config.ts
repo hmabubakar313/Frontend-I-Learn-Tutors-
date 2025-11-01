@@ -36,7 +36,7 @@ export default defineConfig({
     },
   },
 
-  build: {
-    outDir: "build", // If any pipeline deployment was working
-  },
+  // build: {
+  //   outDir: "build", // If any pipeline deployment was working
+  // },
 });
