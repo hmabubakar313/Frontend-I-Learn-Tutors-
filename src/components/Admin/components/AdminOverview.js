@@ -5,6 +5,10 @@ import {
   Calendar,
   CheckCircle,
   ChevronLeft,
+  Clock,
+  Eye,
+  FileText,
+  GraduationCap,
   Star,
   UserCheck,
   Users,
@@ -48,7 +52,7 @@ export function AdminOverview() {
           filters.status === "all" ? null : filters.status,
           filters.userType === "all" ? null : filters.userType,
           filters.page,
-          filters.limit,
+          filters.limit
         ),
       ]);
       setStats(statsData);
@@ -93,7 +97,7 @@ export function AdminOverview() {
             selectedVerification.clerk_user_id,
             {
               role: selectedVerification.user_type,
-            },
+            }
           );
         } catch (err) {
           console.error("Error setting Clerk public metadata:", err);
@@ -429,14 +433,14 @@ const OverviewView = ({
                         <div className="flex items-center gap-2 mt-1">
                           <Badge
                             className={`text-xs ${getUserTypeColor(
-                              verification.user_type,
+                              verification.user_type
                             )}`}
                           >
                             {verification.user_type}
                           </Badge>
                           <Badge
                             className={`text-xs border ${getStatusColor(
-                              verification.verification_status,
+                              verification.verification_status
                             )}`}
                           >
                             {verification.verification_status}
@@ -513,7 +517,7 @@ const DetailView = ({
               <div className="flex flex-wrap items-center gap-3">
                 <Badge
                   className={`${getUserTypeColor(
-                    verification.user_type,
+                    verification.user_type
                   )} text-sm`}
                 >
                   {verification.user_type}
@@ -600,7 +604,7 @@ const DetailView = ({
                     <Cake className="w-4 h-4 mr-2 text-gray-400" />
                     <span className="text-gray-900">
                       {new Date(
-                        personal_info?.dateOfBirth,
+                        personal_info?.dateOfBirth
                       ).toLocaleDateString()}
                     </span>
                   </div>
@@ -628,7 +632,7 @@ const DetailView = ({
                   </label>
                   <Badge
                     className={`mt-1 ${getUserTypeColor(
-                      user_classification?.userType,
+                      user_classification?.userType
                     )}`}
                   >
                     {user_classification?.userType}

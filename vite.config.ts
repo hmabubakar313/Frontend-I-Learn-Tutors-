@@ -1,9 +1,12 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, transformWithEsbuild } from "vite";
+import vitePluginSvgr from "vite-plugin-svgr";
+import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   plugins: [
     react(),
+    vitePluginSvgr(),
     {
       name: "load+transform-js-files-as-jsx",
       async transform(code, id) {
@@ -19,6 +22,7 @@ export default defineConfig({
         });
       },
     },
+    tsconfigPaths(),
   ],
   server: {
     port: 3000,
@@ -35,8 +39,4 @@ export default defineConfig({
       },
     },
   },
-
-  // build: {
-  //   outDir: "build", // If any pipeline deployment was working
-  // },
 });
