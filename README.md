@@ -1,70 +1,184 @@
-# Getting Started with Create React App
+# 🚀 React + Vite + MUI + Biome.js Project
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is built using [Vite](https://vitejs.dev/) for a fast and modern development experience, integrated with [Material UI (MUI)](https://mui.com/) for UI components, and [Biome.js](https://biomejs.dev/) for linting and formatting.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🔄 Migrating from Create React App (CRA)
 
-### `npm start`
+This project was originally created using [Create React App (CRA)](https://create-react-app.dev/) and has now been migrated to **Vite** for better performance, faster builds, and modern configuration options.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📦 Getting Started
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🧩 Prerequisites
 
-### `npm test`
+Ensure you have the following installed:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Node.js** ≥ 18.x
+- **npm** (recommended) or **yarn**
+
+---
+
+## ⚙️ Installation
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+---
+
+## 🏃 Available Scripts
+
+In the project directory, you can run the following commands:
+
+### `npm run dev`
+
+Runs the app in development mode using **Vite**.  
+By default, it will be available at [http://localhost:3000](http://localhost:3000).
+
+```bash
+npm run dev
+```
+
+---
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app for production.  
+The build output is generated in the `dist` directory.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+### `npm run preview`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Previews the production build locally.  
+Useful for testing before deployment.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run preview
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🧹 Biome.js Commands
 
-## Learn More
+[Biome.js](https://biomejs.dev/) is used for **linting** and **formatting** the codebase.  
+It ensures consistent code style and enforces project-wide standards.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### `npm run biome:check`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Checks the code for linting and formatting issues without modifying any files.
 
-### Code Splitting
+```bash
+npm run biome:check
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+### `npm run biome:fix`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Automatically fixes linting and formatting issues wherever possible.
 
-### Making a Progressive Web App
+```bash
+npm run biome:fix
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 🧠 Additional Biome Commands
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+If you wish to run individual commands, the following are also available:
 
-### Deployment
+- **Lint only:**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+  ```bash
+  npm run biome:lint
+  ```
 
-### `npm run build` fails to minify
+- **Format only:**
+  ```bash
+  npm run biome:format
+  ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+These are optional and primarily covered by `biome:check` and `biome:fix`.
+
+---
+
+## 📁 Project Structure
+
+```plaintext
+.
+├── public/             # Static assets
+├── src/
+│   ├── components/     # Reusable UI components
+│   ├── pages/          # Page-level components
+│   ├── hooks/          # Custom React hooks
+│   ├── store/          # State management (Redux/Zustand)
+│   ├── utils/          # Helper and utility functions
+│   ├── App.tsx         # Root App component
+│   ├── main.tsx        # Vite entry file
+│   └── index.css       # Global styles
+├── vite.config.ts     # Vite configuration
+├── biome.json          # Biome configuration
+├── package.json        # Project dependencies and scripts
+└── README.md           # Documentation
+```
+
+---
+
+## 🎨 Styling and Theming
+
+This project uses **Material UI (MUI)** for component styling.
+
+You can customize your theme inside `theme.js` or directly in your `ThemeProvider` setup.
+
+Refer to the official [MUI Theming Guide](https://mui.com/material-ui/customization/theming/) for more details.
+
+---
+
+## 🧪 Running Tests
+
+If Jest or Vitest is configured, you can run:
+
+```bash
+npm test
+```
+
+or for Vitest:
+
+```bash
+npm run test
+```
+
+---
+
+## 🚀 Deployment
+
+After building the project:
+
+```bash
+npm run build
+```
+
+The output folder `dist` contains all production-ready files.  
+You can deploy this folder to any static hosting service such as:
+
+- [Vercel](https://vercel.com/)
+- [Netlify](https://www.netlify.com/)
+- [GitHub Pages](https://pages.github.com/)
+- [Firebase Hosting](https://firebase.google.com/docs/hosting)
+
+---
+
+## 📚 Learn More
+
+- [Vite Documentation](https://vitejs.dev/guide/)
+- [MUI Documentation](https://mui.com/material-ui/getting-started/)
+- [Biome Documentation](https://biomejs.dev/guides/getting-started/)
+- [React Documentation](https://react.dev/)
