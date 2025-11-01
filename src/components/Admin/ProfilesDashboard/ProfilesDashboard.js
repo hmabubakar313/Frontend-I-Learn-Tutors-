@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
-import { FaChevronLeft, FaChevronRight, FaEllipsisH, FaWheelchair } from "react-icons/fa";
-import { Card, CardContent } from "../../ui/card";
-import { Button } from "../../ui/button";
-import { Input } from "../../ui/input";
-import { Badge } from "../../ui/badge";
-import ProfileDetailDialog from "./ProfileDetailDialog";
-import { dummyProfiles } from "./dummyData";
-import StatsOverview from "./StatsOverview";
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaEllipsisH,
+  FaWheelchair,
+} from "react-icons/fa";
 import api, { BACKEND_URL } from "../../../services/api";
+import { Badge } from "../../ui/badge";
+import { Button } from "../../ui/button";
+import { Card, CardContent } from "../../ui/card";
+import { Input } from "../../ui/input";
+import { dummyProfiles } from "./dummyData";
+import ProfileDetailDialog from "./ProfileDetailDialog";
+import StatsOverview from "./StatsOverview";
 
 export default function ProfilesDashboard() {
   const [profiles, setProfiles] = useState([]);
@@ -40,7 +45,8 @@ export default function ProfilesDashboard() {
   };
 
   const fetchProfiles = async (page) => {
-    api.waitingList.getProfiles(page, pageSize)
+    api.waitingList
+      .getProfiles(page, pageSize)
       .then((data) => {
         const fetchedProfiles = data.profiles || dummyProfiles;
         setProfiles(fetchedProfiles);
@@ -67,7 +73,11 @@ export default function ProfilesDashboard() {
     const value = e.target.value;
     setFilter(value);
     const filtered = profiles.filter((profile) => {
-      const { firstName = "", lastName = "", email = "" } = profile.personalInfo || {};
+      const {
+        firstName = "",
+        lastName = "",
+        email = "",
+      } = profile.personalInfo || {};
       return (
         profile.userType?.toLowerCase().includes(value.toLowerCase()) ||
         firstName.toLowerCase().includes(value.toLowerCase()) ||
@@ -82,7 +92,7 @@ export default function ProfilesDashboard() {
     student: "from-green-100 to-green-50",
     tutor: "from-blue-100 to-blue-50",
     parent: "from-yellow-100 to-yellow-50",
-    disability: "from-pink-100 to-pink-50"
+    disability: "from-pink-100 to-pink-50",
   };
 
   const handlePageChange = (page) => {
@@ -145,16 +155,22 @@ export default function ProfilesDashboard() {
                   <CardContent className="p-6">
                     <div className="flex justify-between items-center mb-2">
                       <h2 className="text-xl font-semibold">
-                        {profile.personalInfo?.firstName || "-"} {profile.personalInfo?.lastName || "-"}
+                        {profile.personalInfo?.firstName || "-"}{" "}
+                        {profile.personalInfo?.lastName || "-"}
                       </h2>
                       <Badge variant="secondary">
                         {profile.userType
-                          ? profile.userType.charAt(0).toUpperCase() + profile.userType.slice(1)
+                          ? profile.userType.charAt(0).toUpperCase() +
+                            profile.userType.slice(1)
                           : "-"}
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-500 mb-1">{profile.personalInfo?.email || "-"}</p>
-                    <p className="text-sm text-gray-500 mb-3">{profile.personalInfo?.country || "-"}</p>
+                    <p className="text-sm text-gray-500 mb-1">
+                      {profile.personalInfo?.email || "-"}
+                    </p>
+                    <p className="text-sm text-gray-500 mb-3">
+                      {profile.personalInfo?.country || "-"}
+                    </p>
                     <Button variant="outline" className="w-full">
                       View Details
                     </Button>
@@ -177,34 +193,50 @@ export default function ProfilesDashboard() {
               </Button>
 
               {currentPage > 2 && (
-                <Button variant="outline" onClick={() => handlePageChange(1)} className="px-3 py-2">1</Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handlePageChange(1)}
+                  className="px-3 py-2"
+                >
+                  1
+                </Button>
               )}
               {currentPage > 3 && (
-                <span className="px-2 text-gray-400"><FaEllipsisH /></span>
+                <span className="px-2 text-gray-400">
+                  <FaEllipsisH />
+                </span>
               )}
               {Array.from({ length: totalPages }, (_, i) => i + 1)
                 .filter(
                   (pageNum) =>
                     pageNum === currentPage ||
                     pageNum === currentPage - 1 ||
-                    pageNum === currentPage + 1
+                    pageNum === currentPage + 1,
                 )
                 .map((pageNum) => (
                   <Button
                     key={pageNum}
                     variant={pageNum === currentPage ? "default" : "outline"}
                     onClick={() => handlePageChange(pageNum)}
-                    className={`px-3 py-2 ${pageNum === currentPage ? 'font-bold border-indigo-500' : ''}`}
+                    className={`px-3 py-2 ${pageNum === currentPage ? "font-bold border-indigo-500" : ""}`}
                     aria-current={pageNum === currentPage ? "page" : undefined}
                   >
                     {pageNum}
                   </Button>
                 ))}
               {currentPage < totalPages - 2 && (
-                <span className="px-2 text-gray-400"><FaEllipsisH /></span>
+                <span className="px-2 text-gray-400">
+                  <FaEllipsisH />
+                </span>
               )}
               {currentPage < totalPages - 1 && (
-                <Button variant="outline" onClick={() => handlePageChange(totalPages)} className="px-3 py-2">{totalPages}</Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handlePageChange(totalPages)}
+                  className="px-3 py-2"
+                >
+                  {totalPages}
+                </Button>
               )}
 
               <Button
@@ -225,12 +257,17 @@ export default function ProfilesDashboard() {
         {showDisabilities && (
           <div className="mt-8">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-pink-700">
-              <FaWheelchair className="inline-block" /> Students with Disabilities
+              <FaWheelchair className="inline-block" /> Students with
+              Disabilities
             </h2>
             {loadingDisabilities ? (
-              <div className="text-center py-12 text-lg text-gray-500">Loading...</div>
+              <div className="text-center py-12 text-lg text-gray-500">
+                Loading...
+              </div>
             ) : disabilityProfiles.length === 0 ? (
-              <div className="text-center py-12 text-lg text-gray-500">No profiles found.</div>
+              <div className="text-center py-12 text-lg text-gray-500">
+                No profiles found.
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-fadeIn">
                 {disabilityProfiles.map((profile) => (
@@ -242,13 +279,22 @@ export default function ProfilesDashboard() {
                     <CardContent className="p-6">
                       <div className="flex justify-between items-center mb-2">
                         <h2 className="text-xl font-semibold">
-                          {profile.personalInfo?.firstName || "-"} {profile.personalInfo?.lastName || "-"}
+                          {profile.personalInfo?.firstName || "-"}{" "}
+                          {profile.personalInfo?.lastName || "-"}
                         </h2>
-                        <Badge className="bg-pink-500 text-white">Disability</Badge>
+                        <Badge className="bg-pink-500 text-white">
+                          Disability
+                        </Badge>
                       </div>
-                      <p className="text-sm text-gray-500 mb-1">{profile.personalInfo?.email || "-"}</p>
-                      <p className="text-sm text-gray-500 mb-3">{profile.personalInfo?.country || "-"}</p>
-                      <p className="text-sm text-gray-500 mb-3">{profile.accessibility?.disabilityType || "-"}</p>
+                      <p className="text-sm text-gray-500 mb-1">
+                        {profile.personalInfo?.email || "-"}
+                      </p>
+                      <p className="text-sm text-gray-500 mb-3">
+                        {profile.personalInfo?.country || "-"}
+                      </p>
+                      <p className="text-sm text-gray-500 mb-3">
+                        {profile.accessibility?.disabilityType || "-"}
+                      </p>
                       <Button variant="outline" className="w-full">
                         View Details
                       </Button>
@@ -260,7 +306,10 @@ export default function ProfilesDashboard() {
           </div>
         )}
 
-        <ProfileDetailDialog profile={selectedProfile} onClose={() => setSelectedProfile(null)} />
+        <ProfileDetailDialog
+          profile={selectedProfile}
+          onClose={() => setSelectedProfile(null)}
+        />
       </div>
     </div>
   );

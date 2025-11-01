@@ -1,17 +1,31 @@
-import { Label } from "../../../ui/label"
-import { Checkbox } from "../../../ui/checkbox"
-import { Textarea } from "../../../ui/textarea"
-import { Card, CardContent } from "../../../ui/card"
-import { Smartphone, Brain, Trophy, Users, Globe, Accessibility, Calendar, BarChart } from "lucide-react"
+import {
+  Accessibility,
+  BarChart,
+  Brain,
+  Calendar,
+  Globe,
+  Smartphone,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { Card, CardContent } from "../../../ui/card";
+import { Checkbox } from "../../../ui/checkbox";
+import { Label } from "../../../ui/label";
+import { Textarea } from "../../../ui/textarea";
 
-export default function PreferencesStep({ formData, handleInputChange, handleArrayToggle, errors }) {
+export default function PreferencesStep({
+  formData,
+  handleInputChange,
+  handleArrayToggle,
+  errors,
+}) {
   const handleCheckboxChange = (field, value, checked) => {
     if (checked) {
-      handleArrayToggle(field, value)
+      handleArrayToggle(field, value);
     } else {
-      handleArrayToggle(field, value)
+      handleArrayToggle(field, value);
     }
-  }
+  };
 
   const features = [
     {
@@ -98,7 +112,7 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
       bg: "bg-violet-50",
       border: "border-violet-200",
     },
-  ]
+  ];
 
   const perks = [
     {
@@ -157,13 +171,15 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
       bg: "bg-teal-50",
       border: "border-teal-200",
     },
-  ]
+  ];
 
   return (
     <div className="space-y-8">
       {/* Features Wanted */}
       <div className="space-y-4">
-        <Label className="text-lg font-semibold text-gray-800">Features you'd like to see in I Learn Tutors:</Label>
+        <Label className="text-lg font-semibold text-gray-800">
+          Features you'd like to see in I Learn Tutors:
+        </Label>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((feature) => (
             <Card
@@ -179,12 +195,23 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
                 <div className="flex items-center space-x-3">
                   <Checkbox
                     id={`feature-${feature.id}`}
-                    checked={formData.featuresWanted?.includes(feature.id) || false}
-                    onCheckedChange={(checked) => handleCheckboxChange("featuresWanted", feature.id, checked)}
+                    checked={
+                      formData.featuresWanted?.includes(feature.id) || false
+                    }
+                    onCheckedChange={(checked) =>
+                      handleCheckboxChange(
+                        "featuresWanted",
+                        feature.id,
+                        checked,
+                      )
+                    }
                     className="border-2"
                   />
                   <div className={feature.color}>{feature.icon}</div>
-                  <Label htmlFor={`feature-${feature.id}`} className="text-sm font-medium cursor-pointer flex-1">
+                  <Label
+                    htmlFor={`feature-${feature.id}`}
+                    className="text-sm font-medium cursor-pointer flex-1"
+                  >
                     {feature.id}
                   </Label>
                 </div>
@@ -196,8 +223,12 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
 
       {/* Recommendations */}
       <div className="space-y-4">
-        <Label htmlFor="recommendations" className="text-lg font-semibold text-gray-800">
-          What specific features or improvements would you like to see? Any suggestions?
+        <Label
+          htmlFor="recommendations"
+          className="text-lg font-semibold text-gray-800"
+        >
+          What specific features or improvements would you like to see? Any
+          suggestions?
         </Label>
         <Textarea
           id="recommendations"
@@ -210,7 +241,9 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
 
       {/* Early Bird Perks */}
       <div className="space-y-4">
-        <Label className="text-lg font-semibold text-gray-800">Early Bird Perks You're Most Interested In:</Label>
+        <Label className="text-lg font-semibold text-gray-800">
+          Early Bird Perks You're Most Interested In:
+        </Label>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {perks.map((perk) => (
             <Card
@@ -226,12 +259,19 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
                 <div className="flex items-center space-x-3">
                   <Checkbox
                     id={`perk-${perk.id}`}
-                    checked={formData.interestedPerks?.includes(perk.id) || false}
-                    onCheckedChange={(checked) => handleCheckboxChange("interestedPerks", perk.id, checked)}
+                    checked={
+                      formData.interestedPerks?.includes(perk.id) || false
+                    }
+                    onCheckedChange={(checked) =>
+                      handleCheckboxChange("interestedPerks", perk.id, checked)
+                    }
                     className="border-2"
                   />
                   <div className={perk.color}>{perk.icon}</div>
-                  <Label htmlFor={`perk-${perk.id}`} className="text-sm font-medium cursor-pointer flex-1">
+                  <Label
+                    htmlFor={`perk-${perk.id}`}
+                    className="text-sm font-medium cursor-pointer flex-1"
+                  >
                     {perk.id}
                   </Label>
                 </div>
@@ -243,14 +283,18 @@ export default function PreferencesStep({ formData, handleInputChange, handleArr
 
       {/* Additional Comments */}
       <div className="p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl border-2 border-orange-200">
-        <h3 className="text-lg font-semibold text-orange-800 mb-4">Anything else you'd like us to know?</h3>
+        <h3 className="text-lg font-semibold text-orange-800 mb-4">
+          Anything else you'd like us to know?
+        </h3>
         <Textarea
           value={formData.additionalComments || ""}
-          onChange={(e) => handleInputChange("additionalComments", e.target.value)}
+          onChange={(e) =>
+            handleInputChange("additionalComments", e.target.value)
+          }
           placeholder="Share any additional thoughts, concerns, or suggestions..."
           className="border-2 border-orange-200 focus:border-orange-500 bg-white"
         />
       </div>
     </div>
-  )
+  );
 }

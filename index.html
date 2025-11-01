@@ -40,8 +40,8 @@
     ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      function gtag(...args) {
+        dataLayer.push(args);
       }
       gtag("js", new Date());
       gtag("config", "AW-16670582979");
@@ -95,8 +95,8 @@
     </script>
 
     <!-- Favicon and Icons -->
-    <link rel="icon" href="%PUBLIC_URL%/main_logo.png" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/main_logo.png" />
+    <link rel="icon" href="/main_logo.png" />
+    <link rel="apple-touch-icon" href="/main_logo.png" />
 
     <!-- Main Logo with White Transparent Background -->
     <style>
@@ -114,7 +114,7 @@
     </style>
 
     <!-- Manifest -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="manifest" href="/manifest.json" />
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -127,8 +127,8 @@
     ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      function gtag(...args) {
+        dataLayer.push(args);
       }
       gtag("js", new Date());
       gtag("config", "GA_MEASUREMENT_ID");
@@ -137,5 +137,6 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

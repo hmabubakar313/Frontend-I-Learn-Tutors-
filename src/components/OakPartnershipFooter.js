@@ -1,8 +1,10 @@
-import React from 'react';
+import React from "react";
 
 const OakPartnershipFooter = ({ className = "" }) => {
   return (
-    <footer className={`bg-gradient-to-r from-green-800 to-blue-900 text-white py-8 ${className}`}>
+    <footer
+      className={`bg-gradient-to-r from-green-800 to-blue-900 text-white py-8 ${className}`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Partnership Banner */}
         <div className="text-center mb-6 border-b border-green-600 pb-4">
@@ -19,23 +21,83 @@ const OakPartnershipFooter = ({ className = "" }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* I Learn Tutors Section */}
           <div>
-            <h3 className="text-lg font-bold mb-4 text-yellow-300">🌟 I Learn Tutors</h3>
+            <h3 className="text-lg font-bold mb-4 text-yellow-300">
+              🌟 I Learn Tutors
+            </h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="/about" className="hover:text-yellow-300 transition-colors">About Us</a></li>
-              <li><a href="/tutors" className="hover:text-yellow-300 transition-colors">Our Tutors</a></li>
-              <li><a href="/pricing" className="hover:text-yellow-300 transition-colors">Pricing Plans</a></li>
-              <li><a href="/contact" className="hover:text-yellow-300 transition-colors">Contact</a></li>
+              <li>
+                <a
+                  href="/about"
+                  className="hover:text-yellow-300 transition-colors"
+                >
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tutors"
+                  className="hover:text-yellow-300 transition-colors"
+                >
+                  Our Tutors
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/pricing"
+                  className="hover:text-yellow-300 transition-colors"
+                >
+                  Pricing Plans
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                  className="hover:text-yellow-300 transition-colors"
+                >
+                  Contact
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Oak Academy Section */}
           <div>
-            <h3 className="text-lg font-bold mb-4 text-green-300">🌳 Oak Academy</h3>
+            <h3 className="text-lg font-bold mb-4 text-green-300">
+              🌳 Oak Academy
+            </h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="/oak-academy/lessons" className="hover:text-green-300 transition-colors">Academy Lessons</a></li>
-              <li><a href="/oak-academy/worksheets" className="hover:text-green-300 transition-colors">Academy Worksheets</a></li>
-              <li><a href="/curriculum" className="hover:text-green-300 transition-colors">UK Curriculum</a></li>
-              <li><a href="/resources" className="hover:text-green-300 transition-colors">Free Resources</a></li>
+              <li>
+                <a
+                  href="/oak-academy/lessons"
+                  className="hover:text-green-300 transition-colors"
+                >
+                  Academy Lessons
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/oak-academy/worksheets"
+                  className="hover:text-green-300 transition-colors"
+                >
+                  Academy Worksheets
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/curriculum"
+                  className="hover:text-green-300 transition-colors"
+                >
+                  UK Curriculum
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/resources"
+                  className="hover:text-green-300 transition-colors"
+                >
+                  Free Resources
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -43,10 +105,38 @@ const OakPartnershipFooter = ({ className = "" }) => {
           <div>
             <h3 className="text-lg font-bold mb-4 text-blue-300">💬 Support</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="/help" className="hover:text-blue-300 transition-colors">Help Centre</a></li>
-              <li><a href="/faq" className="hover:text-blue-300 transition-colors">FAQ</a></li>
-              <li><a href="/tech-support" className="hover:text-blue-300 transition-colors">Technical Support</a></li>
-              <li><a href="/feedback" className="hover:text-blue-300 transition-colors">Feedback</a></li>
+              <li>
+                <a
+                  href="/help"
+                  className="hover:text-blue-300 transition-colors"
+                >
+                  Help Centre
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/faq"
+                  className="hover:text-blue-300 transition-colors"
+                >
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tech-support"
+                  className="hover:text-blue-300 transition-colors"
+                >
+                  Technical Support
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/feedback"
+                  className="hover:text-blue-300 transition-colors"
+                >
+                  Feedback
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -54,10 +144,38 @@ const OakPartnershipFooter = ({ className = "" }) => {
           <div>
             <h3 className="text-lg font-bold mb-4 text-purple-300">⚖️ Legal</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="/privacy" className="hover:text-purple-300 transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-purple-300 transition-colors">Terms of Service</a></li>
-              <li><a href="/gdpr" className="hover:text-purple-300 transition-colors">GDPR Compliance</a></li>
-              <li><a href="/cookies" className="hover:text-purple-300 transition-colors">Cookie Policy</a></li>
+              <li>
+                <a
+                  href="/privacy"
+                  className="hover:text-purple-300 transition-colors"
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms"
+                  className="hover:text-purple-300 transition-colors"
+                >
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/gdpr"
+                  className="hover:text-purple-300 transition-colors"
+                >
+                  GDPR Compliance
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/cookies"
+                  className="hover:text-purple-300 transition-colors"
+                >
+                  Cookie Policy
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -68,15 +186,19 @@ const OakPartnershipFooter = ({ className = "" }) => {
             <div className="text-center md:text-left">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
                 <span className="text-2xl">🌳</span>
-                <span className="font-bold text-green-300">Oak National Academy</span>
+                <span className="font-bold text-green-300">
+                  Oak National Academy
+                </span>
                 <span className="text-white">×</span>
-                <span className="font-bold text-yellow-300">I Learn Tutors</span>
+                <span className="font-bold text-yellow-300">
+                  I Learn Tutors
+                </span>
               </div>
               <p className="text-xs text-gray-300">
                 Providing world-class education through innovative partnerships
               </p>
             </div>
-            
+
             <div className="text-center md:text-right">
               <p className="text-xs text-gray-300 mb-1">
                 © 2025 Oak National Academy in partnership with I Learn Tutors

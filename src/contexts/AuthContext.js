@@ -1,13 +1,13 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
-import { useUser, useClerk } from '@clerk/clerk-react';
-import { useAuth as useClerkAuth } from '@clerk/clerk-react';
-import api from '../services/api';
+import { useClerk, useAuth as useClerkAuth, useUser } from "@clerk/clerk-react";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import api from "../services/api";
+
 const AuthContext = createContext();
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 };
@@ -26,20 +26,20 @@ export const AuthProvider = ({ children }) => {
     const fetchProfile = async () => {
       if (user && user.primaryEmailAddress) {
         const token = await getToken();
-        localStorage.setItem('authToken', token);
+        localStorage.setItem("authToken", token);
 
         const profile = user.publicMetadata || {};
         setProfileData(profile);
 
         // Handle trial expiration check
-        if (profile.userType === 'student' && profile.trial_ends) {
+        if (profile.userType === "student" && profile.trial_ends) {
           const trialEndDate = new Date(profile.trial_ends);
           const now = new Date();
-          if (now > trialEndDate && profile.subscription_status === 'trial') {
+          if (now > trialEndDate && profile.subscription_status === "trial") {
             const updatedProfile = {
               ...profile,
-              subscription_status: 'expired',
-              trial_expired: true
+              subscription_status: "expired",
+              trial_expired: true,
             };
             setProfileData(updatedProfile);
           }
@@ -48,10 +48,12 @@ export const AuthProvider = ({ children }) => {
         // Check if user exists in waiting list
         try {
           let email = user.primaryEmailAddress;
-          if (typeof email === 'object' && email?.emailAddress) {
+          if (typeof email === "object" && email?.emailAddress) {
             email = email.emailAddress;
           }
-          const result = await api.waitingList.checkProfile("adedayoisreal28@gmail.com");
+          const result = await api.waitingList.checkProfile(
+            "adedayoisreal28@gmail.com",
+          );
           setWaitingListUser(result);
         } catch (err) {
           setWaitingListUser(null);
@@ -78,21 +80,22 @@ export const AuthProvider = ({ children }) => {
   const hasPremiumAccess = () => {
     if (!profileData) return false;
     return (
-      profileData.subscription_status === 'active' ||
-      profileData.subscription_tier === 'premium' ||
-      (profileData.subscription_status === 'trial' && !profileData.trial_expired)
+      profileData.subscription_status === "active" ||
+      profileData.subscription_tier === "premium" ||
+      (profileData.subscription_status === "trial" &&
+        !profileData.trial_expired)
     );
   };
 
   const isTrialExpired = () => {
-    if (!profileData || profileData.userType !== 'student') return false;
+    if (!profileData || profileData.userType !== "student") return false;
 
     if (profileData.trial_expired) return true;
 
     if (profileData.trial_ends) {
       const trialEndDate = new Date(profileData.trial_ends);
       const now = new Date();
-      return now > trialEndDate && profileData.subscription_status === 'trial';
+      return now > trialEndDate && profileData.subscription_status === "trial";
     }
 
     return false;
@@ -111,12 +114,8 @@ export const AuthProvider = ({ children }) => {
     setShowTrialExpiredModal,
     hasPremiumAccess,
     isTrialExpired,
-    waitingListUser
+    waitingListUser,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

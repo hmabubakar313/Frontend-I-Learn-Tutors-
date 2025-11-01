@@ -1,24 +1,35 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { BookOpen, Download, Play, Clock, Star, CheckCircle2, Volume2, Video, Pause, RotateCcw } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useToast } from '../hooks/use-toast';
-import { BACKEND_URL } from '../services/api';
+import {
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Download,
+  Pause,
+  Play,
+  RotateCcw,
+  Star,
+  Video,
+  Volume2,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
+import { useToast } from "../hooks/use-toast";
+import { BACKEND_URL } from "../services/api";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const LanguageWorksheets = () => {
   const { t } = useLanguage();
   const { toast } = useToast();
-  const [selectedLanguage, setSelectedLanguage] = useState('arabic');
-  const [selectedLevel, setSelectedLevel] = useState('beginner');
+  const [selectedLanguage, setSelectedLanguage] = useState("arabic");
+  const [selectedLevel, setSelectedLevel] = useState("beginner");
   const [selectedWorksheet, setSelectedWorksheet] = useState(null);
   const [worksheets, setWorksheets] = useState([]);
   const [loading, setLoading] = useState(false);
   const [currentAudio, setCurrentAudio] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [completedExercises, setCompletedExercises] = useState(new Set());
-  const [currentPlayingText, setCurrentPlayingText] = useState('');
+  const [currentPlayingText, setCurrentPlayingText] = useState("");
   const [currentPlayingIndex, setCurrentPlayingIndex] = useState(-1);
 
   useEffect(() => {
@@ -28,16 +39,18 @@ const LanguageWorksheets = () => {
   const fetchWorksheets = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/language-worksheets?language=${selectedLanguage}&difficulty=${selectedLevel}`);
+      const response = await fetch(
+        `${BACKEND_URL}/language-worksheets?language=${selectedLanguage}&difficulty=${selectedLevel}`,
+      );
       if (response.ok) {
         const data = await response.json();
         setWorksheets(data.worksheets || []);
       } else {
-        console.error('Failed to fetch worksheets from API, using local data');
+        console.error("Failed to fetch worksheets from API, using local data");
         setWorksheets(getLocalWorksheets());
       }
     } catch (error) {
-      console.error('Error fetching worksheets:', error);
+      console.error("Error fetching worksheets:", error);
       setWorksheets(getLocalWorksheets());
     } finally {
       setLoading(false);
@@ -50,75 +63,75 @@ const LanguageWorksheets = () => {
       arabic: {
         beginner: [
           {
-            id: 'arabic-alphabet',
-            title: 'Arabic Alphabet & Letters',
-            description: 'Learn to write and recognise all 28 Arabic letters',
-            duration: '30 mins',
+            id: "arabic-alphabet",
+            title: "Arabic Alphabet & Letters",
+            description: "Learn to write and recognise all 28 Arabic letters",
+            duration: "30 mins",
             exercises: 15,
-            difficulty: 'beginner',
-            topics: ['Letter shapes', 'Connecting letters', 'Pronunciation'],
-            language: 'arabic',
-            audio_content: '/audio/arabic/alphabet.mp3',
+            difficulty: "beginner",
+            topics: ["Letter shapes", "Connecting letters", "Pronunciation"],
+            language: "arabic",
+            audio_content: "/audio/arabic/alphabet.mp3",
             has_audio: true,
             rating: 4.8,
-            downloads: 1250
-          }
-        ]
+            downloads: 1250,
+          },
+        ],
       },
       french: {
         beginner: [
           {
-            id: 'french-alphabet',
-            title: 'French Alphabet & Pronunciation',
-            description: 'Master French letters and their sounds',
-            duration: '25 mins',
+            id: "french-alphabet",
+            title: "French Alphabet & Pronunciation",
+            description: "Master French letters and their sounds",
+            duration: "25 mins",
             exercises: 12,
-            difficulty: 'beginner',
-            topics: ['Letter sounds', 'Accents', 'Silent letters'],
-            language: 'french',
-            audio_content: '/audio/french/alphabet.mp3',
+            difficulty: "beginner",
+            topics: ["Letter sounds", "Accents", "Silent letters"],
+            language: "french",
+            audio_content: "/audio/french/alphabet.mp3",
             has_audio: true,
             rating: 4.6,
-            downloads: 850
-          }
-        ]
+            downloads: 850,
+          },
+        ],
       },
       german: {
         beginner: [
           {
-            id: 'german-alphabet',
-            title: 'German Alphabet & Pronunciation',
-            description: 'Master German letters and their unique sounds',
-            duration: '25 mins',
+            id: "german-alphabet",
+            title: "German Alphabet & Pronunciation",
+            description: "Master German letters and their unique sounds",
+            duration: "25 mins",
             exercises: 12,
-            difficulty: 'beginner',
-            topics: ['Letter sounds', 'Umlauts', 'ß character'],
-            language: 'german',
-            audio_content: '/audio/german/alphabet.mp3',
+            difficulty: "beginner",
+            topics: ["Letter sounds", "Umlauts", "ß character"],
+            language: "german",
+            audio_content: "/audio/german/alphabet.mp3",
             has_audio: true,
             rating: 4.7,
-            downloads: 890
-          }
-        ]
+            downloads: 890,
+          },
+        ],
       },
       italian: {
         beginner: [
           {
-            id: 'italian-alphabet',
-            title: 'Italian Alphabet & Pronunciation',
-            description: 'Master Italian letters and their musical sounds',
-            duration: '25 mins',
+            id: "italian-alphabet",
+            title: "Italian Alphabet & Pronunciation",
+            description: "Master Italian letters and their musical sounds",
+            duration: "25 mins",
             exercises: 12,
-            difficulty: 'beginner',
-            topics: ['Letter sounds', 'Double consonants', 'Vowel sounds'],
-            language: 'italian',
-            audio_content: '/audio/italian/alphabet.mp3',
+            difficulty: "beginner",
+            topics: ["Letter sounds", "Double consonants", "Vowel sounds"],
+            language: "italian",
+            audio_content: "/audio/italian/alphabet.mp3",
             has_audio: true,
             rating: 4.8,
-            downloads: 950
-          }
-        ]
-      }
+            downloads: 950,
+          },
+        ],
+      },
     };
 
     return fallbackData[selectedLanguage]?.[selectedLevel] || [];
@@ -136,18 +149,18 @@ const LanguageWorksheets = () => {
       if (audioPath || selectedWorksheet?.audio_content) {
         const audioSrc = audioPath || selectedWorksheet.audio_content;
         const audio = new Audio(audioSrc);
-        
+
         audio.onended = () => {
           setIsPlaying(false);
           setCurrentAudio(null);
-          setCurrentPlayingText('');
+          setCurrentPlayingText("");
         };
-        
+
         audio.onerror = () => {
           console.warn(`Audio file not found: ${audioSrc}, using fallback TTS`);
           useFallbackTTS(text);
         };
-        
+
         setCurrentAudio(audio);
         setIsPlaying(true);
         setCurrentPlayingText(text);
@@ -157,32 +170,32 @@ const LanguageWorksheets = () => {
         useFallbackTTS(text);
       }
     } catch (error) {
-      console.error('Error playing audio:', error);
+      console.error("Error playing audio:", error);
       useFallbackTTS(text);
     }
   };
 
   const useFallbackTTS = (text) => {
-    if ('speechSynthesis' in window) {
+    if ("speechSynthesis" in window) {
       const utterance = new SpeechSynthesisUtterance(text);
-      
+
       // Set language based on selected language
       const languageMap = {
-        'arabic': 'ar',
-        'french': 'fr-FR', 
-        'spanish': 'es-ES',
-        'german': 'de-DE',
-        'italian': 'it-IT'
+        arabic: "ar",
+        french: "fr-FR",
+        spanish: "es-ES",
+        german: "de-DE",
+        italian: "it-IT",
       };
-      
-      utterance.lang = languageMap[selectedLanguage] || 'en-US';
+
+      utterance.lang = languageMap[selectedLanguage] || "en-US";
       utterance.rate = 0.8;
-      
+
       utterance.onend = () => {
         setIsPlaying(false);
-        setCurrentPlayingText('');
+        setCurrentPlayingText("");
       };
-      
+
       setIsPlaying(true);
       setCurrentPlayingText(text);
       speechSynthesis.speak(utterance);
@@ -192,125 +205,140 @@ const LanguageWorksheets = () => {
   const openVideoLesson = (worksheetId) => {
     // Mock video URLs - in production these would be real video links
     const videoUrls = {
-      'arabic-alphabet': 'https://www.youtube.com/embed/csrU3VfbLwg', // Arabic alphabet video
-      'arabic-words': 'https://www.youtube.com/embed/oqHH2WvlePI', // Basic Arabic words
-      'french-alphabet': 'https://www.youtube.com/embed/8l_kusokpbQ', // French alphabet
-      'french-basics': 'https://www.youtube.com/embed/5gOG2RvRgmc', // Basic French
-      'spanish-alphabet': 'https://www.youtube.com/embed/Qgc3R1kxVeM', // Spanish alphabet  
-      'spanish-basics': 'https://www.youtube.com/embed/DAp_v7EH9AA' // Basic Spanish
+      "arabic-alphabet": "https://www.youtube.com/embed/csrU3VfbLwg", // Arabic alphabet video
+      "arabic-words": "https://www.youtube.com/embed/oqHH2WvlePI", // Basic Arabic words
+      "french-alphabet": "https://www.youtube.com/embed/8l_kusokpbQ", // French alphabet
+      "french-basics": "https://www.youtube.com/embed/5gOG2RvRgmc", // Basic French
+      "spanish-alphabet": "https://www.youtube.com/embed/Qgc3R1kxVeM", // Spanish alphabet
+      "spanish-basics": "https://www.youtube.com/embed/DAp_v7EH9AA", // Basic Spanish
     };
 
     const url = videoUrls[worksheetId];
     if (url) {
-      window.open(url, '_blank');
+      window.open(url, "_blank");
     } else {
       toast({
         title: "Video Coming Soon",
         description: "Video lesson will be available soon!",
-        variant: "default"
+        variant: "default",
       });
     }
   };
 
   const downloadWorksheet = async (worksheetId) => {
     try {
-      const response = await fetch(`${BACKEND_URL}/worksheets/download/${worksheetId}`);
+      const response = await fetch(
+        `${BACKEND_URL}/worksheets/download/${worksheetId}`,
+      );
       if (response.ok) {
         toast({
           title: "Download Started",
           description: "Your worksheet is being downloaded",
-          variant: "default"
+          variant: "default",
         });
       } else {
         // Mock download
         toast({
           title: "Download Ready",
           description: "Worksheet would download in a real implementation",
-          variant: "default"
+          variant: "default",
         });
       }
     } catch (error) {
-      console.error('Download error:', error);
+      console.error("Download error:", error);
       toast({
         title: "Download Available",
         description: "Worksheet download feature ready",
-        variant: "default"
+        variant: "default",
       });
     }
   };
 
   const markExerciseComplete = (exerciseId) => {
-    setCompletedExercises(prev => new Set([...prev, exerciseId]));
+    setCompletedExercises((prev) => new Set([...prev, exerciseId]));
     toast({
       title: "Exercise Completed!",
       description: "Great job! Keep practicing.",
-      variant: "default"
+      variant: "default",
     });
   };
 
   const languages = [
-    { 
-      id: 'arabic', 
-      name: 'Arabic', 
-      flag: '🇸🇦',
-      description: 'Learn Modern Standard Arabic with interactive worksheets'
+    {
+      id: "arabic",
+      name: "Arabic",
+      flag: "🇸🇦",
+      description: "Learn Modern Standard Arabic with interactive worksheets",
     },
-    { 
-      id: 'french', 
-      name: 'French', 
-      flag: '🇫🇷',
-      description: 'Master French language fundamentals'
+    {
+      id: "french",
+      name: "French",
+      flag: "🇫🇷",
+      description: "Master French language fundamentals",
     },
-    { 
-      id: 'spanish', 
-      name: 'Spanish', 
-      flag: '🇪🇸',
-      description: 'Learn Spanish from basics to intermediate'
+    {
+      id: "spanish",
+      name: "Spanish",
+      flag: "🇪🇸",
+      description: "Learn Spanish from basics to intermediate",
     },
-    { 
-      id: 'german', 
-      name: 'German', 
-      flag: '🇩🇪',
-      description: 'Learn German language fundamentals'
+    {
+      id: "german",
+      name: "German",
+      flag: "🇩🇪",
+      description: "Learn German language fundamentals",
     },
-    { 
-      id: 'italian', 
-      name: 'Italian', 
-      flag: '🇮🇹',
-      description: 'Master Italian from basics to intermediate'
-    }
+    {
+      id: "italian",
+      name: "Italian",
+      flag: "🇮🇹",
+      description: "Master Italian from basics to intermediate",
+    },
   ];
 
   const levels = [
-    { id: 'beginner', name: 'Beginner', description: 'Start your language journey' },
-    { id: 'elementary', name: 'Elementary', description: 'Build on basics' },
-    { id: 'intermediate', name: 'Intermediate', description: 'Expand your skills' }
+    {
+      id: "beginner",
+      name: "Beginner",
+      description: "Start your language journey",
+    },
+    { id: "elementary", name: "Elementary", description: "Build on basics" },
+    {
+      id: "intermediate",
+      name: "Intermediate",
+      description: "Expand your skills",
+    },
   ];
 
   if (selectedWorksheet) {
     return (
       <div className="max-w-4xl mx-auto p-6">
-        <Button 
+        <Button
           onClick={() => setSelectedWorksheet(null)}
-          variant="outline" 
+          variant="outline"
           className="mb-4"
         >
           ← Back to Worksheets
         </Button>
-        
+
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span>{selectedWorksheet.title}</span>
               <div className="flex gap-2">
-                <Button 
-                  onClick={() => playAudio(selectedWorksheet.title, selectedWorksheet.audio_content)}
+                <Button
+                  onClick={() =>
+                    playAudio(
+                      selectedWorksheet.title,
+                      selectedWorksheet.audio_content,
+                    )
+                  }
                   size="sm"
                   variant="outline"
                 >
                   <Volume2 className="h-4 w-4" />
                 </Button>
-                <Button 
+                <Button
                   onClick={() => openVideoLesson(selectedWorksheet.id)}
                   size="sm"
                   variant="outline"
@@ -330,20 +358,31 @@ const LanguageWorksheets = () => {
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {selectedWorksheet.audioSamples.map((sample, index) => (
-                    <div key={index} className="p-4 border rounded-lg bg-gradient-to-br from-blue-50 to-purple-50 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                    <div
+                      key={index}
+                      className="p-4 border rounded-lg bg-gradient-to-br from-blue-50 to-purple-50 hover:shadow-lg transition-all duration-300 hover:scale-105"
+                    >
                       <div className="flex items-center justify-between">
                         <div className="flex-1">
-                          <span className="text-4xl font-bold text-center block mb-2 animate-bounce">{sample.letter}</span>
+                          <span className="text-4xl font-bold text-center block mb-2 animate-bounce">
+                            {sample.letter}
+                          </span>
                           <div className="text-center">
-                            <p className="text-sm font-semibold text-blue-700">{sample.sound}</p>
-                            <p className="text-xs text-gray-600">{sample.pronunciation}</p>
+                            <p className="text-sm font-semibold text-blue-700">
+                              {sample.sound}
+                            </p>
+                            <p className="text-xs text-gray-600">
+                              {sample.pronunciation}
+                            </p>
                           </div>
                         </div>
                         <div className="flex flex-col gap-2">
-                          <Button 
-                            onClick={() => playAudio(sample.sound, selectedLanguage)}
+                          <Button
+                            onClick={() =>
+                              playAudio(sample.sound, selectedLanguage)
+                            }
                             size="sm"
-                            className={`${isPlaying ? 'animate-pulse bg-green-600' : 'bg-blue-600'} hover:bg-blue-700 transition-all`}
+                            className={`${isPlaying ? "animate-pulse bg-green-600" : "bg-blue-600"} hover:bg-blue-700 transition-all`}
                           >
                             {isPlaying ? (
                               <div className="flex items-center">
@@ -357,8 +396,13 @@ const LanguageWorksheets = () => {
                               </div>
                             )}
                           </Button>
-                          <Button 
-                            onClick={() => playAudio(`Repeat after me: ${sample.sound}`, selectedLanguage)}
+                          <Button
+                            onClick={() =>
+                              playAudio(
+                                `Repeat after me: ${sample.sound}`,
+                                selectedLanguage,
+                              )
+                            }
                             size="sm"
                             variant="outline"
                             className="hover:bg-orange-50 border-orange-300"
@@ -382,46 +426,54 @@ const LanguageWorksheets = () => {
                 </h3>
                 <div className="space-y-4">
                   {selectedWorksheet.vocabulary.map((word, index) => (
-                    <div 
-                      key={index} 
+                    <div
+                      key={index}
                       className={`p-6 border rounded-xl transition-all duration-300 ${
                         currentPlayingIndex === index && isPlaying
-                          ? 'bg-white border-4 border-green-500 shadow-2xl ring-4 ring-green-200 transform scale-105'
-                          : 'bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 hover:shadow-xl hover:scale-102'
+                          ? "bg-white border-4 border-green-500 shadow-2xl ring-4 ring-green-200 transform scale-105"
+                          : "bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 hover:shadow-xl hover:scale-102"
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex-1">
                           <div className="text-center mb-3">
-                            <span className={`text-3xl font-bold block mb-2 cursor-pointer transition-all duration-300 ${
-                              currentPlayingIndex === index && isPlaying
-                                ? 'text-black text-4xl scale-110 drop-shadow-lg animate-pulse'
-                                : 'text-blue-800 hover:animate-pulse'
-                            }`}>
+                            <span
+                              className={`text-3xl font-bold block mb-2 cursor-pointer transition-all duration-300 ${
+                                currentPlayingIndex === index && isPlaying
+                                  ? "text-black text-4xl scale-110 drop-shadow-lg animate-pulse"
+                                  : "text-blue-800 hover:animate-pulse"
+                              }`}
+                            >
                               {word.arabic || word.french || word.spanish}
                             </span>
-                            <div className={`rounded-lg p-3 shadow-sm transition-all duration-300 ${
-                              currentPlayingIndex === index && isPlaying
-                                ? 'bg-green-100 border-2 border-green-300'
-                                : 'bg-white'
-                            }`}>
-                              <p className={`text-lg font-semibold transition-all duration-300 ${
+                            <div
+                              className={`rounded-lg p-3 shadow-sm transition-all duration-300 ${
                                 currentPlayingIndex === index && isPlaying
-                                  ? 'text-green-800'
-                                  : 'text-gray-800'
-                              }`}>
+                                  ? "bg-green-100 border-2 border-green-300"
+                                  : "bg-white"
+                              }`}
+                            >
+                              <p
+                                className={`text-lg font-semibold transition-all duration-300 ${
+                                  currentPlayingIndex === index && isPlaying
+                                    ? "text-green-800"
+                                    : "text-gray-800"
+                                }`}
+                              >
                                 {word.english}
                               </p>
-                              <p className={`text-sm font-medium transition-all duration-300 ${
-                                currentPlayingIndex === index && isPlaying
-                                  ? 'text-green-600'
-                                  : 'text-purple-600'
-                              }`}>
+                              <p
+                                className={`text-sm font-medium transition-all duration-300 ${
+                                  currentPlayingIndex === index && isPlaying
+                                    ? "text-green-600"
+                                    : "text-purple-600"
+                                }`}
+                              >
                                 🗣️ {word.pronunciation}
                               </p>
                             </div>
                           </div>
-                          
+
                           {/* Audio playing indicator */}
                           {currentPlayingIndex === index && isPlaying && (
                             <div className="text-center p-3 bg-green-600 text-white rounded-lg border-2 border-green-700 shadow-lg mt-3">
@@ -433,36 +485,57 @@ const LanguageWorksheets = () => {
                               </div>
                               <div className="mt-2 flex justify-center space-x-1">
                                 <div className="w-2 h-2 bg-white rounded-full animate-bounce"></div>
-                                <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                                <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{animationDelay: '0.4s'}}></div>
+                                <div
+                                  className="w-2 h-2 bg-white rounded-full animate-bounce"
+                                  style={{ animationDelay: "0.2s" }}
+                                ></div>
+                                <div
+                                  className="w-2 h-2 bg-white rounded-full animate-bounce"
+                                  style={{ animationDelay: "0.4s" }}
+                                ></div>
                               </div>
                             </div>
                           )}
                         </div>
                         <div className="flex flex-col gap-2 ml-4">
-                          <Button 
-                            onClick={() => playAudio(word.arabic || word.french || word.spanish, selectedLanguage, index)}
+                          <Button
+                            onClick={() =>
+                              playAudio(
+                                word.arabic || word.french || word.spanish,
+                                selectedLanguage,
+                                index,
+                              )
+                            }
                             size="sm"
                             className={`transition-all duration-300 ${
                               currentPlayingIndex === index && isPlaying
-                                ? 'bg-green-700 shadow-lg animate-bounce'
-                                : 'bg-green-600 hover:bg-green-700 animate-pulse hover:animate-none'
+                                ? "bg-green-700 shadow-lg animate-bounce"
+                                : "bg-green-600 hover:bg-green-700 animate-pulse hover:animate-none"
                             }`}
-                            disabled={isPlaying && currentPlayingIndex !== index}
+                            disabled={
+                              isPlaying && currentPlayingIndex !== index
+                            }
                           >
                             <Volume2 className="h-4 w-4 mr-1" />
-                            {currentPlayingIndex === index && isPlaying ? 'Playing' : '🎵 Native'}
+                            {currentPlayingIndex === index && isPlaying
+                              ? "Playing"
+                              : "🎵 Native"}
                           </Button>
-                          <Button 
-                            onClick={() => playAudio(word.english, 'english')}
+                          <Button
+                            onClick={() => playAudio(word.english, "english")}
                             size="sm"
                             variant="outline"
                             className="border-blue-300 hover:bg-blue-50"
                           >
                             🇬🇧 English
                           </Button>
-                          <Button 
-                            onClick={() => playAudio(`Repeat: ${word.arabic || word.french || word.spanish}`, selectedLanguage)}
+                          <Button
+                            onClick={() =>
+                              playAudio(
+                                `Repeat: ${word.arabic || word.french || word.spanish}`,
+                                selectedLanguage,
+                              )
+                            }
                             size="sm"
                             variant="outline"
                             className="border-orange-300 hover:bg-orange-50"
@@ -471,18 +544,28 @@ const LanguageWorksheets = () => {
                           </Button>
                         </div>
                       </div>
-                      
+
                       {/* Interactive Practice Button */}
                       <div className="mt-4 text-center">
-                        <Button 
+                        <Button
                           onClick={() => {
                             // Practice mode - speak both languages
-                            setTimeout(() => playAudio(word.english, 'english'), 500);
-                            setTimeout(() => playAudio(word.arabic || word.french || word.spanish), 2000);
+                            setTimeout(
+                              () => playAudio(word.english, "english"),
+                              500,
+                            );
+                            setTimeout(
+                              () =>
+                                playAudio(
+                                  word.arabic || word.french || word.spanish,
+                                ),
+                              2000,
+                            );
                             toast({
                               title: "🎯 Practice Mode",
-                              description: "Listen to both languages and repeat!",
-                              variant: "default"
+                              description:
+                                "Listen to both languages and repeat!",
+                              variant: "default",
                             });
                           }}
                           variant="outline"
@@ -506,14 +589,17 @@ const LanguageWorksheets = () => {
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {selectedWorksheet.alphabet.map((letter, index) => (
-                    <div key={index} className="p-4 border rounded-xl bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 hover:shadow-lg transition-all duration-300 hover:rotate-1">
+                    <div
+                      key={index}
+                      className="p-4 border rounded-xl bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 hover:shadow-lg transition-all duration-300 hover:rotate-1"
+                    >
                       <div className="text-center">
                         <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3 shadow-md hover:shadow-lg transition-shadow">
                           <span className="text-3xl font-bold text-blue-600 hover:scale-110 transition-transform">
                             {letter.letter}
                           </span>
                         </div>
-                        
+
                         <div className="space-y-2">
                           <p className="text-sm font-semibold text-gray-700">
                             [{letter.pronunciation}]
@@ -522,18 +608,27 @@ const LanguageWorksheets = () => {
                             {letter.example}
                           </p>
                         </div>
-                        
+
                         <div className="flex gap-2 mt-3 justify-center">
-                          <Button 
-                            onClick={() => playAudio(`${letter.letter} sounds like ${letter.pronunciation}`, selectedLanguage)}
+                          <Button
+                            onClick={() =>
+                              playAudio(
+                                `${letter.letter} sounds like ${letter.pronunciation}`,
+                                selectedLanguage,
+                              )
+                            }
                             size="sm"
                             className="bg-purple-500 hover:bg-purple-600 text-white"
                           >
-                            <Volume2 className="h-3 w-3 mr-1" />
-                            🎵
+                            <Volume2 className="h-3 w-3 mr-1" />🎵
                           </Button>
-                          <Button 
-                            onClick={() => playAudio(letter.example.split('(')[0], selectedLanguage)}
+                          <Button
+                            onClick={() =>
+                              playAudio(
+                                letter.example.split("(")[0],
+                                selectedLanguage,
+                              )
+                            }
                             size="sm"
                             variant="outline"
                             className="border-green-300 hover:bg-green-50"
@@ -541,13 +636,15 @@ const LanguageWorksheets = () => {
                             📖 Example
                           </Button>
                         </div>
-                        
+
                         {/* Progress indicator */}
                         <div className="mt-2">
                           <div className="w-full bg-gray-200 rounded-full h-1">
-                            <div 
+                            <div
                               className="bg-gradient-to-r from-blue-500 to-purple-500 h-1 rounded-full transition-all duration-1000"
-                              style={{width: `${((index + 1) / selectedWorksheet.alphabet.length) * 100}%`}}
+                              style={{
+                                width: `${((index + 1) / selectedWorksheet.alphabet.length) * 100}%`,
+                              }}
                             ></div>
                           </div>
                         </div>
@@ -555,10 +652,10 @@ const LanguageWorksheets = () => {
                     </div>
                   ))}
                 </div>
-                
+
                 {/* Quick Practice All Button */}
                 <div className="mt-6 text-center">
-                  <Button 
+                  <Button
                     onClick={() => {
                       let delay = 0;
                       selectedWorksheet.alphabet.forEach((letter, index) => {
@@ -569,8 +666,9 @@ const LanguageWorksheets = () => {
                       });
                       toast({
                         title: "🎯 Full Alphabet Practice",
-                        description: "Listen to the complete alphabet pronunciation!",
-                        variant: "default"
+                        description:
+                          "Listen to the complete alphabet pronunciation!",
+                        variant: "default",
                       });
                     }}
                     className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3"
@@ -590,7 +688,10 @@ const LanguageWorksheets = () => {
                 </h3>
                 <div className="space-y-6">
                   {selectedWorksheet.exercises.map((exercise, index) => (
-                    <div key={index} className="p-6 border rounded-xl bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 hover:shadow-xl transition-all duration-300">
+                    <div
+                      key={index}
+                      className="p-6 border rounded-xl bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 hover:shadow-xl transition-all duration-300"
+                    >
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
                           <p className="font-medium text-lg mb-3 flex items-center">
@@ -600,8 +701,10 @@ const LanguageWorksheets = () => {
                             {exercise.question}
                           </p>
                         </div>
-                        <Button 
-                          onClick={() => playAudio(exercise.question, selectedLanguage)}
+                        <Button
+                          onClick={() =>
+                            playAudio(exercise.question, selectedLanguage)
+                          }
                           size="sm"
                           variant="outline"
                           className="border-blue-300 hover:bg-blue-50"
@@ -609,10 +712,12 @@ const LanguageWorksheets = () => {
                           <Volume2 className="h-4 w-4" />
                         </Button>
                       </div>
-                      
+
                       {exercise.options && (
                         <div className="space-y-3">
-                          <p className="text-sm text-gray-600 mb-3">Choose the correct answer:</p>
+                          <p className="text-sm text-gray-600 mb-3">
+                            Choose the correct answer:
+                          </p>
                           <div className="grid gap-3">
                             {exercise.options.map((option, optIndex) => (
                               <Button
@@ -621,27 +726,38 @@ const LanguageWorksheets = () => {
                                 className="text-left justify-start p-4 hover:scale-105 transition-all duration-200 border-2 hover:border-blue-400 hover:bg-blue-50"
                                 onClick={() => {
                                   if (optIndex === exercise.correct) {
-                                    markExerciseComplete(`${selectedWorksheet.id}-ex-${index}`);
+                                    markExerciseComplete(
+                                      `${selectedWorksheet.id}-ex-${index}`,
+                                    );
                                     playAudio("Excellent! That's correct!");
                                     // Show success animation
-                                    const button = document.querySelector(`[data-option="${index}-${optIndex}"]`);
+                                    const button = document.querySelector(
+                                      `[data-option="${index}-${optIndex}"]`,
+                                    );
                                     if (button) {
-                                      button.classList.add('animate-pulse', 'bg-green-100', 'border-green-500');
+                                      button.classList.add(
+                                        "animate-pulse",
+                                        "bg-green-100",
+                                        "border-green-500",
+                                      );
                                     }
                                   } else {
                                     playAudio("Try again! Think carefully.");
                                     toast({
                                       title: "🤔 Try Again",
-                                      description: "That's not quite right. Give it another try!",
-                                      variant: "destructive"
+                                      description:
+                                        "That's not quite right. Give it another try!",
+                                      variant: "destructive",
                                     });
                                   }
                                 }}
                                 data-option={`${index}-${optIndex}`}
                               >
-                                <span className="text-2xl mr-3">{String.fromCharCode(65 + optIndex)}</span>
+                                <span className="text-2xl mr-3">
+                                  {String.fromCharCode(65 + optIndex)}
+                                </span>
                                 <span className="text-xl">{option}</span>
-                                <Button 
+                                <Button
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     playAudio(option);
@@ -657,7 +773,7 @@ const LanguageWorksheets = () => {
                           </div>
                         </div>
                       )}
-                      
+
                       {exercise.practice && (
                         <div className="mt-4 bg-white rounded-lg p-4 border border-gray-200">
                           <p className="text-sm text-gray-600 mb-3 flex items-center">
@@ -670,33 +786,46 @@ const LanguageWorksheets = () => {
                             </div>
                           </div>
                           <div className="flex gap-3 mt-4 justify-center">
-                            <Button 
+                            <Button
                               size="sm"
-                              onClick={() => playAudio(`Practice writing: ${exercise.practice}`, selectedLanguage)}
+                              onClick={() =>
+                                playAudio(
+                                  `Practice writing: ${exercise.practice}`,
+                                  selectedLanguage,
+                                )
+                              }
                               className="bg-orange-500 hover:bg-orange-600"
                             >
-                              <Volume2 className="h-4 w-4 mr-1" />
-                              🎵 Listen & Write
+                              <Volume2 className="h-4 w-4 mr-1" />🎵 Listen &
+                              Write
                             </Button>
-                            <Button 
+                            <Button
                               size="sm"
-                              onClick={() => markExerciseComplete(`${selectedWorksheet.id}-practice-${index}`)}
+                              onClick={() =>
+                                markExerciseComplete(
+                                  `${selectedWorksheet.id}-practice-${index}`,
+                                )
+                              }
                               variant="outline"
                               className="border-green-300 hover:bg-green-50"
                             >
-                              <CheckCircle2 className="h-4 w-4 mr-1" />
-                              ✅ I Practiced!
+                              <CheckCircle2 className="h-4 w-4 mr-1" />✅ I
+                              Practiced!
                             </Button>
                           </div>
                         </div>
                       )}
-                      
+
                       {/* Progress indicator for this exercise */}
-                      {completedExercises.has(`${selectedWorksheet.id}-ex-${index}`) && (
+                      {completedExercises.has(
+                        `${selectedWorksheet.id}-ex-${index}`,
+                      ) && (
                         <div className="mt-4 flex items-center justify-center">
                           <div className="bg-green-100 border border-green-300 rounded-full px-4 py-2 flex items-center animate-bounce">
                             <CheckCircle2 className="h-5 w-5 text-green-600 mr-2" />
-                            <span className="text-green-700 font-medium">Completed! 🎉</span>
+                            <span className="text-green-700 font-medium">
+                              Completed! 🎉
+                            </span>
                           </div>
                         </div>
                       )}
@@ -707,14 +836,14 @@ const LanguageWorksheets = () => {
             )}
 
             <div className="flex gap-4">
-              <Button 
+              <Button
                 onClick={() => downloadWorksheet(selectedWorksheet.id)}
                 className="flex-1"
               >
                 <Download className="h-4 w-4 mr-2" />
                 Download Worksheet
               </Button>
-              <Button 
+              <Button
                 onClick={() => openVideoLesson(selectedWorksheet.id)}
                 variant="outline"
                 className="flex-1"
@@ -729,21 +858,17 @@ const LanguageWorksheets = () => {
     );
   }
 
-
-
-
-
   const worksheetData = {
     arabic: {
       beginner: [
         {
-          id: 'arabic-alphabet',
-          title: 'Arabic Alphabet & Letters',
-          description: 'Learn to write and recognise all 28 Arabic letters',
-          duration: '30 mins',
+          id: "arabic-alphabet",
+          title: "Arabic Alphabet & Letters",
+          description: "Learn to write and recognise all 28 Arabic letters",
+          duration: "30 mins",
           exercises: 15,
-          topics: ['Letter shapes', 'Connecting letters', 'Pronunciation'],
-          downloadUrl: '/worksheets/arabic-alphabet.pdf',
+          topics: ["Letter shapes", "Connecting letters", "Pronunciation"],
+          downloadUrl: "/worksheets/arabic-alphabet.pdf",
           content: `
             **Arabic Alphabet Worksheet**
             
@@ -775,16 +900,16 @@ const LanguageWorksheets = () => {
             بت = bt
             تج = tj
             جب = jb
-          `
+          `,
         },
         {
-          id: 'arabic-greetings',
-          title: 'Common Greetings & Phrases',
-          description: 'Essential Arabic greetings for daily conversation',
-          duration: '25 mins',
+          id: "arabic-greetings",
+          title: "Common Greetings & Phrases",
+          description: "Essential Arabic greetings for daily conversation",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Hello/goodbye', 'Please/thank you', 'How are you?'],
-          downloadUrl: '/worksheets/arabic-greetings.pdf',
+          topics: ["Hello/goodbye", "Please/thank you", "How are you?"],
+          downloadUrl: "/worksheets/arabic-greetings.pdf",
           content: `
             **Arabic Greetings Worksheet**
             
@@ -815,16 +940,16 @@ const LanguageWorksheets = () => {
             B: وعليكم السلام (And upon you peace)
             A: كيف حالك؟ (How are you?)
             B: بخير، _______ (Fine, thank you)
-          `
+          `,
         },
         {
-          id: 'arabic-numbers',
-          title: 'Numbers 1-20',
-          description: 'Learn Arabic numbers and basic counting',
-          duration: '20 mins',
+          id: "arabic-numbers",
+          title: "Numbers 1-20",
+          description: "Learn Arabic numbers and basic counting",
+          duration: "20 mins",
           exercises: 10,
-          topics: ['Number recognition', 'Counting', 'Simple math'],
-          downloadUrl: '/worksheets/arabic-numbers.pdf',
+          topics: ["Number recognition", "Counting", "Simple math"],
+          downloadUrl: "/worksheets/arabic-numbers.pdf",
           content: `
             **Arabic Numbers Worksheet**
             
@@ -858,20 +983,20 @@ const LanguageWorksheets = () => {
             🌟🌟🌟 = ثلاثة
             🌙🌙🌙🌙🌙🌙 = _____
             ⭐⭐⭐⭐⭐⭐⭐⭐ = _____
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     french: {
       beginner: [
         {
-          id: 'french-alphabet',
-          title: 'French Alphabet & Pronunciation',
-          description: 'Master French letters and their sounds',
-          duration: '25 mins',
+          id: "french-alphabet",
+          title: "French Alphabet & Pronunciation",
+          description: "Master French letters and their sounds",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Letter sounds', 'Accents', 'Silent letters'],
-          downloadUrl: '/worksheets/french-alphabet.pdf',
+          topics: ["Letter sounds", "Accents", "Silent letters"],
+          downloadUrl: "/worksheets/french-alphabet.pdf",
           content: `
             **French Alphabet Worksheet**
             
@@ -903,16 +1028,16 @@ const LanguageWorksheets = () => {
             2. mere → m___re
             3. tete → t___te
             4. francais → fran___ais
-          `
+          `,
         },
         {
-          id: 'french-greetings',
-          title: 'French Greetings & Politeness',
-          description: 'Essential French phrases for polite conversation',
-          duration: '30 mins',
+          id: "french-greetings",
+          title: "French Greetings & Politeness",
+          description: "Essential French phrases for polite conversation",
+          duration: "30 mins",
           exercises: 15,
-          topics: ['Formal/informal greetings', 'Politeness', 'Introductions'],
-          downloadUrl: '/worksheets/french-greetings.pdf',
+          topics: ["Formal/informal greetings", "Politeness", "Introductions"],
+          downloadUrl: "/worksheets/french-greetings.pdf",
           content: `
             **French Greetings Worksheet**
             
@@ -948,16 +1073,16 @@ const LanguageWorksheets = () => {
             B: Bonjour! Comment allez-vous? (Hello! How are you?)
             A: Très bien, _______. (Very well, thank you)
             B: _______ ! (You're welcome!)
-          `
+          `,
         },
         {
-          id: 'french-family',
-          title: 'Family Members',
-          description: 'Learn vocabulary for family relationships',
-          duration: '35 mins',
+          id: "french-family",
+          title: "Family Members",
+          description: "Learn vocabulary for family relationships",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Family tree', 'Possessive adjectives', 'Descriptions'],
-          downloadUrl: '/worksheets/french-family.pdf',
+          topics: ["Family tree", "Possessive adjectives", "Descriptions"],
+          downloadUrl: "/worksheets/french-family.pdf",
           content: `
             **French Family Vocabulary**
             
@@ -1002,20 +1127,20 @@ const LanguageWorksheets = () => {
             2. ____ frère (my brother)  
             3. ____ parents (my parents)
             4. ____ père (my father)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     spanish: {
       beginner: [
         {
-          id: 'spanish-alphabet',
-          title: 'Spanish Alphabet & Sounds',
-          description: 'Learn the Spanish alphabet and pronunciation rules',
-          duration: '25 mins',
+          id: "spanish-alphabet",
+          title: "Spanish Alphabet & Sounds",
+          description: "Learn the Spanish alphabet and pronunciation rules",
+          duration: "25 mins",
           exercises: 14,
-          topics: ['Letter sounds', 'Rolling R', 'Silent H'],
-          downloadUrl: '/worksheets/spanish-alphabet.pdf',
+          topics: ["Letter sounds", "Rolling R", "Silent H"],
+          downloadUrl: "/worksheets/spanish-alphabet.pdf",
           content: `
             **Spanish Alphabet Worksheet**
             
@@ -1049,16 +1174,16 @@ const LanguageWorksheets = () => {
             **Exercise 2: Rolling R Practice**
             Circle words with rolling RR:
             perro, pero, carro, caro, torre, tore
-          `
+          `,
         },
         {
-          id: 'spanish-greetings',
-          title: 'Spanish Greetings & Basic Phrases',
-          description: 'Essential Spanish phrases for everyday use',
-          duration: '30 mins',
+          id: "spanish-greetings",
+          title: "Spanish Greetings & Basic Phrases",
+          description: "Essential Spanish phrases for everyday use",
+          duration: "30 mins",
           exercises: 16,
-          topics: ['Time-based greetings', 'Courtesy phrases', 'Asking names'],
-          downloadUrl: '/worksheets/spanish-greetings.pdf',
+          topics: ["Time-based greetings", "Courtesy phrases", "Asking names"],
+          downloadUrl: "/worksheets/spanish-greetings.pdf",
           content: `
             **Spanish Greetings Worksheet**
             
@@ -1099,16 +1224,16 @@ const LanguageWorksheets = () => {
             Choose formal or informal:
             1. Talking to a friend: ¿Cómo estás? / ¿Cómo está usted?
             2. Talking to a teacher: ¿Cómo te llamas? / ¿Cómo se llama usted?
-          `
+          `,
         },
         {
-          id: 'spanish-colours',
-          title: 'Colors & Descriptions',
-          description: 'Learn Spanish colours and how to describe things',
-          duration: '25 mins',
+          id: "spanish-colours",
+          title: "Colors & Descriptions",
+          description: "Learn Spanish colours and how to describe things",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Colour vocabulary', 'Adjective agreement', 'Descriptions'],
-          downloadUrl: '/worksheets/spanish-colours.pdf',
+          topics: ["Colour vocabulary", "Adjective agreement", "Descriptions"],
+          downloadUrl: "/worksheets/spanish-colours.pdf",
           content: `
             **Spanish Colors Worksheet**
             
@@ -1149,21 +1274,21 @@ const LanguageWorksheets = () => {
             2. El libro (book) rojo / roja
             3. La mesa (table) verde / verda
             4. El carro (car) negro / negra
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     german: {
       beginner: [
         {
-          id: 'german-basics',
-          title: 'German Basics & Greetings',
-          description: 'Learn essential German greetings and basic phrases',
-          duration: '25 mins',
+          id: "german-basics",
+          title: "German Basics & Greetings",
+          description: "Learn essential German greetings and basic phrases",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Basic phrases', 'Pronunciation'],
-          downloadUrl: '/worksheets/german-basics.pdf',
-          audio: '/audio/german/basics.mp3',
+          topics: ["Greetings", "Basic phrases", "Pronunciation"],
+          downloadUrl: "/worksheets/german-basics.pdf",
+          audio: "/audio/german/basics.mp3",
           content: `
             **German Basics Worksheet**
             
@@ -1191,17 +1316,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Afternoon: _____
             Evening: _____
-          `
+          `,
         },
         {
-          id: 'german-numbers',
-          title: 'German Numbers & Colors',
-          description: 'Learn German numbers 1-20 and basic colors',
-          duration: '30 mins',
+          id: "german-numbers",
+          title: "German Numbers & Colors",
+          description: "Learn German numbers 1-20 and basic colors",
+          duration: "30 mins",
           exercises: 15,
-          topics: ['Numbers 1-20', 'Colors', 'Audio pronunciation'],
-          downloadUrl: '/worksheets/german-numbers.pdf',
-          audio: '/audio/german/numbers.mp3',
+          topics: ["Numbers 1-20", "Colors", "Audio pronunciation"],
+          downloadUrl: "/worksheets/german-numbers.pdf",
+          audio: "/audio/german/numbers.mp3",
           content: `
             **German Numbers & Colors**
             
@@ -1235,19 +1360,24 @@ const LanguageWorksheets = () => {
             🌹 = _____ (red)
             🌿 = _____ (green)
             ☀️ = _____ (yellow)
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'german-family',
-          title: 'Family & Relationships in German',
-          description: 'Learn German words for family members and relationships',
-          duration: '35 mins',
+          id: "german-family",
+          title: "Family & Relationships in German",
+          description:
+            "Learn German words for family members and relationships",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Family vocabulary', 'Possessive pronouns', 'Audio practice'],
-          downloadUrl: '/worksheets/german-family.pdf',
-          audio: '/audio/german/family.mp3',
+          topics: [
+            "Family vocabulary",
+            "Possessive pronouns",
+            "Audio practice",
+          ],
+          downloadUrl: "/worksheets/german-family.pdf",
+          audio: "/audio/german/family.mp3",
           content: `
             **German Family Vocabulary**
             
@@ -1273,21 +1403,21 @@ const LanguageWorksheets = () => {
             1. Das ist _____ Mutter. (my)
             2. _____ Bruder ist groß. (my)
             3. Wie heißt _____ Schwester? (your)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     italian: {
       beginner: [
         {
-          id: 'italian-basics',
-          title: 'Italian Basics & Greetings',
-          description: 'Essential Italian greetings and basic expressions',
-          duration: '25 mins',
+          id: "italian-basics",
+          title: "Italian Basics & Greetings",
+          description: "Essential Italian greetings and basic expressions",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Politeness', 'Pronunciation'],
-          downloadUrl: '/worksheets/italian-basics.pdf',
-          audio: '/audio/italian/basics.mp3',
+          topics: ["Greetings", "Politeness", "Pronunciation"],
+          downloadUrl: "/worksheets/italian-basics.pdf",
+          audio: "/audio/italian/basics.mp3",
           content: `
             **Italian Basics Worksheet**
             
@@ -1317,17 +1447,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Evening: _____
             Night: _____
-          `
+          `,
         },
         {
-          id: 'italian-food',
-          title: 'Italian Food & Restaurant Vocabulary',
-          description: 'Learn Italian food vocabulary and restaurant phrases',
-          duration: '30 mins',
+          id: "italian-food",
+          title: "Italian Food & Restaurant Vocabulary",
+          description: "Learn Italian food vocabulary and restaurant phrases",
+          duration: "30 mins",
           exercises: 16,
-          topics: ['Food vocabulary', 'Restaurant phrases', 'Audio practice'],
-          downloadUrl: '/worksheets/italian-food.pdf',
-          audio: '/audio/italian/food.mp3',
+          topics: ["Food vocabulary", "Restaurant phrases", "Audio practice"],
+          downloadUrl: "/worksheets/italian-food.pdf",
+          audio: "/audio/italian/food.mp3",
           content: `
             **Italian Food Vocabulary**
             
@@ -1355,19 +1485,19 @@ const LanguageWorksheets = () => {
             **Exercise 2: Food Categories**
             Drinks: acqua, _____, _____
             Main dishes: pasta, _____, _____
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'italian-travel',
-          title: 'Travel & Directions in Italian',
-          description: 'Essential Italian for traveling and asking directions',
-          duration: '35 mins',
+          id: "italian-travel",
+          title: "Travel & Directions in Italian",
+          description: "Essential Italian for traveling and asking directions",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Travel vocabulary', 'Directions', 'Transportation'],
-          downloadUrl: '/worksheets/italian-travel.pdf',
-          audio: '/audio/italian/travel.mp3',
+          topics: ["Travel vocabulary", "Directions", "Transportation"],
+          downloadUrl: "/worksheets/italian-travel.pdf",
+          audio: "/audio/italian/travel.mp3",
           content: `
             **Italian Travel Vocabulary**
             
@@ -1397,21 +1527,21 @@ const LanguageWorksheets = () => {
             Complete the dialogue:
             A: _____ la stazione? (Where is the station?)
             B: Vada _____ e poi a _____. (Go straight and then right)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     german: {
       beginner: [
         {
-          id: 'german-basics',
-          title: 'German Basics & Greetings',
-          description: 'Learn essential German greetings and basic phrases',
-          duration: '25 mins',
+          id: "german-basics",
+          title: "German Basics & Greetings",
+          description: "Learn essential German greetings and basic phrases",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Basic phrases', 'Pronunciation'],
-          downloadUrl: '/worksheets/german-basics.pdf',
-          audio: '/audio/german/basics.mp3',
+          topics: ["Greetings", "Basic phrases", "Pronunciation"],
+          downloadUrl: "/worksheets/german-basics.pdf",
+          audio: "/audio/german/basics.mp3",
           content: `
             **German Basics Worksheet**
             
@@ -1439,17 +1569,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Afternoon: _____
             Evening: _____
-          `
+          `,
         },
         {
-          id: 'german-numbers',
-          title: 'German Numbers & Colors',
-          description: 'Learn German numbers 1-20 and basic colors',
-          duration: '30 mins',
+          id: "german-numbers",
+          title: "German Numbers & Colors",
+          description: "Learn German numbers 1-20 and basic colors",
+          duration: "30 mins",
           exercises: 15,
-          topics: ['Numbers 1-20', 'Colors', 'Audio pronunciation'],
-          downloadUrl: '/worksheets/german-numbers.pdf',
-          audio: '/audio/german/numbers.mp3',
+          topics: ["Numbers 1-20", "Colors", "Audio pronunciation"],
+          downloadUrl: "/worksheets/german-numbers.pdf",
+          audio: "/audio/german/numbers.mp3",
           content: `
             **German Numbers & Colors**
             
@@ -1483,19 +1613,24 @@ const LanguageWorksheets = () => {
             🌹 = _____ (red)
             🌿 = _____ (green)
             ☀️ = _____ (yellow)
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'german-family',
-          title: 'Family & Relationships in German',
-          description: 'Learn German words for family members and relationships',
-          duration: '35 mins',
+          id: "german-family",
+          title: "Family & Relationships in German",
+          description:
+            "Learn German words for family members and relationships",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Family vocabulary', 'Possessive pronouns', 'Audio practice'],
-          downloadUrl: '/worksheets/german-family.pdf',
-          audio: '/audio/german/family.mp3',
+          topics: [
+            "Family vocabulary",
+            "Possessive pronouns",
+            "Audio practice",
+          ],
+          downloadUrl: "/worksheets/german-family.pdf",
+          audio: "/audio/german/family.mp3",
           content: `
             **German Family Vocabulary**
             
@@ -1521,21 +1656,21 @@ const LanguageWorksheets = () => {
             1. Das ist _____ Mutter. (my)
             2. _____ Bruder ist groß. (my)
             3. Wie heißt _____ Schwester? (your)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     italian: {
       beginner: [
         {
-          id: 'italian-basics',
-          title: 'Italian Basics & Greetings',
-          description: 'Essential Italian greetings and basic expressions',
-          duration: '25 mins',
+          id: "italian-basics",
+          title: "Italian Basics & Greetings",
+          description: "Essential Italian greetings and basic expressions",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Politeness', 'Pronunciation'],
-          downloadUrl: '/worksheets/italian-basics.pdf',
-          audio: '/audio/italian/basics.mp3',
+          topics: ["Greetings", "Politeness", "Pronunciation"],
+          downloadUrl: "/worksheets/italian-basics.pdf",
+          audio: "/audio/italian/basics.mp3",
           content: `
             **Italian Basics Worksheet**
             
@@ -1565,17 +1700,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Evening: _____
             Night: _____
-          `
+          `,
         },
         {
-          id: 'italian-food',
-          title: 'Italian Food & Restaurant Vocabulary',
-          description: 'Learn Italian food vocabulary and restaurant phrases',
-          duration: '30 mins',
+          id: "italian-food",
+          title: "Italian Food & Restaurant Vocabulary",
+          description: "Learn Italian food vocabulary and restaurant phrases",
+          duration: "30 mins",
           exercises: 16,
-          topics: ['Food vocabulary', 'Restaurant phrases', 'Audio practice'],
-          downloadUrl: '/worksheets/italian-food.pdf',
-          audio: '/audio/italian/food.mp3',
+          topics: ["Food vocabulary", "Restaurant phrases", "Audio practice"],
+          downloadUrl: "/worksheets/italian-food.pdf",
+          audio: "/audio/italian/food.mp3",
           content: `
             **Italian Food Vocabulary**
             
@@ -1603,19 +1738,19 @@ const LanguageWorksheets = () => {
             **Exercise 2: Food Categories**
             Drinks: acqua, _____, _____
             Main dishes: pasta, _____, _____
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'italian-travel',
-          title: 'Travel & Directions in Italian',
-          description: 'Essential Italian for traveling and asking directions',
-          duration: '35 mins',
+          id: "italian-travel",
+          title: "Travel & Directions in Italian",
+          description: "Essential Italian for traveling and asking directions",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Travel vocabulary', 'Directions', 'Transportation'],
-          downloadUrl: '/worksheets/italian-travel.pdf',
-          audio: '/audio/italian/travel.mp3',
+          topics: ["Travel vocabulary", "Directions", "Transportation"],
+          downloadUrl: "/worksheets/italian-travel.pdf",
+          audio: "/audio/italian/travel.mp3",
           content: `
             **Italian Travel Vocabulary**
             
@@ -1645,21 +1780,21 @@ const LanguageWorksheets = () => {
             Complete the dialogue:
             A: _____ la stazione? (Where is the station?)
             B: Vada _____ e poi a _____. (Go straight and then right)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     german: {
       beginner: [
         {
-          id: 'german-basics',
-          title: 'German Basics & Greetings',
-          description: 'Learn essential German greetings and basic phrases',
-          duration: '25 mins',
+          id: "german-basics",
+          title: "German Basics & Greetings",
+          description: "Learn essential German greetings and basic phrases",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Basic phrases', 'Pronunciation'],
-          downloadUrl: '/worksheets/german-basics.pdf',
-          audio: '/audio/german/basics.mp3',
+          topics: ["Greetings", "Basic phrases", "Pronunciation"],
+          downloadUrl: "/worksheets/german-basics.pdf",
+          audio: "/audio/german/basics.mp3",
           content: `
             **German Basics Worksheet**
             
@@ -1687,17 +1822,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Afternoon: _____
             Evening: _____
-          `
+          `,
         },
         {
-          id: 'german-numbers',
-          title: 'German Numbers & Colors',
-          description: 'Learn German numbers 1-20 and basic colors',
-          duration: '30 mins',
+          id: "german-numbers",
+          title: "German Numbers & Colors",
+          description: "Learn German numbers 1-20 and basic colors",
+          duration: "30 mins",
           exercises: 15,
-          topics: ['Numbers 1-20', 'Colors', 'Audio pronunciation'],
-          downloadUrl: '/worksheets/german-numbers.pdf',
-          audio: '/audio/german/numbers.mp3',
+          topics: ["Numbers 1-20", "Colors", "Audio pronunciation"],
+          downloadUrl: "/worksheets/german-numbers.pdf",
+          audio: "/audio/german/numbers.mp3",
           content: `
             **German Numbers & Colors**
             
@@ -1731,19 +1866,24 @@ const LanguageWorksheets = () => {
             🌹 = _____ (red)
             🌿 = _____ (green)
             ☀️ = _____ (yellow)
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'german-family',
-          title: 'Family & Relationships in German',
-          description: 'Learn German words for family members and relationships',
-          duration: '35 mins',
+          id: "german-family",
+          title: "Family & Relationships in German",
+          description:
+            "Learn German words for family members and relationships",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Family vocabulary', 'Possessive pronouns', 'Audio practice'],
-          downloadUrl: '/worksheets/german-family.pdf',
-          audio: '/audio/german/family.mp3',
+          topics: [
+            "Family vocabulary",
+            "Possessive pronouns",
+            "Audio practice",
+          ],
+          downloadUrl: "/worksheets/german-family.pdf",
+          audio: "/audio/german/family.mp3",
           content: `
             **German Family Vocabulary**
             
@@ -1769,21 +1909,21 @@ const LanguageWorksheets = () => {
             1. Das ist _____ Mutter. (my)
             2. _____ Bruder ist groß. (my)
             3. Wie heißt _____ Schwester? (your)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     italian: {
       beginner: [
         {
-          id: 'italian-basics',
-          title: 'Italian Basics & Greetings',
-          description: 'Essential Italian greetings and basic expressions',
-          duration: '25 mins',
+          id: "italian-basics",
+          title: "Italian Basics & Greetings",
+          description: "Essential Italian greetings and basic expressions",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Politeness', 'Pronunciation'],
-          downloadUrl: '/worksheets/italian-basics.pdf',
-          audio: '/audio/italian/basics.mp3',
+          topics: ["Greetings", "Politeness", "Pronunciation"],
+          downloadUrl: "/worksheets/italian-basics.pdf",
+          audio: "/audio/italian/basics.mp3",
           content: `
             **Italian Basics Worksheet**
             
@@ -1813,17 +1953,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Evening: _____
             Night: _____
-          `
+          `,
         },
         {
-          id: 'italian-food',
-          title: 'Italian Food & Restaurant Vocabulary',
-          description: 'Learn Italian food vocabulary and restaurant phrases',
-          duration: '30 mins',
+          id: "italian-food",
+          title: "Italian Food & Restaurant Vocabulary",
+          description: "Learn Italian food vocabulary and restaurant phrases",
+          duration: "30 mins",
           exercises: 16,
-          topics: ['Food vocabulary', 'Restaurant phrases', 'Audio practice'],
-          downloadUrl: '/worksheets/italian-food.pdf',
-          audio: '/audio/italian/food.mp3',
+          topics: ["Food vocabulary", "Restaurant phrases", "Audio practice"],
+          downloadUrl: "/worksheets/italian-food.pdf",
+          audio: "/audio/italian/food.mp3",
           content: `
             **Italian Food Vocabulary**
             
@@ -1851,19 +1991,19 @@ const LanguageWorksheets = () => {
             **Exercise 2: Food Categories**
             Drinks: acqua, _____, _____
             Main dishes: pasta, _____, _____
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'italian-travel',
-          title: 'Travel & Directions in Italian',
-          description: 'Essential Italian for traveling and asking directions',
-          duration: '35 mins',
+          id: "italian-travel",
+          title: "Travel & Directions in Italian",
+          description: "Essential Italian for traveling and asking directions",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Travel vocabulary', 'Directions', 'Transportation'],
-          downloadUrl: '/worksheets/italian-travel.pdf',
-          audio: '/audio/italian/travel.mp3',
+          topics: ["Travel vocabulary", "Directions", "Transportation"],
+          downloadUrl: "/worksheets/italian-travel.pdf",
+          audio: "/audio/italian/travel.mp3",
           content: `
             **Italian Travel Vocabulary**
             
@@ -1893,21 +2033,21 @@ const LanguageWorksheets = () => {
             Complete the dialogue:
             A: _____ la stazione? (Where is the station?)
             B: Vada _____ e poi a _____. (Go straight and then right)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     german: {
       beginner: [
         {
-          id: 'german-basics',
-          title: 'German Basics & Greetings',
-          description: 'Learn essential German greetings and basic phrases',
-          duration: '25 mins',
+          id: "german-basics",
+          title: "German Basics & Greetings",
+          description: "Learn essential German greetings and basic phrases",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Basic phrases', 'Pronunciation'],
-          downloadUrl: '/worksheets/german-basics.pdf',
-          audio: '/audio/german/basics.mp3',
+          topics: ["Greetings", "Basic phrases", "Pronunciation"],
+          downloadUrl: "/worksheets/german-basics.pdf",
+          audio: "/audio/german/basics.mp3",
           content: `
             **German Basics Worksheet**
             
@@ -1935,17 +2075,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Afternoon: _____
             Evening: _____
-          `
+          `,
         },
         {
-          id: 'german-numbers',
-          title: 'German Numbers & Colors',
-          description: 'Learn German numbers 1-20 and basic colors',
-          duration: '30 mins',
+          id: "german-numbers",
+          title: "German Numbers & Colors",
+          description: "Learn German numbers 1-20 and basic colors",
+          duration: "30 mins",
           exercises: 15,
-          topics: ['Numbers 1-20', 'Colors', 'Audio pronunciation'],
-          downloadUrl: '/worksheets/german-numbers.pdf',
-          audio: '/audio/german/numbers.mp3',
+          topics: ["Numbers 1-20", "Colors", "Audio pronunciation"],
+          downloadUrl: "/worksheets/german-numbers.pdf",
+          audio: "/audio/german/numbers.mp3",
           content: `
             **German Numbers & Colors**
             
@@ -1979,19 +2119,24 @@ const LanguageWorksheets = () => {
             🌹 = _____ (red)
             🌿 = _____ (green)
             ☀️ = _____ (yellow)
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'german-family',
-          title: 'Family & Relationships in German',
-          description: 'Learn German words for family members and relationships',
-          duration: '35 mins',
+          id: "german-family",
+          title: "Family & Relationships in German",
+          description:
+            "Learn German words for family members and relationships",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Family vocabulary', 'Possessive pronouns', 'Audio practice'],
-          downloadUrl: '/worksheets/german-family.pdf',
-          audio: '/audio/german/family.mp3',
+          topics: [
+            "Family vocabulary",
+            "Possessive pronouns",
+            "Audio practice",
+          ],
+          downloadUrl: "/worksheets/german-family.pdf",
+          audio: "/audio/german/family.mp3",
           content: `
             **German Family Vocabulary**
             
@@ -2017,21 +2162,21 @@ const LanguageWorksheets = () => {
             1. Das ist _____ Mutter. (my)
             2. _____ Bruder ist groß. (my)
             3. Wie heißt _____ Schwester? (your)
-          `
-        }
-      ]
+          `,
+        },
+      ],
     },
     italian: {
       beginner: [
         {
-          id: 'italian-basics',
-          title: 'Italian Basics & Greetings',
-          description: 'Essential Italian greetings and basic expressions',
-          duration: '25 mins',
+          id: "italian-basics",
+          title: "Italian Basics & Greetings",
+          description: "Essential Italian greetings and basic expressions",
+          duration: "25 mins",
           exercises: 12,
-          topics: ['Greetings', 'Politeness', 'Pronunciation'],
-          downloadUrl: '/worksheets/italian-basics.pdf',
-          audio: '/audio/italian/basics.mp3',
+          topics: ["Greetings", "Politeness", "Pronunciation"],
+          downloadUrl: "/worksheets/italian-basics.pdf",
+          audio: "/audio/italian/basics.mp3",
           content: `
             **Italian Basics Worksheet**
             
@@ -2061,17 +2206,17 @@ const LanguageWorksheets = () => {
             Morning: _____
             Evening: _____
             Night: _____
-          `
+          `,
         },
         {
-          id: 'italian-food',
-          title: 'Italian Food & Restaurant Vocabulary',
-          description: 'Learn Italian food vocabulary and restaurant phrases',
-          duration: '30 mins',
+          id: "italian-food",
+          title: "Italian Food & Restaurant Vocabulary",
+          description: "Learn Italian food vocabulary and restaurant phrases",
+          duration: "30 mins",
           exercises: 16,
-          topics: ['Food vocabulary', 'Restaurant phrases', 'Audio practice'],
-          downloadUrl: '/worksheets/italian-food.pdf',
-          audio: '/audio/italian/food.mp3',
+          topics: ["Food vocabulary", "Restaurant phrases", "Audio practice"],
+          downloadUrl: "/worksheets/italian-food.pdf",
+          audio: "/audio/italian/food.mp3",
           content: `
             **Italian Food Vocabulary**
             
@@ -2099,19 +2244,19 @@ const LanguageWorksheets = () => {
             **Exercise 2: Food Categories**
             Drinks: acqua, _____, _____
             Main dishes: pasta, _____, _____
-          `
-        }
+          `,
+        },
       ],
       intermediate: [
         {
-          id: 'italian-travel',
-          title: 'Travel & Directions in Italian',
-          description: 'Essential Italian for traveling and asking directions',
-          duration: '35 mins',
+          id: "italian-travel",
+          title: "Travel & Directions in Italian",
+          description: "Essential Italian for traveling and asking directions",
+          duration: "35 mins",
           exercises: 18,
-          topics: ['Travel vocabulary', 'Directions', 'Transportation'],
-          downloadUrl: '/worksheets/italian-travel.pdf',
-          audio: '/audio/italian/travel.mp3',
+          topics: ["Travel vocabulary", "Directions", "Transportation"],
+          downloadUrl: "/worksheets/italian-travel.pdf",
+          audio: "/audio/italian/travel.mp3",
           content: `
             **Italian Travel Vocabulary**
             
@@ -2141,24 +2286,30 @@ const LanguageWorksheets = () => {
             Complete the dialogue:
             A: _____ la stazione? (Where is the station?)
             B: Vada _____ e poi a _____. (Go straight and then right)
-          `
-        }
-      ]
-    }
+          `,
+        },
+      ],
+    },
   };
 
-  const currentWorksheets = worksheetData[selectedLanguage]?.[selectedLevel] || [];
-  const selectedLanguageInfo = languages.find(lang => lang.id === selectedLanguage);
+  const currentWorksheets =
+    worksheetData[selectedLanguage]?.[selectedLevel] || [];
+  const selectedLanguageInfo = languages.find(
+    (lang) => lang.id === selectedLanguage,
+  );
 
   const handleDownload = async (worksheet) => {
     try {
-      const response = await fetch(`${BACKEND_URL}/language-worksheets/${selectedLanguage}/${worksheet.id}/download`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const response = await fetch(
+        `${BACKEND_URL}/language-worksheets/${selectedLanguage}/${worksheet.id}/download`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ user_id: "student_1" }),
         },
-        body: JSON.stringify({ user_id: 'student_1' }),
-      });
+      );
 
       if (response.ok) {
         const data = await response.json();
@@ -2166,18 +2317,18 @@ const LanguageWorksheets = () => {
           title: "Download Started",
           description: `Downloading ${worksheet.title}...`,
         });
-        
+
         // Open download URL
-        window.open(data.download_url, '_blank');
+        window.open(data.download_url, "_blank");
       } else {
-        throw new Error('Download failed');
+        throw new Error("Download failed");
       }
     } catch (error) {
-      console.error('Error downloading worksheet:', error);
+      console.error("Error downloading worksheet:", error);
       toast({
         title: "Download Failed",
         description: "Failed to download worksheet. Please try again.",
-        variant: "destructive"
+        variant: "destructive",
       });
     }
   };
@@ -2192,7 +2343,7 @@ const LanguageWorksheets = () => {
 
   if (selectedWorksheet) {
     return (
-      <WorksheetViewer 
+      <WorksheetViewer
         worksheet={selectedWorksheet}
         language={selectedLanguage}
         onClose={closePreview}
@@ -2203,17 +2354,23 @@ const LanguageWorksheets = () => {
   return (
     <div className="max-w-6xl mx-auto p-6 bg-white min-h-screen">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">Language Learning Worksheets</h1>
-        <p className="text-gray-600">Interactive worksheets for Arabic, French, and Spanish beginners</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          Language Learning Worksheets
+        </h1>
+        <p className="text-gray-600">
+          Interactive worksheets for Arabic, French, and Spanish beginners
+        </p>
       </div>
 
       {/* Language Selection */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        {languages.map(language => (
-          <Card 
+        {languages.map((language) => (
+          <Card
             key={language.id}
             className={`cursor-pointer transition-all hover:shadow-lg ${
-              selectedLanguage === language.id ? 'ring-2 ring-blue-500 bg-blue-50' : ''
+              selectedLanguage === language.id
+                ? "ring-2 ring-blue-500 bg-blue-50"
+                : ""
             }`}
             onClick={() => setSelectedLanguage(language.id)}
           >
@@ -2236,14 +2393,14 @@ const LanguageWorksheets = () => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {levels.map(level => (
+            {levels.map((level) => (
               <button
                 key={level.id}
                 onClick={() => setSelectedLevel(level.id)}
                 className={`p-4 text-left border rounded-lg transition-colours ${
-                  selectedLevel === level.id 
-                    ? 'border-blue-500 bg-blue-50' 
-                    : 'border-gray-200 hover:border-gray-300'
+                  selectedLevel === level.id
+                    ? "border-blue-500 bg-blue-50"
+                    : "border-gray-200 hover:border-gray-300"
                 }`}
               >
                 <div className="font-semibold">{level.name}</div>
@@ -2259,7 +2416,8 @@ const LanguageWorksheets = () => {
         <div className="flex items-center gap-3 mb-6">
           <div className="text-2xl">{selectedLanguageInfo?.flag}</div>
           <h2 className="text-2xl font-bold">
-            {selectedLanguageInfo?.name} - {levels.find(l => l.id === selectedLevel)?.name}
+            {selectedLanguageInfo?.name} -{" "}
+            {levels.find((l) => l.id === selectedLevel)?.name}
           </h2>
         </div>
 
@@ -2267,19 +2425,30 @@ const LanguageWorksheets = () => {
           <Card>
             <CardContent className="p-8 text-center">
               <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-600 mb-2">No worksheets available</h3>
-              <p className="text-gray-500">Worksheets for this level are coming soon!</p>
+              <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                No worksheets available
+              </h3>
+              <p className="text-gray-500">
+                Worksheets for this level are coming soon!
+              </p>
             </CardContent>
           </Card>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {currentWorksheets.map(worksheet => (
-              <Card key={worksheet.id} className="hover:shadow-lg transition-shadow">
+            {currentWorksheets.map((worksheet) => (
+              <Card
+                key={worksheet.id}
+                className="hover:shadow-lg transition-shadow"
+              >
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
-                      <CardTitle className="text-lg mb-2">{worksheet.title}</CardTitle>
-                      <p className="text-gray-600 text-sm">{worksheet.description}</p>
+                      <CardTitle className="text-lg mb-2">
+                        {worksheet.title}
+                      </CardTitle>
+                      <p className="text-gray-600 text-sm">
+                        {worksheet.description}
+                      </p>
                     </div>
                     <Badge variant="outline" className="ml-2">
                       <Star className="w-3 h-3 mr-1" />
@@ -2304,7 +2473,11 @@ const LanguageWorksheets = () => {
                       <h4 className="font-medium mb-2">Topics covered:</h4>
                       <div className="flex flex-wrap gap-2">
                         {worksheet.topics.map((topic, index) => (
-                          <Badge key={index} variant="secondary" className="text-xs">
+                          <Badge
+                            key={index}
+                            variant="secondary"
+                            className="text-xs"
+                          >
                             {topic}
                           </Badge>
                         ))}
@@ -2312,15 +2485,15 @@ const LanguageWorksheets = () => {
                     </div>
 
                     <div className="flex gap-2">
-                      <Button 
+                      <Button
                         onClick={() => handleDownload(worksheet)}
                         className="flex-1"
                       >
                         <Download className="w-4 h-4 mr-2" />
                         Download
                       </Button>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="flex-1"
                         onClick={() => handlePreview(worksheet)}
                       >

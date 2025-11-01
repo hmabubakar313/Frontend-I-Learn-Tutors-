@@ -3,7 +3,7 @@
  * Common functions used across the application
  */
 
-import { CURRENCY, VALIDATION, KEY_STAGES, SUBJECTS } from './constants';
+import { CURRENCY, KEY_STAGES, SUBJECTS, VALIDATION } from "./constants";
 
 /**
  * Format currency in British pounds
@@ -12,13 +12,13 @@ import { CURRENCY, VALIDATION, KEY_STAGES, SUBJECTS } from './constants';
  * @returns {string} Formatted currency string
  */
 export const formatCurrency = (amount, locale = CURRENCY.LOCALE) => {
-  if (typeof amount !== 'number' || isNaN(amount)) return '£0.00';
-  
+  if (typeof amount !== "number" || Number.isNaN(amount)) return "£0.00";
+
   return new Intl.NumberFormat(locale, {
-    style: 'currency',
+    style: "currency",
     currency: CURRENCY.CODE,
     minimumFractionDigits: 2,
-    maximumFractionDigits: 2
+    maximumFractionDigits: 2,
   }).format(amount);
 };
 
@@ -29,17 +29,17 @@ export const formatCurrency = (amount, locale = CURRENCY.LOCALE) => {
  * @returns {string} Formatted date string
  */
 export const formatDate = (date, options = {}) => {
-  const dateObj = typeof date === 'string' ? new Date(date) : date;
-  if (!(dateObj instanceof Date) || isNaN(dateObj)) return '';
-  
+  const dateObj = typeof date === "string" ? new Date(date) : date;
+  if (!(dateObj instanceof Date) || Number.isNaN(dateObj)) return "";
+
   const defaultOptions = {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    ...options
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    ...options,
   };
-  
-  return dateObj.toLocaleDateString('en-GB', defaultOptions);
+
+  return dateObj.toLocaleDateString("en-GB", defaultOptions);
 };
 
 /**
@@ -48,12 +48,12 @@ export const formatDate = (date, options = {}) => {
  * @returns {string} Formatted time string
  */
 export const formatTime = (date) => {
-  const dateObj = typeof date === 'string' ? new Date(date) : date;
-  if (!(dateObj instanceof Date) || isNaN(dateObj)) return '';
-  
-  return dateObj.toLocaleTimeString('en-GB', {
-    hour: '2-digit',
-    minute: '2-digit'
+  const dateObj = typeof date === "string" ? new Date(date) : date;
+  if (!(dateObj instanceof Date) || Number.isNaN(dateObj)) return "";
+
+  return dateObj.toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
   });
 };
 
@@ -63,7 +63,7 @@ export const formatTime = (date) => {
  * @returns {boolean} True if valid email
  */
 export const validateEmail = (email) => {
-  if (!email || typeof email !== 'string') return false;
+  if (!email || typeof email !== "string") return false;
   return VALIDATION.EMAIL.test(email.trim());
 };
 
@@ -73,28 +73,32 @@ export const validateEmail = (email) => {
  * @returns {object} Validation result with isValid and feedback
  */
 export const validatePassword = (password) => {
-  if (!password || typeof password !== 'string') {
-    return { isValid: false, feedback: 'Password is required' };
+  if (!password || typeof password !== "string") {
+    return { isValid: false, feedback: "Password is required" };
   }
-  
+
   const checks = {
     length: password.length >= 8,
     uppercase: /[A-Z]/.test(password),
     lowercase: /[a-z]/.test(password),
     number: /\d/.test(password),
-    special: /[@$!%*?&]/.test(password)
+    special: /[@$!%*?&]/.test(password),
   };
-  
-  const isValid = Object.values(checks).every(check => check);
-  
-  const feedback = !isValid ? [
-    !checks.length && 'At least 8 characters',
-    !checks.uppercase && 'One uppercase letter',
-    !checks.lowercase && 'One lowercase letter',
-    !checks.number && 'One number',
-    !checks.special && 'One special character (@$!%*?&)'
-  ].filter(Boolean).join(', ') : 'Strong password';
-  
+
+  const isValid = Object.values(checks).every((check) => check);
+
+  const feedback = !isValid
+    ? [
+        !checks.length && "At least 8 characters",
+        !checks.uppercase && "One uppercase letter",
+        !checks.lowercase && "One lowercase letter",
+        !checks.number && "One number",
+        !checks.special && "One special character (@$!%*?&)",
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : "Strong password";
+
   return { isValid, feedback, checks };
 };
 
@@ -104,8 +108,9 @@ export const validatePassword = (password) => {
  * @returns {string} Random ID
  */
 export const generateId = (length = 8) => {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  let result = '';
+  const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let result = "";
   for (let i = 0; i < length; i++) {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
@@ -138,7 +143,9 @@ export const throttle = (func, limit) => {
     if (!inThrottle) {
       func.apply(null, args);
       inThrottle = true;
-      setTimeout(() => inThrottle = false, limit);
+      setTimeout(() => {
+        inThrottle = false;
+      }, limit);
     }
   };
 };
@@ -149,17 +156,18 @@ export const throttle = (func, limit) => {
  * @returns {number} Age in years
  */
 export const calculateAge = (dateOfBirth) => {
-  const birth = typeof dateOfBirth === 'string' ? new Date(dateOfBirth) : dateOfBirth;
-  if (!(birth instanceof Date) || isNaN(birth)) return 0;
-  
+  const birth =
+    typeof dateOfBirth === "string" ? new Date(dateOfBirth) : dateOfBirth;
+  if (!(birth instanceof Date) || Number.isNaN(birth.getTime())) return 0;
+
   const today = new Date();
   let age = today.getFullYear() - birth.getFullYear();
   const monthDiff = today.getMonth() - birth.getMonth();
-  
+
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
     age--;
   }
-  
+
   return Math.max(0, age);
 };
 
@@ -184,9 +192,10 @@ export const getKeyStageForAge = (age) => {
  * @returns {string} Capitalised string
  */
 export const capitaliseWords = (str) => {
-  if (!str || typeof str !== 'string') return '';
-  return str.replace(/\w\S*/g, (txt) => 
-    txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()
+  if (!str || typeof str !== "string") return "";
+  return str.replace(
+    /\w\S*/g,
+    (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase(),
   );
 };
 
@@ -196,13 +205,13 @@ export const capitaliseWords = (str) => {
  * @returns {string} URL slug
  */
 export const createSlug = (text) => {
-  if (!text || typeof text !== 'string') return '';
+  if (!text || typeof text !== "string") return "";
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9 -]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim('-');
+    .replace(/[^a-z0-9 -]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .trim("-");
 };
 
 /**
@@ -212,7 +221,7 @@ export const createSlug = (text) => {
  * @returns {number} Reading time in minutes
  */
 export const calculateReadingTime = (text, wordsPerMinute = 200) => {
-  if (!text || typeof text !== 'string') return 0;
+  if (!text || typeof text !== "string") return 0;
   const wordCount = text.trim().split(/\s+/).length;
   return Math.ceil(wordCount / wordsPerMinute);
 };
@@ -224,8 +233,8 @@ export const calculateReadingTime = (text, wordsPerMinute = 200) => {
  * @param {string} suffix - Suffix to add (default: '...')
  * @returns {string} Truncated text
  */
-export const truncateText = (text, maxLength, suffix = '...') => {
-  if (!text || typeof text !== 'string') return '';
+export const truncateText = (text, maxLength, suffix = "...") => {
+  if (!text || typeof text !== "string") return "";
   if (text.length <= maxLength) return text;
   return text.substring(0, maxLength - suffix.length) + suffix;
 };
@@ -237,15 +246,15 @@ export const truncateText = (text, maxLength, suffix = '...') => {
  * @returns {string} Formatted file size
  */
 export const formatFileSize = (bytes, decimals = 2) => {
-  if (bytes === 0) return '0 Bytes';
-  
+  if (bytes === 0) return "0 Bytes";
+
   const k = 1024;
   const dm = decimals < 0 ? 0 : decimals;
-  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
-  
+  const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
+
   const i = Math.floor(Math.log(bytes) / Math.log(k));
-  
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+
+  return `${parseFloat((bytes / k ** i).toFixed(dm))} ${sizes[i]}`;
 };
 
 /**
@@ -253,7 +262,9 @@ export const formatFileSize = (bytes, decimals = 2) => {
  * @returns {boolean} True if mobile device
  */
 export const isMobile = () => {
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  );
 };
 
 /**
@@ -268,20 +279,20 @@ export const copyToClipboard = async (text) => {
       return true;
     } else {
       // Fallback for older browsers
-      const textArea = document.createElement('textarea');
+      const textArea = document.createElement("textarea");
       textArea.value = text;
-      textArea.style.position = 'fixed';
-      textArea.style.left = '-999999px';
-      textArea.style.top = '-999999px';
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      textArea.style.top = "-999999px";
       document.body.appendChild(textArea);
       textArea.focus();
       textArea.select();
-      const success = document.execCommand('copy');
+      const success = document.execCommand("copy");
       document.body.removeChild(textArea);
       return success;
     }
   } catch (err) {
-    console.error('Failed to copy text: ', err);
+    console.error("Failed to copy text: ", err);
     return false;
   }
 };
@@ -292,7 +303,9 @@ export const copyToClipboard = async (text) => {
  * @returns {object|null} Subject object or null if not found
  */
 export const getSubjectById = (subjectId) => {
-  return Object.values(SUBJECTS).find(subject => subject.id === subjectId) || null;
+  return (
+    Object.values(SUBJECTS).find((subject) => subject.id === subjectId) || null
+  );
 };
 
 /**
@@ -301,20 +314,20 @@ export const getSubjectById = (subjectId) => {
  * @returns {string} 'black' or 'white'
  */
 export const getContrastColour = (hexColour) => {
-  if (!hexColour) return 'black';
-  
+  if (!hexColour) return "black";
+
   // Remove # if present
-  const hex = hexColour.replace('#', '');
-  
+  const hex = hexColour.replace("#", "");
+
   // Convert to RGB
   const r = parseInt(hex.substr(0, 2), 16);
   const g = parseInt(hex.substr(2, 2), 16);
   const b = parseInt(hex.substr(4, 2), 16);
-  
+
   // Calculate luminance
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  
-  return luminance > 0.5 ? 'black' : 'white';
+
+  return luminance > 0.5 ? "black" : "white";
 };
 
 /**
@@ -330,7 +343,7 @@ export const storage = {
       return defaultValue;
     }
   },
-  
+
   set: (key, value) => {
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -340,7 +353,7 @@ export const storage = {
       return false;
     }
   },
-  
+
   remove: (key) => {
     try {
       localStorage.removeItem(key);
@@ -350,16 +363,16 @@ export const storage = {
       return false;
     }
   },
-  
+
   clear: () => {
     try {
       localStorage.clear();
       return true;
     } catch (err) {
-      console.error('Error clearing localStorage', err);
+      console.error("Error clearing localStorage", err);
       return false;
     }
-  }
+  },
 };
 
 export default {
@@ -382,5 +395,5 @@ export default {
   copyToClipboard,
   getSubjectById,
   getContrastColour,
-  storage
+  storage,
 };

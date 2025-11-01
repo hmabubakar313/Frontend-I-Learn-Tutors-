@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I Learn Tutors - Live Worksheet Previews</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0 0 10px 0;
+        font-size: 2.5em;
+        font-weight: 300;
+      }
+      .header p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 1.1em;
+      }
+      .content {
+        padding: 40px;
+      }
+      .worksheet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .worksheet-card {
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background: white;
+      }
+      .worksheet-card:hover {
+        border-color: #667eea;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        transform: translateY(-2px);
+      }
+      .worksheet-header {
+        background: #f8f9fa;
+        padding: 20px;
+        border-bottom: 1px solid #e1e5e9;
+      }
+      .worksheet-title {
+        font-size: 1.3em;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0 0 5px 0;
+      }
+      .worksheet-meta {
+        color: #718096;
+        font-size: 0.9em;
+        margin: 5px 0;
+      }
+      .oak-badge {
+        display: inline-block;
+        background: linear-gradient(45deg, #38a169, #48bb78);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.75em;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      .pdf-preview {
+        height: 500px;
+        border: none;
+        width: 100%;
+        background: #f7fafc;
+      }
+      .worksheet-actions {
+        padding: 20px;
+        background: #f8f9fa;
+        text-align: center;
+      }
+      .btn {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        margin: 5px;
+        transition: all 0.3s ease;
+      }
+      .btn:hover {
+        background: linear-gradient(45deg, #5a6fd8, #6a4190);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      }
+      .btn-secondary {
+        background: linear-gradient(45deg, #38a169, #48bb78);
+      }
+      .btn-secondary:hover {
+        background: linear-gradient(45deg, #2f855a, #38a169);
+        box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+      }
+      .language-worksheets {
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: 2px solid #e1e5e9;
+      }
+      .language-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .language-card {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+      .language-card:hover {
+        transform: scale(1.05);
+      }
+      .language-card h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.5em;
+      }
+      .language-card p {
+        margin: 0;
+        opacity: 0.9;
+      }
+      .stats {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+        margin: 40px 0;
+        padding: 30px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 12px;
+        color: white;
+      }
+      .stat-item h3 {
+        margin: 0;
+        font-size: 2.5em;
+        font-weight: 300;
+      }
+      .stat-item p {
+        margin: 5px 0 0 0;
+        opacity: 0.9;
+      }
+      @media (max-width: 768px) {
+        .worksheet-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          flex-direction: column;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+          "
+        >
+          <img
+            src="/main-ilearn-logo.png"
+            alt="I Learn Tutors Logo"
+            style="
+              width: 80px;
+              height: 80px;
+              margin-right: 20px;
+              background: white;
+              padding: 10px;
+              border-radius: 10px;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            "
+          />
+          <div>
+            <h1 style="margin: 0; font-size: 2.5em; font-weight: 300">
+              Live Worksheet System
+            </h1>
+            <p style="margin: 0; opacity: 0.9; font-size: 1.1em">
+              Oak National Academy Partnership • Professional Curriculum-Aligned
+              Worksheets
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="stats">
+          <div class="stat-item">
+            <h3>15+</h3>
+            <p>Active Subjects</p>
+          </div>
+          <div class="stat-item">
+            <h3>150+</h3>
+            <p>Worksheet Templates</p>
+          </div>
+          <div class="stat-item">
+            <h3>1000+</h3>
+            <p>Students Served</p>
+          </div>
+          <div class="stat-item">
+            <h3>4.8★</h3>
+            <p>Average Rating</p>
+          </div>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 30px">
+          🎓 Live Generated Worksheets
+        </h2>
+
+        <div class="worksheet-grid">
+          <!-- Mathematics Worksheet -->
+          <div class="worksheet-card">
+            <div class="worksheet-header">
+              <div class="worksheet-title">📊 Number Bonds to 10</div>
+              <div class="worksheet-meta">
+                Subject: Mathematics • Year 1 • Foundation Level
+              </div>
+              <div class="worksheet-meta">
+                Duration: 25 minutes • 12 exercises
+              </div>
+              <span class="oak-badge">Oak Academy Partnership</span>
+            </div>
+            <iframe
+              class="pdf-preview"
+              src="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjUwNzAyMjEyNzQwKzAwJzAwJykgL0NyZWF0b3IgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNTA3MDIyMTI3NDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDUgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDcyOQo+PgpzdHJlYW0KR2FzMV05b2tidCZBQFpjaSpXO05hIzxxQFhrQlJPZV5caW5qaydyNmdkJyVRNnFGZDtvdUdaJCNVVV0sJkhWTGNdcFVmaCc+WDtjbVtiKm1sTmlmSyNTNz9qOkVVJyNMYFRxOyJjKl49UWluLDNJZnA8IThsLGllL2d1OVpPRmVVT1ppV3VeVTY1b0IoaHMwPV0+MWAqYjVyXEMiWDRxcTdeVj9lbF9JPW8jIl4rJVZQcGBnbi1tI1poYS1tTUwxXk5vaTUqP1MkLjYjV2xAWF5YRzxOXkEjczgnRC5WIW5QO05LT2ksJlU6Z0RjcSsySitzLSE5SVZXSSdjRFdnYGY0KyVWRnJKLCdOPUc9LCwwJVRXTzdoLUN1SGRRWGd1LzViW2tPMVJFPHU/YCZzYTZBKz0jQz1CRlZYISk3JSpvVkhZIk5PNUxPbClrSnU/VUNDWk10NFNoZkk7KyEmPTYrOVheQEdocV9gcyVyTC8xY0R0LmNAT01rQCVdUmZQRUhhbUExRm8wPEhLSE9mdDpYUWleJ09rOkQ3WjhhcW0iNFg1a01wVXJFL186TlApYT0kZlM8bC84LVdjKS03I24vSkFXM05fTkIiZFteN0Y4QEJJZGdNIlwvTEsiOCIoRl8jYkpXUSRbXkxORDA3RWpMPiY6Ikw/XHFsODwzVkQ2R25malc9JzMsLFpfPW5CKW1QWTA7R1BldDdVPkM4WS9WbVJNOUhQRGw2T2BNNWdRYC9BOk1uN0w8biI2Xy1ZUGk6dE0kV01ONmcvdW8wPDJFSyw7SGdQKGpDSCxUVVw5WkpYbVU8RyFgNWJjOzE8Si0xJ1snLjg+NF1aVFlzNTltVXNtVHFqMGBjUVtbPjNsRmVpQmRAJCRBcFsyVW5dZnQwakxIXVEiJlc2J2EnQiZIPE0lNWE8VUNvcTgpSkkiZStXN3JJPlc0UXIqYjM4NUVDOy5ZbH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTAKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDczIDAwMDAwIG4gCjAwMDAwMDAxMjQgMDAwMDAgbiAKMDAwMDAwMDIzMSAwMDAwMCBuIAowMDAwMDAwMzQzIDAwMDAwIG4gCjAwMDAwMDA0MjYgMDAwMDAgbiAKMDAwMDAwMDYyOSAwMDAwMCBuIAowMDAwMDAwNjk3IDAwMDAwIG4gCjAwMDAwMDA5OTMgMDAwMDAgbiAKMDAwMDAwMTA1MiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxjNDEyMmNlZmI3ZGVkNjlmZTE5OGM2NDI4ZWUyZjNmYz48YzQxMjJjZWZiN2RlZDY5ZmUxOThjNjQyOGVlMmYzZmM+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAoaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tKQoKL0luZm8gNyAwIFIKL1Jvb3QgNiAwIFIKL1NpemUgMTAKPj4Kc3RhcnR4cmVmCjE4NzEKJSVFT0YK"
+              title="Mathematics Worksheet Preview"
+            >
+            </iframe>
+            <div class="worksheet-actions">
+              <a href="#" class="btn">🛒 Purchase - £0.99</a>
+              <a href="#" class="btn btn-secondary">📧 Email Preview</a>
+            </div>
+          </div>
+
+          <!-- Science Worksheet -->
+          <div class="worksheet-card">
+            <div class="worksheet-header">
+              <div class="worksheet-title">🌱 Plants and Growth</div>
+              <div class="worksheet-meta">
+                Subject: Science • Year 2 • Foundation Level
+              </div>
+              <div class="worksheet-meta">
+                Duration: 30 minutes • 15 exercises
+              </div>
+              <span class="oak-badge">Oak Academy Partnership</span>
+            </div>
+            <iframe
+              class="pdf-preview"
+              src="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjUwNzAyMjEyNzUxKzAwJzAwJykgL0NyZWF0b3IgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNTA3MDIyMTI3NTErMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDUgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDcyNAo+PgpzdHJlYW0KR2FzMV05b2tjLyUpKTZfSHFbVyxBM0EoS0RWXTBAV2spcUhdLFowa0tFYlVELCFxYSRlMCFSVkosZm40TG0jVCJwOVVDWTYobXA7cERyPnFwQWxnMCtXdUVxLVFqY1ZKZ1hZKipeTmJnLmowPDRLMFkrPk90IT88PzMtUkpQIjtyPCk/XkRhUGBSIjk8JioxY0dyRCs+L0M7QEpKQztDcEtRWFElKlA0LzBQTD9hciddXiV0VD47Pl8zc147W2AqJ2xnR2AnRD1KRGE3amVfXCxvXS5VZ3VNKXRQQy8qQzNgYXBkJ2BJP19gPydaMzAxbnF0bjhRXTtzaGEsYVhMWUNObyk8RCxmTCkjNGZvZTJQVW9ncyZraWlxI1hsWXJeWk9DJUlfNmUjTDtVNypmIjxlOV9JWiU2UlxRWXRpOzRWTiI5LkBZMSlYIjBQWVBTQD1CNFkjV3NgTktRU29OLjdzMCdXOCglXnJOUkdyVzFvbmhzX2NyMmZcZyReISxzKEFpXElzLm0zJ0s8Kl51IXFeLi5xRDIhXmBlNGEpIWwiViFPM1YhOyE2REoiQmMmUiY7bSNLXmNSbEA9JlNVQ05rUytNSz9yUmxvZ2RJdCFxVnF1Y2pEPC9xbmFPTlFrJUFiKk0/cCdiKGhWbGA5V0AkSEtXJz9PQi9yVCQ0bDZQMV1cZUBQVXFCckUmPFs0SUNOMUQwLShZZmVgYy1hWSFfLyJoQykmL1s7S1hqTEFDXm9aNXBLbnVER2ZPXidsJUZfdU5dc2hCNW84QHVAWWdPWzAucmI5aGpIYEM8bkQnVTI2Pjk0I2RdXkNCYFlpTVdmK0NALWc7LCRCcTpkTTRzVldMbyxFTUFWWTRgOWRtTiUuWD5icDUtWFpuNWlbZi9PJmdVSiZmSSQpYUFtK28oWDtwPGxfUmlRZWdBSiwxa0FWQlhHYVE7RCVzc1JScnJ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA3MyAwMDAwMCBuIAowMDAwMDAwMTI0IDAwMDAwIG4gCjAwMDAwMDAyMzEgMDAwMDAgbiAKMDAwMDAwMDM0MyAwMDAwMCBuIAowMDAwMDAwNDI2IDAwMDAwIG4gCjAwMDAwMDA2MjkgMDAwMDAgbiAKMDAwMDAwMDY5NyAwMDAwMCBuIAowMDAwMDAwOTkzIDAwMDAwIG4gCjAwMDAwMDEwNTIgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8ZGNmNjExOTQzNmZlNmZhNmM5ZGU3Yzg0OWM4NDk2N2Y+PGRjZjYxMTk0MzZmZTZmYTZjOWRlN2M4NDljODQ5NjdmPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKGh0dHA6Ly93d3cucmVwb3J0bGFiLmNvbSkKCi9JbmZvIDcgMCBSCi9Sb290IDYgMCBSCi9TaXplIDEwCj4+CnN0YXJ0eHJlZgoxODY2CiUlRU9GCg=="
+              title="Science Worksheet Preview"
+            >
+            </iframe>
+            <div class="worksheet-actions">
+              <a href="#" class="btn">🛒 Purchase - £0.99</a>
+              <a href="#" class="btn btn-secondary">📧 Email Preview</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Learning Worksheets -->
+        <div class="language-worksheets">
+          <h2 style="text-align: center; color: #2d3748; margin-bottom: 30px">
+            🌍 Language Learning Worksheets
+          </h2>
+          <div class="language-grid">
+            <div class="language-card">
+              <h3>🇫🇷 French</h3>
+              <p>12 worksheets available</p>
+              <p>Beginner to Advanced</p>
+            </div>
+            <div class="language-card">
+              <h3>🇪🇸 Spanish</h3>
+              <p>14 worksheets available</p>
+              <p>Beginner to Advanced</p>
+            </div>
+            <div class="language-card">
+              <h3>🇸🇦 Arabic</h3>
+              <p>8 worksheets available</p>
+              <p>Beginner to Elementary</p>
+            </div>
+            <div class="language-card">
+              <h3>🇩🇪 German</h3>
+              <p>10 worksheets available</p>
+              <p>Beginner to Intermediate</p>
+            </div>
+            <div class="language-card">
+              <h3>🇮🇹 Italian</h3>
+              <p>8 worksheets available</p>
+              <p>Beginner to Elementary</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+          "
+        >
+          <h3>🚀 Ready to Try Our Worksheets?</h3>
+          <p style="color: #718096; margin-bottom: 20px">
+            Access our full library with live Stripe payments • All worksheets
+            are curriculum-aligned
+          </p>
+          <a
+            href="https://636ed05a-4de9-40cf-9335-cd095114af0d.preview.emergentagent.com/"
+            class="btn"
+            style="font-size: 1.1em; padding: 15px 30px"
+          >
+            View Full Platform
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Add some interactivity
+      document.addEventListener("DOMContentLoaded", () => {
+        // Smooth scrolling for links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute("href")).scrollIntoView({
+              behavior: "smooth",
+            });
+          });
+        });
+
+        // Add click handlers for worksheet actions
+        document.querySelectorAll(".btn").forEach((button) => {
+          button.addEventListener("click", function () {
+            if (this.textContent.includes("Purchase")) {
+              alert(
+                "🛒 This would redirect to live Stripe payment for " +
+                  this.textContent.split(" - ")[1]
+              );
+            } else if (this.textContent.includes("Email")) {
+              alert("📧 This would email the worksheet preview");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
-import { useUser } from '@clerk/clerk-react';
-import { motion } from 'framer-motion';
-import { AlertTriangle, Lock } from 'lucide-react';
-import { Button } from './ui/button';
+import { useUser } from "@clerk/clerk-react";
+import { motion } from "framer-motion";
+import { AlertTriangle, Lock } from "lucide-react";
+import { Button } from "./ui/button";
 
 const AdminProtectedRoute = ({ children }) => {
   const { user } = useUser();
@@ -33,7 +33,9 @@ const AdminProtectedRoute = ({ children }) => {
             <div className="flex items-start mb-6">
               <AlertTriangle className="h-5 w-5 text-yellow-500 mt-0.5 mr-2 flex-shrink-0" />
               <p className="text-sm text-gray-600 dark:text-gray-300">
-                This dashboard is restricted to administrators only. Please contact your system administrator if you believe this is an error.
+                This dashboard is restricted to administrators only. Please
+                contact your system administrator if you believe this is an
+                error.
               </p>
             </div>
 
@@ -42,19 +44,15 @@ const AdminProtectedRoute = ({ children }) => {
                 asChild
                 className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg"
               >
-                <a href="/">
-                  Return to Homepage
-                </a>
+                <a href="/">Return to Homepage</a>
               </Button>
-              
+
               <Button
                 variant="outline"
                 asChild
                 className="w-full border-blue-500 text-blue-600 hover:bg-blue-50 dark:hover:bg-gray-700"
               >
-                <a href="/contact">
-                  Contact Support
-                </a>
+                <a href="/contact">Contact Support</a>
               </Button>
             </div>
           </div>
@@ -62,7 +60,6 @@ const AdminProtectedRoute = ({ children }) => {
       </div>
     );
   }
-
 
   return children;
 };

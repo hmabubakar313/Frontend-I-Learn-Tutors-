@@ -1,14 +1,17 @@
-"use client"
+"use client";
 
-import { Input } from "../../../ui/input"
-import { Label } from "../../../ui/label"
+import { Input } from "../../../ui/input";
+import { Label } from "../../../ui/label";
 
 export default function BasicInfoStep({ formData, handleInputChange, errors }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="firstName" className="text-sm font-medium text-gray-700">
+          <Label
+            htmlFor="firstName"
+            className="text-sm font-medium text-gray-700"
+          >
             First Name *
           </Label>
           <Input
@@ -17,15 +20,21 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
             onChange={(e) => handleInputChange("firstName", e.target.value)}
             placeholder="Enter your first name"
             className={`h-12 border-2 rounded-lg ${
-              errors.firstName ? "border-red-500" : "border-gray-200 focus:border-indigo-500"
+              errors.firstName
+                ? "border-red-500"
+                : "border-gray-200 focus:border-indigo-500"
             }`}
           />
-          {errors.firstName && <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>}
-
+          {errors.firstName && (
+            <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>
+          )}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="lastName" className="text-sm font-medium text-gray-700">
+          <Label
+            htmlFor="lastName"
+            className="text-sm font-medium text-gray-700"
+          >
             Last Name *
           </Label>
           <Input
@@ -34,10 +43,14 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
             onChange={(e) => handleInputChange("lastName", e.target.value)}
             placeholder="Enter your last name"
             className={`h-12 border-2 rounded-lg ${
-              errors.lastName ? "border-red-500" : "border-gray-200 focus:border-indigo-500"
+              errors.lastName
+                ? "border-red-500"
+                : "border-gray-200 focus:border-indigo-500"
             }`}
           />
-          {errors.lastName && <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>}
+          {errors.lastName && (
+            <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>
+          )}
         </div>
       </div>
 
@@ -51,11 +64,15 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
           value={formData.email}
           placeholder="your.email@example.com"
           className={`h-12 border-2 rounded-lg ${
-              errors.email ? "border-red-500" : "border-gray-200 focus:border-indigo-500"
-            }`}
+            errors.email
+              ? "border-red-500"
+              : "border-gray-200 focus:border-indigo-500"
+          }`}
           disabled
-          />
-          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+        />
+        {errors.email && (
+          <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -73,7 +90,10 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="dateOfBirth" className="text-sm font-medium text-gray-700">
+          <Label
+            htmlFor="dateOfBirth"
+            className="text-sm font-medium text-gray-700"
+          >
             Date of Birth *
           </Label>
           <Input
@@ -82,16 +102,23 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
             value={formData.dateOfBirth}
             onChange={(e) => handleInputChange("dateOfBirth", e.target.value)}
             className={`h-12 border-2 rounded-lg ${
-              errors.dob ? "border-red-500" : "border-gray-200 focus:border-indigo-500"
+              errors.dob
+                ? "border-red-500"
+                : "border-gray-200 focus:border-indigo-500"
             }`}
           />
-          {errors.dob && <p className="text-red-500 text-sm mt-1">{errors.dob}</p>}
+          {errors.dob && (
+            <p className="text-red-500 text-sm mt-1">{errors.dob}</p>
+          )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="country" className="text-sm font-medium text-gray-700">
+          <Label
+            htmlFor="country"
+            className="text-sm font-medium text-gray-700"
+          >
             Country *
           </Label>
           <Input
@@ -100,10 +127,14 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
             onChange={(e) => handleInputChange("country", e.target.value)}
             placeholder="United States"
             className={`h-12 border-2 rounded-lg ${
-              errors.country ? "border-red-500" : "border-gray-200 focus:border-indigo-500"
+              errors.country
+                ? "border-red-500"
+                : "border-gray-200 focus:border-indigo-500"
             }`}
           />
-          {errors.country && <p className="text-red-500 text-sm mt-1">{errors.country}</p>}
+          {errors.country && (
+            <p className="text-red-500 text-sm mt-1">{errors.country}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -120,5 +151,5 @@ export default function BasicInfoStep({ formData, handleInputChange, errors }) {
         </div>
       </div>
     </div>
-  )
+  );
 }

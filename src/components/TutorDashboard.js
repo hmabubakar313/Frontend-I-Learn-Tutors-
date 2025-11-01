@@ -1,88 +1,94 @@
-import React, { useState, useEffect } from 'react';
-import { Routes, Route, useNavigate, useLocation, Link } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import { useToast } from '../hooks/use-toast';
-import { Card, CardContent } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { 
-  BookOpen, 
-  Users, 
-  MessageCircle, 
-  Video, 
-  Calendar, 
-  Clock, 
-  LogOut,
-  Home,
+import {
+  BookOpen,
+  Calendar,
+  Clock,
   CreditCard,
+  Home,
+  LogOut,
+  MessageCircle,
   Settings,
   Star,
-  TrendingUp
-} from 'lucide-react';
+  TrendingUp,
+  Users,
+  Video,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import {
+  Link,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { useToast } from "../hooks/use-toast";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent } from "./ui/card";
 
 const TutorDashboard = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState("overview");
 
   useEffect(() => {
-    if (!user || user.user_type !== 'tutor') {
-      navigate('/auth/tutor');
+    if (!user || user.user_type !== "tutor") {
+      navigate("/auth/tutor");
       return;
     }
   }, [user, navigate]);
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigate("/");
   };
 
   const menuItems = [
-    { 
-      name: 'Dashboard', 
-      icon: <Home className="w-5 h-5" />, 
-      path: '/tutor', 
-      id: 'dashboard'
+    {
+      name: "Dashboard",
+      icon: <Home className="w-5 h-5" />,
+      path: "/tutor",
+      id: "dashboard",
     },
-    { 
-      name: 'My Students', 
-      icon: <Users className="w-5 h-5" />, 
-      path: '/tutor/students', 
-      id: 'students'
+    {
+      name: "My Students",
+      icon: <Users className="w-5 h-5" />,
+      path: "/tutor/students",
+      id: "students",
     },
-    { 
-      name: 'Sessions', 
-      icon: <Video className="w-5 h-5" />, 
-      path: '/tutor/sessions', 
-      id: 'sessions'
+    {
+      name: "Sessions",
+      icon: <Video className="w-5 h-5" />,
+      path: "/tutor/sessions",
+      id: "sessions",
     },
-    { 
-      name: 'Schedule', 
-      icon: <Calendar className="w-5 h-5" />, 
-      path: '/tutor/schedule', 
-      id: 'schedule'
+    {
+      name: "Schedule",
+      icon: <Calendar className="w-5 h-5" />,
+      path: "/tutor/schedule",
+      id: "schedule",
     },
-    { 
-      name: 'Messages', 
-      icon: <MessageCircle className="w-5 h-5" />, 
-      path: '/tutor/messages', 
-      id: 'messages'
+    {
+      name: "Messages",
+      icon: <MessageCircle className="w-5 h-5" />,
+      path: "/tutor/messages",
+      id: "messages",
     },
-    { 
-      name: 'Earnings', 
-      icon: <CreditCard className="w-5 h-5" />, 
-      path: '/tutor/earnings', 
-      id: 'earnings'
+    {
+      name: "Earnings",
+      icon: <CreditCard className="w-5 h-5" />,
+      path: "/tutor/earnings",
+      id: "earnings",
     },
-    { 
-      name: 'Settings', 
-      icon: <Settings className="w-5 h-5" />, 
-      path: '/tutor/settings', 
-      id: 'settings'
-    }
+    {
+      name: "Settings",
+      icon: <Settings className="w-5 h-5" />,
+      path: "/tutor/settings",
+      id: "settings",
+    },
   ];
 
   if (!user) {
@@ -90,10 +96,14 @@ const TutorDashboard = () => {
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center p-8 max-w-md mx-auto">
           <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-red-800 mb-2">🔒 Authentication Required</h2>
-            <p className="text-red-600 mb-4">You must be logged in as a tutor to access this dashboard.</p>
-            <Button 
-              onClick={() => navigate('/auth/tutor')}
+            <h2 className="text-xl font-semibold text-red-800 mb-2">
+              🔒 Authentication Required
+            </h2>
+            <p className="text-red-600 mb-4">
+              You must be logged in as a tutor to access this dashboard.
+            </p>
+            <Button
+              onClick={() => navigate("/auth/tutor")}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
               Tutor Login
@@ -111,12 +121,12 @@ const TutorDashboard = () => {
         {/* Header */}
         <div className="p-6 border-b border-slate-700 bg-gradient-to-r from-blue-600/10 to-purple-600/10">
           <div className="flex items-center space-x-3">
-            <img 
-              src="/ilearn-tutors-logo.png" 
-              alt="I Learn Tutors" 
+            <img
+              src="/ilearn-tutors-logo.png"
+              alt="I Learn Tutors"
               className="w-8 h-8 object-contain bg-white rounded-md p-1 shadow-sm"
               onError={(e) => {
-                e.target.src = '/ilearn-tutors-logo.svg';
+                e.target.src = "/ilearn-tutors-logo.svg";
                 e.target.onerror = null;
               }}
             />
@@ -133,8 +143,11 @@ const TutorDashboard = () => {
         <div className="p-4 border-b border-slate-700">
           <div className="flex items-center space-x-3">
             <Avatar className="w-14 h-14 border-2 border-blue-500 shadow-lg">
-              <AvatarImage 
-                src={user?.profile_picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name}`} 
+              <AvatarImage
+                src={
+                  user?.profile_picture ||
+                  `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name}`
+                }
                 alt={`${user?.name}'s profile`}
               />
               <AvatarFallback className="bg-blue-500 text-white font-bold text-lg">
@@ -143,7 +156,9 @@ const TutorDashboard = () => {
             </Avatar>
             <div className="flex-1">
               <div className="flex items-center space-x-2 mb-1">
-                <h3 className="font-semibold text-white text-lg">{user?.name}</h3>
+                <h3 className="font-semibold text-white text-lg">
+                  {user?.name}
+                </h3>
                 <Badge className="bg-gradient-to-r from-green-500 to-blue-500 text-white text-xs px-2 py-1 font-medium">
                   ⭐ Tutor
                 </Badge>
@@ -152,7 +167,7 @@ const TutorDashboard = () => {
                 <span className="text-green-400 font-medium">✨ Active</span>
               </div>
               <div className="text-xs text-slate-500 mt-1">
-                {user?.subjects?.join(', ') || 'All Subjects'}
+                {user?.subjects?.join(", ") || "All Subjects"}
               </div>
             </div>
           </div>
@@ -166,11 +181,13 @@ const TutorDashboard = () => {
               to={item.path}
               className={`group flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                 location.pathname === item.path
-                  ? 'bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-white shadow-lg border border-blue-500/30'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-700/50'
+                  ? "bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-white shadow-lg border border-blue-500/30"
+                  : "text-slate-300 hover:text-white hover:bg-slate-700/50"
               }`}
             >
-              <div className={`${location.pathname === item.path ? 'text-blue-400' : 'text-slate-400 group-hover:text-slate-200'}`}>
+              <div
+                className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
+              >
                 {item.icon}
               </div>
               <span className="ml-3 flex-1">{item.name}</span>
@@ -217,7 +234,9 @@ const TutorOverview = () => (
           <div className="flex items-center">
             <Users className="w-8 h-8 text-blue-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Total Students</p>
+              <p className="text-sm font-medium text-gray-600">
+                Total Students
+              </p>
               <p className="text-2xl font-bold text-gray-900">24</p>
             </div>
           </div>
@@ -228,7 +247,9 @@ const TutorOverview = () => (
           <div className="flex items-center">
             <Video className="w-8 h-8 text-green-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Sessions This Week</p>
+              <p className="text-sm font-medium text-gray-600">
+                Sessions This Week
+              </p>
               <p className="text-2xl font-bold text-gray-900">12</p>
             </div>
           </div>
@@ -239,7 +260,9 @@ const TutorOverview = () => (
           <div className="flex items-center">
             <Star className="w-8 h-8 text-yellow-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Average Rating</p>
+              <p className="text-sm font-medium text-gray-600">
+                Average Rating
+              </p>
               <p className="text-2xl font-bold text-gray-900">4.9</p>
             </div>
           </div>
@@ -250,7 +273,9 @@ const TutorOverview = () => (
           <div className="flex items-center">
             <TrendingUp className="w-8 h-8 text-purple-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Monthly Earnings</p>
+              <p className="text-sm font-medium text-gray-600">
+                Monthly Earnings
+              </p>
               <p className="text-2xl font-bold text-gray-900">£1,250</p>
             </div>
           </div>

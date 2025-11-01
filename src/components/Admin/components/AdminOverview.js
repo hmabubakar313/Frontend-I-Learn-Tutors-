@@ -1,45 +1,39 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
-import { Badge } from 'lucide-react';
-import { Button } from '../../ui/button';
-import { 
-  Users, 
-  UserCheck, 
-  Clock,
-  Eye,
-  Calendar,
-  FileText,
-  Download,
-  CheckCircle,
-  XCircle,
+import {
   AlertCircle,
-  Search,
-  Filter,
-  ChevronLeft,
-  ChevronRight,
-  Mail,
-  Phone,
-  MapPin,
+  Badge,
   Cake,
-  GraduationCap,
+  Calendar,
+  CheckCircle,
+  ChevronLeft,
   Star,
-  MessageSquare
-} from 'lucide-react';
-import api from '../../../services/api';
+  UserCheck,
+  Users,
+  XCircle,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import api from "../../../services/api";
+import { Button } from "../../ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../../ui/card";
 
 export function AdminOverview() {
-  const [currentView, setCurrentView] = useState('overview');
+  const [currentView, setCurrentView] = useState("overview");
   const [stats, setStats] = useState(null);
   const [verifications, setVerifications] = useState([]);
   const [selectedVerification, setSelectedVerification] = useState(null);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({
-    status: 'all',
-    userType: 'all',
+    status: "all",
+    userType: "all",
     page: 1,
-    limit: 10
+    limit: 10,
   });
-  const [adminNotes, setAdminNotes] = useState('');
+  const [adminNotes, setAdminNotes] = useState("");
 
   useEffect(() => {
     loadData();
@@ -51,16 +45,16 @@ export function AdminOverview() {
       const [statsData, verificationsData] = await Promise.all([
         api.verification.stats(),
         api.verification.list(
-          filters.status === 'all' ? null : filters.status,
-          filters.userType === 'all' ? null : filters.userType,
+          filters.status === "all" ? null : filters.status,
+          filters.userType === "all" ? null : filters.userType,
           filters.page,
-          filters.limit
-        )
+          filters.limit,
+        ),
       ]);
       setStats(statsData);
       setVerifications(verificationsData);
     } catch (error) {
-      console.error('Error loading data:', error);
+      console.error("Error loading data:", error);
     } finally {
       setLoading(false);
     }
@@ -70,10 +64,10 @@ export function AdminOverview() {
     try {
       const details = await api.verification.detail(profileId);
       setSelectedVerification(details);
-      setAdminNotes(details.admin_notes || '');
-      setCurrentView('detail');
+      setAdminNotes(details.admin_notes || "");
+      setCurrentView("detail");
     } catch (error) {
-      console.error('Error loading details:', error);
+      console.error("Error loading details:", error);
     }
   };
 
@@ -84,58 +78,72 @@ export function AdminOverview() {
         profile_id: selectedVerification.profile_id,
         // clerk_user_id: selectedVerification.clerk_user_id,
         status,
-        admin_notes: adminNotes
+        admin_notes: adminNotes,
       };
-      await api.verification.updateStatus(
-       payload
-      );
+      await api.verification.updateStatus(payload);
 
       // If approved, set Clerk public metadata role
-      if (status === 'approved' && selectedVerification.clerk_user_id && selectedVerification.user_type) {
+      if (
+        status === "approved" &&
+        selectedVerification.clerk_user_id &&
+        selectedVerification.user_type
+      ) {
         try {
-          await api.clerk.setPublicMetadata(selectedVerification.clerk_user_id, {
-            role: selectedVerification.user_type
-          });
+          await api.clerk.setPublicMetadata(
+            selectedVerification.clerk_user_id,
+            {
+              role: selectedVerification.user_type,
+            },
+          );
         } catch (err) {
-          console.error('Error setting Clerk public metadata:', err);
+          console.error("Error setting Clerk public metadata:", err);
         }
       }
 
       // Refresh data and go back to list
       await loadData();
-      setCurrentView('overview');
+      setCurrentView("overview");
       setSelectedVerification(null);
     } catch (error) {
-      console.error('Error updating status:', error);
+      console.error("Error updating status:", error);
     }
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'approved': return 'bg-green-100 text-green-800 border-green-200';
-      case 'rejected': return 'bg-red-100 text-red-800 border-red-200';
-      case 'under_review': return 'bg-blue-100 text-blue-800 border-blue-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case "pending":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "approved":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "rejected":
+        return "bg-red-100 text-red-800 border-red-200";
+      case "under_review":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200";
     }
   };
 
   const getUserTypeColor = (type) => {
     switch (type) {
-      case 'student': return 'bg-blue-100 text-blue-800';
-      case 'tutor': return 'bg-purple-100 text-purple-800';
-      case 'parent': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case "student":
+        return "bg-blue-100 text-blue-800";
+      case "tutor":
+        return "bg-purple-100 text-purple-800";
+      case "parent":
+        return "bg-green-100 text-green-800";
+      default:
+        return "bg-gray-100 text-gray-800";
     }
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
@@ -157,11 +165,11 @@ export function AdminOverview() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center">
-              {currentView !== 'overview' && (
+              {currentView !== "overview" && (
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => setCurrentView('overview')}
+                  onClick={() => setCurrentView("overview")}
                   className="mr-4 hover:bg-gray-100"
                 >
                   <ChevronLeft className="w-4 h-4 mr-1" />
@@ -169,7 +177,9 @@ export function AdminOverview() {
                 </Button>
               )}
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
-                {currentView === 'overview' ? 'Verification Dashboard' : 'Verification Details'}
+                {currentView === "overview"
+                  ? "Verification Dashboard"
+                  : "Verification Details"}
               </h1>
             </div>
             <div className="flex items-center space-x-2">
@@ -182,8 +192,8 @@ export function AdminOverview() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {currentView === 'overview' ? (
-          <OverviewView 
+        {currentView === "overview" ? (
+          <OverviewView
             stats={stats}
             verifications={verifications}
             filters={filters}
@@ -209,7 +219,16 @@ export function AdminOverview() {
   );
 }
 
-const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails, getStatusColor, getUserTypeColor, formatDate }) => (
+const OverviewView = ({
+  stats,
+  verifications,
+  filters,
+  setFilters,
+  onViewDetails,
+  getStatusColor,
+  getUserTypeColor,
+  formatDate,
+}) => (
   <>
     {/* Stats Cards */}
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -217,8 +236,12 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-yellow-700">Pending Reviews</p>
-              <p className="text-3xl font-bold text-yellow-600">{stats?.pending_count || 0}</p>
+              <p className="text-sm font-medium text-yellow-700">
+                Pending Reviews
+              </p>
+              <p className="text-3xl font-bold text-yellow-600">
+                {stats?.pending_count || 0}
+              </p>
             </div>
             <div className="bg-yellow-100 p-3 rounded-full">
               <Clock className="w-6 h-6 text-yellow-600" />
@@ -232,7 +255,9 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-green-700">Approved</p>
-              <p className="text-3xl font-bold text-green-600">{stats?.approved_count || 0}</p>
+              <p className="text-3xl font-bold text-green-600">
+                {stats?.approved_count || 0}
+              </p>
             </div>
             <div className="bg-green-100 p-3 rounded-full">
               <CheckCircle className="w-6 h-6 text-green-600" />
@@ -246,7 +271,9 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-blue-700">Total Users</p>
-              <p className="text-3xl font-bold text-blue-600">{stats?.total_verifications || 0}</p>
+              <p className="text-3xl font-bold text-blue-600">
+                {stats?.total_verifications || 0}
+              </p>
             </div>
             <div className="bg-blue-100 p-3 rounded-full">
               <Users className="w-6 h-6 text-blue-600" />
@@ -259,8 +286,12 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-purple-700">Recent Submissions</p>
-              <p className="text-3xl font-bold text-purple-600">{stats?.recent_submissions || 0}</p>
+              <p className="text-sm font-medium text-purple-700">
+                Recent Submissions
+              </p>
+              <p className="text-3xl font-bold text-purple-600">
+                {stats?.recent_submissions || 0}
+              </p>
             </div>
             <div className="bg-purple-100 p-3 rounded-full">
               <FileText className="w-6 h-6 text-purple-600" />
@@ -277,27 +308,33 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
           <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
             <GraduationCap className="w-6 h-6 text-blue-600" />
           </div>
-          <p className="text-2xl font-bold text-blue-600">{stats?.student_count || 0}</p>
+          <p className="text-2xl font-bold text-blue-600">
+            {stats?.student_count || 0}
+          </p>
           <p className="text-sm text-gray-600">Students</p>
         </CardContent>
       </Card>
-      
+
       <Card className="hover:shadow-lg transition-shadow">
         <CardContent className="p-6 text-center">
           <div className="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
             <UserCheck className="w-6 h-6 text-purple-600" />
           </div>
-          <p className="text-2xl font-bold text-purple-600">{stats?.tutor_count || 0}</p>
+          <p className="text-2xl font-bold text-purple-600">
+            {stats?.tutor_count || 0}
+          </p>
           <p className="text-sm text-gray-600">Tutors</p>
         </CardContent>
       </Card>
-      
+
       <Card className="hover:shadow-lg transition-shadow">
         <CardContent className="p-6 text-center">
           <div className="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
             <Users className="w-6 h-6 text-green-600" />
           </div>
-          <p className="text-2xl font-bold text-green-600">{stats?.parent_count || 0}</p>
+          <p className="text-2xl font-bold text-green-600">
+            {stats?.parent_count || 0}
+          </p>
           <p className="text-sm text-gray-600">Parents</p>
         </CardContent>
       </Card>
@@ -308,10 +345,17 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
       <CardContent className="p-6">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Status Filter</label>
+            <label
+              htmlFor="status-filter"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
+              Status Filter
+            </label>
             <select
               value={filters.status}
-              onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })}
+              onChange={(e) =>
+                setFilters({ ...filters, status: e.target.value, page: 1 })
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="all">All Statuses</option>
@@ -321,12 +365,19 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
               <option value="under_review">Under Review</option>
             </select>
           </div>
-          
+
           <div className="flex-1">
-            <label className="block text-sm font-medium text-gray-700 mb-2">User Type Filter</label>
+            <label
+              htmlFor="user-type-filter"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
+              User Type Filter
+            </label>
             <select
               value={filters.userType}
-              onChange={(e) => setFilters({ ...filters, userType: e.target.value, page: 1 })}
+              onChange={(e) =>
+                setFilters({ ...filters, userType: e.target.value, page: 1 })
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="all">All Types</option>
@@ -346,7 +397,9 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
           <FileText className="w-5 h-5 mr-2" />
           Verification Requests
         </CardTitle>
-        <CardDescription>Review and manage user verification requests</CardDescription>
+        <CardDescription>
+          Review and manage user verification requests
+        </CardDescription>
       </CardHeader>
       <CardContent>
         {verifications.length === 0 ? (
@@ -359,7 +412,10 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
         ) : (
           <div className="space-y-4">
             {verifications.map((verification) => (
-              <div key={verification.profile_id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-white">
+              <div
+                key={verification.profile_id}
+                className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-white"
+              >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
@@ -367,18 +423,28 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
                         <UserCheck className="w-5 h-5 text-indigo-600" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900">{verification.email}</h4>
+                        <h4 className="font-semibold text-gray-900">
+                          {verification.email}
+                        </h4>
                         <div className="flex items-center gap-2 mt-1">
-                          <Badge className={`text-xs ${getUserTypeColor(verification.user_type)}`}>
+                          <Badge
+                            className={`text-xs ${getUserTypeColor(
+                              verification.user_type,
+                            )}`}
+                          >
                             {verification.user_type}
                           </Badge>
-                          <Badge className={`text-xs border ${getStatusColor(verification.verification_status)}`}>
+                          <Badge
+                            className={`text-xs border ${getStatusColor(
+                              verification.verification_status,
+                            )}`}
+                          >
                             {verification.verification_status}
                           </Badge>
                         </div>
                       </div>
                     </div>
-                    
+
                     <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                       <span className="flex items-center">
                         <Calendar className="w-4 h-4 mr-1" />
@@ -396,7 +462,7 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
                       )}
                     </div>
                   </div>
-                  
+
                   <Button
                     onClick={() => onViewDetails(verification.profile_id)}
                     className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg transition-colors"
@@ -414,10 +480,25 @@ const OverviewView = ({ stats, verifications, filters, setFilters, onViewDetails
   </>
 );
 
-const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, getStatusColor, getUserTypeColor, formatDate }) => {
+const DetailView = ({
+  verification,
+  adminNotes,
+  setAdminNotes,
+  onStatusUpdate,
+  // getStatusColor,
+  getUserTypeColor,
+  formatDate,
+}) => {
   if (!verification) return null;
 
-  const { personal_info, user_classification, tutor_qualifications, selfie, cv, references } = verification;
+  const {
+    personal_info,
+    user_classification,
+    tutor_qualifications,
+    selfie,
+    cv,
+    references,
+  } = verification;
 
   return (
     <div className="space-y-6">
@@ -430,17 +511,25 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
                 {personal_info?.firstName} {personal_info?.lastName}
               </h2>
               <div className="flex flex-wrap items-center gap-3">
-                <Badge className={`${getUserTypeColor(verification.user_type)} text-sm`}>
+                <Badge
+                  className={`${getUserTypeColor(
+                    verification.user_type,
+                  )} text-sm`}
+                >
                   {verification.user_type}
                 </Badge>
-                <Badge className={`border-2 border-white text-white bg-transparent text-sm`}>
+                <Badge
+                  className={`border-2 border-white text-white bg-transparent text-sm`}
+                >
                   {verification.verification_status}
                 </Badge>
               </div>
             </div>
             <div className="text-right">
               <p className="text-indigo-100">Submitted</p>
-              <p className="font-semibold">{formatDate(verification.submitted_at)}</p>
+              <p className="font-semibold">
+                {formatDate(verification.submitted_at)}
+              </p>
             </div>
           </div>
         </CardContent>
@@ -459,32 +548,60 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Email</label>
+                  <label
+                    htmlFor="email"
+                    className="text-sm font-medium text-gray-500"
+                  >
+                    Email
+                  </label>
                   <div className="flex items-center mt-1">
                     <Mail className="w-4 h-4 mr-2 text-gray-400" />
-                    <span className="text-gray-900">{personal_info?.email}</span>
+                    <span className="text-gray-900">
+                      {personal_info?.email}
+                    </span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Phone</label>
+                  <label
+                    htmlFor="phone"
+                    className="text-sm font-medium text-gray-500"
+                  >
+                    Phone
+                  </label>
                   <div className="flex items-center mt-1">
                     <Phone className="w-4 h-4 mr-2 text-gray-400" />
-                    <span className="text-gray-900">{personal_info?.phone}</span>
+                    <span className="text-gray-900">
+                      {personal_info?.phone}
+                    </span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Location</label>
+                  <label
+                    htmlFor="location"
+                    className="text-sm font-medium text-gray-500"
+                  >
+                    Location
+                  </label>
                   <div className="flex items-center mt-1">
                     <MapPin className="w-4 h-4 mr-2 text-gray-400" />
-                    <span className="text-gray-900">{personal_info?.city}, {personal_info?.country}</span>
+                    <span className="text-gray-900">
+                      {personal_info?.city}, {personal_info?.country}
+                    </span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Date of Birth</label>
+                  <label
+                    htmlFor="date-of-birth"
+                    className="text-sm font-medium text-gray-500"
+                  >
+                    Date of Birth
+                  </label>
                   <div className="flex items-center mt-1">
                     <Cake className="w-4 h-4 mr-2 text-gray-400" />
                     <span className="text-gray-900">
-                      {new Date(personal_info?.dateOfBirth).toLocaleDateString()}
+                      {new Date(
+                        personal_info?.dateOfBirth,
+                      ).toLocaleDateString()}
                     </span>
                   </div>
                 </div>
@@ -503,21 +620,44 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-500">User Type</label>
-                  <Badge className={`mt-1 ${getUserTypeColor(user_classification?.userType)}`}>
+                  <label
+                    htmlFor="user-type"
+                    className="text-sm font-medium text-gray-500"
+                  >
+                    User Type
+                  </label>
+                  <Badge
+                    className={`mt-1 ${getUserTypeColor(
+                      user_classification?.userType,
+                    )}`}
+                  >
                     {user_classification?.userType}
                   </Badge>
                 </div>
                 {user_classification?.gradeLevel && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Grade Level</label>
-                    <p className="mt-1 text-gray-900">{user_classification.gradeLevel}</p>
+                    <label
+                      htmlFor="grade-level"
+                      className="text-sm font-medium text-gray-500"
+                    >
+                      Grade Level
+                    </label>
+                    <p className="mt-1 text-gray-900">
+                      {user_classification.gradeLevel}
+                    </p>
                   </div>
                 )}
                 {user_classification?.experienceLevel && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Experience Level</label>
-                    <p className="mt-1 text-gray-900">{user_classification.experienceLevel}</p>
+                    <label
+                      htmlFor="experience-level"
+                      className="text-sm font-medium text-gray-500"
+                    >
+                      Experience Level
+                    </label>
+                    <p className="mt-1 text-gray-900">
+                      {user_classification.experienceLevel}
+                    </p>
                   </div>
                 )}
               </div>
@@ -574,7 +714,9 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
               {selfie && (
                 <div className="p-3 border border-gray-200 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-medium text-gray-900">Selfie Photo</span>
+                    <span className="font-medium text-gray-900">
+                      Selfie Photo
+                    </span>
                     <div className="flex gap-2">
                       <a
                         href={`data:${selfie.file_type};base64,${selfie.file_data}`}
@@ -590,7 +732,7 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
                     </div>
                   </div>
                   <div className="flex flex-col items-center mb-2">
-                    {selfie.file_type && selfie.file_type.startsWith('image') && (
+                    {selfie?.file_type?.startsWith("image") && (
                       <img
                         src={`data:${selfie.file_type};base64,${selfie.file_data}`}
                         alt="Selfie Preview"
@@ -625,7 +767,10 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
                 <div className="space-y-2">
                   <h4 className="font-medium text-gray-900">References</h4>
                   {references.map((ref, index) => (
-                    <div key={index} className="p-3 border border-gray-200 rounded-lg">
+                    <div
+                      key={index}
+                      className="p-3 border border-gray-200 rounded-lg"
+                    >
                       <p className="font-medium">{ref.name}</p>
                       <p className="text-sm text-gray-600">{ref.email}</p>
                     </div>
@@ -642,21 +787,21 @@ const DetailView = ({ verification, adminNotes, setAdminNotes, onStatusUpdate, g
             </CardHeader>
             <CardContent className="space-y-3">
               <Button
-                onClick={() => onStatusUpdate('approved')}
+                onClick={() => onStatusUpdate("approved")}
                 className="w-full bg-green-600 hover:bg-green-700 text-white"
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
                 Approve
               </Button>
               <Button
-                onClick={() => onStatusUpdate('rejected')}
+                onClick={() => onStatusUpdate("rejected")}
                 className="w-full bg-red-600 hover:bg-red-700 text-white"
               >
                 <XCircle className="w-4 h-4 mr-2" />
                 Reject
               </Button>
               <Button
-                onClick={() => onStatusUpdate('under_review')}
+                onClick={() => onStatusUpdate("under_review")}
                 variant="outline"
                 className="w-full border-blue-300 text-blue-700 hover:bg-blue-50"
               >

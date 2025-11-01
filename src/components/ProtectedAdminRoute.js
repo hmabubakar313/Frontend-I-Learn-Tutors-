@@ -1,12 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Card, CardContent } from './ui/card';
-import { 
-  Shield, 
-  AlertTriangle, 
-  Loader
-} from 'lucide-react';
-import { BACKEND_URL } from '../services/api';
+import { AlertTriangle, Loader, Shield } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { BACKEND_URL } from "../services/api";
+import { Card, CardContent } from "./ui/card";
 
 const ProtectedAdminRoute = ({ children }) => {
   const navigate = useNavigate();
@@ -20,20 +16,20 @@ const ProtectedAdminRoute = ({ children }) => {
 
   const verifyAdminAccess = async () => {
     try {
-      const token = localStorage.getItem('adminToken');
-      
+      const token = localStorage.getItem("adminToken");
+
       if (!token) {
         setIsLoading(false);
-        navigate('/admin/login');
+        navigate("/admin/login");
         return;
       }
-      
+
       const response = await fetch(`${BACKEND_URL}/admin/auth/verify`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       });
 
       if (response.ok) {
@@ -42,20 +38,20 @@ const ProtectedAdminRoute = ({ children }) => {
           setIsAuthenticated(true);
           setAdminInfo(result.data.admin);
         } else {
-          localStorage.removeItem('adminToken');
-          localStorage.removeItem('adminUser');
-          navigate('/admin/login');
+          localStorage.removeItem("adminToken");
+          localStorage.removeItem("adminUser");
+          navigate("/admin/login");
         }
       } else {
-        localStorage.removeItem('adminToken');
-        localStorage.removeItem('adminUser');
-        navigate('/admin/login');
+        localStorage.removeItem("adminToken");
+        localStorage.removeItem("adminUser");
+        navigate("/admin/login");
       }
     } catch (error) {
-      console.error('Admin verification error:', error);
-      localStorage.removeItem('adminToken');
-      localStorage.removeItem('adminUser');
-      navigate('/admin/login');
+      console.error("Admin verification error:", error);
+      localStorage.removeItem("adminToken");
+      localStorage.removeItem("adminUser");
+      navigate("/admin/login");
     } finally {
       setIsLoading(false);
     }
@@ -92,7 +88,7 @@ const ProtectedAdminRoute = ({ children }) => {
               You do not have permission to access this area.
             </p>
             <button
-              onClick={() => navigate('/admin/login')}
+              onClick={() => navigate("/admin/login")}
               className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
             >
               Admin Login
@@ -111,18 +107,18 @@ const ProtectedAdminRoute = ({ children }) => {
           <div className="flex items-center">
             <Shield className="w-4 h-4 mr-2" />
             <span className="text-sm font-medium">
-              Admin Portal - {adminInfo?.name || 'Administrator'}
+              Admin Portal - {adminInfo?.name || "Administrator"}
             </span>
           </div>
           <div className="flex items-center space-x-4">
             <span className="text-xs bg-red-700 px-2 py-1 rounded">
-              {adminInfo?.role || 'Admin'}
+              {adminInfo?.role || "Admin"}
             </span>
             <button
               onClick={() => {
-                localStorage.removeItem('adminToken');
-                localStorage.removeItem('adminUser');
-                navigate('/admin/login');
+                localStorage.removeItem("adminToken");
+                localStorage.removeItem("adminUser");
+                navigate("/admin/login");
               }}
               className="text-xs hover:underline"
             >
@@ -131,7 +127,7 @@ const ProtectedAdminRoute = ({ children }) => {
           </div>
         </div>
       </div>
-      
+
       {/* Protected Content */}
       {children}
     </div>

@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Input } from "../../ui/input";
-import { Button } from "../../ui/button";
-import { FaInstagram, FaYoutube, FaFacebook, FaTiktok } from "react-icons/fa";
-import FloatingSocialButton from "../../FloatingSocialButton";
-import toast, { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from "react-hot-toast";
+import { FaFacebook, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
 import api from "../../../services/api";
-
+import FloatingSocialButton from "../../FloatingSocialButton";
+import { Button } from "../../ui/button";
+import { Input } from "../../ui/input";
 
 export default function WaitingListHero({ onJoinClick }) {
   const [email, setEmail] = useState("");
@@ -20,7 +19,7 @@ export default function WaitingListHero({ onJoinClick }) {
       if (response.exists) {
         toast.error("This email is already registered in our waiting list.");
       } else {
-        onJoinClick(email);  // Proceed to next form step
+        onJoinClick(email); // Proceed to next form step
       }
     } catch (error) {
       toast.error(error.detail || "Something went wrong. Please try again.");
@@ -34,16 +33,24 @@ export default function WaitingListHero({ onJoinClick }) {
       <Toaster position="top-center" />
 
       <div className="hidden md:flex">
-        <FloatingSocialButton position={"left"} color="bg-gradient-to-r from-green-600 via-teal-600 to-green-800" />
+        <FloatingSocialButton
+          position={"left"}
+          color="bg-gradient-to-r from-green-600 via-teal-600 to-green-800"
+        />
       </div>
 
       <div className="text-center mb-10">
-        <img src="/ilearn-tutors-logo.png" alt="I Learn Tutors Logo" className="w-28 h-28 mx-auto mb-4 bounce-slow" />
+        <img
+          src="/ilearn-tutors-logo.png"
+          alt="I Learn Tutors Logo"
+          className="w-28 h-28 mx-auto mb-4 bounce-slow"
+        />
         <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-green-600 via-teal-600 to-green-800 bg-clip-text text-transparent">
           I Learn Tutors
         </h1>
         <h3 className="text-lg md:text-xl mt-4 text-gray-600">
-          Join our waiting list to be the first to access our innovative learning platform!
+          Join our waiting list to be the first to access our innovative
+          learning platform!
         </h3>
       </div>
 
@@ -62,7 +69,10 @@ export default function WaitingListHero({ onJoinClick }) {
       </div>
 
       {/* Email Signup Form */}
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 w-full max-w-md mb-8">
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 w-full max-w-md mb-8"
+      >
         <Input
           type="email"
           placeholder="Email Address"
@@ -76,22 +86,41 @@ export default function WaitingListHero({ onJoinClick }) {
           className="h-12 px-6 bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-r-full hover:from-green-700 hover:to-teal-700"
           disabled={loading}
         >
-          {loading ? 'Checking...' : 'Sign Up'}
+          {loading ? "Checking..." : "Sign Up"}
         </Button>
       </form>
 
       {/* Social Media Icons */}
       <div className="md:hidden flex gap-4">
-        <a href="https://www.instagram.com/ilearn.tutors?igsh=Zjl4dWJta29tODF6" target="_blank" rel="noopener noreferrer">
-          <FaInstagram size={28} className="text-gray-600 hover:text-pink-500" />
+        <a
+          href="https://www.instagram.com/ilearn.tutors?igsh=Zjl4dWJta29tODF6"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FaInstagram
+            size={28}
+            className="text-gray-600 hover:text-pink-500"
+          />
         </a>
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://www.youtube.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <FaYoutube size={28} className="text-gray-600 hover:text-red-600" />
         </a>
-        <a href="https://www.facebook.com/share/16nmk9FSWY/" target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://www.facebook.com/share/16nmk9FSWY/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <FaFacebook size={28} className="text-gray-600 hover:text-blue-600" />
         </a>
-        <a href="https://www.tiktok.com/@i.learn.tutors?_t=ZN-8yRQYYBmS98&_r=1" target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://www.tiktok.com/@i.learn.tutors?_t=ZN-8yRQYYBmS98&_r=1"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <FaTiktok size={28} className="text-gray-600 hover:text-black" />
         </a>
       </div>

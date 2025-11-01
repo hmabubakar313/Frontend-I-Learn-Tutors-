@@ -1,18 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { 
-  DollarSign, 
-  Eye, 
-  MousePointer, 
-  TrendingUp, 
-  Plus,
+import {
+  DollarSign,
   Edit,
-  Trash2,
+  Eye,
+  MousePointer,
+  Pause,
   Play,
-  Pause
-} from 'lucide-react';
+  Plus,
+  Trash2,
+  TrendingUp,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent } from "./ui/card";
 
 const AdDashboard = () => {
   const [dashboardStats, setDashboardStats] = useState({
@@ -21,56 +21,56 @@ const AdDashboard = () => {
     totalImpressions: 0,
     totalClicks: 0,
     overallCTR: 0,
-    totalRevenue: 0
+    totalRevenue: 0,
   });
-  
+
   const [ads, setAds] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Sample data for demonstration
   const sampleAds = [
     {
-      id: '1',
-      title: 'Khan Academy Plus',
-      description: 'Advanced math courses for students',
-      placement: 'banner',
-      category: 'education',
+      id: "1",
+      title: "Khan Academy Plus",
+      description: "Advanced math courses for students",
+      placement: "banner",
+      category: "education",
       active: true,
       impressions: 15420,
       clicks: 340,
       ctr: 2.21,
       revenue: 156.78,
-      priceModel: 'cpm',
-      price: 2.50
+      priceModel: "cpm",
+      price: 2.5,
     },
     {
-      id: '2',
-      title: 'Oxford Reading Tree',
-      description: 'Digital reading program',
-      placement: 'sidebar',
-      category: 'reading',
+      id: "2",
+      title: "Oxford Reading Tree",
+      description: "Digital reading program",
+      placement: "sidebar",
+      category: "reading",
       active: true,
       impressions: 8930,
       clicks: 210,
       ctr: 2.35,
-      revenue: 89.30,
-      priceModel: 'cpm',
-      price: 1.80
+      revenue: 89.3,
+      priceModel: "cpm",
+      price: 1.8,
     },
     {
-      id: '3',
-      title: 'Scratch Programming',
-      description: 'Learn coding through projects',
-      placement: 'popup',
-      category: 'programming',
+      id: "3",
+      title: "Scratch Programming",
+      description: "Learn coding through projects",
+      placement: "popup",
+      category: "programming",
       active: false,
       impressions: 3200,
       clicks: 95,
       ctr: 2.97,
-      revenue: 285.00,
-      priceModel: 'cpc',
-      price: 3.00
-    }
+      revenue: 285.0,
+      priceModel: "cpc",
+      price: 3.0,
+    },
   ];
 
   useEffect(() => {
@@ -80,7 +80,7 @@ const AdDashboard = () => {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      
+
       // Using sample data for demonstration
       setDashboardStats({
         totalAds: 12,
@@ -88,13 +88,12 @@ const AdDashboard = () => {
         totalImpressions: 27550,
         totalClicks: 645,
         overallCTR: 2.34,
-        totalRevenue: 531.08
+        totalRevenue: 531.08,
       });
-      
+
       setAds(sampleAds);
-      
     } catch (error) {
-      console.error('Error fetching dashboard data:', error);
+      console.error("Error fetching dashboard data:", error);
     } finally {
       setLoading(false);
     }
@@ -102,13 +101,12 @@ const AdDashboard = () => {
 
   const toggleAdStatus = async (adId) => {
     try {
-      const updatedAds = ads.map(ad => 
-        ad.id === adId ? { ...ad, active: !ad.active } : ad
+      const updatedAds = ads.map((ad) =>
+        ad.id === adId ? { ...ad, active: !ad.active } : ad,
       );
       setAds(updatedAds);
-      
     } catch (error) {
-      console.error('Error toggling ad status:', error);
+      console.error("Error toggling ad status:", error);
     }
   };
 
@@ -148,8 +146,12 @@ const AdDashboard = () => {
   return (
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Advertising Dashboard</h1>
-        <p className="text-gray-600 mt-2">Manage your advertising campaigns and track performance</p>
+        <h1 className="text-3xl font-bold text-gray-900">
+          Advertising Dashboard
+        </h1>
+        <p className="text-gray-600 mt-2">
+          Manage your advertising campaigns and track performance
+        </p>
       </div>
 
       {/* Stats Overview */}
@@ -211,14 +213,18 @@ const AdDashboard = () => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-6 text-sm">
                     <div className="text-center">
-                      <p className="font-semibold">{ad.impressions.toLocaleString()}</p>
+                      <p className="font-semibold">
+                        {ad.impressions.toLocaleString()}
+                      </p>
                       <p className="text-gray-500">Impressions</p>
                     </div>
                     <div className="text-center">
-                      <p className="font-semibold">{ad.clicks.toLocaleString()}</p>
+                      <p className="font-semibold">
+                        {ad.clicks.toLocaleString()}
+                      </p>
                       <p className="text-gray-500">Clicks</p>
                     </div>
                     <div className="text-center">
@@ -230,19 +236,27 @@ const AdDashboard = () => {
                       <p className="text-gray-500">Revenue</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-2">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => toggleAdStatus(ad.id)}
                     >
-                      {ad.active ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                      {ad.active ? (
+                        <Pause className="w-4 h-4" />
+                      ) : (
+                        <Play className="w-4 h-4" />
+                      )}
                     </Button>
                     <Button variant="outline" size="sm">
                       <Edit className="w-4 h-4" />
                     </Button>
-                    <Button variant="outline" size="sm" className="text-red-600">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-red-600"
+                    >
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>

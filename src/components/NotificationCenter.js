@@ -1,23 +1,29 @@
-import React, { useState } from 'react';
-import { Bell, X, Check, MessageCircle, Clock, Zap } from 'lucide-react';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Card, CardContent } from './ui/card';
-import useNotifications from '../hooks/useNotifications';
+import { Bell, Check, Clock, MessageCircle, X, Zap } from "lucide-react";
+import React, { useState } from "react";
+import useNotifications from "../hooks/useNotifications";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent } from "./ui/card";
 
 const NotificationCenter = () => {
-  const { notifications, unreadCount, markAsRead, markAllAsRead, clearNotifications } = useNotifications();
+  const {
+    notifications,
+    unreadCount,
+    markAsRead,
+    markAllAsRead,
+    clearNotifications,
+  } = useNotifications();
   const [isOpen, setIsOpen] = useState(false);
 
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'live_request':
+      case "live_request":
         return <Zap className="w-4 h-4 text-orange-500" />;
-      case 'request_accepted':
+      case "request_accepted":
         return <Check className="w-4 h-4 text-green-500" />;
-      case 'new_message':
+      case "new_message":
         return <MessageCircle className="w-4 h-4 text-blue-500" />;
-      case 'session_reminder':
+      case "session_reminder":
         return <Clock className="w-4 h-4 text-purple-500" />;
       default:
         return <Bell className="w-4 h-4 text-gray-500" />;
@@ -28,8 +34,8 @@ const NotificationCenter = () => {
     const date = new Date(timestamp);
     const now = new Date();
     const diffInMinutes = Math.floor((now - date) / (1000 * 60));
-    
-    if (diffInMinutes < 1) return 'Just now';
+
+    if (diffInMinutes < 1) return "Just now";
     if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
     if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)}h ago`;
     return date.toLocaleDateString();
@@ -50,7 +56,7 @@ const NotificationCenter = () => {
             variant="destructive"
             className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs"
           >
-            {unreadCount > 99 ? '99+' : unreadCount}
+            {unreadCount > 99 ? "99+" : unreadCount}
           </Badge>
         )}
       </Button>
@@ -59,11 +65,11 @@ const NotificationCenter = () => {
       {isOpen && (
         <>
           {/* Backdrop */}
-          <div 
+          <div
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          
+
           {/* Notification Panel */}
           <Card className="absolute right-0 top-12 w-80 max-h-96 z-50 shadow-xl border">
             <div className="p-4 border-b bg-gray-50">
@@ -103,7 +109,9 @@ const NotificationCenter = () => {
                     <div
                       key={notification.id}
                       className={`p-4 border-b hover:bg-gray-50 cursor-pointer transition-colours ${
-                        !notification.read ? 'bg-blue-50 border-l-4 border-l-blue-500' : ''
+                        !notification.read
+                          ? "bg-blue-50 border-l-4 border-l-blue-500"
+                          : ""
                       }`}
                       onClick={() => markAsRead(notification.id)}
                     >
@@ -125,7 +133,10 @@ const NotificationCenter = () => {
                               className="mt-2"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                window.open(notification.data.session_link, '_blank');
+                                window.open(
+                                  notification.data.session_link,
+                                  "_blank",
+                                );
                               }}
                             >
                               Join Session

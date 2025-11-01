@@ -1,38 +1,38 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Progress } from './ui/progress';
-import { useToast } from '../hooks/use-toast';
-import { 
-  Play, 
-  Pause, 
-  SkipForward, 
-  SkipBack, 
-  CheckCircle2, 
-  XCircle, 
-  Lightbulb, 
-  Brain,
-  Users,
-  Award,
+import {
   ArrowLeft,
   ArrowRight,
-  Target,
+  Award,
   BookOpen,
-  Video,
-  PenTool,
+  Brain,
+  CheckCircle2,
   Clock,
-  Trophy,
+  Lightbulb,
+  Pause,
+  PenTool,
+  Play,
+  RotateCcw,
+  SkipBack,
+  SkipForward,
   Star,
-  RotateCcw
-} from 'lucide-react';
+  Target,
+  Trophy,
+  Users,
+  Video,
+  XCircle,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useToast } from "../hooks/use-toast";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Progress } from "./ui/progress";
 
 const InteractiveLessonPlayer = () => {
   const { subjectId, topicId } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
-  
+
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [showHint, setShowHint] = useState(false);
@@ -43,23 +43,25 @@ const InteractiveLessonPlayer = () => {
   // Sample lesson content structure like Khan Academy
   const lessonContent = {
     mathematics: {
-      'quadratics': {
-        title: 'Quadratic Equations',
-        description: 'Learn to solve quadratic equations step by step',
-        estimatedTime: '25-30 minutes',
-        prerequisites: ['algebra', 'linear-equations'],
+      quadratics: {
+        title: "Quadratic Equations",
+        description: "Learn to solve quadratic equations step by step",
+        estimatedTime: "25-30 minutes",
+        prerequisites: ["algebra", "linear-equations"],
         steps: [
           {
-            type: 'video',
-            title: 'Introduction to Quadratic Equations',
-            content: 'What makes an equation quadratic? Let\'s explore the general form ax² + bx + c = 0',
-            videoUrl: '/videos/quadratics-intro',
-            duration: '3:45',
-            transcript: 'A quadratic equation is any equation that can be written in the form ax² + bx + c = 0...'
+            type: "video",
+            title: "Introduction to Quadratic Equations",
+            content:
+              "What makes an equation quadratic? Let's explore the general form ax² + bx + c = 0",
+            videoUrl: "/videos/quadratics-intro",
+            duration: "3:45",
+            transcript:
+              "A quadratic equation is any equation that can be written in the form ax² + bx + c = 0...",
           },
           {
-            type: 'explanation',
-            title: 'Understanding the Standard Form',
+            type: "explanation",
+            title: "Understanding the Standard Form",
             content: `
               <div class="space-y-4">
                 <h3 class="text-lg font-semibold">Standard Form: ax² + bx + c = 0</h3>
@@ -79,94 +81,98 @@ const InteractiveLessonPlayer = () => {
                   </div>
                 </div>
               </div>
-            `
+            `,
           },
           {
-            type: 'practice',
-            title: 'Identify Coefficients',
-            question: 'In the equation 3x² - 7x + 2 = 0, what are the values of a, b, and c?',
+            type: "practice",
+            title: "Identify Coefficients",
+            question:
+              "In the equation 3x² - 7x + 2 = 0, what are the values of a, b, and c?",
             options: [
-              { id: 'a', text: 'a = 3, b = -7, c = 2', correct: true },
-              { id: 'b', text: 'a = 3, b = 7, c = 2', correct: false },
-              { id: 'c', text: 'a = -3, b = 7, c = -2', correct: false },
-              { id: 'd', text: 'a = 2, b = -7, c = 3', correct: false }
+              { id: "a", text: "a = 3, b = -7, c = 2", correct: true },
+              { id: "b", text: "a = 3, b = 7, c = 2", correct: false },
+              { id: "c", text: "a = -3, b = 7, c = -2", correct: false },
+              { id: "d", text: "a = 2, b = -7, c = 3", correct: false },
             ],
-            hint: 'Remember: a is the coefficient of x², b is the coefficient of x, and c is the constant term.',
-            explanation: 'In 3x² - 7x + 2 = 0: a = 3 (coefficient of x²), b = -7 (coefficient of x, note the negative sign), c = 2 (constant term).'
+            hint: "Remember: a is the coefficient of x², b is the coefficient of x, and c is the constant term.",
+            explanation:
+              "In 3x² - 7x + 2 = 0: a = 3 (coefficient of x²), b = -7 (coefficient of x, note the negative sign), c = 2 (constant term).",
           },
           {
-            type: 'video',
-            title: 'Factoring Method',
-            content: 'Learn how to solve quadratics by factoring',
-            videoUrl: '/videos/quadratics-factoring',
-            duration: '5:20'
+            type: "video",
+            title: "Factoring Method",
+            content: "Learn how to solve quadratics by factoring",
+            videoUrl: "/videos/quadratics-factoring",
+            duration: "5:20",
           },
           {
-            type: 'input',
-            title: 'Solve by Factoring',
-            question: 'Solve: x² + 5x + 6 = 0',
-            correctAnswer: 'x = -2, x = -3',
-            hint: 'Try to factor this as (x + ?)(x + ?) = 0. What two numbers multiply to 6 and add to 5?',
-            explanation: 'x² + 5x + 6 = (x + 2)(x + 3) = 0. Therefore x = -2 or x = -3.'
+            type: "input",
+            title: "Solve by Factoring",
+            question: "Solve: x² + 5x + 6 = 0",
+            correctAnswer: "x = -2, x = -3",
+            hint: "Try to factor this as (x + ?)(x + ?) = 0. What two numbers multiply to 6 and add to 5?",
+            explanation:
+              "x² + 5x + 6 = (x + 2)(x + 3) = 0. Therefore x = -2 or x = -3.",
           },
           {
-            type: 'video',
-            title: 'Quadratic Formula',
-            content: 'The quadratic formula: x = (-b ± √(b² - 4ac)) / 2a',
-            videoUrl: '/videos/quadratic-formula',
-            duration: '6:15'
+            type: "video",
+            title: "Quadratic Formula",
+            content: "The quadratic formula: x = (-b ± √(b² - 4ac)) / 2a",
+            videoUrl: "/videos/quadratic-formula",
+            duration: "6:15",
           },
           {
-            type: 'practice',
-            title: 'Apply the Quadratic Formula',
-            question: 'Use the quadratic formula to solve: 2x² + 3x - 2 = 0',
+            type: "practice",
+            title: "Apply the Quadratic Formula",
+            question: "Use the quadratic formula to solve: 2x² + 3x - 2 = 0",
             options: [
-              { id: 'a', text: 'x = 1/2, x = -2', correct: true },
-              { id: 'b', text: 'x = -1/2, x = 2', correct: false },
-              { id: 'c', text: 'x = 1, x = -2', correct: false },
-              { id: 'd', text: 'x = -1, x = 2', correct: false }
+              { id: "a", text: "x = 1/2, x = -2", correct: true },
+              { id: "b", text: "x = -1/2, x = 2", correct: false },
+              { id: "c", text: "x = 1, x = -2", correct: false },
+              { id: "d", text: "x = -1, x = 2", correct: false },
             ],
-            hint: 'Use x = (-b ± √(b² - 4ac)) / 2a with a=2, b=3, c=-2',
-            explanation: 'Using the quadratic formula: x = (-3 ± √(9 + 16)) / 4 = (-3 ± 5) / 4. So x = 1/2 or x = -2.'
+            hint: "Use x = (-b ± √(b² - 4ac)) / 2a with a=2, b=3, c=-2",
+            explanation:
+              "Using the quadratic formula: x = (-3 ± √(9 + 16)) / 4 = (-3 ± 5) / 4. So x = 1/2 or x = -2.",
           },
           {
-            type: 'mastery',
-            title: 'Mastery Check',
+            type: "mastery",
+            title: "Mastery Check",
             questions: [
               {
-                question: 'Solve: x² - 4x + 3 = 0',
-                correctAnswer: 'x = 1, x = 3',
-                points: 25
+                question: "Solve: x² - 4x + 3 = 0",
+                correctAnswer: "x = 1, x = 3",
+                points: 25,
               },
               {
-                question: 'What is the discriminant of 2x² + 4x + 1 = 0?',
-                correctAnswer: '8',
-                points: 25
+                question: "What is the discriminant of 2x² + 4x + 1 = 0?",
+                correctAnswer: "8",
+                points: 25,
               },
               {
-                question: 'Solve using the quadratic formula: x² + 2x - 8 = 0',
-                correctAnswer: 'x = 2, x = -4',
-                points: 50
-              }
-            ]
-          }
-        ]
+                question: "Solve using the quadratic formula: x² + 2x - 8 = 0",
+                correctAnswer: "x = 2, x = -4",
+                points: 50,
+              },
+            ],
+          },
+        ],
       },
-      'algebra': {
-        title: 'Algebra Foundations',
-        description: 'Master the basics of algebraic thinking',
-        estimatedTime: '20-25 minutes',
+      algebra: {
+        title: "Algebra Foundations",
+        description: "Master the basics of algebraic thinking",
+        estimatedTime: "20-25 minutes",
         steps: [
           {
-            type: 'video',
-            title: 'What is Algebra?',
-            content: 'Introduction to variables, expressions, and equations',
-            videoUrl: '/videos/algebra-intro',
-            duration: '4:10'
+            type: "video",
+            title: "What is Algebra?",
+            content: "Introduction to variables, expressions, and equations",
+            videoUrl: "/videos/algebra-intro",
+            duration: "4:10",
           },
           {
-            type: 'explanation',
-            title: 'Variables and Expressions',
+            type: "explanation",
+            title: "Variables and Expressions",
             content: `
               <div class="space-y-4">
                 <h3 class="text-lg font-semibold">Understanding Variables</h3>
@@ -183,24 +189,24 @@ const InteractiveLessonPlayer = () => {
                   </div>
                 </div>
               </div>
-            `
+            `,
           },
           {
-            type: 'practice',
-            title: 'Evaluate Expressions',
-            question: 'If x = 3, what is the value of 2x + 7?',
+            type: "practice",
+            title: "Evaluate Expressions",
+            question: "If x = 3, what is the value of 2x + 7?",
             options: [
-              { id: 'a', text: '13', correct: true },
-              { id: 'b', text: '10', correct: false },
-              { id: 'c', text: '17', correct: false },
-              { id: 'd', text: '9', correct: false }
+              { id: "a", text: "13", correct: true },
+              { id: "b", text: "10", correct: false },
+              { id: "c", text: "17", correct: false },
+              { id: "d", text: "9", correct: false },
             ],
-            hint: 'Substitute x = 3 into the expression: 2(3) + 7',
-            explanation: '2x + 7 = 2(3) + 7 = 6 + 7 = 13'
-          }
-        ]
-      }
-    }
+            hint: "Substitute x = 3 into the expression: 2(3) + 7",
+            explanation: "2x + 7 = 2(3) + 7 = 6 + 7 = 13",
+          },
+        ],
+      },
+    },
   };
 
   const currentLesson = lessonContent[subjectId]?.[topicId];
@@ -210,7 +216,7 @@ const InteractiveLessonPlayer = () => {
 
   const handleAnswer = (answerId, isCorrect) => {
     setAnswers({ ...answers, [currentStep]: { answerId, isCorrect } });
-    
+
     if (isCorrect) {
       toast({
         title: "✅ Correct!",
@@ -229,7 +235,7 @@ const InteractiveLessonPlayer = () => {
       toast({
         title: "❌ Not quite right",
         description: "Try again! Check the hint if you need help.",
-        variant: "destructive"
+        variant: "destructive",
       });
     }
   };
@@ -252,74 +258,98 @@ const InteractiveLessonPlayer = () => {
     if (!currentStepData) return null;
 
     switch (currentStepData.type) {
-      case 'video':
+      case "video":
         return (
           <div className="space-y-4">
             <div className="bg-blue-50 rounded-lg aspect-video flex items-center justify-center text-blue-800 border border-blue-200">
               <div className="text-center space-y-4">
                 <Video className="w-16 h-16 mx-auto opacity-50" />
                 <div>
-                  <h3 className="text-lg font-semibold">{currentStepData.title}</h3>
-                  <p className="text-sm opacity-75">{currentStepData.content}</p>
-                  <p className="text-xs opacity-50 mt-2">Duration: {currentStepData.duration}</p>
+                  <h3 className="text-lg font-semibold">
+                    {currentStepData.title}
+                  </h3>
+                  <p className="text-sm opacity-75">
+                    {currentStepData.content}
+                  </p>
+                  <p className="text-xs opacity-50 mt-2">
+                    Duration: {currentStepData.duration}
+                  </p>
                 </div>
                 <Button
                   className="bg-white text-black hover:bg-gray-100"
                   onClick={() => setIsVideoPlaying(!isVideoPlaying)}
                 >
-                  {isVideoPlaying ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
-                  {isVideoPlaying ? 'Pause' : 'Play Video'}
+                  {isVideoPlaying ? (
+                    <Pause className="w-4 h-4 mr-2" />
+                  ) : (
+                    <Play className="w-4 h-4 mr-2" />
+                  )}
+                  {isVideoPlaying ? "Pause" : "Play Video"}
                 </Button>
               </div>
             </div>
             <div className="text-center">
-              <Button onClick={handleNext} disabled={currentStep >= totalSteps - 1}>
+              <Button
+                onClick={handleNext}
+                disabled={currentStep >= totalSteps - 1}
+              >
                 Continue <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
           </div>
         );
 
-      case 'explanation':
+      case "explanation":
         return (
           <div className="space-y-6">
-            <div 
+            <div
               className="prose max-w-none"
               dangerouslySetInnerHTML={{ __html: currentStepData.content }}
             />
             <div className="text-center">
-              <Button onClick={handleNext} disabled={currentStep >= totalSteps - 1}>
+              <Button
+                onClick={handleNext}
+                disabled={currentStep >= totalSteps - 1}
+              >
                 Continue <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
           </div>
         );
 
-      case 'practice':
+      case "practice": {
         const hasAnswered = answers[currentStep];
         return (
           <div className="space-y-6">
             <div className="bg-blue-50 p-6 rounded-lg">
-              <h3 className="text-lg font-semibold mb-4">{currentStepData.question}</h3>
+              <h3 className="text-lg font-semibold mb-4">
+                {currentStepData.question}
+              </h3>
               {currentStepData.options ? (
                 <div className="space-y-3">
                   {currentStepData.options.map((option) => (
                     <Button
                       key={option.id}
-                      variant={hasAnswered?.answerId === option.id 
-                        ? (option.correct ? "default" : "destructive")
-                        : "outline"
+                      variant={
+                        hasAnswered?.answerId === option.id
+                          ? option.correct
+                            ? "default"
+                            : "destructive"
+                          : "outline"
                       }
                       className="w-full text-left justify-start p-4 h-auto"
-                      onClick={() => !hasAnswered && handleAnswer(option.id, option.correct)}
+                      onClick={() =>
+                        !hasAnswered && handleAnswer(option.id, option.correct)
+                      }
                       disabled={hasAnswered}
                     >
                       <div className="flex items-center">
-                        {hasAnswered?.answerId === option.id && (
-                          option.correct ? 
-                            <CheckCircle2 className="w-5 h-5 mr-3 text-green-600" /> :
+                        {hasAnswered?.answerId === option.id &&
+                          (option.correct ? (
+                            <CheckCircle2 className="w-5 h-5 mr-3 text-green-600" />
+                          ) : (
                             <XCircle className="w-5 h-5 mr-3 text-red-600" />
-                        )}
+                          ))}
                         {option.text}
                       </div>
                     </Button>
@@ -332,17 +362,23 @@ const InteractiveLessonPlayer = () => {
                     placeholder="Enter your answer..."
                     className="w-full p-3 border rounded-lg"
                     onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
-                        const isCorrect = e.target.value.toLowerCase().trim() === currentStepData.correctAnswer.toLowerCase().trim();
+                      if (e.key === "Enter") {
+                        const isCorrect =
+                          e.target.value.toLowerCase().trim() ===
+                          currentStepData.correctAnswer.toLowerCase().trim();
                         handleAnswer(e.target.value, isCorrect);
                       }
                     }}
                   />
-                  <Button onClick={() => {
-                    const input = document.querySelector('input');
-                    const isCorrect = input.value.toLowerCase().trim() === currentStepData.correctAnswer.toLowerCase().trim();
-                    handleAnswer(input.value, isCorrect);
-                  }}>
+                  <Button
+                    onClick={() => {
+                      const input = document.querySelector("input");
+                      const isCorrect =
+                        input.value.toLowerCase().trim() ===
+                        currentStepData.correctAnswer.toLowerCase().trim();
+                      handleAnswer(input.value, isCorrect);
+                    }}
+                  >
                     Submit Answer
                   </Button>
                 </div>
@@ -363,7 +399,9 @@ const InteractiveLessonPlayer = () => {
 
             {hasAnswered && currentStepData.explanation && (
               <div className="bg-green-50 border border-green-200 p-4 rounded-lg">
-                <h4 className="font-medium text-green-800 mb-2">Explanation:</h4>
+                <h4 className="font-medium text-green-800 mb-2">
+                  Explanation:
+                </h4>
                 <p className="text-green-700">{currentStepData.explanation}</p>
               </div>
             )}
@@ -375,20 +413,20 @@ const InteractiveLessonPlayer = () => {
                 disabled={hasAnswered}
               >
                 <Lightbulb className="w-4 h-4 mr-2" />
-                {showHint ? 'Hide Hint' : 'Show Hint'}
+                {showHint ? "Hide Hint" : "Show Hint"}
               </Button>
-              
+
               <div className="space-x-2">
                 <Button
                   variant="outline"
-                  onClick={() => navigate('/student/ai-assistant')}
+                  onClick={() => navigate("/student/ai-assistant")}
                 >
                   <Brain className="w-4 h-4 mr-2" />
                   Ask AI
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => navigate('/student/find-tutors')}
+                  onClick={() => navigate("/student/find-tutors")}
                 >
                   <Users className="w-4 h-4 mr-2" />
                   Get Tutor
@@ -397,16 +435,19 @@ const InteractiveLessonPlayer = () => {
             </div>
           </div>
         );
+      }
 
-      case 'mastery':
+      case "mastery":
         return (
           <div className="space-y-6">
             <div className="text-center">
               <Trophy className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
               <h3 className="text-2xl font-bold">Mastery Check</h3>
-              <p className="text-gray-600">Answer these questions to demonstrate your understanding</p>
+              <p className="text-gray-600">
+                Answer these questions to demonstrate your understanding
+              </p>
             </div>
-            
+
             {currentStepData.questions.map((q, index) => (
               <div key={index} className="bg-purple-50 p-6 rounded-lg">
                 <div className="flex justify-between items-start mb-4">
@@ -421,15 +462,16 @@ const InteractiveLessonPlayer = () => {
                 />
               </div>
             ))}
-            
+
             <div className="text-center">
-              <Button 
+              <Button
                 onClick={() => {
                   setLessonComplete(true);
                   setMastery(92);
                   toast({
                     title: "🎉 Lesson Complete!",
-                    description: "You've mastered this topic with 92% accuracy!",
+                    description:
+                      "You've mastered this topic with 92% accuracy!",
                   });
                 }}
                 className="bg-purple-600 hover:bg-purple-700"
@@ -457,7 +499,7 @@ const InteractiveLessonPlayer = () => {
             <p className="text-lg text-gray-600 mb-6">
               You've successfully completed "{currentLesson?.title}"
             </p>
-            
+
             <div className="bg-green-50 p-6 rounded-lg mb-6">
               <div className="flex items-center justify-center space-x-4 mb-4">
                 <Star className="w-6 h-6 text-yellow-500" />
@@ -466,23 +508,27 @@ const InteractiveLessonPlayer = () => {
               </div>
               <Progress value={mastery} className="h-3" />
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div className="bg-blue-50 p-4 rounded-lg">
                 <Clock className="w-6 h-6 text-blue-600 mx-auto mb-2" />
                 <p className="font-semibold">Time Spent</p>
-                <p className="text-sm text-gray-600">{currentLesson?.estimatedTime}</p>
+                <p className="text-sm text-gray-600">
+                  {currentLesson?.estimatedTime}
+                </p>
               </div>
               <div className="bg-purple-50 p-4 rounded-lg">
                 <Target className="w-6 h-6 text-purple-600 mx-auto mb-2" />
                 <p className="font-semibold">Steps Completed</p>
-                <p className="text-sm text-gray-600">{totalSteps} / {totalSteps}</p>
+                <p className="text-sm text-gray-600">
+                  {totalSteps} / {totalSteps}
+                </p>
               </div>
             </div>
-            
+
             <div className="space-y-3">
-              <Button 
-                onClick={() => navigate('/student/learn')}
+              <Button
+                onClick={() => navigate("/student/learn")}
                 className="w-full"
                 size="lg"
               >
@@ -503,7 +549,7 @@ const InteractiveLessonPlayer = () => {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => navigate('/student/find-tutors')}
+                  onClick={() => navigate("/student/find-tutors")}
                 >
                   <Users className="w-4 h-4 mr-2" />
                   Get Tutor
@@ -524,9 +570,10 @@ const InteractiveLessonPlayer = () => {
             <BookOpen className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h1 className="text-2xl font-bold mb-4">Lesson Not Found</h1>
             <p className="text-gray-600 mb-6">
-              The lesson you're looking for doesn't exist or isn't available yet.
+              The lesson you're looking for doesn't exist or isn't available
+              yet.
             </p>
-            <Button onClick={() => navigate('/student/learn')}>
+            <Button onClick={() => navigate("/student/learn")}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Learning
             </Button>
@@ -542,9 +589,9 @@ const InteractiveLessonPlayer = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
-            <Button 
-              variant="outline" 
-              onClick={() => navigate('/student/learn')}
+            <Button
+              variant="outline"
+              onClick={() => navigate("/student/learn")}
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Learning
@@ -553,10 +600,10 @@ const InteractiveLessonPlayer = () => {
               Step {currentStep + 1} of {totalSteps}
             </Badge>
           </div>
-          
+
           <h1 className="text-3xl font-bold mb-2">{currentLesson.title}</h1>
           <p className="text-gray-600 mb-4">{currentLesson.description}</p>
-          
+
           <div className="space-y-2">
             <div className="flex justify-between text-sm text-gray-500">
               <span>Progress</span>
@@ -570,16 +617,22 @@ const InteractiveLessonPlayer = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center">
-              {currentStepData?.type === 'video' && <Video className="w-5 h-5 mr-2" />}
-              {currentStepData?.type === 'practice' && <PenTool className="w-5 h-5 mr-2" />}
-              {currentStepData?.type === 'explanation' && <BookOpen className="w-5 h-5 mr-2" />}
-              {currentStepData?.type === 'mastery' && <Trophy className="w-5 h-5 mr-2" />}
+              {currentStepData?.type === "video" && (
+                <Video className="w-5 h-5 mr-2" />
+              )}
+              {currentStepData?.type === "practice" && (
+                <PenTool className="w-5 h-5 mr-2" />
+              )}
+              {currentStepData?.type === "explanation" && (
+                <BookOpen className="w-5 h-5 mr-2" />
+              )}
+              {currentStepData?.type === "mastery" && (
+                <Trophy className="w-5 h-5 mr-2" />
+              )}
               {currentStepData?.title}
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            {renderStepContent()}
-          </CardContent>
+          <CardContent>{renderStepContent()}</CardContent>
         </Card>
 
         {/* Navigation */}
@@ -592,28 +645,25 @@ const InteractiveLessonPlayer = () => {
             <SkipBack className="w-4 h-4 mr-2" />
             Previous
           </Button>
-          
+
           <div className="flex space-x-2">
             <Button
               variant="outline"
-              onClick={() => navigate('/student/ai-assistant')}
+              onClick={() => navigate("/student/ai-assistant")}
             >
               <Brain className="w-4 h-4 mr-2" />
               AI Help
             </Button>
             <Button
               variant="outline"
-              onClick={() => navigate('/student/find-tutors')}
+              onClick={() => navigate("/student/find-tutors")}
             >
               <Users className="w-4 h-4 mr-2" />
               Get Expert Tutor
             </Button>
           </div>
-          
-          <Button
-            onClick={handleNext}
-            disabled={currentStep >= totalSteps - 1}
-          >
+
+          <Button onClick={handleNext} disabled={currentStep >= totalSteps - 1}>
             Next
             <SkipForward className="w-4 h-4 ml-2" />
           </Button>

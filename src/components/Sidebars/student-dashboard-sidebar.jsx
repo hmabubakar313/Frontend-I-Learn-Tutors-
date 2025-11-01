@@ -1,11 +1,16 @@
-import { useState } from "react"
+import { UserButton } from "@clerk/clerk-react";
 import {
+  Bell,
   BookOpen,
   Brain,
   Calendar,
+  Camera,
+  ChevronDown,
   Clock,
   CreditCard,
+  Crown,
   Globe,
+  GraduationCap,
   Heart,
   Home,
   ImageIcon,
@@ -14,29 +19,32 @@ import {
   MessageSquare,
   PenTool,
   Printer,
+  Settings,
+  Star,
   Target,
   Upload,
   Users,
   Video,
   Volume2,
-  ChevronDown,
-  GraduationCap,
-  Settings,
-  Bell,
-  Star,
   Zap,
-  Crown,
-  Camera,
-} from "lucide-react"
-
-import { Badge } from "./ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible"
+} from "lucide-react";
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { useToast } from "../hooks/use-toast";
+import { BACKEND_URL } from "../services/api";
+import { Badge } from "./ui/badge";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "./ui/collapsible";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu"
+} from "./ui/dropdown-menu";
 import {
   Sidebar,
   SidebarContent,
@@ -52,12 +60,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarRail,
-} from "./ui/sidebar"
-import { useToast } from "../hooks/use-toast"
-import { BACKEND_URL } from "../services/api"
-import { useNavigate, useLocation } from "react-router-dom"
-import { UserButton } from "@clerk/clerk-react"
-import { useAuth } from "../contexts/AuthContext"
+} from "./ui/sidebar";
 
 const navigationItems = [
   {
@@ -194,19 +197,19 @@ const navigationItems = [
       },
     ],
   },
-]
+];
 
 export function AppSidebar() {
-  const { user, logout, hasPremiumAccess, isTrialExpired } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
-  const [uploadingPhoto, setUploadingPhoto] = useState(false)
-  const [showAIChat, setShowAIChat] = useState(false)
-  const { toast } = useToast()
+  const { user, logout, hasPremiumAccess, isTrialExpired } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [showAIChat, setShowAIChat] = useState(false);
+  const { toast } = useToast();
 
   const handleProfilePictureUpload = async (event) => {
-    const file = event.target.files?.[0]
-    if (!file) return
+    const file = event.target.files?.[0];
+    if (!file) return;
 
     // Validate file type
     if (!file.type.startsWith("image/")) {
@@ -214,8 +217,8 @@ export function AppSidebar() {
         title: "Invalid File Type",
         description: "Please select an image file.",
         variant: "destructive",
-      })
-      return
+      });
+      return;
     }
 
     // Validate file size (max 5MB)
@@ -224,85 +227,92 @@ export function AppSidebar() {
         title: "File Too Large",
         description: "Please select an image smaller than 5MB.",
         variant: "destructive",
-      })
-      return
+      });
+      return;
     }
 
-    setUploadingPhoto(true)
+    setUploadingPhoto(true);
 
     try {
       // Convert to base64 for immediate display
-      const reader = new FileReader()
+      const reader = new FileReader();
       reader.onload = async (e) => {
-        const base64Image = e.target.result
+        const base64Image = e.target.result;
 
         try {
           // Save to backend
-          const response = await fetch(`${BACKEND_URL}/auth/update-profile-picture`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          const response = await fetch(
+            `${BACKEND_URL}/auth/update-profile-picture`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+              },
+              body: JSON.stringify({
+                user_id: user?.id,
+                profile_picture: base64Image,
+              }),
             },
-            body: JSON.stringify({
-              user_id: user?.id,
-              profile_picture: base64Image,
-            }),
-          })
+          );
 
           if (response.ok) {
             // Update user context immediately
-            const updatedUser = { ...user, profile_picture: base64Image }
-            localStorage.setItem("ilearnttutors_user", JSON.stringify(updatedUser))
+            const updatedUser = { ...user, profile_picture: base64Image };
+            localStorage.setItem(
+              "ilearnttutors_user",
+              JSON.stringify(updatedUser),
+            );
 
             toast({
               title: "Photo Updated",
-              description: "Your profile picture has been updated successfully!",
-            })
+              description:
+                "Your profile picture has been updated successfully!",
+            });
 
             // Force re-render
-            window.location.reload()
+            window.location.reload();
           } else {
-            throw new Error("Failed to upload")
+            throw new Error("Failed to upload");
           }
         } catch (error) {
-          console.error("Upload error:", error)
+          console.error("Upload error:", error);
           toast({
             title: "Upload Failed",
             description: "Failed to update profile picture. Please try again.",
             variant: "destructive",
-          })
+          });
         }
-      }
+      };
 
-      reader.readAsDataURL(file)
+      reader.readAsDataURL(file);
     } catch (error) {
-      console.error("File reading error:", error)
+      console.error("File reading error:", error);
       toast({
         title: "Upload Error",
         description: "Failed to process image. Please try again.",
         variant: "destructive",
-      })
+      });
     } finally {
-      setUploadingPhoto(false)
+      setUploadingPhoto(false);
     }
-  }
+  };
 
   const handleLogout = () => {
-    logout()
-    navigate("/")
+    logout();
+    navigate("/");
     toast({
       title: "Logged Out",
       description: "You have been successfully logged out.",
-    })
-  }
+    });
+  };
 
   const handleNavigation = (url) => {
-    navigate(url)
-  }
+    navigate(url);
+  };
 
   if (!user) {
-    return null
+    return null;
   }
 
   return (
@@ -315,15 +325,18 @@ export function AppSidebar() {
               alt="I Learn Tutors"
               className="w-12 h-12 object-contain bg-white rounded-md p-1 shadow-sm"
               onError={(e) => {
-                e.target.src = '/ilearn-tutors-logo.svg';
+                e.target.src = "/ilearn-tutors-logo.svg";
                 e.target.onerror = null;
               }}
-            />          </div>
+            />{" "}
+          </div>
           <div className="grid flex-1 text-left text-sm leading-tight">
             <span className="truncate font-bold text-lg bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               I Learn Tutors
             </span>
-            <span className="truncate text-xs text-muted-foreground">Transforming Education</span>
+            <span className="truncate text-xs text-muted-foreground">
+              Transforming Education
+            </span>
           </div>
         </div>
 
@@ -345,21 +358,30 @@ export function AppSidebar() {
                   },
                 }}
               />
-            </div>            <div className="flex flex-col flex-1 text-left">
+            </div>{" "}
+            <div className="flex flex-col flex-1 text-left">
               <div className="flex items-center gap-2">
-                <p className="font-semibold text-sm truncate">{user?.fullName || 'Loading...'}</p>
+                <p className="font-semibold text-sm truncate">
+                  {user?.fullName || "Loading..."}
+                </p>
                 {hasPremiumAccess && (
                   <Crown className="size-4 text-yellow-500" />
                 )}
               </div>
               <div className="mt-1">
                 {!isTrialExpired ? (
-                  <Badge variant="secondary" className="text-xs bg-green-100 text-green-700 border-green-200">
+                  <Badge
+                    variant="secondary"
+                    className="text-xs bg-green-100 text-green-700 border-green-200"
+                  >
                     <Zap className="size-3 mr-1" />
                     Trial Active
                   </Badge>
                 ) : hasPremiumAccess ? (
-                  <Badge variant="secondary" className="text-xs bg-purple-100 text-purple-700 border-purple-200">
+                  <Badge
+                    variant="secondary"
+                    className="text-xs bg-purple-100 text-purple-700 border-purple-200"
+                  >
                     <Crown className="size-3 mr-1" />
                     Premium
                   </Badge>
@@ -370,7 +392,9 @@ export function AppSidebar() {
                 )}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">{user?.keyStage || "All Levels"}</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {user?.keyStage || "All Levels"}
+            </p>
           </div>
         </div>
       </SidebarHeader>
@@ -380,8 +404,15 @@ export function AppSidebar() {
           <SidebarMenu>
             {/* Main Dashboard Link */}
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Dashboard" isActive={location.pathname === "/student"}>
-                <button onClick={() => handleNavigation("/student")} className="font-medium w-full">
+              <SidebarMenuButton
+                asChild
+                tooltip="Dashboard"
+                isActive={location.pathname === "/student"}
+              >
+                <button
+                  onClick={() => handleNavigation("/student")}
+                  className="font-medium w-full"
+                >
                   <Home className="size-5" />
                   <span>Dashboard</span>
                 </button>
@@ -392,10 +423,17 @@ export function AppSidebar() {
             {navigationItems
               .filter((item) => item.category !== "main")
               .map((section) => (
-                <Collapsible key={section.title} defaultOpen className="group/collapsible">
+                <Collapsible
+                  key={section.title}
+                  defaultOpen
+                  className="group/collapsible"
+                >
                   <SidebarMenuItem>
                     <CollapsibleTrigger asChild>
-                      <SidebarMenuButton tooltip={section.title} className="font-medium">
+                      <SidebarMenuButton
+                        tooltip={section.title}
+                        className="font-medium"
+                      >
                         <section.icon className="size-5" />
                         <span>{section.title}</span>
                         <ChevronDown className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
@@ -405,7 +443,10 @@ export function AppSidebar() {
                       <SidebarMenuSub>
                         {section.items?.map((item) => (
                           <SidebarMenuSubItem key={item.title}>
-                            <SidebarMenuSubButton asChild isActive={location.pathname === item.url}>
+                            <SidebarMenuSubButton
+                              asChild
+                              isActive={location.pathname === item.url}
+                            >
                               <button
                                 onClick={() => handleNavigation(item.url)}
                                 className="flex items-center justify-between w-full"
@@ -415,7 +456,10 @@ export function AppSidebar() {
                                   <span>{item.title}</span>
                                 </div>
                                 {item.badge && (
-                                  <Badge variant="secondary" className={`text-xs text-white ${item.badge.color}`}>
+                                  <Badge
+                                    variant="secondary"
+                                    className={`text-xs text-white ${item.badge.color}`}
+                                  >
                                     {item.badge.text}
                                   </Badge>
                                 )}
@@ -441,10 +485,16 @@ export function AppSidebar() {
                   asChild
                   className="bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600"
                 >
-                  <button onClick={() => setShowAIChat(true)} className="w-full">
+                  <button
+                    onClick={() => setShowAIChat(true)}
+                    className="w-full"
+                  >
                     <MessageCircle className="size-5" />
                     <span>Quick AI Chat</span>
-                    <Badge variant="secondary" className="bg-white/20 text-white text-xs">
+                    <Badge
+                      variant="secondary"
+                      className="bg-white/20 text-white text-xs"
+                    >
                       Live
                     </Badge>
                   </button>
@@ -468,15 +518,21 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" className="w-64">
-                <DropdownMenuItem onClick={() => handleNavigation("/student/subscriptions")}>
+                <DropdownMenuItem
+                  onClick={() => handleNavigation("/student/subscriptions")}
+                >
                   <CreditCard className="size-4 mr-2" />
                   Subscription Plans
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleNavigation("/student/payments")}>
+                <DropdownMenuItem
+                  onClick={() => handleNavigation("/student/payments")}
+                >
                   <CreditCard className="size-4 mr-2" />
                   Payment History
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleNavigation("/student/donate")}>
+                <DropdownMenuItem
+                  onClick={() => handleNavigation("/student/donate")}
+                >
                   <Heart className="size-4 mr-2" />
                   Support Education
                 </DropdownMenuItem>
@@ -487,5 +543,5 @@ export function AppSidebar() {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  )
+  );
 }

@@ -1,24 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Button } from './ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
-import { Badge } from './ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { 
-  Video, 
-  Clock, 
-  CheckCircle, 
-  XCircle, 
+import {
+  CheckCircle,
+  Clock,
+  ExternalLink,
   Loader2,
   MessageCircle,
-  ExternalLink,
-  Zap
-} from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import api from '../services/api';
-import { useToast } from '../hooks/use-toast';
+  Video,
+  XCircle,
+  Zap,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { useToast } from "../hooks/use-toast";
+import api from "../services/api";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
 
 const LiveTutoringRequest = () => {
   const { user } = useAuth();
@@ -26,19 +32,27 @@ const LiveTutoringRequest = () => {
   const navigate = useNavigate();
   const [isRequesting, setIsRequesting] = useState(false);
   const [requestData, setRequestData] = useState({
-    subject: '',
-    message: ''
+    subject: "",
+    message: "",
   });
   const [userRequests, setUserRequests] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const subjects = [
-    'Mathematics', 'English Literature', 'English Language', 'Physics', 
-    'Chemistry', 'Biology', 'History', 'Geography', 'French', 'Spanish'
+    "Mathematics",
+    "English Literature",
+    "English Language",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "History",
+    "Geography",
+    "French",
+    "Spanish",
   ];
 
   useEffect(() => {
-    if (user?.userType === 'student') {
+    if (user?.userType === "student") {
       fetchUserRequests();
     }
   }, [user]);
@@ -49,7 +63,7 @@ const LiveTutoringRequest = () => {
       const response = await api.liveRequests.getByStudent(user.id);
       setUserRequests(response.requests || response || []);
     } catch (error) {
-      console.error('Error fetching user requests:', error);
+      console.error("Error fetching user requests:", error);
     } finally {
       setLoading(false);
     }
@@ -67,22 +81,22 @@ const LiveTutoringRequest = () => {
 
     try {
       setIsRequesting(true);
-      
+
       const response = await api.liveRequests.create(user.id, requestData);
-      
+
       toast({
         title: "Live tutoring requested!",
-        description: "Our I Learn Tutors tutors have been notified. You'll hear back soon!",
+        description:
+          "Our I Learn Tutors tutors have been notified. You'll hear back soon!",
       });
 
       // Reset form
-      setRequestData({ subject: '', message: '' });
-      
+      setRequestData({ subject: "", message: "" });
+
       // Refresh requests
       fetchUserRequests();
-
     } catch (error) {
-      console.error('Error requesting live tutoring:', error);
+      console.error("Error requesting live tutoring:", error);
       toast({
         title: "Request failed",
         description: "Something went wrong. Please try again.",
@@ -95,38 +109,46 @@ const LiveTutoringRequest = () => {
 
   const getStatusBadge = (status) => {
     switch (status) {
-      case 'pending':
-        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
-          <Clock className="w-3 h-3 mr-1" />
-          Pending
-        </Badge>;
-      case 'accepted':
-        return <Badge variant="success" className="bg-green-100 text-green-800">
-          <CheckCircle className="w-3 h-3 mr-1" />
-          Accepted
-        </Badge>;
-      case 'declined':
-        return <Badge variant="destructive">
-          <XCircle className="w-3 h-3 mr-1" />
-          Declined
-        </Badge>;
-      case 'expired':
-        return <Badge variant="outline" className="text-gray-500">
-          <Clock className="w-3 h-3 mr-1" />
-          Expired
-        </Badge>;
+      case "pending":
+        return (
+          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
+            <Clock className="w-3 h-3 mr-1" />
+            Pending
+          </Badge>
+        );
+      case "accepted":
+        return (
+          <Badge variant="success" className="bg-green-100 text-green-800">
+            <CheckCircle className="w-3 h-3 mr-1" />
+            Accepted
+          </Badge>
+        );
+      case "declined":
+        return (
+          <Badge variant="destructive">
+            <XCircle className="w-3 h-3 mr-1" />
+            Declined
+          </Badge>
+        );
+      case "expired":
+        return (
+          <Badge variant="outline" className="text-gray-500">
+            <Clock className="w-3 h-3 mr-1" />
+            Expired
+          </Badge>
+        );
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
   };
 
   const formatTime = (timestamp) => {
-    return new Date(timestamp).toLocaleString('en-GB', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+    return new Date(timestamp).toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
@@ -151,23 +173,29 @@ const LiveTutoringRequest = () => {
                 <select
                   id="subject"
                   value={requestData.subject}
-                  onChange={(e) => setRequestData({...requestData, subject: e.target.value})}
+                  onChange={(e) =>
+                    setRequestData({ ...requestData, subject: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   required
                 >
                   <option value="">Select a subject...</option>
-                  {subjects.map(subject => (
-                    <option key={subject} value={subject}>{subject}</option>
+                  {subjects.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
                   ))}
                 </select>
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="message">What do you need help with?</Label>
                 <Input
                   id="message"
                   value={requestData.message}
-                  onChange={(e) => setRequestData({...requestData, message: e.target.value})}
+                  onChange={(e) =>
+                    setRequestData({ ...requestData, message: e.target.value })
+                  }
                   placeholder="e.g., Quadratic equations, Essay writing..."
                   className="w-full"
                 />
@@ -204,9 +232,13 @@ const LiveTutoringRequest = () => {
                   <p className="font-medium mb-1">How it works:</p>
                   <ol className="list-decimal list-inside space-y-1">
                     <li>Submit your live tutoring request</li>
-                    <li>Available I Learn Tutors tutors will be notified instantly</li>
+                    <li>
+                      Available I Learn Tutors tutors will be notified instantly
+                    </li>
                     <li>A qualified tutor will accept your request</li>
-                    <li>You'll receive a live session link to start immediately</li>
+                    <li>
+                      You'll receive a live session link to start immediately
+                    </li>
                   </ol>
                 </div>
               </div>
@@ -219,7 +251,9 @@ const LiveTutoringRequest = () => {
       <Card>
         <CardHeader>
           <CardTitle>Your Live Tutoring Requests</CardTitle>
-          <CardDescription>Track your recent live tutoring requests</CardDescription>
+          <CardDescription>
+            Track your recent live tutoring requests
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -235,44 +269,55 @@ const LiveTutoringRequest = () => {
           ) : (
             <div className="space-y-4">
               {userRequests.map((request) => (
-                <div key={request.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div
+                  key={request.id}
+                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-3 mb-2">
-                        <h3 className="font-semibold text-lg">{request.subject}</h3>
+                        <h3 className="font-semibold text-lg">
+                          {request.subject}
+                        </h3>
                         {getStatusBadge(request.status)}
                       </div>
-                      
+
                       {request.message && (
-                        <p className="text-gray-600 mb-2">"{request.message}"</p>
+                        <p className="text-gray-600 mb-2">
+                          "{request.message}"
+                        </p>
                       )}
-                      
+
                       <div className="text-sm text-gray-500">
                         <p>Requested: {formatTime(request.requested_at)}</p>
                         {request.tutor_name && (
                           <p className="text-green-600 font-medium mt-1">
-                            Accepted by: {request.tutor_name} ({request.tutor_center_role})
+                            Accepted by: {request.tutor_name} (
+                            {request.tutor_center_role})
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {request.status === 'accepted' && request.session_link && (
+                    {request.status === "accepted" && request.session_link && (
                       <div className="flex flex-col space-y-2 ml-4">
-                        <Button 
+                        <Button
                           onClick={() => {
                             // Extract session ID from the session link
-                            const sessionMatch = request.session_link.match(/\/session\/([^?]+)/);
+                            const sessionMatch =
+                              request.session_link.match(/\/session\/([^?]+)/);
                             if (sessionMatch) {
                               const sessionId = sessionMatch[1];
-                              const tokenMatch = request.session_link.match(/token=([^&]+)/);
-                              const token = tokenMatch ? tokenMatch[1] : '';
+                              const tokenMatch =
+                                request.session_link.match(/token=([^&]+)/);
+                              const token = tokenMatch ? tokenMatch[1] : "";
                               navigate(`/session/${sessionId}?token=${token}`);
                             } else {
                               toast({
                                 title: "Invalid Session Link",
-                                description: "Unable to join session. Please contact support.",
-                                variant: "destructive"
+                                description:
+                                  "Unable to join session. Please contact support.",
+                                variant: "destructive",
                               });
                             }
                           }}

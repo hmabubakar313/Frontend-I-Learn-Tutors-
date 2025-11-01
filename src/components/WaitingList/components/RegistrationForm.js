@@ -1,25 +1,31 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "../../ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../ui/card"
-import { ArrowLeft, CheckCircle } from "lucide-react"
-import BasicInfoStep from "./steps/BasicInfoStep"
-import UserTypeStep from "./steps/UserTypeStep"
-import LearningJourneyStep from "./steps/LearningJourneyStep"
-import PlatformExperienceStep from "./steps/PlatformExperienceStep"
-import PreferencesStep from "./steps/PreferencesStep"
-import SuccessScreen from "./SuccessScreen"
-import { useFormTracking } from "../../../hooks/useFormTracking"
-import { useLocation, useNavigate } from "react-router-dom"
-import api from "../../../services/api"
-import toast from "react-hot-toast"
+import { ArrowLeft, CheckCircle } from "lucide-react";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useFormTracking } from "../../../hooks/useFormTracking";
+import api from "../../../services/api";
+import { Button } from "../../ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../../ui/card";
+import SuccessScreen from "./SuccessScreen";
+import BasicInfoStep from "./steps/BasicInfoStep";
+import LearningJourneyStep from "./steps/LearningJourneyStep";
+import PlatformExperienceStep from "./steps/PlatformExperienceStep";
+import PreferencesStep from "./steps/PreferencesStep";
+import UserTypeStep from "./steps/UserTypeStep";
 
 export default function RegistrationForm() {
-  const [currentStep, setCurrentStep] = useState(1)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const navigate = useNavigate()
-  const location = useLocation()
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
   const [errors, setErrors] = useState({});
   const [formData, setFormData] = useState({
     // Basic Information
@@ -78,69 +84,85 @@ export default function RegistrationForm() {
     learningGoals: [],
     expectations: [],
     additionalComments: "",
-  })
+  });
 
-  const totalSteps = 5
+  const totalSteps = 5;
 
   const handleInputChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   const validateStep = () => {
-    let stepErrors = {};
+    const stepErrors = {};
 
     if (currentStep === 1) {
-      if (!formData.firstName.trim()) stepErrors.firstName = "First name is required.";
-      if (!formData.lastName.trim()) stepErrors.lastName = "Last name is required.";
+      if (!formData.firstName.trim())
+        stepErrors.firstName = "First name is required.";
+      if (!formData.lastName.trim())
+        stepErrors.lastName = "Last name is required.";
       if (!formData.email.trim()) stepErrors.email = "Email is required.";
       if (!formData.country.trim()) stepErrors.country = "Country is required.";
-      if (!formData.dateOfBirth.trim()) stepErrors.dob = "Date of Birth is required.";
+      if (!formData.dateOfBirth.trim())
+        stepErrors.dob = "Date of Birth is required.";
     }
 
     if (currentStep === 2) {
       if (!formData.userType) stepErrors.userType = "User type is required.";
       if (formData.userType === "student") {
-        if (!formData.gradeLevel) stepErrors.gradeLevel = "Grade level is required.";
-        if (formData.subjectsOfInterest.length === 0) stepErrors.subjectsOfInterest = "At least one subject of interest is required.";
+        if (!formData.gradeLevel)
+          stepErrors.gradeLevel = "Grade level is required.";
+        if (formData.subjectsOfInterest.length === 0)
+          stepErrors.subjectsOfInterest =
+            "At least one subject of interest is required.";
       } else if (formData.userType === "tutor") {
-        if (formData.teachingSubjects.length === 0) stepErrors.teachingSubjects = "At least one teaching subject is required.";
-        if (!formData.experienceLevel) stepErrors.experienceLevel = "Experience level is required.";
-        if (!formData.qualifications.trim()) stepErrors.qualifications = "Qualifications are required.";
+        if (formData.teachingSubjects.length === 0)
+          stepErrors.teachingSubjects =
+            "At least one teaching subject is required.";
+        if (!formData.experienceLevel)
+          stepErrors.experienceLevel = "Experience level is required.";
+        if (!formData.qualifications.trim())
+          stepErrors.qualifications = "Qualifications are required.";
       } else if (formData.userType === "parent") {
-        if (!formData.childrenGrades) stepErrors.childrenGrades = "Children's grades are required.";
+        if (!formData.childrenGrades)
+          stepErrors.childrenGrades = "Children's grades are required.";
       }
     }
     if (currentStep === 3) {
-      if (formData.preferredSessionType.length === 0) stepErrors.preferredSessionType = "At least one preferred session type is required.";
+      if (formData.preferredSessionType.length === 0)
+        stepErrors.preferredSessionType =
+          "At least one preferred session type is required.";
     }
 
     if (currentStep === 4) {
       if (!formData.referralSource.trim())
         stepErrors.referralSource = "Source is required.";
 
-      if (formData.referralSource === "social-media" && !formData.socialMediaSource.trim())
+      if (
+        formData.referralSource === "social-media" &&
+        !formData.socialMediaSource.trim()
+      )
         stepErrors.socialMediaSource = "Social media source is required.";
       if (formData.referralSource === "other" && !formData.otherSource.trim())
         stepErrors.otherSource = "Other source is required.";
     }
 
-
     setErrors(stepErrors);
     return Object.keys(stepErrors).length === 0; // valid if no errors
   };
 
-
   const handleArrayToggle = (field, value) => {
     setFormData((prev) => ({
       ...prev,
-      [field]: prev[field].includes(value) ? prev[field].filter((item) => item !== value) : [...prev[field], value],
-    }))
-  }
+      [field]: prev[field].includes(value)
+        ? prev[field].filter((item) => item !== value)
+        : [...prev[field], value],
+    }));
+  };
 
-  const { getFormMetrics } = useFormTracking()
+  const { getFormMetrics } = useFormTracking();
 
   const handleSubmit = async () => {
-    const formMetrics = getFormMetrics()
+    const formMetrics = getFormMetrics();
 
     const completeFormData = {
       // Personal Information
@@ -182,23 +204,23 @@ export default function RegistrationForm() {
       tutorInfo:
         formData.userType === "tutor"
           ? {
-            teachingSubjects: formData.teachingSubjects,
-            qualifications: formData.qualifications,
-            availableHours: formData.availableHours,
-            hourlyRate: formData.hourlyRate,
-            specializations: formData.specializations,
-          }
+              teachingSubjects: formData.teachingSubjects,
+              qualifications: formData.qualifications,
+              availableHours: formData.availableHours,
+              hourlyRate: formData.hourlyRate,
+              specializations: formData.specializations,
+            }
           : null,
 
       // Parent Specific Data
       parentInfo:
         formData.userType === "parent"
           ? {
-            numberOfChildren: formData.numberOfChildren,
-            childrenAges: formData.childrenAges,
-            childrenGrades: formData.childrenGrades,
-            subjectsNeededHelp: formData.subjectsNeededHelp,
-          }
+              numberOfChildren: formData.numberOfChildren,
+              childrenAges: formData.childrenAges,
+              childrenGrades: formData.childrenGrades,
+              subjectsNeededHelp: formData.subjectsNeededHelp,
+            }
           : null,
 
       // Platform Experience
@@ -226,7 +248,7 @@ export default function RegistrationForm() {
       },
 
       userType: formData?.userType,
-    }
+    };
 
     try {
       const response = await api.waitingList.submitProfile(completeFormData);
@@ -239,27 +261,29 @@ export default function RegistrationForm() {
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      toast.error("Submission failed. Please check your network and try again.");
+      toast.error(
+        "Submission failed. Please check your network and try again.",
+      );
     }
 
     // Here you would send to your backend
-    setIsSubmitted(true)
-  }
+    setIsSubmitted(true);
+  };
 
   const nextStep = () => {
     if (currentStep < totalSteps && validateStep()) {
-      setCurrentStep(currentStep + 1)
+      setCurrentStep(currentStep + 1);
     }
-  }
+  };
 
   const prevStep = () => {
     if (currentStep > 1) {
-      setCurrentStep(currentStep - 1)
+      setCurrentStep(currentStep - 1);
     }
-  }
+  };
 
   if (isSubmitted) {
-    return <SuccessScreen />
+    return <SuccessScreen />;
   }
 
   const stepTitles = [
@@ -268,7 +292,7 @@ export default function RegistrationForm() {
     "Your Learning Journey",
     "Platform Experience",
     "Preferences & Recommendations",
-  ]
+  ];
 
   const stepDescriptions = [
     "Let's start with some basic details about you",
@@ -276,25 +300,38 @@ export default function RegistrationForm() {
     "Share your specific learning requirements",
     "Tell us about your experience with other platforms",
     "Help us build the perfect platform for you",
-  ]
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-center md:justify-between  mb-8">
-          <Button variant="outline" onClick={() => { navigate("/waiting-list") }} className="md:flex hidden items-center bg-transparent">
+          <Button
+            variant="outline"
+            onClick={() => {
+              navigate("/waiting-list");
+            }}
+            className="md:flex hidden items-center bg-transparent"
+          >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Home
           </Button>
           <div className="flex items-center flex-col">
-            <img src="/ilearn-tutors-logo.png" alt="I Learn Tutors Logo" className="w-20 h-20 mr-4 bounce-slow" />
+            <img
+              src="/ilearn-tutors-logo.png"
+              alt="I Learn Tutors Logo"
+              className="w-20 h-20 mr-4 bounce-slow"
+            />
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-gray-900">Join I Learn Tutors</h1>
+              <h1 className="text-2xl font-bold text-gray-900">
+                Join I Learn Tutors
+              </h1>
               <p className="text-sm text-gray-500">Waiting List Registration</p>
             </div>
           </div>
-          <div className="w-24 hidden md:flex"></div> {/* Spacer for centering */}
+          <div className="w-24 hidden md:flex"></div>{" "}
+          {/* Spacer for centering */}
         </div>
 
         {/* Progress Bar */}
@@ -303,7 +340,9 @@ export default function RegistrationForm() {
             <span>
               Step {currentStep} of {totalSteps}
             </span>
-            <span>{Math.round((currentStep / totalSteps) * 100)}% Complete</span>
+            <span>
+              {Math.round((currentStep / totalSteps) * 100)}% Complete
+            </span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-3">
             <div
@@ -321,7 +360,9 @@ export default function RegistrationForm() {
               </div>
               {stepTitles[currentStep - 1]}
             </CardTitle>
-            <CardDescription className="text-base">{stepDescriptions[currentStep - 1]}</CardDescription>
+            <CardDescription className="text-base">
+              {stepDescriptions[currentStep - 1]}
+            </CardDescription>
           </CardHeader>
 
           <CardContent className="p-8">
@@ -371,7 +412,12 @@ export default function RegistrationForm() {
 
             {/* Navigation Buttons */}
             <div className="flex justify-between pt-8 border-t">
-              <Button variant="outline" onClick={prevStep} disabled={currentStep === 1} className="px-6 bg-transparent">
+              <Button
+                variant="outline"
+                onClick={prevStep}
+                disabled={currentStep === 1}
+                className="px-6 bg-transparent"
+              >
                 Previous
               </Button>
 
@@ -396,5 +442,5 @@ export default function RegistrationForm() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

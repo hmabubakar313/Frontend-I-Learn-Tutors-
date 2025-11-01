@@ -1,9 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Volume2, VolumeX, Settings, Info, CheckCircle, AlertTriangle } from 'lucide-react';
-import { useToast } from '../hooks/use-toast';
+import {
+  AlertTriangle,
+  CheckCircle,
+  Info,
+  Settings,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useToast } from "../hooks/use-toast";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const AudioSetup = () => {
   const [voices, setVoices] = useState([]);
@@ -17,84 +24,91 @@ const AudioSetup = () => {
   useEffect(() => {
     checkBrowserSupport();
     loadVoices();
-    
-    if ('speechSynthesis' in window) {
+
+    if ("speechSynthesis" in window) {
       speechSynthesis.onvoiceschanged = loadVoices;
     }
   }, []);
 
   const checkBrowserSupport = () => {
-    const supported = 'speechSynthesis' in window;
+    const supported = "speechSynthesis" in window;
     setBrowserSupport(supported);
-    
+
     if (!supported) {
       toast({
         title: "⚠️ Browser Not Supported",
-        description: "Please use Chrome, Edge, Safari, or Firefox for audio features.",
-        variant: "destructive"
+        description:
+          "Please use Chrome, Edge, Safari, or Firefox for audio features.",
+        variant: "destructive",
       });
     }
   };
 
   const loadVoices = () => {
-    if ('speechSynthesis' in window) {
+    if ("speechSynthesis" in window) {
       const availableVoices = speechSynthesis.getVoices();
       setVoices(availableVoices);
-      
+
       // Filter by language
-      setArabicVoices(availableVoices.filter(voice => voice.lang.startsWith('ar')));
-      setFrenchVoices(availableVoices.filter(voice => voice.lang.startsWith('fr')));
-      setSpanishVoices(availableVoices.filter(voice => voice.lang.startsWith('es')));
+      setArabicVoices(
+        availableVoices.filter((voice) => voice.lang.startsWith("ar")),
+      );
+      setFrenchVoices(
+        availableVoices.filter((voice) => voice.lang.startsWith("fr")),
+      );
+      setSpanishVoices(
+        availableVoices.filter((voice) => voice.lang.startsWith("es")),
+      );
     }
   };
 
   const testAudio = (text, language, voiceName = null) => {
     if (!browserSupport) return;
-    
+
     setIsTestingAudio(true);
-    
+
     const utterance = new SpeechSynthesisUtterance(text);
-    
+
     // Set language
     switch (language) {
-      case 'arabic':
-        utterance.lang = 'ar-SA';
+      case "arabic":
+        utterance.lang = "ar-SA";
         utterance.rate = 0.7;
         break;
-      case 'french':
-        utterance.lang = 'fr-FR';
+      case "french":
+        utterance.lang = "fr-FR";
         utterance.rate = 0.8;
         break;
-      case 'spanish':
-        utterance.lang = 'es-ES';
+      case "spanish":
+        utterance.lang = "es-ES";
         utterance.rate = 0.8;
         break;
       default:
-        utterance.lang = 'en-GB';
+        utterance.lang = "en-GB";
         utterance.rate = 1.0;
     }
-    
+
     // Set specific voice if provided
     if (voiceName) {
-      const voice = voices.find(v => v.name === voiceName);
+      const voice = voices.find((v) => v.name === voiceName);
       if (voice) utterance.voice = voice;
     }
-    
+
     utterance.volume = 0.9;
     utterance.pitch = 1.0;
-    
+
     utterance.onend = () => setIsTestingAudio(false);
     utterance.onerror = () => {
       setIsTestingAudio(false);
       toast({
         title: "Audio Error",
         description: "Failed to play audio",
-        variant: "destructive"
+        variant: "destructive",
       });
     };
-    
+
     speechSynthesis.speak(utterance);
-    
+
     toast({
       title: "🔊 Testing Audio",
       description: `Playing "${text}" in ${language}`,
@@ -102,12 +116,12 @@ const AudioSetup = () => {
   };
 
   const getVoiceQuality = (voice) => {
-    if (voice.name.includes('Google') || voice.name.includes('Microsoft')) {
-      return { quality: 'High', colour: 'text-green-600' };
+    if (voice.name.includes("Google") || voice.name.includes("Microsoft")) {
+      return { quality: "High", colour: "text-green-600" };
     } else if (voice.localService) {
-      return { quality: 'Good', colour: 'text-blue-600' };
+      return { quality: "Good", colour: "text-blue-600" };
     } else {
-      return { quality: 'Basic', colour: 'text-yellow-600' };
+      return { quality: "Basic", colour: "text-yellow-600" };
     }
   };
 
@@ -116,7 +130,9 @@ const AudioSetup = () => {
       <CardHeader>
         <CardTitle className="flex items-center space-x-2">
           <span className="text-2xl">{emoji}</span>
-          <span>{title} Voices ({voices.length})</span>
+          <span>
+            {title} Voices ({voices.length})
+          </span>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -124,18 +140,26 @@ const AudioSetup = () => {
           <div className="text-center py-4 text-gray-500">
             <AlertTriangle className="w-8 h-8 mx-auto mb-2" />
             <p>No {language} voices available</p>
-            <p className="text-sm">Install language pack or use Chrome/Edge for better support</p>
+            <p className="text-sm">
+              Install language pack or use Chrome/Edge for better support
+            </p>
           </div>
         ) : (
           <div className="space-y-2">
             {voices.map((voice, index) => {
               const quality = getVoiceQuality(voice);
               return (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div
+                  key={index}
+                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                >
                   <div>
                     <div className="font-medium">{voice.name}</div>
                     <div className="text-sm text-gray-600">
-                      {voice.lang} • <span className={quality.colour}>{quality.quality} Quality</span>
+                      {voice.lang} •{" "}
+                      <span className={quality.colour}>
+                        {quality.quality} Quality
+                      </span>
                     </div>
                   </div>
                   <Button
@@ -162,7 +186,9 @@ const AudioSetup = () => {
         <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           Audio Setup & Testing
         </h1>
-        <p className="text-lg text-gray-600">Configure and test audio for language learning</p>
+        <p className="text-lg text-gray-600">
+          Configure and test audio for language learning
+        </p>
       </div>
 
       {/* Browser Support Status */}
@@ -173,16 +199,24 @@ const AudioSetup = () => {
               <>
                 <CheckCircle className="w-6 h-6 text-green-500" />
                 <div>
-                  <div className="font-medium text-green-700">Browser Supported</div>
-                  <div className="text-sm text-gray-600">Your browser supports text-to-speech</div>
+                  <div className="font-medium text-green-700">
+                    Browser Supported
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Your browser supports text-to-speech
+                  </div>
                 </div>
               </>
             ) : (
               <>
                 <AlertTriangle className="w-6 h-6 text-red-500" />
                 <div>
-                  <div className="font-medium text-red-700">Browser Not Supported</div>
-                  <div className="text-sm text-gray-600">Please use Chrome, Edge, Safari, or Firefox</div>
+                  <div className="font-medium text-red-700">
+                    Browser Not Supported
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Please use Chrome, Edge, Safari, or Firefox
+                  </div>
                 </div>
               </>
             )}
@@ -200,11 +234,19 @@ const AudioSetup = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3 text-sm">
-            <div><strong>Total Voices Available:</strong> {voices.length}</div>
-            <div><strong>Arabic Voices:</strong> {arabicVoices.length}</div>
-            <div><strong>French Voices:</strong> {frenchVoices.length}</div>
-            <div><strong>Spanish Voices:</strong> {spanishVoices.length}</div>
-            
+            <div>
+              <strong>Total Voices Available:</strong> {voices.length}
+            </div>
+            <div>
+              <strong>Arabic Voices:</strong> {arabicVoices.length}
+            </div>
+            <div>
+              <strong>French Voices:</strong> {frenchVoices.length}
+            </div>
+            <div>
+              <strong>Spanish Voices:</strong> {spanishVoices.length}
+            </div>
+
             <div className="mt-4 p-3 bg-blue-50 rounded-lg">
               <strong>💡 Pro Tip:</strong> For the best pronunciation:
               <ul className="mt-2 space-y-1 text-gray-700">
@@ -226,7 +268,7 @@ const AudioSetup = () => {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Button
-              onClick={() => testAudio('مرحبا، كيف حالك؟', 'arabic')}
+              onClick={() => testAudio("مرحبا، كيف حالك؟", "arabic")}
               disabled={isTestingAudio}
               className="h-16 bg-green-600 hover:bg-green-700"
             >
@@ -235,9 +277,11 @@ const AudioSetup = () => {
                 <div>Test Arabic</div>
               </div>
             </Button>
-            
+
             <Button
-              onClick={() => testAudio('Bonjour, comment allez-vous?', 'french')}
+              onClick={() =>
+                testAudio("Bonjour, comment allez-vous?", "french")
+              }
               disabled={isTestingAudio}
               className="h-16 bg-blue-600 hover:bg-blue-700"
             >
@@ -246,9 +290,9 @@ const AudioSetup = () => {
                 <div>Test French</div>
               </div>
             </Button>
-            
+
             <Button
-              onClick={() => testAudio('Hola, ¿cómo estás?', 'spanish')}
+              onClick={() => testAudio("Hola, ¿cómo estás?", "spanish")}
               disabled={isTestingAudio}
               className="h-16 bg-red-600 hover:bg-red-700"
             >
@@ -269,7 +313,7 @@ const AudioSetup = () => {
         testText="مرحبا، أهلا وسهلا"
         emoji="🇸🇦"
       />
-      
+
       <VoiceSection
         title="French"
         voices={frenchVoices}
@@ -277,7 +321,7 @@ const AudioSetup = () => {
         testText="Bonjour, bienvenue"
         emoji="🇫🇷"
       />
-      
+
       <VoiceSection
         title="Spanish"
         voices={spanishVoices}
@@ -305,7 +349,7 @@ const AudioSetup = () => {
                 <li>Restart your browser</li>
               </ol>
             </div>
-            
+
             <div className="p-4 bg-blue-50 rounded-lg">
               <h4 className="font-medium mb-2">🍎 For Mac Users:</h4>
               <ol className="list-decimal list-inside space-y-1 text-gray-700">
@@ -315,7 +359,7 @@ const AudioSetup = () => {
                 <li>Restart your browser</li>
               </ol>
             </div>
-            
+
             <div className="p-4 bg-green-50 rounded-lg">
               <h4 className="font-medium mb-2">🌐 For Chrome Users:</h4>
               <ol className="list-decimal list-inside space-y-1 text-gray-700">

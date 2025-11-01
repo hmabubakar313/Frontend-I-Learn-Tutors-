@@ -1,34 +1,34 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import { BACKEND_URL } from '../services/api';
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { BACKEND_URL } from "../services/api";
 
 const AuthPage = () => {
   const navigate = useNavigate();
   const { userType: urlUserType } = useParams();
   const { login, register } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
-  const [userType, setUserType] = useState(urlUserType || 'student');
+  const [userType, setUserType] = useState(urlUserType || "student");
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    age: '',
-    keyStage: '',
-    parentEmail: '', // Add parent email for verification
-    parentConsent: false // Add parent consent checkbox
+    name: "",
+    email: "",
+    password: "",
+    age: "",
+    keyStage: "",
+    parentEmail: "", // Add parent email for verification
+    parentConsent: false, // Add parent consent checkbox
   });
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [forgotPasswordData, setForgotPasswordData] = useState({
-    email: '',
-    newPassword: '',
-    confirmPassword: ''
+    email: "",
+    newPassword: "",
+    confirmPassword: "",
   });
 
   useEffect(() => {
@@ -40,28 +40,28 @@ const AuthPage = () => {
   const handleInputChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
-    setError('');
+    setError("");
   };
 
   const handleForgotPasswordChange = (e) => {
     setForgotPasswordData({
       ...forgotPasswordData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
-    setError('');
+    setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-    setError('');
-    setSuccess('');
+    setError("");
+    setSuccess("");
 
     try {
       let result;
-      
+
       if (isLogin) {
         result = await login(formData.email, formData.password, userType);
       } else {
@@ -70,25 +70,29 @@ const AuthPage = () => {
           formData.email,
           formData.password,
           userType,
-          formData.age ? parseInt(formData.age) : null,
-          formData.keyStage
+          formData.age ? parseInt(formData.age, 10) : null,
+          formData.keyStage,
         );
       }
 
       if (result.success) {
-        setSuccess(isLogin ? 'Login successful! Redirecting...' : 'Registration successful! Redirecting...');
+        setSuccess(
+          isLogin
+            ? "Login successful! Redirecting..."
+            : "Registration successful! Redirecting...",
+        );
         setTimeout(() => {
-          if (userType === 'student') {
-            navigate('/student');
+          if (userType === "student") {
+            navigate("/student");
           } else {
             navigate(`/${userType}`);
           }
         }, 1000);
       } else {
-        setError(result.error || 'Authentication failed');
+        setError(result.error || "Authentication failed");
       }
-    } catch (err) {
-      setError('An unexpected error occurred');
+    } catch {
+      setError("An unexpected error occurred");
     } finally {
       setIsLoading(false);
     }
@@ -96,75 +100,84 @@ const AuthPage = () => {
 
   const handleForgotPassword = async () => {
     const { email, newPassword, confirmPassword } = forgotPasswordData;
-    
+
     if (!email) {
-      setError('Please enter your email address');
+      setError("Please enter your email address");
       return;
     }
 
     if (!newPassword || !confirmPassword) {
-      setError('Please enter your new password');
+      setError("Please enter your new password");
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match');
+      setError("Passwords do not match");
       return;
     }
 
     if (newPassword.length < 6) {
-      setError('Password must be at least 6 characters long');
+      setError("Password must be at least 6 characters long");
       return;
     }
 
     try {
       setIsLoading(true);
-      setError('');
-      setSuccess('');
-      
-      const response = await fetch(`${BACKEND_URL}/auth/reset-password-direct`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      setError("");
+      setSuccess("");
+
+      const response = await fetch(
+        `${BACKEND_URL}/auth/reset-password-direct`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email,
+            new_password: newPassword,
+            user_type: userType,
+          }),
         },
-        body: JSON.stringify({
-          email: email,
-          new_password: newPassword,
-          user_type: userType
-        })
-      });
+      );
 
       const data = await response.json();
 
       if (response.ok && data.success) {
-        setSuccess('Password reset successful! Redirecting to login...');
-        
+        setSuccess("Password reset successful! Redirecting to login...");
+
         // Clear form
         setForgotPasswordData({
-          email: '',
-          newPassword: '',
-          confirmPassword: ''
+          email: "",
+          newPassword: "",
+          confirmPassword: "",
         });
 
         // Redirect to login after success
         setTimeout(() => {
           setShowForgotPassword(false);
           setIsLogin(true);
-          setError('');
-          setSuccess('');
+          setError("");
+          setSuccess("");
         }, 2000);
       } else {
-        setError(data.detail || data.message || 'Password reset failed');
+        setError(data.detail || data.message || "Password reset failed");
       }
-    } catch (error) {
-      setError('Network error. Please check your connection and try again.');
+    } catch {
+      setError("Network error. Please check your connection and try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
   const keyStageOptions = [
-    'EYFS', 'KS1', 'KS2', 'KS3', 'KS4', 'KS5', 'University'
+    "EYFS",
+    "KS1",
+    "KS2",
+    "KS3",
+    "KS4",
+    "KS5",
+    "University",
   ];
 
   if (showForgotPassword) {
@@ -172,34 +185,41 @@ const AuthPage = () => {
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
         <div className="max-w-md w-full">
           <div className="text-center mb-8">
-            <button 
-              onClick={() => navigate('/')}
+            <button
+              onClick={() => navigate("/")}
               className="flex items-center space-x-2 mx-auto mb-6 text-blue-600 hover:text-blue-800"
             >
-              <img 
-                src="/ilearn-tutors-logo.png" 
-                alt="I Learn Tutors - Professional Educational Platform" 
+              <img
+                src="/ilearn-tutors-logo.png"
+                alt="I Learn Tutors - Professional Educational Platform"
                 className="h-12 w-auto object-contain flex-shrink-0"
                 onError={(e) => {
-                  e.target.src = '/ilearn-tutors-logo.svg';
+                  e.target.src = "/ilearn-tutors-logo.svg";
                   e.target.onerror = null;
                 }}
               />
               <span className="text-xl font-bold">I Learn Tutors</span>
             </button>
-            
+
             <h1 className="text-2xl font-bold text-gray-900 mb-2">
               Reset Your Password
             </h1>
-            <p className="text-gray-600">
-              Enter your email and new password
-            </p>
+            <p className="text-gray-600">Enter your email and new password</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-lg p-8">
-            <form onSubmit={(e) => { e.preventDefault(); handleForgotPassword(); }} className="space-y-6">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleForgotPassword();
+              }}
+              className="space-y-6"
+            >
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="email-address"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Email Address
                 </label>
                 <input
@@ -213,7 +233,10 @@ const AuthPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="new-password"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   New Password
                 </label>
                 <div className="relative">
@@ -270,7 +293,10 @@ const AuthPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="confirm-new-password"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Confirm New Password
                 </label>
                 <div className="relative">
@@ -343,7 +369,7 @@ const AuthPage = () => {
                 disabled={isLoading}
                 className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
-                {isLoading ? 'Resetting Password...' : 'Reset Password'}
+                {isLoading ? "Resetting Password..." : "Reset Password"}
               </button>
             </form>
 
@@ -365,30 +391,29 @@ const AuthPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <button 
-            onClick={() => navigate('/')}
+          <button
+            onClick={() => navigate("/")}
             className="flex items-center space-x-2 mx-auto mb-6 text-blue-600 hover:text-blue-800"
           >
-            <img 
-              src="/ilearn-tutors-logo.png" 
-              alt="I Learn Tutors - Professional Educational Platform" 
+            <img
+              src="/ilearn-tutors-logo.png"
+              alt="I Learn Tutors - Professional Educational Platform"
               className="h-12 w-auto object-contain flex-shrink-0"
               onError={(e) => {
-                e.target.src = '/ilearn-tutors-logo.svg';
+                e.target.src = "/ilearn-tutors-logo.svg";
                 e.target.onerror = null;
               }}
             />
             <span className="text-xl font-bold">I Learn Tutors</span>
           </button>
-          
+
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
-            {isLogin ? 'Welcome Back' : 'Get Started'}
+            {isLogin ? "Welcome Back" : "Get Started"}
           </h1>
           <p className="text-gray-600">
-            {isLogin 
-              ? `Sign in to your ${userType} account` 
-              : `Create your ${userType} account`
-            }
+            {isLogin
+              ? `Sign in to your ${userType} account`
+              : `Create your ${userType} account`}
           </p>
         </div>
 
@@ -396,7 +421,10 @@ const AuthPage = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             {!isLogin && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="full-name"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Full Name
                 </label>
                 <input
@@ -411,7 +439,10 @@ const AuthPage = () => {
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label
+                htmlFor="email-address"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
                 Email Address
               </label>
               <input
@@ -425,7 +456,10 @@ const AuthPage = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
                 Password
               </label>
               <div className="relative">
@@ -481,10 +515,13 @@ const AuthPage = () => {
               </div>
             </div>
 
-            {!isLogin && userType === 'student' && (
+            {!isLogin && userType === "student" && (
               <>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="age"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Age (Optional)
                   </label>
                   <input
@@ -499,7 +536,10 @@ const AuthPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="key-page"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Key Stage (Optional)
                   </label>
                   <select
@@ -509,8 +549,10 @@ const AuthPage = () => {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
                     <option value="">Select Key Stage</option>
-                    {keyStageOptions.map(stage => (
-                      <option key={stage} value={stage}>{stage}</option>
+                    {keyStageOptions.map((stage) => (
+                      <option key={stage} value={stage}>
+                        {stage}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -534,7 +576,11 @@ const AuthPage = () => {
               disabled={isLoading}
               className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              {isLoading ? 'Processing...' : (isLogin ? 'Sign In' : 'Create Account')}
+              {isLoading
+                ? "Processing..."
+                : isLogin
+                  ? "Sign In"
+                  : "Create Account"}
             </button>
           </form>
 
@@ -543,12 +589,11 @@ const AuthPage = () => {
               onClick={() => setIsLogin(!isLogin)}
               className="text-blue-600 hover:text-blue-800 font-medium"
             >
-              {isLogin 
-                ? "Don't have an account? Sign up" 
-                : "Already have an account? Sign in"
-              }
+              {isLogin
+                ? "Don't have an account? Sign up"
+                : "Already have an account? Sign in"}
             </button>
-            
+
             {isLogin && (
               <div>
                 <button
@@ -561,7 +606,7 @@ const AuthPage = () => {
             )}
           </div>
 
-          {!isLogin && userType === 'student' && (
+          {!isLogin && userType === "student" && (
             <div className="mt-4 p-3 bg-blue-50 rounded-lg">
               <p className="text-sm text-blue-800 text-center">
                 🎉 <strong>3-day free trial</strong> starts automatically!

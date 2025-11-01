@@ -1,28 +1,45 @@
-import { Card, CardContent } from "../../ui/card"
-import { Button } from "../../ui/button"
-import { Badge } from "../../ui/badge"
-import { CheckCircle, Gift, Crown, Zap, Star, Heart, Sparkles, Trophy, ArrowLeft } from "lucide-react"
+import {
+  ArrowLeft,
+  CheckCircle,
+  Crown,
+  Gift,
+  Heart,
+  Sparkles,
+  Star,
+  Trophy,
+  Zap,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { Badge } from "../../ui/badge";
+import { Button } from "../../ui/button";
+import { Card, CardContent } from "../../ui/card";
 
 export default function SuccessScreen() {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 flex items-center justify-center p-4">
       <div>
-
-        <Button variant="outline" onClick={() => { navigate("/waiting-list") }} className="flex items-start bg-transparent">
+        <Button
+          variant="outline"
+          onClick={() => {
+            navigate("/waiting-list");
+          }}
+          className="flex items-start bg-transparent"
+        >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Home
         </Button>
         <div className="max-w-2xl mx-auto text-center">
-
           {/* Welcome Message */}
           <Card className="bg-white shadow-2xl border-2 border-green-200 mb-8">
             <CardContent className="p-8">
-              <h1 className="md:text-4xl text-2xl font-bold text-gray-900 mb-4">Welcome to the I Learn Tutors Family!</h1>
+              <h1 className="md:text-4xl text-2xl font-bold text-gray-900 mb-4">
+                Welcome to the I Learn Tutors Family!
+              </h1>
               <p className="text-lg text-gray-600 mb-6">
-                Thank you for joining our exclusive waiting list! You're now among the first to experience the future of
-                personalized learning.
+                Thank you for joining our exclusive waiting list! You're now
+                among the first to experience the future of personalized
+                learning.
               </p>
 
               <div className="flex items-center justify-center space-x-2 mb-6">
@@ -41,7 +58,9 @@ export default function SuccessScreen() {
             <CardContent className="p-8">
               <div className="flex items-center justify-center mb-6">
                 <Crown className="w-8 h-8 text-yellow-600 mr-3" />
-                <h2 className="text-2xl font-bold text-gray-900">Your Exclusive Early Bird Perks</h2>
+                <h2 className="text-2xl font-bold text-gray-900">
+                  Your Exclusive Early Bird Perks
+                </h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -50,8 +69,12 @@ export default function SuccessScreen() {
                     <Trophy className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">50% Off First Month</h3>
-                    <p className="text-sm text-gray-600">Save big on your subscription</p>
+                    <h3 className="font-semibold text-gray-800">
+                      50% Off First Month
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Save big on your subscription
+                    </p>
                   </div>
                 </div>
 
@@ -60,8 +83,12 @@ export default function SuccessScreen() {
                     <Zap className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">Priority Beta Access</h3>
-                    <p className="text-sm text-gray-600">First to try new features</p>
+                    <h3 className="font-semibold text-gray-800">
+                      Priority Beta Access
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      First to try new features
+                    </p>
                   </div>
                 </div>
 
@@ -70,8 +97,12 @@ export default function SuccessScreen() {
                     <Gift className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">Free Assessment Session</h3>
-                    <p className="text-sm text-gray-600">Personalised learning evaluation</p>
+                    <h3 className="font-semibold text-gray-800">
+                      Free Assessment Session
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Personalised learning evaluation
+                    </p>
                   </div>
                 </div>
 
@@ -80,8 +111,12 @@ export default function SuccessScreen() {
                     <Star className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">Exclusive Resources</h3>
-                    <p className="text-sm text-gray-600">Premium learning materials</p>
+                    <h3 className="font-semibold text-gray-800">
+                      Exclusive Resources
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Premium learning materials
+                    </p>
                   </div>
                 </div>
               </div>
@@ -102,8 +137,12 @@ export default function SuccessScreen() {
                     1
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">Confirmation Email</h3>
-                    <p className="text-sm text-gray-600">Check your inbox for a welcome email with more details</p>
+                    <h3 className="font-semibold text-gray-800">
+                      Confirmation Email
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Check your inbox for a welcome email with more details
+                    </p>
                   </div>
                 </div>
 
@@ -112,8 +151,12 @@ export default function SuccessScreen() {
                     2
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">Platform Updates</h3>
-                    <p className="text-sm text-gray-600">Get regular updates on our development progress</p>
+                    <h3 className="font-semibold text-gray-800">
+                      Platform Updates
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Get regular updates on our development progress
+                    </p>
                   </div>
                 </div>
 
@@ -122,8 +165,12 @@ export default function SuccessScreen() {
                     3
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800">Early Access Invitation</h3>
-                    <p className="text-sm text-gray-600">Be the first to join when we launch</p>
+                    <h3 className="font-semibold text-gray-800">
+                      Early Access Invitation
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Be the first to join when we launch
+                    </p>
                   </div>
                 </div>
               </div>
@@ -142,5 +189,5 @@ export default function SuccessScreen() {
         </div>
       </div>
     </div>
-  )
+  );
 }
