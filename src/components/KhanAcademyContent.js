@@ -3,24 +3,18 @@ import {
   BookOpen,
   Brain,
   Calculator,
-  CheckCircle2,
   Clock,
   FlaskConical,
-  Gamepad2,
   Globe,
   Lightbulb,
-  Microscope,
-  Music,
-  Palette,
   Play,
   Star,
   Target,
   TrendingUp,
   Trophy,
   Users,
-  Video,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../hooks/use-toast";
 import { Badge } from "./ui/badge";
@@ -33,7 +27,6 @@ const KhanAcademyContent = () => {
   const { toast } = useToast();
   const [selectedKeyStage, setSelectedKeyStage] = useState("all");
   const [selectedSubject, setSelectedSubject] = useState("mathematics");
-  const [userProgress, setUserProgress] = useState({});
 
   // UK Key Stages structure like Khan Academy
   const keyStages = [
@@ -649,7 +642,9 @@ const KhanAcademyContent = () => {
               {subjects[selectedSubject].name} -
               {selectedKeyStage === "all"
                 ? " All Levels"
-                : ` ${keyStages.find((ks) => ks.id === selectedKeyStage)?.name}`}
+                : ` ${
+                    keyStages.find((ks) => ks.id === selectedKeyStage)?.name
+                  }`}
             </div>
             <Button
               onClick={() => handleGetTutor(subjects[selectedSubject].name)}
@@ -693,7 +688,9 @@ const KhanAcademyContent = () => {
                               Mastery Progress
                             </span>
                             <div
-                              className={`flex items-center px-2 py-1 rounded-full text-xs font-medium ${getMasteryColor(topic.mastery)}`}
+                              className={`flex items-center px-2 py-1 rounded-full text-xs font-medium ${getMasteryColor(
+                                topic.mastery,
+                              )}`}
                             >
                               {getMasteryIcon(topic.mastery)}
                               <span className="ml-1">{topic.mastery}%</span>
@@ -767,7 +764,11 @@ const KhanAcademyContent = () => {
               <p className="text-gray-600">
                 {selectedKeyStage === "all"
                   ? "This subject is not available yet."
-                  : `No ${subjects[selectedSubject].name} content available for ${keyStages.find((ks) => ks.id === selectedKeyStage)?.name}.`}
+                  : `No ${
+                      subjects[selectedSubject].name
+                    } content available for ${
+                      keyStages.find((ks) => ks.id === selectedKeyStage)?.name
+                    }.`}
               </p>
             </div>
           )}

@@ -8,14 +8,13 @@ import {
   School,
   Users,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { BACKEND_URL } from "../services/api";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -75,7 +74,7 @@ const BritishCurriculumWorksheets = () => {
     }
   };
 
-  const downloadWorksheet = async (worksheetId, title) => {
+  const downloadWorksheet = async (worksheetId, _title) => {
     try {
       setDownloading(worksheetId);
       console.log("Downloading worksheet:", worksheetId);
@@ -237,7 +236,9 @@ const BritishCurriculumWorksheets = () => {
                         {worksheet.title}
                       </CardTitle>
                       <Badge
-                        className={`mt-1 ${getKeyStageColor(worksheet.key_stage)}`}
+                        className={`mt-1 ${getKeyStageColor(
+                          worksheet.key_stage,
+                        )}`}
                       >
                         {worksheet.key_stage}
                       </Badge>

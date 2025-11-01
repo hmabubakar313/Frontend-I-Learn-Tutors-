@@ -6,14 +6,13 @@ import {
   CreditCard,
   Crown,
   Download,
-  FileText,
   Info,
   PenTool,
   Search,
   Star,
   X,
 } from "lucide-react";
-import React, { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useToast } from "../hooks/use-toast";
 import { BACKEND_URL } from "../services/api";
 
@@ -416,11 +415,15 @@ const AssignmentHelpCenter = () => {
       const { author, title, url, date } = formData;
       if (citationStyle === "apa") {
         setGeneratedCitation(
-          `${author || "Author, A."} (${date || "2024"}). ${title || "Title"}. Retrieved from ${url || "URL"}`,
+          `${author || "Author, A."} (${date || "2024"}). ${
+            title || "Title"
+          }. Retrieved from ${url || "URL"}`,
         );
       } else if (citationStyle === "harvard") {
         setGeneratedCitation(
-          `${author || "Author, A."} ${date || "2024"}, '${title || "Title"}', viewed ${new Date().toLocaleDateString()}, <${url || "URL"}>.`,
+          `${author || "Author, A."} ${date || "2024"}, '${
+            title || "Title"
+          }', viewed ${new Date().toLocaleDateString()}, <${url || "URL"}>.`,
         );
       }
     };
@@ -488,7 +491,10 @@ const AssignmentHelpCenter = () => {
             </h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1">
+                <label
+                  htmlFor="source-type"
+                  className="block text-sm font-medium mb-1"
+                >
                   Source Type
                 </label>
                 <select
@@ -502,7 +508,12 @@ const AssignmentHelpCenter = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Author</label>
+                <label
+                  htmlFor="author"
+                  className="block text-sm font-medium mb-1"
+                >
+                  Author
+                </label>
                 <input
                   type="text"
                   className="w-full border border-gray-300 rounded-lg px-3 py-2"
@@ -513,7 +524,12 @@ const AssignmentHelpCenter = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Title</label>
+                <label
+                  htmlFor="title"
+                  className="block text-sm font-medium mb-1"
+                >
+                  Title
+                </label>
                 <input
                   type="text"
                   className="w-full border border-gray-300 rounded-lg px-3 py-2"
@@ -524,7 +540,9 @@ const AssignmentHelpCenter = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">URL</label>
+                <label htmlFor="url" className="block text-sm font-medium mb-1">
+                  URL
+                </label>
                 <input
                   type="url"
                   className="w-full border border-gray-300 rounded-lg px-3 py-2"
@@ -625,7 +643,10 @@ const AssignmentHelpCenter = () => {
               </h3>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1">
+                  <label
+                    htmlFor="text-content"
+                    className="block text-sm font-medium mb-1"
+                  >
                     Text Content
                   </label>
                   <textarea
@@ -641,7 +662,10 @@ const AssignmentHelpCenter = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1">
+                    <label
+                      htmlFor="document-type"
+                      className="block text-sm font-medium mb-1"
+                    >
                       Document Type
                     </label>
                     <select
@@ -662,7 +686,10 @@ const AssignmentHelpCenter = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1">
+                    <label
+                      htmlFor="academic-level"
+                      className="block text-sm font-medium mb-1"
+                    >
                       Academic Level
                     </label>
                     <select
@@ -706,7 +733,11 @@ const AssignmentHelpCenter = () => {
                           setAiResponse(data.proofreading_response);
                           toast({
                             title: "✅ Proofreading Complete!",
-                            description: `Your ${data.word_count}-word text has been proofread successfully. Cost: £${data.cost.toFixed(2)}`,
+                            description: `Your ${
+                              data.word_count
+                            }-word text has been proofread successfully. Cost: £${data.cost.toFixed(
+                              2,
+                            )}`,
                           });
                         } else {
                           handlePayment({
@@ -946,7 +977,10 @@ const WritingServices = ({
       <h3 className="text-lg font-semibold mb-4">Get Custom Pricing</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-sm font-medium mb-1">
+          <label
+            htmlFor="assignment-type"
+            className="block text-sm font-medium mb-1"
+          >
             Assignment Type
           </label>
           <select
@@ -967,14 +1001,19 @@ const WritingServices = ({
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">Word Count</label>
+          <label
+            htmlFor="word-count"
+            className="block text-sm font-medium mb-1"
+          >
+            Word Count
+          </label>
           <input
             type="number"
             value={assignmentForm.word_count}
             onChange={(e) =>
               setAssignmentForm({
                 ...assignmentForm,
-                word_count: parseInt(e.target.value) || 1000,
+                word_count: parseInt(e.target.value, 10) || 1000,
               })
             }
             className="w-full border border-gray-300 rounded-lg px-3 py-2"
@@ -983,7 +1022,10 @@ const WritingServices = ({
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">
+          <label
+            htmlFor="academic-level"
+            className="block text-sm font-medium mb-1"
+          >
             Academic Level
           </label>
           <select
@@ -1003,7 +1045,9 @@ const WritingServices = ({
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">Urgency</label>
+          <label htmlFor="urgency" className="block text-sm font-medium mb-1">
+            Urgency
+          </label>
           <select
             value={assignmentForm.urgency}
             onChange={(e) =>
@@ -1018,7 +1062,9 @@ const WritingServices = ({
         </div>
       </div>
       <div className="mb-4">
-        <label className="block text-sm font-medium mb-1">Subject</label>
+        <label htmlFor="subject" className="block text-sm font-medium mb-1">
+          Subject
+        </label>
         <input
           ref={subjectRef}
           id="assignment-subject"
@@ -1030,7 +1076,7 @@ const WritingServices = ({
         />
       </div>
       <div className="mb-4">
-        <label className="block text-sm font-medium mb-1">
+        <label htmlFor="assignment" className="block text-sm font-medium mb-1">
           Assignment Description
         </label>
         <textarea

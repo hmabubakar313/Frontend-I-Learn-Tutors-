@@ -2,7 +2,6 @@
   "name": "frontend-i-learn-tutors",
   "version": "1.0.0",
   "homepage": "https://636ed05a-4de9-40cf-9335-cd095114af0d.preview.emergentagent.com",
-  "type": "module",
   "private": true,
   "scripts": {
     "dev": "vite",

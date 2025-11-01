@@ -7,7 +7,6 @@ import {
   Star,
   Zap,
 } from "lucide-react";
-import React from "react";
 import { BACKEND_URL } from "../services/api";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";

@@ -5,17 +5,12 @@ import {
   CreditCard,
   Download,
   Facebook,
-  FileText,
   Gift,
-  Globe,
   GraduationCap,
   Heart,
-  HelpCircle,
   Instagram,
   Mail,
-  MapPin,
   Music,
-  Phone,
   Printer,
   Shield,
   Star,
@@ -23,7 +18,7 @@ import {
   Users,
   Youtube,
 } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BACKEND_URL } from "../services/api";
 import { Badge } from "./ui/badge";
@@ -59,8 +54,8 @@ const MainFooter = () => {
           currency: "gbp",
           donation_type: "education_support",
           donor_message: "Supporting education for all",
-          success_url: window.location.origin + "/donation-success",
-          cancel_url: window.location.origin + "/",
+          success_url: `${window.location.origin}/donation-success`,
+          cancel_url: `${window.location.origin}/`,
         }),
       });
 

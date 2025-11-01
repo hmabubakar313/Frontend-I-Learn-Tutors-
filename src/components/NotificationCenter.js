@@ -1,5 +1,5 @@
 import { Bell, Check, Clock, MessageCircle, X, Zap } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import useNotifications from "../hooks/useNotifications";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -65,7 +65,7 @@ const NotificationCenter = () => {
       {isOpen && (
         <>
           {/* Backdrop */}
-          <div
+          <button
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
@@ -106,7 +106,7 @@ const NotificationCenter = () => {
               ) : (
                 <div className="max-h-80 overflow-y-auto">
                   {notifications.map((notification) => (
-                    <div
+                    <button
                       key={notification.id}
                       className={`p-4 border-b hover:bg-gray-50 cursor-pointer transition-colours ${
                         !notification.read
@@ -147,7 +147,7 @@ const NotificationCenter = () => {
                           <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0 mt-2"></div>
                         )}
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}

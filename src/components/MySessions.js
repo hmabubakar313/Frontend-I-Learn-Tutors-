@@ -1,22 +1,8 @@
-import {
-  BookOpen,
-  Calendar,
-  CheckCircle,
-  Clock,
-  ExternalLink,
-  Loader2,
-  MessageCircle,
-  User,
-  Video,
-  XCircle,
-} from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { Calendar, CheckCircle, Clock, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../hooks/use-toast";
-import api from "../services/api";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
 import {
   Card,
   CardContent,
@@ -30,7 +16,6 @@ const MySessions = () => {
   const { toast } = useToast();
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [filter, setFilter] = useState("all");
 
   useEffect(() => {
     if (user?.id) {

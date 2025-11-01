@@ -43,7 +43,7 @@ export const processFormDataForDatabase = (formData) => {
 
     // Parent specific data
     number_of_children: formData.numberOfChildren
-      ? Number.parseInt(formData.numberOfChildren)
+      ? Number.parseInt(formData.numberOfChildren, 10)
       : null,
     children_info:
       formData.userType === "parent"
@@ -119,7 +119,7 @@ export const generateUserSummary = (formData) => {
   const summary = {
     name: `${formData.firstName} ${formData.lastName}`,
     role: formData.userType,
-    location: `${formData.city ? formData.city + ", " : ""}${formData.country}`,
+    location: `${formData.city ? `${formData.city}, ` : ""}${formData.country}`,
     primaryInterests: [],
     specialNeeds: formData.hasDisability,
     experienceLevel: formData.experienceLevel || "Not specified",

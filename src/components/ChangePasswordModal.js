@@ -1,5 +1,5 @@
 import { AlertCircle, Eye, EyeOff, Lock } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { BACKEND_URL } from "../services/api";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";

@@ -6,7 +6,8 @@
     "useIgnoreFile": true
   },
   "files": {
-    "ignoreUnknown": false
+    "ignoreUnknown": false,
+    "includes": ["**", "!!**/*.js", "!!**/*.jsx"]
   },
   "formatter": {
     "enabled": true,
@@ -22,7 +23,8 @@
     "rules": {
       "suspicious": {
         "noDoubleEquals": "off",
-        "noArrayIndexKey": "off"
+        "noArrayIndexKey": "off",
+        "noUnknownAtRules": "off"
       },
       "recommended": true,
       "a11y": {

@@ -1,5 +1,5 @@
 import { Eye, LogOut, MessageCircle } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { BACKEND_URL } from "../../services/api";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { menuItems } from "./SidebarMenus";
 
 const SideBar = ({ user, toast }) => {
-  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [_uploadingPhoto, setUploadingPhoto] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -208,7 +208,11 @@ const SideBar = ({ user, toast }) => {
                   }`}
                 >
                   <div
-                    className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
+                    className={`${
+                      location.pathname === item.path
+                        ? "text-blue-400"
+                        : "text-slate-400 group-hover:text-slate-200"
+                    }`}
                   >
                     {item.icon}
                   </div>
@@ -246,7 +250,11 @@ const SideBar = ({ user, toast }) => {
                   }`}
                 >
                   <div
-                    className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
+                    className={`${
+                      location.pathname === item.path
+                        ? "text-blue-400"
+                        : "text-slate-400 group-hover:text-slate-200"
+                    }`}
                   >
                     {item.icon}
                   </div>
@@ -284,7 +292,11 @@ const SideBar = ({ user, toast }) => {
                   }`}
                 >
                   <div
-                    className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
+                    className={`${
+                      location.pathname === item.path
+                        ? "text-blue-400"
+                        : "text-slate-400 group-hover:text-slate-200"
+                    }`}
                   >
                     {item.icon}
                   </div>
@@ -322,7 +334,11 @@ const SideBar = ({ user, toast }) => {
                   }`}
                 >
                   <div
-                    className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
+                    className={`${
+                      location.pathname === item.path
+                        ? "text-blue-400"
+                        : "text-slate-400 group-hover:text-slate-200"
+                    }`}
                   >
                     {item.icon}
                   </div>
@@ -360,7 +376,11 @@ const SideBar = ({ user, toast }) => {
                   }`}
                 >
                   <div
-                    className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
+                    className={`${
+                      location.pathname === item.path
+                        ? "text-blue-400"
+                        : "text-slate-400 group-hover:text-slate-200"
+                    }`}
                   >
                     {item.icon}
                   </div>
