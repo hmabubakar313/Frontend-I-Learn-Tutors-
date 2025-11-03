@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function LiveTutoring() {
-  return <div>LiveTutoring</div>;
+  return <PageLayout title="Live Tutoring">LiveTutoring</PageLayout>;
 }

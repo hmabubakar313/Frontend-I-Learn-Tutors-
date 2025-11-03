@@ -1,3 +1,3 @@
-import LessionPlanner from "./LessionPlanner";
+import LessonPlanner from "./LessonPlanner";
 
-export { LessionPlanner as Component };
+export { LessonPlanner as Component };

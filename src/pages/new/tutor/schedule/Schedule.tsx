@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function Schedule() {
-  return <div>Schedule</div>;
+  return <PageLayout title="Schedule">Schedule</PageLayout>;
 }

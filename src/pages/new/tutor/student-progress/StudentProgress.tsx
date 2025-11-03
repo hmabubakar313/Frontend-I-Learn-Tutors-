@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function StudentProgress() {
-  return <div>StudentProgress</div>;
+  return <PageLayout title="Students Progress">StudentProgress</PageLayout>;
 }

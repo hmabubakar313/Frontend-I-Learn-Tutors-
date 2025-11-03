@@ -2,7 +2,6 @@
 
 import { Route } from "react-router-dom";
 import App from "@/App";
-import AppLayout from "@/app-layout/AppLayout";
 import AdDashboard from "@/components/AdDashboard";
 import AdminDashboard from "@/components/Admin/AdminDashboard";
 import AdminProtectedRoute from "@/components/AdminProtectedRoute";
@@ -46,9 +45,12 @@ import StudentDashboard from "@/pages/student/page";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
 
+import NewProtectedRoute from "./ProtectedRoutes";
+
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
-    <Route element={<AppLayout />}>
+    {/* For Tutors role routes  */}
+    <Route element={<NewProtectedRoute requiredRole={null} />}>
       {/* Tutor routes  */}
       <Route
         path={appPath.TUTOR.DASHBOARD}

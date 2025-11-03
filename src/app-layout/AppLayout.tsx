@@ -17,6 +17,7 @@ const AppLayoutUI = ({ children }: PropsWithChildren) => {
       sx={(theme) => ({
         height: "100%",
         display: "flex",
+        bgcolor: "#F5F5F5",
 
         [theme.breakpoints.down("md")]: {
           flexDirection: "column",
@@ -41,20 +42,7 @@ const AppLayoutUI = ({ children }: PropsWithChildren) => {
       >
         <AppDrawer />
       </Box>
-      <Box
-        sx={(theme) => ({
-          flex: 1,
-          overflow: "hidden",
-          [theme.breakpoints.up("md")]: {
-            position: "relative",
-          },
-          bgcolor: "#fafafa",
-
-          [theme.breakpoints.down("md")]: {
-            mt: 0,
-          },
-        })}
-      >
+      <Box sx={{ flex: 1, height: "100dvh", overflowY: "auto" }}>
         {children}
       </Box>
     </Box>
