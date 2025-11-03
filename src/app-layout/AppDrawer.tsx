@@ -1,7 +1,9 @@
-import { Box, Drawer, Typography } from "@mui/material";
+import { Box, Button, Drawer } from "@mui/material";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
+import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
+import Sidebar from "./Sidebar";
 // import Sidebar from "./Sidebar";
 
 export const DRAWER_WIDTH_OPEN = 260;
@@ -20,8 +22,7 @@ export default function AppDrawer() {
       slotProps={{
         paper: {
           sx: (theme) => ({
-            px: 2,
-            py: 1,
+            py: 2,
             borderTopRightRadius: "30px",
             borderBottomRightRadius: "30px",
 
@@ -58,6 +59,7 @@ export default function AppDrawer() {
             alignItems: "center",
             py: "20px",
             borderBottom: "2px solid #E5E5EF",
+            mx: 2,
           }}
         >
           <Box
@@ -73,24 +75,20 @@ export default function AppDrawer() {
         </Box>
       </Box>
 
-      <Typography
-        variant="body2"
-        sx={{
-          mt: 2,
-          fontWeight: 600,
-          fontSize: "16px",
-          lineHeight: "22px",
-          color: "#21282CB2",
-        }}
-      >
-        Navigation
-      </Typography>
-
       <Box sx={{ flex: 1, overflowY: "auto", overflowX: "hidden" }}>
-        Sidebar aaye ha
-        {/* <Sidebar /> */}
+        <Sidebar />
       </Box>
-      <Box>Logout aayeha</Box>
+
+      <Box sx={{ p: 2 }}>
+        <Button
+          disableRipple
+          color="error"
+          sx={{ textTransform: "capitalize", gap: "10px", fontSize: 16 }}
+        >
+          <LogoutIcon />
+          Logout
+        </Button>
+      </Box>
     </Drawer>
   );
 }

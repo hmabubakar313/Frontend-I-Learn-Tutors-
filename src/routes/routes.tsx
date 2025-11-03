@@ -44,14 +44,51 @@ import RegistrationForm from "@/components/WaitingList/components/RegistrationFo
 import WaitingList from "@/components/WaitingList/page";
 import StudentDashboard from "@/pages/student/page";
 import UserProfile from "@/pages/UserProfile/UserProfile";
+import { appPath } from "./appPaths";
 
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
-    <Route path="/new">
-      <Route element={<AppLayout />}>
-        <Route path="/new/admin" />
-      </Route>
+    <Route element={<AppLayout />}>
+      {/* Tutor routes  */}
+      <Route
+        path={appPath.TUTOR.DASHBOARD}
+        lazy={() => import("@/pages/new/tutor/dashboard")}
+      />
+      <Route
+        path={appPath.TUTOR.LESSON_PLANNER}
+        lazy={() => import("@/pages/new/tutor/lesson-planner")}
+      />
+
+      <Route
+        path={appPath.TUTOR.STUDENT_PROGRESS}
+        lazy={() => import("@/pages/new/tutor/student-progress")}
+      />
+
+      <Route
+        path={appPath.TUTOR.ASSIGNMENTS}
+        lazy={() => import("@/pages/new/tutor/assignments")}
+      />
+
+      <Route
+        path={appPath.TUTOR.LIVE_TUTORING}
+        lazy={() => import("@/pages/new/tutor/live-tutoring")}
+      />
+
+      <Route
+        path={appPath.TUTOR.SCHEDULE}
+        lazy={() => import("@/pages/new/tutor/schedule")}
+      />
+
+      <Route
+        path={appPath.TUTOR.CHAT}
+        lazy={() => import("@/pages/new/tutor/chat")}
+      />
+      <Route
+        path={appPath.TUTOR.ACCOUNT_BILLING}
+        lazy={() => import("@/pages/new/tutor/account-billing")}
+      />
     </Route>
+
     {/* new Routes  */}
 
     {/* Old Routes  */}

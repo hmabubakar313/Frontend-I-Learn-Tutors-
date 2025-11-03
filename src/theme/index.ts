@@ -12,4 +12,24 @@ export const appTheme = createTheme({
       secondary: "#FF9F01",
     },
   },
+
+  typography: {
+    fontSize: 12,
+    fontFamily: "'Poppins', 'sans-serif'",
+  },
+
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        html: {
+          minHeight: "-webkit-fill-available",
+        },
+        body: {
+          backgroundColor: "#FAFAFB",
+          boxSizing: "border-box",
+          overflow: "hidden",
+        },
+      },
+    },
+  },
 });

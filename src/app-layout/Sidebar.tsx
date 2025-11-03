@@ -1,0 +1,189 @@
+import { ExpandMoreRounded } from "@mui/icons-material";
+import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
+import { Fragment, type SyntheticEvent, useMemo, useState } from "react";
+import { useMatch } from "react-router-dom";
+import {
+  getSidebarListConfig,
+  type SidebarItemConfig,
+} from "./SidebarListConfig";
+
+export default function Sidebar() {
+  const user = {
+    username: "Javed",
+  };
+
+  const [value, setValue] = useState(0);
+  //   const navigate = useNavigate();
+
+  const handleChange = (_event: SyntheticEvent, newValue: number) => {
+    console.log("newValue", newValue);
+    setValue(newValue);
+  };
+
+  const sidebarList = useMemo(() => {
+    return getSidebarListConfig(user);
+  }, [user]);
+
+  return (
+    <Tabs
+      orientation="vertical"
+      variant="scrollable"
+      aria-label="sidebar list"
+      value={value}
+      onChange={handleChange}
+      sx={{
+        mt: 4,
+        "& .MuiTabs-indicator": {
+          borderRadius: 2,
+          width: 4,
+          left: 0,
+        },
+      }}
+    >
+      {sidebarList.map((item, index) => {
+        return (
+          <Fragment key={`${item.label}_${index}`}>
+            <SidebarListItem
+              item={item}
+              index={index}
+              key={index}
+              onTabClick={(path) => {
+                setValue(index);
+                if (path) {
+                  navigate(path);
+                }
+              }}
+            />
+          </Fragment>
+        );
+      })}
+    </Tabs>
+  );
+}
+
+function a11yProps(index: number) {
+  return {
+    id: `vertical-tab-${index}`,
+    "aria-controls": `vertical-tabpanel-${index}`,
+  };
+}
+
+function SidebarListItem({
+  item,
+  index,
+  onTabClick,
+}: {
+  isChildren?: boolean;
+  item: SidebarItemConfig;
+  index: number;
+  onTabClick: (path?: string) => void;
+}) {
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  const pathMatch = useMatch({ path: item.path || "", end: item.path === "/" });
+  const selected = item.path !== undefined && pathMatch !== null;
+
+  return (
+    <>
+      <Tab
+        key={index}
+        icon={item.Icon ? <item.Icon /> : undefined}
+        iconPosition="start"
+        onClick={() => {
+          if (item.children?.length) {
+            onTabClick();
+            setIsCollapsed(!isCollapsed);
+          } else if (item.path) {
+            onTabClick?.(item.path);
+          }
+        }}
+        label={
+          <Box
+            sx={{
+              flex: 1,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <Typography
+              fontWeight={500}
+              fontSize={16}
+              sx={{ textTransform: "capitalize" }}
+            >
+              {item.label}
+            </Typography>
+
+            {item.children ? (
+              <ExpandMoreRounded
+                sx={{
+                  fontSize: 24,
+                  transform: isCollapsed ? "rotate(0deg)" : "rotate(180deg)",
+                  transition: "all 0.3s",
+                }}
+              />
+            ) : null}
+          </Box>
+        }
+        sx={{
+          justifyContent: "start",
+          gap: 1,
+          mx: 2,
+          borderRadius: 8,
+          minHeight: 48,
+          mb: "1em",
+          opacity: 1,
+
+          // Sidebar active Styling
+          ...(selected && {
+            bgcolor: "#287C74",
+            color: "#FFFFFF",
+
+            "& svg path": {
+              stroke: "#fff",
+            },
+          }),
+        }}
+        {...a11yProps(index)}
+      />
+      {item.children && (
+        <Collapse in={!isCollapsed} timeout="auto" unmountOnExit>
+          <Box
+            sx={{
+              ml: 2,
+              position: "relative",
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: "1.5px",
+                background:
+                  "linear-gradient(to bottom, rgba(40, 124, 116, 0.1) 0%, rgba(40, 124, 116, 0.6) 50%, rgba(40, 124, 116, 0.1) 100%)",
+                borderRadius: "2px",
+              },
+            }}
+          >
+            {item.children.map((childItem, index) => (
+              <Box
+                key={`${item.label}_${childItem.label}`}
+                sx={{
+                  "& button": {
+                    width: "86%",
+                  },
+                }}
+              >
+                <SidebarListItem
+                  item={childItem}
+                  isChildren
+                  index={index}
+                  onTabClick={() => {}}
+                />
+              </Box>
+            ))}
+          </Box>
+        </Collapse>
+      )}
+    </>
+  );
+}
