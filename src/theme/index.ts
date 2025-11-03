@@ -6,5 +6,10 @@ export const appTheme = createTheme({
     primary: {
       main: "#287C74",
     },
+
+    button: {
+      primary: "#287C74",
+      secondary: "#FF9F01",
+    },
   },
 });
