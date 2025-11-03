@@ -1,11 +1,10 @@
 import { Box, Drawer, Typography } from "@mui/material";
-import LogoILearn from "@/assets/icons/logo_iLearn.svg?react";
+import LogoILearn from "@/assets/icons/logo_iLearn.svg";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
 // import Sidebar from "./Sidebar";
 
-export const DRAWER_WIDTH_OPEN = 300;
-export const DRAWER_WIDTH_CLOSE = 120;
+export const DRAWER_WIDTH_OPEN = 260;
 
 export default function AppDrawer() {
   const isDesktopScreen = useIsDesktopScreen();
@@ -23,9 +22,11 @@ export default function AppDrawer() {
           sx: (theme) => ({
             px: 2,
             py: 1,
+            borderTopRightRadius: "30px",
+            borderBottomRightRadius: "30px",
 
             [theme.breakpoints.up("md")]: {
-              width: isDrawerOpen ? DRAWER_WIDTH_OPEN : DRAWER_WIDTH_CLOSE,
+              width: DRAWER_WIDTH_OPEN,
               transition: theme.transitions.create("width", {
                 easing: theme.transitions.easing.sharp,
                 duration: 250,
@@ -48,14 +49,22 @@ export default function AppDrawer() {
           justifyContent: "start",
         }}
       >
-        <Box>
+        <Box
+          sx={{
+            width: "100%",
+            textAlign: "center",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            py: "20px",
+            borderBottom: "2px solid #E5E5EF",
+          }}
+        >
           <Box
             component="img"
             sx={{
-              width: 160,
-              height: "80px",
+              width: 70,
               mb: 2,
-              objectFit: "cover",
             }}
             src={LogoILearn}
             alt="I Learn Tutors"
@@ -81,6 +90,7 @@ export default function AppDrawer() {
         Sidebar aaye ha
         {/* <Sidebar /> */}
       </Box>
+      <Box>Logout aayeha</Box>
     </Drawer>
   );
 }

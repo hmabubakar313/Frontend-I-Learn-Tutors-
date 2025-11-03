@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import type { PropsWithChildren } from "react";
-import AppDrawer, { DRAWER_WIDTH_CLOSE, DRAWER_WIDTH_OPEN } from "./AppDrawer";
-import { DrawerProvider, useDrawer } from "./DrawerContext";
+import AppDrawer, { DRAWER_WIDTH_OPEN } from "./AppDrawer";
+import { DrawerProvider } from "./DrawerContext";
 
 export default function AppLayout(props: PropsWithChildren) {
   return (
@@ -12,8 +12,6 @@ export default function AppLayout(props: PropsWithChildren) {
 }
 
 const AppLayoutUI = ({ children }: PropsWithChildren) => {
-  const { isDrawerOpen } = useDrawer();
-
   return (
     <Box
       sx={(theme) => ({
@@ -29,7 +27,7 @@ const AppLayoutUI = ({ children }: PropsWithChildren) => {
         component="nav"
         sx={(theme) => ({
           [theme.breakpoints.up("md")]: {
-            width: isDrawerOpen ? DRAWER_WIDTH_OPEN : DRAWER_WIDTH_CLOSE,
+            width: DRAWER_WIDTH_OPEN,
             transition: theme.transitions.create("width", {
               easing: theme.transitions.easing.sharp,
               duration: 250,

@@ -2,6 +2,7 @@
 
 import { Route } from "react-router-dom";
 import App from "@/App";
+import AppLayout from "@/app-layout/AppLayout";
 import AdDashboard from "@/components/AdDashboard";
 import AdminDashboard from "@/components/Admin/AdminDashboard";
 import AdminProtectedRoute from "@/components/AdminProtectedRoute";
@@ -36,6 +37,7 @@ import TestComponent from "@/components/TestComponent";
 import TutorApplicationManager from "@/components/TutorApplicationManager";
 import TutorDashboard from "@/components/TutorDashboard";
 // import { SidebarProvider } from "@/components/ui/sidebar";
+// import { SidebarProvider } from "@/components/ui/sidebar";
 import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
@@ -45,6 +47,11 @@ import UserProfile from "@/pages/UserProfile/UserProfile";
 
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
+    <Route path="/new">
+      <Route element={<AppLayout />}>
+        <Route path="/new/admin" />
+      </Route>
+    </Route>
     {/* new Routes  */}
 
     {/* Old Routes  */}

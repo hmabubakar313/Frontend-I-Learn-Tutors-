@@ -4,7 +4,7 @@ export const appTheme = createTheme({
   palette: {
     mode: "light", // or 'dark'
     primary: {
-      main: "#1976d2",
+      main: "#287C74",
     },
   },
 });
