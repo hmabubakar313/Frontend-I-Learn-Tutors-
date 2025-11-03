@@ -10,4 +10,12 @@ export const appPath = {
     CHAT: "/new/tutor/chat",
     ACCOUNT_BILLING: "/new/tutor/account-billing",
   },
+  PARENT: {
+    DASHBOARD: "/new/parent/dashboard",
+    TUTOR_UPDATES: "/new/parent/tutor-updates",
+    PROGRESS_REPORTS: "/new/parent/progress-reports",
+    SCHEDULE: "/new/parent/schedule",
+    CHAT: "/new/parent/chat",
+    ACCOUNT_BILLING: "/new/parent/account-billing",
+  },
 };

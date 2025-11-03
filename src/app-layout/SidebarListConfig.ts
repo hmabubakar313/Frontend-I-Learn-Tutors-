@@ -1,4 +1,5 @@
 import type { FunctionComponent } from "react";
+import AnnouncementIcon from "@/assets/icons/sidebar/announcement.svg?react";
 import AssignmentIcon from "@/assets/icons/sidebar/assignments.svg?react";
 import AwardIcon from "@/assets/icons/sidebar/award.svg?react";
 import ChatIcon from "@/assets/icons/sidebar/chat.svg?react";
@@ -7,15 +8,15 @@ import GamificationIcon from "@/assets/icons/sidebar/gamification.svg?react";
 import LessonIcon from "@/assets/icons/sidebar/lesson.svg?react";
 import LibraryIcon from "@/assets/icons/sidebar/library.svg?react";
 import ReadingIcon from "@/assets/icons/sidebar/reading.svg?react";
+import ReportIcon from "@/assets/icons/sidebar/report.svg?react";
 import SettingIcon from "@/assets/icons/sidebar/setting.svg?react";
 import StudentIcon from "@/assets/icons/sidebar/student.svg?react";
 import TeachingIcon from "@/assets/icons/sidebar/teaching.svg?react";
-// import Dashboard from "@/pages/new/tutor/dashboard/Dashboard";
 import { appPath } from "@/routes/appPaths";
 
 export interface SidebarItemConfig {
   label: string;
-  role: string;
+  role: UserDTO["type"];
   path?: string;
   Icon?: FunctionComponent;
   children?: SidebarItemConfig[];
@@ -36,72 +37,72 @@ export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
         {
           path: "/new/admin",
           label: "Dashboard",
-          role: "admin",
+          role: "student",
           Icon: DashboardIcon,
         },
         {
           path: "/new/learning",
           label: "Learning Hub",
-          role: "admin",
+          role: "student",
           Icon: AssignmentIcon,
           children: [
             {
               label: "Assignment Help",
               path: "/new/learning/help",
-              role: "admin",
+              role: "student",
             },
             {
               label: "Super Power",
               path: "/new/learning/super",
-              role: "admin",
+              role: "student",
             },
             {
               label: "Interactive Lessons",
               path: "/new/learning/interactive",
-              role: "admin",
+              role: "student",
             },
           ],
         },
         {
           path: "/new/study",
           label: "Study Materials",
-          role: "admin",
+          role: "student",
           Icon: LibraryIcon,
         },
         {
           path: "/new/gamification",
           label: "Gamification",
-          role: "admin",
+          role: "student",
           Icon: GamificationIcon,
         },
         {
           path: "/new/teaching",
           label: "Live Tutoring",
-          role: "admin",
+          role: "student",
           Icon: TeachingIcon,
         },
         {
           path: "/new/student",
           label: "Live Tutoring",
-          role: "admin",
+          role: "student",
           Icon: StudentIcon,
         },
         {
           path: "/new/leaderboard",
           label: "Leaderboard",
-          role: "admin",
+          role: "student",
           Icon: AwardIcon,
         },
         {
           path: "/new/reading",
           label: "Reading",
-          role: "admin",
+          role: "student",
           Icon: ReadingIcon,
         },
         {
           path: "/new/setting",
           label: "Account & Billing",
-          role: "admin",
+          role: "student",
           Icon: SettingIcon,
         },
       ];
@@ -154,6 +155,45 @@ export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
           label: "Account & Billing",
           role: "tutor",
           Icon: SettingIcon,
+        },
+      ];
+    case "parent":
+      return [
+        {
+          path: appPath.PARENT.DASHBOARD,
+          label: "Dashboard",
+          role: "parent",
+          Icon: DashboardIcon,
+        },
+        {
+          path: appPath.PARENT.TUTOR_UPDATES,
+          label: "Tutor Updates",
+          role: "parent",
+          Icon: AnnouncementIcon,
+        },
+        {
+          path: appPath.PARENT.PROGRESS_REPORTS,
+          label: "Progress Reports",
+          role: "parent",
+          Icon: ReportIcon,
+        },
+        {
+          path: appPath.PARENT.SCHEDULE,
+          label: "Schedule",
+          role: "parent",
+          Icon: TeachingIcon,
+        },
+        {
+          path: appPath.PARENT.CHAT,
+          label: "Chat",
+          role: "parent",
+          Icon: ChatIcon,
+        },
+        {
+          path: appPath.PARENT.ACCOUNT_BILLING,
+          label: "Schedule",
+          role: "parent",
+          Icon: TeachingIcon,
         },
       ];
     default:

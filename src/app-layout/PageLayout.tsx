@@ -29,15 +29,6 @@ export default function PageLayout({ title, children }: PageLayoutProps) {
           flex: 1,
         }}
       >
-        {Array.from({ length: 30 }).map((_, index) => (
-          <p key={index}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia
-            debitis ea itaque ab nesciunt voluptatem? Error, consectetur eaque
-            reprehenderit natus amet nesciunt. Pariatur ipsa ab quos architecto
-            accusamus, optio repellat!
-          </p>
-        ))}
-
         {children}
       </Box>
     </Box>
