@@ -1,22 +1,23 @@
 import { ExpandMoreRounded } from "@mui/icons-material";
 import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, type SyntheticEvent, useMemo, useState } from "react";
-import { useMatch } from "react-router-dom";
+import { useMatch, useNavigate } from "react-router-dom";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,
+  type UserDTO,
 } from "./SidebarListConfig";
 
 export default function Sidebar() {
-  const user = {
+  const user: UserDTO = {
     username: "Javed",
+    type: "tutor",
   };
 
   const [value, setValue] = useState(0);
-  //   const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleChange = (_event: SyntheticEvent, newValue: number) => {
-    console.log("newValue", newValue);
     setValue(newValue);
   };
 
