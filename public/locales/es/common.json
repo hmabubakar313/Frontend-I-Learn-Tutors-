@@ -1,0 +1,54 @@
+{
+  "sidebar": {
+    "tutor": {
+      "dashboard": "Tablero",
+      "lesson_planner": "Planificador de Lecciones",
+      "student_progress": "Progreso de los Estudiantes",
+      "assignments": "Tareas",
+      "live_tutoring": "Tutoría en Vivo",
+      "schedule": "Horario",
+      "chat": "Chat",
+      "setting": "Cuenta y Facturación"
+    },
+    "student": {
+      "dashboard": "Tablero",
+      "learning_hub": "Centro de Aprendizaje",
+      "learning_hub.assignment_help": "Ayuda con Tareas",
+      "learning_hub.superpower": "Superpoder",
+      "learning_hub.interactive_lessons": "Lecciones Interactivas",
+      "study_materials": "Materiales de Estudio",
+      "gamification": "Gamificación",
+      "live_tutoring": "Tutoría en Vivo",
+      "student_tools": "Herramientas del Estudiante",
+      "leaderboard": "Tabla de Clasificación",
+      "reading": "Lectura",
+      "setting": "Cuenta y Facturación"
+    },
+    "parent": {
+      "dashboard": "Tablero",
+      "tutor_updates": "Actualizaciones del Tutor",
+      "progress_reports": "Informes de Progreso",
+      "schedule": "Horario",
+      "chat": "Chat",
+      "setting": "Cuenta y Facturación"
+    }
+  },
+  "page_titles": {
+    "dashboard": "Tablero",
+    "lesson_planner": "Planificador de Lecciones",
+    "student_progress": "Progreso de los Estudiantes",
+    "assignments": "Tareas",
+    "live_tutoring": "Tutoría en Vivo",
+    "schedule": "Horario",
+    "chat": "Chat",
+    "setting": "Cuenta y Facturación",
+    "learning_hub": "Centro de Aprendizaje",
+    "study_materials": "Materiales de Estudio",
+    "gamification": "Gamificación",
+    "student_tools": "Herramientas del Estudiante",
+    "leaderboard": "Tabla de Clasificación",
+    "reading": "Lectura",
+    "tutor_updates": "Actualizaciones del Tutor",
+    "progress_reports": "Informes de Progreso"
+  }
+}

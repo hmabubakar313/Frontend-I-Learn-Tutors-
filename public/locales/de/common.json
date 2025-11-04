@@ -1,0 +1,54 @@
+{
+  "sidebar": {
+    "tutor": {
+      "dashboard": "Übersicht",
+      "lesson_planner": "Lektionsplaner",
+      "student_progress": "Fortschritt der Schüler",
+      "assignments": "Aufgaben",
+      "live_tutoring": "Live-Nachhilfe",
+      "schedule": "Zeitplan",
+      "chat": "Chat",
+      "setting": "Konto & Abrechnung"
+    },
+    "student": {
+      "dashboard": "Übersicht",
+      "learning_hub": "Lern-Hub",
+      "learning_hub.assignment_help": "Aufgabenhilfe",
+      "learning_hub.superpower": "Superkraft",
+      "learning_hub.interactive_lessons": "Interaktive Lektionen",
+      "study_materials": "Lernmaterialien",
+      "gamification": "Gamifizierung",
+      "live_tutoring": "Live-Nachhilfe",
+      "student_tools": "Studenten-Werkzeuge",
+      "leaderboard": "Rangliste",
+      "reading": "Lesen",
+      "setting": "Konto & Abrechnung"
+    },
+    "parent": {
+      "dashboard": "Übersicht",
+      "tutor_updates": "Aktualisierungen des Tutors",
+      "progress_reports": "Fortschrittsberichte",
+      "schedule": "Zeitplan",
+      "chat": "Chat",
+      "setting": "Konto & Abrechnung"
+    }
+  },
+  "page_titles": {
+    "dashboard": "Übersicht",
+    "lesson_planner": "Lektionsplaner",
+    "student_progress": "Fortschritt der Schüler",
+    "assignments": "Aufgaben",
+    "live_tutoring": "Live-Nachhilfe",
+    "schedule": "Zeitplan",
+    "chat": "Chat",
+    "setting": "Konto & Abrechnung",
+    "learning_hub": "Lern-Hub",
+    "study_materials": "Lernmaterialien",
+    "gamification": "Gamifizierung",
+    "student_tools": "Studenten-Werkzeuge",
+    "leaderboard": "Rangliste",
+    "reading": "Lesen",
+    "tutor_updates": "Tutor-Aktualisierungen",
+    "progress_reports": "Fortschrittsberichte"
+  }
+}
