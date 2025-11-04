@@ -2,6 +2,7 @@ import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Avatar, Box, IconButton, Stack, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
+import AIButtonChatBot from "./AIButtonChatBot";
 import { useDrawer } from "./DrawerContext";
 
 interface AppBarProps {
@@ -25,6 +26,7 @@ export default function AppBar({ title }: AppBarProps) {
     <Stack
       direction="row"
       alignItems="center"
+      justifyContent="space-between"
       sx={{
         m: 2,
         px: 4,
@@ -44,20 +46,23 @@ export default function AppBar({ title }: AppBarProps) {
         {title}
       </Typography>
 
-      <Box
-        sx={{
-          marginLeft: "auto",
-          display: "flex",
-          gap: 2,
-          alignItems: "center",
-        }}
-      >
-        <Avatar sx={{ width: 48, height: 48 }}>JA</Avatar>
-        <Box>
-          <Typography fontWeight={500} fontSize={16}>
-            Hello John
-          </Typography>
-          <Typography variant="body1">Tutor</Typography>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+        <AIButtonChatBot />
+        <Box
+          sx={{
+            marginLeft: "auto",
+            display: "flex",
+            gap: 2,
+            alignItems: "center",
+          }}
+        >
+          <Avatar sx={{ width: 48, height: 48 }}>JA</Avatar>
+          <Box>
+            <Typography fontWeight={500} fontSize={16}>
+              Hello John
+            </Typography>
+            <Typography variant="body1">Tutor</Typography>
+          </Box>
         </Box>
       </Box>
     </Stack>

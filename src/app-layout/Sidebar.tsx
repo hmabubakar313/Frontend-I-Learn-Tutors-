@@ -11,7 +11,7 @@ import {
 export default function Sidebar() {
   const user: UserDTO = {
     username: "Javed",
-    type: "tutor",
+    type: "student",
   };
 
   const [value, setValue] = useState(0);
