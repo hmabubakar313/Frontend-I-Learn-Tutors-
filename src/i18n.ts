@@ -8,18 +8,18 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    backend: {
-      backendOptions: [
-        [
-          {
-            defaultVersion: "v" + BUILD_DATE, // generate a new version every build to refresh
-          },
-        ],
-      ],
-      requestOptions: {
-        cache: "no-store",
-      },
-    },
+    // backend: {
+    //   backendOptions: [
+    //     [
+    //       {
+    //         defaultVersion: "v" + BUILD_DATE, // generate a new version every build to refresh
+    //       },
+    //     ],
+    //   ],
+    //   requestOptions: {
+    //     cache: "no-store",
+    //   },
+    // },
     fallbackLng: "en",
     supportedLngs: ["en", "es", "fr", "de"],
 
