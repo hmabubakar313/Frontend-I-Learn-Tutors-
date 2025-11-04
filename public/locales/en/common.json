@@ -1,0 +1,39 @@
+{
+  "layout": {},
+
+  "sidebar": {
+    "tutor": {
+      "dashboard": "Dashboard",
+      "lesson_planner": "Lesson Planner",
+      "student_progress": "Students Progress",
+      "assignments": "Assignments",
+      "live_tutoring": "Live Tutoring",
+      "schedule": "Schedule",
+      "chat": "Chat",
+      "setting": "Account & Billing"
+    },
+    "student": {
+      "dashboard": "Dashboard",
+      "learning_hub": "Learning Hub",
+      "learning_hub.assignment_help": "Assignment Help",
+      "learning_hub.superpower": "Superpower",
+      "learning_hub.interactive_lessons": "Interactive Lessons",
+
+      "study_materials": "Study Materials",
+      "gamification": "Gamification",
+      "live_tutoring": "Live Tutoring",
+      "student_tools": "Students Tools",
+      "leaderboard": "Leaderboard",
+      "reading": "Reading",
+      "setting": "Account & Billing"
+    },
+    "parent": {
+      "dashboard": "Dashboard",
+      "tutor_updates": "Tutor Updates",
+      "progress_reports": "Progress Reports",
+      "schedule": "Schedule",
+      "chat": "Chat",
+      "setting": "Account & Billing"
+    }
+  }
+}
