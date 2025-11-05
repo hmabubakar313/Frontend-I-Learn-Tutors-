@@ -1,0 +1,54 @@
+{
+  "sidebar": {
+    "tutor": {
+      "dashboard": "Tableau de bord",
+      "lesson_planner": "Planificateur de leçons",
+      "student_progress": "Progrès des élèves",
+      "assignments": "Devoirs",
+      "live_tutoring": "Tutorat en direct",
+      "schedule": "Emploi du temps",
+      "chat": "Chat",
+      "setting": "Compte & Facturation"
+    },
+    "student": {
+      "dashboard": "Tableau de bord",
+      "learning_hub": "Centre d’apprentissage",
+      "learning_hub.assignment_help": "Aide aux devoirs",
+      "learning_hub.superpower": "Super-pouvoir",
+      "learning_hub.interactive_lessons": "Leçons interactives",
+      "study_materials": "Matériaux d’étude",
+      "gamification": "Gamification",
+      "live_tutoring": "Tutorat en direct",
+      "student_tools": "Outils de l’étudiant",
+      "leaderboard": "Classement",
+      "reading": "Lecture",
+      "setting": "Compte & Facturation"
+    },
+    "parent": {
+      "dashboard": "Tableau de bord",
+      "tutor_updates": "Mises à jour du tuteur",
+      "progress_reports": "Rapports de progrès",
+      "schedule": "Emploi du temps",
+      "chat": "Chat",
+      "setting": "Compte & Facturation"
+    }
+  },
+  "page_titles": {
+    "dashboard": "Tableau de bord",
+    "lesson_planner": "Planificateur de leçons",
+    "student_progress": "Progrès des élèves",
+    "assignments": "Devoirs",
+    "live_tutoring": "Tutorat en direct",
+    "schedule": "Emploi du temps",
+    "chat": "Chat",
+    "setting": "Compte et Facturation",
+    "learning_hub": "Centre d’apprentissage",
+    "study_materials": "Matériaux d’étude",
+    "gamification": "Gamification",
+    "student_tools": "Outils de l’étudiant",
+    "leaderboard": "Classement",
+    "reading": "Lecture",
+    "tutor_updates": "Mises à jour du tuteur",
+    "progress_reports": "Rapports de progrès"
+  }
+}

@@ -1,6 +1,7 @@
 import { ExpandMoreRounded } from "@mui/icons-material";
 import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, type SyntheticEvent, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useMatch, useNavigate } from "react-router-dom";
 import {
   getSidebarListConfig,
@@ -79,6 +80,8 @@ function SidebarListItem({
   index: number;
   onTabClick: (path?: string) => void;
 }) {
+  const { t } = useTranslation();
+
   const [isCollapsed, setIsCollapsed] = useState(true);
   const pathMatch = useMatch({ path: item.path || "", end: item.path === "/" });
   const selected = item.path !== undefined && pathMatch !== null;
@@ -109,9 +112,15 @@ function SidebarListItem({
             <Typography
               fontWeight={500}
               fontSize={16}
-              sx={{ textTransform: "capitalize" }}
+              sx={{
+                textTransform: "capitalize",
+                textWrap: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                maxWidth: 130,
+              }}
             >
-              {item.label}
+              {t(item.label)}
             </Typography>
 
             {item.children ? (

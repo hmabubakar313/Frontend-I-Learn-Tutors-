@@ -14,6 +14,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
 import { appTheme } from "./theme";
+import "@/i18n";
 
 const root = document.getElementById("root");
 

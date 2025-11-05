@@ -4,6 +4,9 @@ import vitePluginSvgr from "vite-plugin-svgr";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
+  define: {
+    BUILD_DATE: JSON.stringify(Date.now()),
+  },
   plugins: [
     react(),
     vitePluginSvgr(),
