@@ -1,17 +1,17 @@
 import { Box, Button, Drawer } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
 import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
 import Sidebar from "./Sidebar";
-// import Sidebar from "./Sidebar";
 
 export const DRAWER_WIDTH_OPEN = 260;
 
 export default function AppDrawer() {
   const isDesktopScreen = useIsDesktopScreen();
   const { isDrawerOpen, closeDrawer } = useDrawer();
-
+  const { t } = useTranslation();
   return (
     <Drawer
       sx={{
@@ -86,7 +86,7 @@ export default function AppDrawer() {
           sx={{ textTransform: "capitalize", gap: "10px", fontSize: 16 }}
         >
           <LogoutIcon />
-          Logout
+          {t("layout.logout.label")}
         </Button>
       </Box>
     </Drawer>

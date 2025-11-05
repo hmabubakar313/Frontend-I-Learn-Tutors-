@@ -1,5 +1,7 @@
 {
-  "layout": {},
+  "layout": {
+    "logout.label": "Logout"
+  },
 
   "sidebar": {
     "tutor": {

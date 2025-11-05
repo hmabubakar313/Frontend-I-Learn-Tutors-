@@ -1,4 +1,7 @@
 {
+  "layout": {
+    "logout.label": "Déconnexion"
+  },
   "sidebar": {
     "tutor": {
       "dashboard": "Tableau de bord",

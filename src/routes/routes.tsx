@@ -49,9 +49,8 @@ import NewProtectedRoute from "./ProtectedRoutes";
 
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
-    {/* For Tutors role routes  */}
+    {/* For Tutor role routes  */}
     <Route element={<NewProtectedRoute requiredRole={null} />}>
-      {/* Tutor routes  */}
       <Route
         path={appPath.TUTOR.DASHBOARD}
         lazy={() => import("@/pages/new/tutor/dashboard")}
@@ -88,6 +87,116 @@ const appRoutes = (
       <Route
         path={appPath.TUTOR.ACCOUNT_BILLING}
         lazy={() => import("@/pages/new/tutor/account-billing")}
+      />
+    </Route>
+
+    {/* For Student role routes  */}
+    <Route element={<NewProtectedRoute requiredRole={null} />}>
+      <Route
+        path={appPath.STUDENT.DASHBOARD}
+        lazy={() => import("@/pages/new/student/dashboard")}
+      />
+
+      <Route
+        path={appPath.STUDENT.ASSIGNMENT_HELP}
+        lazy={() => import("@/pages/new/student/assignment-help")}
+      />
+      <Route
+        path={appPath.STUDENT.SUPERPOWER}
+        lazy={() => import("@/pages/new/student/superpower")}
+      />
+      <Route
+        path={appPath.STUDENT.INTERACTIVE_LESSONS}
+        lazy={() => import("@/pages/new/student/interactive-lessons")}
+      />
+      <Route
+        path={appPath.STUDENT.LITTLE_LEARNERS}
+        lazy={() => import("@/pages/new/student/little-learners")}
+      />
+      <Route
+        path={appPath.STUDENT.WORKSHEETS}
+        lazy={() => import("@/pages/new/student/worksheets")}
+      />
+      <Route
+        path={appPath.STUDENT.VISUAL_LEARNING}
+        lazy={() => import("@/pages/new/student/visual-learning")}
+      />
+      <Route
+        path={appPath.STUDENT.LANGUAGE_WORKSHEETS}
+        lazy={() => import("@/pages/new/student/language-worksheets")}
+      />
+      <Route
+        path={appPath.STUDENT.PRACITCE_EXERCISES}
+        lazy={() => import("@/pages/new/student/practice-exercises")}
+      />
+      <Route
+        path={appPath.STUDENT.STUDY_MATERIALS}
+        lazy={() => import("@/pages/new/student/study-materials")}
+      />
+      <Route
+        path={appPath.STUDENT.QUIZZES}
+        lazy={() => import("@/pages/new/student/quizzes")}
+      />
+      <Route
+        path={appPath.STUDENT.GAMES}
+        lazy={() => import("@/pages/new/student/games")}
+      />
+      <Route
+        path={appPath.STUDENT.FIND_SESSIONS}
+        lazy={() => import("@/pages/new/student/find-sessions")}
+      />
+      <Route
+        path={appPath.STUDENT.BOOK_SESSIONS}
+        lazy={() => import("@/pages/new/student/book-sessions")}
+      />
+      <Route
+        path={appPath.STUDENT.MY_SESSIONS}
+        lazy={() => import("@/pages/new/student/my-sessions")}
+      />
+      <Route
+        path={appPath.STUDENT.VIDEO_CALL}
+        lazy={() => import("@/pages/new/student/video-call")}
+      />
+      <Route
+        path={appPath.STUDENT.REQUEST_LIVE_TUTOR}
+        lazy={() => import("@/pages/new/student/request-live-tutor")}
+      />
+      <Route
+        path={appPath.STUDENT.HOMEWORK_UPLOAD}
+        lazy={() => import("@/pages/new/student/homework-upload")}
+      />
+      <Route
+        path={appPath.STUDENT.MESSAGES}
+        lazy={() => import("@/pages/new/student/messages")}
+      />
+      <Route
+        path={appPath.STUDENT.ACCESSIBILITY}
+        lazy={() => import("@/pages/new/student/accessibility-setup")}
+      />
+      <Route
+        path={appPath.STUDENT.CALENDAR}
+        lazy={() => import("@/pages/new/student/calendar")}
+      />
+      <Route
+        path={appPath.STUDENT.LEADERBOARD}
+        lazy={() => import("@/pages/new/student/leaderboard")}
+      />
+      <Route
+        path={appPath.STUDENT.READING}
+        lazy={() => import("@/pages/new/student/reading")}
+      />
+      <Route
+        path={appPath.STUDENT.SUBSCRIPTION_PLAN}
+        lazy={() => import("@/pages/new/student/subscription-plan")}
+      />
+
+      <Route
+        path={appPath.STUDENT.PAYMENT_HISTORY}
+        lazy={() => import("@/pages/new/student/payment-history")}
+      />
+      <Route
+        path={appPath.STUDENT.SUPPORT_EDUCATION}
+        lazy={() => import("@/pages/new/student/support-education")}
       />
     </Route>
 
