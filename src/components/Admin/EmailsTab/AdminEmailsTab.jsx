@@ -12,6 +12,7 @@ import {
 import { useEffect, useState } from "react";
 import api from "../../../services/api";
 import PageLayout from "@/app-layout/PageLayout";
+import { buildFullEmailHtml, RichTextEditor } from "./email-utils";
 
 const AdminEmailTab = () => {
   const [activeSection, setActiveSection] = useState("compose");
@@ -20,14 +21,17 @@ const AdminEmailTab = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [responseData, setResponseData] = useState(null);
+  const [showDetails, setShowDetails] = useState(false);
 
   // Form state
   const [emailForm, setEmailForm] = useState({
     userType: "all",
     subject: "",
-    htmlContent: "",
+    htmlContent: "", 
     senderName: "I Learn Tutors",
-    personEmail: "", // <-- add this
+    personEmail: "",
+    bannerText: "", 
   });
 
   // Load stats on component mount
@@ -74,16 +78,47 @@ const AdminEmailTab = () => {
     try {
       setLoading(true);
       setError("");
-      await api.adminEmailSending.sendEmails({
+      setSuccess("");
+      setResponseData(null);
+      setShowDetails(false);
+
+      // full HTML including header/banner/footer for sending
+      const fullHtml = buildFullEmailHtml(
+        emailForm.bannerText,
+        emailForm.htmlContent,
+        emailForm.senderName,
+        emailForm.subject,
+      );
+
+      const apiResp = await api.adminEmailSending.sendEmails({
         user_type: emailForm.userType,
         subject: emailForm.subject,
-        html_content: emailForm.htmlContent,
+        html_content: fullHtml,
         sender_name: emailForm.senderName,
         ...(emailForm.userType === "person" && {
           person_email: emailForm.personEmail,
         }),
       });
-      setSuccess("Emails sent successfully!");
+
+      setResponseData(apiResp);
+
+      if (apiResp) {
+        if (apiResp.success === true) {
+          const msg = apiResp.message
+            ? apiResp.message
+            : apiResp.summary
+            ? `Bulk email campaign completed for ${apiResp.summary.user_type || emailForm.userType}`
+            : `Emails sent successfully`;
+          setSuccess(msg);
+        } else if (apiResp.success === false) {
+          const errMsg = apiResp.error || apiResp.message || "Unknown error from email service";
+          setError(errMsg);
+        } else {
+          setSuccess("Emails sent (response received)");
+        }
+      } else {
+        setSuccess("Emails sent successfully!");
+      }
       // Reset form
       setEmailForm({
         userType: "all",
@@ -91,9 +126,13 @@ const AdminEmailTab = () => {
         htmlContent: "",
         senderName: "I Learn Tutors",
         personEmail: "",
+        bannerText: "",
       });
     } catch (err) {
-      setError(err.detail || "Failed to send emails");
+      const parsed = err && err.response ? err.response : err;
+      const messageFromErr = (parsed && (parsed.detail || parsed.error || parsed.message)) || err.message || "Failed to send emails";
+      setError(messageFromErr);
+      setResponseData(parsed || { error: String(err) });
       console.error("Send email error:", err);
     } finally {
       setLoading(false);
@@ -171,15 +210,42 @@ const AdminEmailTab = () => {
                 ) : (
                   <CheckCircle className="w-5 h-5" />
                 )}
-                <span>{error || success}</span>
+                <div>
+                  <div className="font-medium">{error || success}</div>
+                  {responseData && responseData.summary && (
+                    <div className="text-sm text-gray-700 mt-1">
+                      {`Summary: ${responseData.summary.success_rate_percentage ?? responseData.summary.success_rate ?? ''}% success — ${responseData.summary.successful_sends ?? ''}/${responseData.summary.total_users ?? ''} sent`}
+                    </div>
+                  )}
+                  {/* For single-person sends: mailjet status/message */}
+                  {responseData && responseData.mailjet_status && (
+                    <div className="text-sm text-gray-700 mt-1">{`Mail service status: ${responseData.mailjet_status}`}</div>
+                  )}
+                </div>
               </div>
-              <button
-                onClick={clearMessages}
-                className="text-gray-500 hover:text-gray-700"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center space-x-3">
+                {responseData && (
+                  <button
+                    onClick={() => setShowDetails(!showDetails)}
+                    className="text-sm text-blue-600 hover:underline"
+                  >
+                    {showDetails ? "Hide Details" : "View Details"}
+                  </button>
+                )}
+                <button
+                  onClick={clearMessages}
+                  className="text-gray-500 hover:text-gray-700"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
+
+            {showDetails && responseData && (
+              <div className="mt-4 bg-white p-3 border border-gray-200 rounded text-xs text-gray-800 overflow-x-auto">
+                <pre className="whitespace-pre-wrap">{JSON.stringify(responseData, null, 2)}</pre>
+              </div>
+            )}
           </div>
         )}
 
@@ -287,27 +353,49 @@ const AdminEmailTab = () => {
               </div>
 
               {/* HTML Content */}
+              {/* Banner Text */}
+              <div>
+                <label
+                  htmlFor="banner-text"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Banner Text (Title)
+                </label>
+                <input
+                  type="text"
+                  value={emailForm.bannerText}
+                  onChange={(e) =>
+                    setEmailForm({ ...emailForm, bannerText: e.target.value })
+                  }
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter banner/title text for the email"
+                />
+              </div>
+
+              {/* HTML Content (Rich Text Editor) */}
               <div>
                 <label
                   htmlFor="email-content"
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Email Content (HTML)
+                  Email Content (Rich Text)
                 </label>
-                <textarea
-                  value={emailForm.htmlContent}
-                  onChange={(e) =>
-                    setEmailForm({ ...emailForm, htmlContent: e.target.value })
-                  }
-                  rows={12}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-sm"
-                  placeholder="Enter your HTML email content here..."
-                />
+                <div className="w-full">
+                  <RichTextEditor
+                    value={emailForm.htmlContent}
+                    onChange={(value) =>
+                      setEmailForm({ ...emailForm, htmlContent: value })
+                    }
+                  />
+                </div>
                 <p className="text-xs text-gray-500 mt-1">
-                  You can use HTML tags to format your email content.
+                  Use the editor toolbar to format the email (bold, color, lists,
+                  links, etc.). Content will be embedded into the email template
+                  and shown in the live preview below.
                 </p>
               </div>
 
+              {/* Preview */}
               {/* Preview */}
               {emailForm.htmlContent && (
                 <div>
@@ -317,8 +405,19 @@ const AdminEmailTab = () => {
                   >
                     Live Preview
                   </label>
-                  <div className="border border-gray-300 rounded-md p-4 bg-gray-50 max-h-96 overflow-y-auto font-mono text-sm whitespace-pre-wrap">
-                    {emailForm.htmlContent}
+                  <div className="border border-gray-300 rounded-md bg-gray-50 max-h-[700px] overflow-y-auto text-sm">
+                    {/* full HTML email with header, banner, body and footer */}
+                    <div
+                      className="w-full"
+                      dangerouslySetInnerHTML={{
+                        __html: buildFullEmailHtml(
+                          emailForm.bannerText,
+                          emailForm.htmlContent,
+                          emailForm.senderName,
+                          emailForm.subject,
+                        ),
+                      }}
+                    />
                   </div>
                 </div>
               )}
