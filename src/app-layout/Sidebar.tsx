@@ -12,7 +12,7 @@ import {
 export default function Sidebar() {
   const user: UserDTO = {
     username: "Javed",
-    type: "tutor",
+    type: "admin",
   };
 
   const [value, setValue] = useState(0);

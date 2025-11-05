@@ -16,6 +16,7 @@ export default function PageLayout({ title, children }: PageLayoutProps) {
         width: "100%",
         display: "flex",
         flexDirection: "column",
+        pb: 2,
       }}
     >
       <AppBar title={title} />

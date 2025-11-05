@@ -6,9 +6,14 @@ import {
   CheckCircle,
   ChevronLeft,
   Clock,
+  Download,
   Eye,
   FileText,
   GraduationCap,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
   Star,
   UserCheck,
   Users,
@@ -24,6 +29,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../../ui/card";
+import PageLayout from "@/app-layout/PageLayout";
 
 export function AdminOverview() {
   const [currentView, setCurrentView] = useState("overview");
@@ -163,39 +169,27 @@ export function AdminOverview() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center">
-              {currentView !== "overview" && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setCurrentView("overview")}
-                  className="mr-4 hover:bg-gray-100"
-                >
-                  <ChevronLeft className="w-4 h-4 mr-1" />
-                  Back
-                </Button>
-              )}
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
-                {currentView === "overview"
-                  ? "Verification Dashboard"
-                  : "Verification Details"}
-              </h1>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Badge variant="outline" className="bg-indigo-50 text-indigo-700">
-                Admin Panel
-              </Badge>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <PageLayout
+      title={
+        <>
+          {currentView !== "overview" && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setCurrentView("overview")}
+              className="mr-4 hover:bg-gray-100"
+            >
+              <ChevronLeft className="w-4 h-4 mr-1" />
+              Back
+            </Button>
+          )}
+          {currentView === "overview"
+            ? "Verification Dashboard"
+            : "Verification Details"}
+        </>
+      }
+    >
+      <div>
         {currentView === "overview" ? (
           <OverviewView
             stats={stats}
@@ -219,7 +213,7 @@ export function AdminOverview() {
           />
         )}
       </div>
-    </div>
+    </PageLayout>
   );
 }
 

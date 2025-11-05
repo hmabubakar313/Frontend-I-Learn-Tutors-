@@ -25,7 +25,7 @@ export interface SidebarItemConfig {
 
 export interface UserDTO {
   username: string;
-  type: "student" | "tutor" | "parent"; // update as needed
+  type: "student" | "tutor" | "parent" | "admin"; // update as needed
 }
 
 export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
@@ -267,6 +267,51 @@ export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
           label: "sidebar.tutor.setting",
           role: "tutor",
           Icon: SettingIcon,
+        },
+      ];
+    case "admin":
+      return [
+        {
+          label: "Dashboard",
+          path: "admin/dashboard",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Tutor Applications",
+          path: "admin/applications",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Active Tutors",
+          path: "admin/tutors",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Revenue Analytics",
+          path: "admin/revenue",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Live Sessions",
+          path: "admin/sessions",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Waiting List",
+          path: "admin/waiting-list",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Emails",
+          path: "admin/emails",
+          role: "admin",
+          Icon: DashboardIcon,
         },
       ];
     case "parent":

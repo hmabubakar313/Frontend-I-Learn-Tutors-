@@ -13,6 +13,7 @@ import { Input } from "../../ui/input";
 import { dummyProfiles } from "./dummyData";
 import ProfileDetailDialog from "./ProfileDetailDialog";
 import StatsOverview from "./StatsOverview";
+import PageLayout from "@/app-layout/PageLayout";
 
 export default function ProfilesDashboard() {
   const [profiles, setProfiles] = useState([]);
@@ -109,10 +110,10 @@ export default function ProfilesDashboard() {
   };
 
   return (
-    <div className="p-6 bg-slate-50 min-h-screen">
-      <div className="max-w-6xl mx-auto">
+    <PageLayout title="Waiting List Profiles">
+      <div>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-          <h1 className="text-3xl font-bold">Waiting List Profiles</h1>
+          <div />
           <div className="flex gap-2">
             <Button
               variant={showDisabilities ? "outline" : "default"}
@@ -149,7 +150,9 @@ export default function ProfilesDashboard() {
               {filteredProfiles.map((profile) => (
                 <Card
                   key={profile._id}
-                  className={`cursor-pointer hover:shadow-xl transition bg-gradient-to-br ${cardColors[profile.userType] || "from-gray-100 to-white"}`}
+                  className={`cursor-pointer hover:shadow-xl transition bg-gradient-to-br ${
+                    cardColors[profile.userType] || "from-gray-100 to-white"
+                  }`}
                   onClick={() => setSelectedProfile(profile)}
                 >
                   <CardContent className="p-6">
@@ -211,14 +214,18 @@ export default function ProfilesDashboard() {
                   (pageNum) =>
                     pageNum === currentPage ||
                     pageNum === currentPage - 1 ||
-                    pageNum === currentPage + 1,
+                    pageNum === currentPage + 1
                 )
                 .map((pageNum) => (
                   <Button
                     key={pageNum}
                     variant={pageNum === currentPage ? "default" : "outline"}
                     onClick={() => handlePageChange(pageNum)}
-                    className={`px-3 py-2 ${pageNum === currentPage ? "font-bold border-indigo-500" : ""}`}
+                    className={`px-3 py-2 ${
+                      pageNum === currentPage
+                        ? "font-bold border-indigo-500"
+                        : ""
+                    }`}
                     aria-current={pageNum === currentPage ? "page" : undefined}
                   >
                     {pageNum}
@@ -311,6 +318,6 @@ export default function ProfilesDashboard() {
           onClose={() => setSelectedProfile(null)}
         />
       </div>
-    </div>
+    </PageLayout>
   );
 }

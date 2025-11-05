@@ -1,34 +1,36 @@
+import { useUser } from "@clerk/clerk-react";
 import { Navigate, Outlet } from "react-router-dom";
 import AppLayout from "@/app-layout/AppLayout";
 import type { UserDTO } from "@/app-layout/SidebarListConfig";
-import { useAuth } from "@/contexts/AuthContext";
 
 interface ProtectedRouteProps {
   requiredRole: UserDTO["type"] | null;
 }
 
 export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
-  const { user } = useAuth();
+  const { user, isLoaded } = useUser();
 
-  //   Disable for development
-  //   if (!user) {
-  //     return (
-  //       <Navigate
-  //         to="/login"
-  //         replace
-  //         state={{
-  //           redirectTo: window.location.pathname,
-  //         }}
-  //       />
-  //     );
-  //   }
+  if (!isLoaded) {
+    return <h1> Loading...</h1>;
+  }
+
+  if (!user) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{
+          redirectTo: window.location.pathname,
+        }}
+      />
+    );
+  }
+
+  const role = user?.publicMetadata?.role as UserDTO["type"];
 
   return (
     <AppLayout>
-      <RenderProtectedContent
-        requiredRole={requiredRole}
-        userRole={user?.role}
-      />
+      <RenderProtectedContent requiredRole={requiredRole} userRole={role} />
     </AppLayout>
   );
 }
