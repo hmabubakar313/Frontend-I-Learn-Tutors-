@@ -1,0 +1,36 @@
+import { Box } from "@mui/material";
+import type { PropsWithChildren, ReactNode } from "react";
+import AppBar from "./AppBar";
+
+interface PageLayoutProps extends PropsWithChildren {
+  title: ReactNode;
+  TopLeftComponent?: ReactNode;
+  showHeading?: boolean;
+}
+
+export default function PageLayout({ title, children }: PageLayoutProps) {
+  return (
+    <Box
+      sx={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <AppBar title={title} />
+
+      <Box
+        sx={{
+          px: 4,
+          height: "100%",
+          width: "100%",
+          overflow: "auto",
+          flex: 1,
+        }}
+      >
+        {children}
+      </Box>
+    </Box>
+  );
+}

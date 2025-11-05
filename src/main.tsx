@@ -5,10 +5,15 @@ import "./index.css";
 import { ClerkProvider } from "@clerk/clerk-react";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
-import App from "./App";
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  RouterProvider,
+} from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import appRoutes from "./routes/routes";
 import { appTheme } from "./theme";
-
-// import { appTheme } from '@/theme'
 
 const root = document.getElementById("root");
 
@@ -21,6 +26,8 @@ const PUBLISHABLE_KEY =
   import.meta.env.CLERK_PUBLISHABLE_KEY ||
   "pk_test_c2VjdXJlLWdlY2tvLTIuY2xlcmsuYWNjb3VudHMuZGV2JA";
 
+const router = createBrowserRouter(createRoutesFromElements(appRoutes));
+
 createRoot(root).render(
   <StrictMode>
     <ClerkProvider
@@ -29,7 +36,11 @@ createRoot(root).render(
     >
       <ThemeProvider theme={appTheme}>
         <CssBaseline />
-        <App />
+        <AuthProvider>
+          <LanguageProvider>
+            <RouterProvider router={router} />
+          </LanguageProvider>
+        </AuthProvider>
       </ThemeProvider>
     </ClerkProvider>
   </StrictMode>,
