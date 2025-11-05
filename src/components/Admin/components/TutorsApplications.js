@@ -5,6 +5,7 @@ import { BACKEND_URL } from "../../../services/api";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
+import PageLayout from "@/app-layout/PageLayout";
 // Tutor Applications Component
 export const TutorApplications = ({ admin }) => {
   const [applications, setApplications] = useState([]);
@@ -19,7 +20,7 @@ export const TutorApplications = ({ admin }) => {
   const fetchApplications = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/admin/tutor-applications?status=${filter}&admin_id=${admin.id}`,
+        `${BACKEND_URL}/admin/tutor-applications?status=${filter}&admin_id=${admin.id}`
       );
       if (response.ok) {
         const data = await response.json();
@@ -45,7 +46,7 @@ export const TutorApplications = ({ admin }) => {
             decision,
             notes,
           }),
-        },
+        }
       );
 
       if (response.ok) {
@@ -66,12 +67,7 @@ export const TutorApplications = ({ admin }) => {
   };
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Tutor Applications</h1>
-        <p className="text-gray-600">Review and manage tutor applications</p>
-      </div>
-
+    <PageLayout title="Tutor Applications">
       {/* Filter Bar */}
       <Card className="mb-6">
         <CardContent className="p-4">
@@ -108,10 +104,10 @@ export const TutorApplications = ({ admin }) => {
                         app.status === "pending"
                           ? "default"
                           : app.status === "approved"
-                            ? "success"
-                            : app.status === "rejected"
-                              ? "destructive"
-                              : "secondary"
+                          ? "success"
+                          : app.status === "rejected"
+                          ? "destructive"
+                          : "secondary"
                       }
                     >
                       {app.status}
@@ -143,7 +139,7 @@ export const TutorApplications = ({ admin }) => {
                           reviewApplication(
                             app.id,
                             "approve",
-                            "Application approved",
+                            "Application approved"
                           )
                         }
                         className="bg-green-600 hover:bg-green-700"
@@ -158,7 +154,7 @@ export const TutorApplications = ({ admin }) => {
                           reviewApplication(
                             app.id,
                             "reject",
-                            "Application rejected",
+                            "Application rejected"
                           )
                         }
                       >
@@ -213,7 +209,7 @@ export const TutorApplications = ({ admin }) => {
                       reviewApplication(
                         selectedApplication.id,
                         "approve",
-                        "Application approved after review",
+                        "Application approved after review"
                       )
                     }
                     className="bg-green-600 hover:bg-green-700"
@@ -226,7 +222,7 @@ export const TutorApplications = ({ admin }) => {
                       reviewApplication(
                         selectedApplication.id,
                         "reject",
-                        "Application rejected after review",
+                        "Application rejected after review"
                       )
                     }
                   >
@@ -238,6 +234,6 @@ export const TutorApplications = ({ admin }) => {
           </Card>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 };

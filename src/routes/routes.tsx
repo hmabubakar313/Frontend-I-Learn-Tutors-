@@ -4,7 +4,7 @@ import { Route } from "react-router-dom";
 import App from "@/App";
 import AdDashboard from "@/components/AdDashboard";
 import AdminDashboard from "@/components/Admin/AdminDashboard";
-import AdminProtectedRoute from "@/components/AdminProtectedRoute";
+
 import StudentApplicationForm from "@/components/ApplicationForms/StudentApplicationForm";
 import TutorApplicationForm from "@/components/ApplicationForms/TutorApplicationForm";
 import AssignmentHelpCenter from "@/components/AssignmentHelpCenter";
@@ -33,8 +33,8 @@ import RealVideoCall from "@/components/RealVideoCall";
 import { SubscriptionTiers } from "@/components/SubscriptionTiers";
 import TermsOfService from "@/components/TermsOfService";
 import TestComponent from "@/components/TestComponent";
-import TutorApplicationManager from "@/components/TutorApplicationManager";
 import TutorDashboard from "@/components/TutorDashboard";
+import { SidebarProvider } from "@/components/ui/sidebar";
 // import { SidebarProvider } from "@/components/ui/sidebar";
 // import { SidebarProvider } from "@/components/ui/sidebar";
 import VideoTestQuick from "@/components/VideoTestQuick";
@@ -44,14 +44,12 @@ import WaitingList from "@/components/WaitingList/page";
 import StudentDashboard from "@/pages/student/page";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
-
 import NewProtectedRoute from "./ProtectedRoutes";
 
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
-    {/* For Tutors role routes  */}
-    <Route element={<NewProtectedRoute requiredRole={null} />}>
-      {/* Tutor routes  */}
+    {/* For Tutor role routes  */}
+    <Route element={<NewProtectedRoute requiredRole="tutor" />}>
       <Route
         path={appPath.TUTOR.DASHBOARD}
         lazy={() => import("@/pages/new/tutor/dashboard")}
@@ -91,91 +89,222 @@ const appRoutes = (
       />
     </Route>
 
-    {/* new Routes  */}
+    {/* For Student role routes  */}
+    <Route element={<NewProtectedRoute requiredRole="student" />}>
+      <Route
+        path={appPath.STUDENT.DASHBOARD}
+        lazy={() => import("@/pages/new/student/dashboard")}
+      />
+
+      <Route
+        path={appPath.STUDENT.ASSIGNMENT_HELP}
+        lazy={() => import("@/pages/new/student/assignment-help")}
+      />
+      <Route
+        path={appPath.STUDENT.SUPERPOWER}
+        lazy={() => import("@/pages/new/student/superpower")}
+      />
+      <Route
+        path={appPath.STUDENT.INTERACTIVE_LESSONS}
+        lazy={() => import("@/pages/new/student/interactive-lessons")}
+      />
+      <Route
+        path={appPath.STUDENT.LITTLE_LEARNERS}
+        lazy={() => import("@/pages/new/student/little-learners")}
+      />
+      <Route
+        path={appPath.STUDENT.WORKSHEETS}
+        lazy={() => import("@/pages/new/student/worksheets")}
+      />
+      <Route
+        path={appPath.STUDENT.VISUAL_LEARNING}
+        lazy={() => import("@/pages/new/student/visual-learning")}
+      />
+      <Route
+        path={appPath.STUDENT.LANGUAGE_WORKSHEETS}
+        lazy={() => import("@/pages/new/student/language-worksheets")}
+      />
+      <Route
+        path={appPath.STUDENT.PRACITCE_EXERCISES}
+        lazy={() => import("@/pages/new/student/practice-exercises")}
+      />
+      <Route
+        path={appPath.STUDENT.STUDY_MATERIALS}
+        lazy={() => import("@/pages/new/student/study-materials")}
+      />
+      <Route
+        path={appPath.STUDENT.QUIZZES}
+        lazy={() => import("@/pages/new/student/quizzes")}
+      />
+      <Route
+        path={appPath.STUDENT.GAMES}
+        lazy={() => import("@/pages/new/student/games")}
+      />
+      <Route
+        path={appPath.STUDENT.FIND_SESSIONS}
+        lazy={() => import("@/pages/new/student/find-sessions")}
+      />
+      <Route
+        path={appPath.STUDENT.BOOK_SESSIONS}
+        lazy={() => import("@/pages/new/student/book-sessions")}
+      />
+      <Route
+        path={appPath.STUDENT.MY_SESSIONS}
+        lazy={() => import("@/pages/new/student/my-sessions")}
+      />
+      <Route
+        path={appPath.STUDENT.VIDEO_CALL}
+        lazy={() => import("@/pages/new/student/video-call")}
+      />
+      <Route
+        path={appPath.STUDENT.REQUEST_LIVE_TUTOR}
+        lazy={() => import("@/pages/new/student/request-live-tutor")}
+      />
+      <Route
+        path={appPath.STUDENT.HOMEWORK_UPLOAD}
+        lazy={() => import("@/pages/new/student/homework-upload")}
+      />
+      <Route
+        path={appPath.STUDENT.MESSAGES}
+        lazy={() => import("@/pages/new/student/messages")}
+      />
+      <Route
+        path={appPath.STUDENT.ACCESSIBILITY}
+        lazy={() => import("@/pages/new/student/accessibility-setup")}
+      />
+      <Route
+        path={appPath.STUDENT.CALENDAR}
+        lazy={() => import("@/pages/new/student/calendar")}
+      />
+      <Route
+        path={appPath.STUDENT.LEADERBOARD}
+        lazy={() => import("@/pages/new/student/leaderboard")}
+      />
+      <Route
+        path={appPath.STUDENT.READING}
+        lazy={() => import("@/pages/new/student/reading")}
+      />
+      <Route
+        path={appPath.STUDENT.SUBSCRIPTION_PLAN}
+        lazy={() => import("@/pages/new/student/subscription-plan")}
+      />
+
+      <Route
+        path={appPath.STUDENT.PAYMENT_HISTORY}
+        lazy={() => import("@/pages/new/student/payment-history")}
+      />
+      <Route
+        path={appPath.STUDENT.SUPPORT_EDUCATION}
+        lazy={() => import("@/pages/new/student/support-education")}
+      />
+    </Route>
+
+    {/* Old Admin Layout with new Layout  */}
+
+    <Route element={<NewProtectedRoute requiredRole="admin" />}>
+      <Route
+        path="/admin"
+        element={
+          // <AdminProtectedRoute>
+          <AdminDashboard />
+          // </AdminProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/*"
+        element={
+          // <AdminProtectedRoute>
+          <AdminDashboard />
+          // </AdminProtectedRoute>
+        }
+      />
+    </Route>
 
     {/* Old Routes  */}
-    {/* <Route element={<SidebarProvider />}> */}
-    <Route path="/" element={<LandingPage />} />
     <Route path="/auth/:userType" element={<AuthPage />} />
     <Route path="/signup/:userType" element={<EnhancedAuthPage />} />
     <Route path="/signin" element={<EnhancedAuthPage />} />
-    <Route path="/apply-tutor" element={<TutorApplicationForm />} />
-    <Route path="/apply-student" element={<StudentApplicationForm />} />
-    <Route path="/admin/tutors" element={<TutorApplicationManager />} />
-    <Route path="/reset-password" element={<QuickPasswordReset />} />
-    <Route path="/reset-password/:token" element={<PasswordResetPage />} />
-    <Route path="/subscription" element={<SubscriptionTiers />} />
-    <Route path="/donate" element={<CharityDonation />} />
-    <Route path="/printable-worksheets" element={<PrintableWorksheets />} />
-    <Route
-      path="/british-curriculum"
-      element={<BritishCurriculumWorksheets />}
-    />
-    <Route path="/student/homework" element={<FixedHomeworkUpload />} />
-    <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />
-    <Route path="/student/profile" element={<ProfileSettings />} />
-    <Route path="/profile" element={<ProfileSettings />} />
-    <Route path="/plans" element={<SubscriptionTiers />} />
-    <Route path="/exam-boards" element={<ExamBoards />} />
-    <Route path="/privacy" element={<PrivacyPolicy />} />
-    <Route path="/terms" element={<TermsOfService />} />
-    <Route path="/cookies" element={<CookiePolicy />} />
-    <Route path="/visual-learning" element={<VisualLearningWorksheets />} />
-    <Route path="/assignment-help" element={<AssignmentHelpCenter />} />
-    <Route path="/waiting-list" element={<WaitingList />} />
-    <Route path="/waiting-list/register" element={<RegistrationForm />} />
-    <Route path="/quiz" element={<JotFormQuiz />} />
-    <Route path="/ad-dashboard" element={<AdDashboard />} />
-    {/* <Route path="/ad-demo" element={<AdSystemDemo />} /> */}
-    <Route
-      path="/student/*"
-      element={
-        <ProtectedRoute>
-          <StudentDashboard />
-        </ProtectedRoute>
-      }
-    />
-    <Route
-      path="/tutor/*"
-      element={
-        <ProtectedRoute>
-          <TutorDashboard />
-        </ProtectedRoute>
-      }
-    />
-    <Route
-      path="/parent/*"
-      element={
-        <ProtectedRoute>
-          <ParentDashboard />
-        </ProtectedRoute>
-      }
-    />
-    <Route path="/video-test" element={<VideoTestQuick />} />
-    <Route path="/video-call" element={<RealVideoCall />} />
-    <Route path="/UserProfile" element={<UserProfile />} />
-    {/* Removed duplicate video call routes - using only essential ones */}
-    <Route path="/test" element={<TestComponent />} />
-    <Route path="/video-complete" element={<CompleteWorkingVideoCall />} />
-    <Route path="/payment-success" element={<PaymentSuccess />} />
-    <Route path="/payment-cancelled" element={<PaymentCancelled />} />
-    <Route
-      path="/admin"
-      element={
-        <AdminProtectedRoute>
-          <AdminDashboard />
-        </AdminProtectedRoute>
-      }
-    />
-    <Route
-      path="/admin/*"
-      element={
-        <AdminProtectedRoute>
-          <AdminDashboard />
-        </AdminProtectedRoute>
-      }
-    />
-    {/* </Route> */}
+    <Route path="/" element={<LandingPage />} />
+    <Route element={<SidebarProvider />}>
+      {/* <Route path="/auth/:userType" element={<AuthPage />} /> */}
+      {/* <Route path="/signup/:userType" element={<EnhancedAuthPage />} />
+      <Route path="/signin" element={<EnhancedAuthPage />} /> */}
+      <Route path="/apply-tutor" element={<TutorApplicationForm />} />
+      <Route path="/apply-student" element={<StudentApplicationForm />} />
+      <Route path="/reset-password" element={<QuickPasswordReset />} />
+      <Route path="/reset-password/:token" element={<PasswordResetPage />} />
+      <Route path="/subscription" element={<SubscriptionTiers />} />
+      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/printable-worksheets" element={<PrintableWorksheets />} />
+      <Route
+        path="/british-curriculum"
+        element={<BritishCurriculumWorksheets />}
+      />
+      <Route path="/student/homework" element={<FixedHomeworkUpload />} />
+      <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />
+      <Route path="/student/profile" element={<ProfileSettings />} />
+      <Route path="/profile" element={<ProfileSettings />} />
+      <Route path="/plans" element={<SubscriptionTiers />} />
+      <Route path="/exam-boards" element={<ExamBoards />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/terms" element={<TermsOfService />} />
+      <Route path="/cookies" element={<CookiePolicy />} />
+      <Route path="/visual-learning" element={<VisualLearningWorksheets />} />
+      <Route path="/assignment-help" element={<AssignmentHelpCenter />} />
+      <Route path="/waiting-list" element={<WaitingList />} />
+      <Route path="/waiting-list/register" element={<RegistrationForm />} />
+      <Route path="/quiz" element={<JotFormQuiz />} />
+      <Route path="/ad-dashboard" element={<AdDashboard />} />
+      {/* <Route path="/ad-demo" element={<AdSystemDemo />} /> */}
+      <Route
+        path="/student/*"
+        element={
+          <ProtectedRoute>
+            <StudentDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tutor/*"
+        element={
+          <ProtectedRoute>
+            <TutorDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/parent/*"
+        element={
+          <ProtectedRoute>
+            <ParentDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/video-test" element={<VideoTestQuick />} />
+      <Route path="/video-call" element={<RealVideoCall />} />
+      <Route path="/UserProfile" element={<UserProfile />} />
+      {/* Removed duplicate video call routes - using only essential ones */}
+      <Route path="/test" element={<TestComponent />} />
+      <Route path="/video-complete" element={<CompleteWorkingVideoCall />} />
+      <Route path="/payment-success" element={<PaymentSuccess />} />
+      <Route path="/payment-cancelled" element={<PaymentCancelled />} />
+      {/* <Route
+        path="/admin"
+        element={
+          <AdminProtectedRoute>
+            <AdminDashboard />
+          </AdminProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/*"
+        element={
+          <AdminProtectedRoute>
+            <AdminDashboard />
+          </AdminProtectedRoute>
+        }
+      /> */}
+    </Route>
   </Route>
 );
 

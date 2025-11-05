@@ -23,6 +23,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../../ui/card";
+import PageLayout from "@/app-layout/PageLayout";
 
 const RevenueDashboard = ({ admin }) => {
   const [revenueData, setRevenueData] = useState({
@@ -47,7 +48,7 @@ const RevenueDashboard = ({ admin }) => {
   const fetchRevenueDashboard = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/admin/revenue/dashboard?admin_id=${admin.id}`,
+        `${BACKEND_URL}/admin/revenue/dashboard?admin_id=${admin.id}`
       );
       if (response.ok) {
         const data = await response.json();
@@ -61,7 +62,7 @@ const RevenueDashboard = ({ admin }) => {
   const fetchSubscriptionPricing = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/admin/revenue/subscription-pricing`,
+        `${BACKEND_URL}/admin/revenue/subscription-pricing`
       );
       if (response.ok) {
         const data = await response.json();
@@ -75,7 +76,7 @@ const RevenueDashboard = ({ admin }) => {
   const fetchMonthlySummary = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/admin/revenue/monthly-summary?admin_id=${admin.id}`,
+        `${BACKEND_URL}/admin/revenue/monthly-summary?admin_id=${admin.id}`
       );
       if (response.ok) {
         const data = await response.json();
@@ -100,10 +101,10 @@ const RevenueDashboard = ({ admin }) => {
     if (months.length < 2) return { percentage: 0, direction: "up" };
 
     const currentMonth = parseFloat(
-      revenueData.monthly_revenue[months[months.length - 1]] || 0,
+      revenueData.monthly_revenue[months[months.length - 1]] || 0
     );
     const previousMonth = parseFloat(
-      revenueData.monthly_revenue[months[months.length - 2]] || 0,
+      revenueData.monthly_revenue[months[months.length - 2]] || 0
     );
 
     if (previousMonth === 0) return { percentage: 0, direction: "up" };
@@ -128,16 +129,7 @@ const RevenueDashboard = ({ admin }) => {
   }
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">
-          Platform Revenue Dashboard
-        </h1>
-        <p className="text-gray-600">
-          Track your I Learn Tutors platform earnings and performance
-        </p>
-      </div>
-
+    <PageLayout title="Platform Revenue Dashboard">
       {/* Revenue Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <Card className="bg-gradient-to-r from-green-500 to-green-600 text-white">
@@ -270,7 +262,7 @@ const RevenueDashboard = ({ admin }) => {
                     <span>Basic:</span>
                     <span className="font-medium">
                       {formatCurrency(
-                        subscriptionPricing.basic?.monthly_fee || 29.99,
+                        subscriptionPricing.basic?.monthly_fee || 29.99
                       )}
                       /month
                     </span>
@@ -279,7 +271,7 @@ const RevenueDashboard = ({ admin }) => {
                     <span>Premium:</span>
                     <span className="font-medium">
                       {formatCurrency(
-                        subscriptionPricing.premium?.monthly_fee || 49.99,
+                        subscriptionPricing.premium?.monthly_fee || 49.99
                       )}
                       /month
                     </span>
@@ -288,7 +280,7 @@ const RevenueDashboard = ({ admin }) => {
                     <span>Pro:</span>
                     <span className="font-medium">
                       {formatCurrency(
-                        subscriptionPricing.pro?.monthly_fee || 99.99,
+                        subscriptionPricing.pro?.monthly_fee || 99.99
                       )}
                       /month
                     </span>
@@ -315,7 +307,7 @@ const RevenueDashboard = ({ admin }) => {
               {Object.entries(revenueData.tutor_revenue_data)
                 .sort(
                   (a, b) =>
-                    b[1].total_generated_revenue - a[1].total_generated_revenue,
+                    b[1].total_generated_revenue - a[1].total_generated_revenue
                 )
                 .slice(0, 5)
                 .map(([tutorId, data], index) => (
@@ -437,7 +429,7 @@ const RevenueDashboard = ({ admin }) => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 };
 

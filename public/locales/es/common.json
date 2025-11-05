@@ -1,4 +1,7 @@
 {
+  "layout": {
+    "logout.label": "Cerrar sesión"
+  },
   "sidebar": {
     "tutor": {
       "dashboard": "Tablero",

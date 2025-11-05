@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import api from "../../../services/api";
+import PageLayout from "@/app-layout/PageLayout";
 
 const AdminEmailTab = () => {
   const [activeSection, setActiveSection] = useState("compose");
@@ -127,43 +128,31 @@ const AdminEmailTab = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Email Management
-          </h1>
-          <p className="text-gray-600">
-            Send emails to users and manage email campaigns
-          </p>
-        </div>
-
-        {/* Navigation Tabs */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
-          <div className="flex space-x-1 p-1">
-            {[
-              { id: "compose", label: "Compose Email", icon: Mail },
-              { id: "stats", label: "Statistics", icon: BarChart3 },
-              { id: "preview", label: "Preview Users", icon: Eye },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setActiveSection(tab.id);
-                  clearMessages();
-                }}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-md font-medium transition-colors ${
-                  activeSection === tab.id
-                    ? "bg-blue-500 text-white"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                <tab.icon className="w-5 h-5" />
-                <span>{tab.label}</span>
-              </button>
-            ))}
-          </div>
+    <PageLayout title="Email Management">
+      {/* Navigation Tabs */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+        <div className="flex space-x-1 p-1">
+          {[
+            { id: "compose", label: "Compose Email", icon: Mail },
+            { id: "stats", label: "Statistics", icon: BarChart3 },
+            { id: "preview", label: "Preview Users", icon: Eye },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setActiveSection(tab.id);
+                clearMessages();
+              }}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-md font-medium transition-colors ${
+                activeSection === tab.id
+                  ? "bg-blue-500 text-white"
+                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+              }`}
+            >
+              <tab.icon className="w-5 h-5" />
+              <span>{tab.label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Alert Messages */}
@@ -398,7 +387,7 @@ const AdminEmailTab = () => {
                   <StatCard
                     title="Email Coverage"
                     value={`${stats.stats.email_coverage_percentage.toFixed(
-                      1,
+                      1
                     )}%`}
                     icon={BarChart3}
                     color="bg-purple-500"
@@ -429,7 +418,7 @@ const AdminEmailTab = () => {
                             {type}
                           </p>
                         </div>
-                      ),
+                      )
                     )}
                   </div>
                 </div>
@@ -554,10 +543,10 @@ const AdminEmailTab = () => {
                                   user.user_type === "student"
                                     ? "bg-green-100 text-green-800"
                                     : user.user_type === "tutor"
-                                      ? "bg-purple-100 text-purple-800"
-                                      : user.user_type === "parent"
-                                        ? "bg-orange-100 text-orange-800"
-                                        : "bg-gray-100 text-gray-800"
+                                    ? "bg-purple-100 text-purple-800"
+                                    : user.user_type === "parent"
+                                    ? "bg-orange-100 text-orange-800"
+                                    : "bg-gray-100 text-gray-800"
                                 }`}
                               >
                                 {user.user_type}
@@ -587,7 +576,7 @@ const AdminEmailTab = () => {
           </div>
         )}
       </div>
-    </div>
+    </PageLayout>
   );
 };
 

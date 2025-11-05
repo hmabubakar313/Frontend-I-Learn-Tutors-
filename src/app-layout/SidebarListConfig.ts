@@ -25,85 +25,197 @@ export interface SidebarItemConfig {
 
 export interface UserDTO {
   username: string;
-  type: "student" | "tutor" | "parent"; // update as needed
+  type: "student" | "tutor" | "parent" | "admin"; // update as needed
 }
 
 export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
   if (!user) return [];
 
+  const { STUDENT } = appPath;
+
   switch (user.type) {
     case "student":
       return [
         {
-          path: "/new/admin",
+          path: STUDENT.DASHBOARD,
           label: "sidebar.student.dashboard",
           role: "student",
           Icon: DashboardIcon,
         },
         {
-          path: "/new/learning",
+          path: "/learning-hub",
           label: "sidebar.student.learning_hub",
           role: "student",
           Icon: AssignmentIcon,
           children: [
             {
               label: "sidebar.student.learning_hub.assignment_help",
-              path: "/new/learning/help",
+              path: STUDENT.ASSIGNMENT_HELP,
               role: "student",
             },
             {
               label: "sidebar.student.learning_hub.superpower",
-              path: "/new/learning/super",
+              path: STUDENT.SUPERPOWER,
               role: "student",
             },
             {
               label: "sidebar.student.learning_hub.interactive_lessons",
-              path: "/new/learning/interactive",
+              path: STUDENT.INTERACTIVE_LESSONS,
               role: "student",
             },
           ],
         },
         {
-          path: "/new/study",
+          path: "/study",
           label: "sidebar.student.study_materials",
           role: "student",
           Icon: LibraryIcon,
+          children: [
+            {
+              label: "Little Learner",
+              path: STUDENT.LITTLE_LEARNERS,
+              role: "student",
+            },
+            {
+              label: "Worksheets",
+              path: STUDENT.WORKSHEETS,
+              role: "student",
+            },
+            {
+              label: "Visual Learning",
+              path: STUDENT.VISUAL_LEARNING,
+              role: "student",
+            },
+            {
+              label: "Language Worksheets",
+              path: STUDENT.LANGUAGE_WORKSHEETS,
+              role: "student",
+            },
+            {
+              label: "Practice Exercises",
+              path: STUDENT.PRACITCE_EXERCISES,
+              role: "student",
+            },
+            {
+              label: "Study Materials",
+              path: STUDENT.STUDY_MATERIALS,
+              role: "student",
+            },
+          ],
         },
         {
-          path: "/new/gamification",
+          path: "/gamification",
           label: "sidebar.student.gamification",
           role: "student",
           Icon: GamificationIcon,
+          children: [
+            {
+              label: "Quizzes",
+              path: STUDENT.QUIZZES,
+              role: "student",
+            },
+            {
+              label: "Games",
+              path: STUDENT.GAMES,
+              role: "student",
+            },
+          ],
         },
         {
-          path: "/new/teaching",
+          path: "/live-tutoring",
           label: "sidebar.student.live_tutoring",
           role: "student",
           Icon: TeachingIcon,
+          children: [
+            {
+              label: "Find Sessions",
+              path: STUDENT.FIND_SESSIONS,
+              role: "student",
+            },
+            {
+              label: "Book Sessions",
+              path: STUDENT.BOOK_SESSIONS,
+              role: "student",
+            },
+            {
+              label: "My Sessions",
+              path: STUDENT.MY_SESSIONS,
+              role: "student",
+            },
+            {
+              label: "Live Video Call",
+              path: STUDENT.VIDEO_CALL,
+              role: "student",
+            },
+            {
+              label: "Request Live Tutor",
+              path: STUDENT.REQUEST_LIVE_TUTOR,
+              role: "student",
+            },
+          ],
         },
         {
-          path: "/new/student",
+          path: "/student-tools",
           label: "sidebar.student.student_tools",
           role: "student",
           Icon: StudentIcon,
+          children: [
+            {
+              label: "Homework Upload",
+              path: STUDENT.HOMEWORK_UPLOAD,
+              role: "student",
+            },
+            {
+              label: "Messages",
+              path: STUDENT.MESSAGES,
+              role: "student",
+            },
+            {
+              label: "Accessibility Setup",
+              path: STUDENT.ACCESSIBILITY,
+              role: "student",
+            },
+            {
+              label: "Calender",
+              path: STUDENT.CALENDAR,
+              role: "student",
+            },
+          ],
         },
         {
-          path: "/new/leaderboard",
+          path: STUDENT.LEADERBOARD,
           label: "sidebar.student.leaderboard",
           role: "student",
           Icon: AwardIcon,
         },
         {
-          path: "/new/reading",
+          path: STUDENT.READING,
           label: "sidebar.student.reading",
           role: "student",
           Icon: ReadingIcon,
         },
         {
-          path: "/new/setting",
+          path: "/setting",
           label: "sidebar.student.setting",
           role: "student",
           Icon: SettingIcon,
+          children: [
+            {
+              label: "Subscription Plan",
+              path: STUDENT.SUBSCRIPTION_PLAN,
+              role: "student",
+            },
+            {
+              label: "Payment History",
+              path: STUDENT.PAYMENT_HISTORY,
+              role: "student",
+            },
+            {
+              label: "Support Education",
+              path: STUDENT.SUPPORT_EDUCATION,
+              role: "student",
+            },
+          ],
         },
       ];
     case "tutor":
@@ -155,6 +267,51 @@ export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
           label: "sidebar.tutor.setting",
           role: "tutor",
           Icon: SettingIcon,
+        },
+      ];
+    case "admin":
+      return [
+        {
+          label: "Dashboard",
+          path: "admin/dashboard",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Tutor Applications",
+          path: "admin/applications",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Active Tutors",
+          path: "admin/tutors",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Revenue Analytics",
+          path: "admin/revenue",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Live Sessions",
+          path: "admin/sessions",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Waiting List",
+          path: "admin/waiting-list",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Emails",
+          path: "admin/emails",
+          role: "admin",
+          Icon: DashboardIcon,
         },
       ];
     case "parent":

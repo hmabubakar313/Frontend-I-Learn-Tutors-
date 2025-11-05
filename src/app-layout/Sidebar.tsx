@@ -12,7 +12,7 @@ import {
 export default function Sidebar() {
   const user: UserDTO = {
     username: "Javed",
-    type: "tutor",
+    type: "admin",
   };
 
   const [value, setValue] = useState(0);
@@ -117,7 +117,7 @@ function SidebarListItem({
                 textWrap: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
-                maxWidth: 130,
+                maxWidth: 150,
               }}
             >
               {t(item.label)}

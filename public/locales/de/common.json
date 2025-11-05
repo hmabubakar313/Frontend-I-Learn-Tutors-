@@ -1,4 +1,7 @@
 {
+  "layout": {
+    "logout.label": "Abmelden"
+  },
   "sidebar": {
     "tutor": {
       "dashboard": "Übersicht",
