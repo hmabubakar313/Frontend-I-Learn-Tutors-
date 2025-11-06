@@ -27,7 +27,6 @@ export const appTheme = createTheme({
         body: {
           backgroundColor: "#FAFAFB",
           boxSizing: "border-box",
-          overflow: "hidden",
         },
       },
     },

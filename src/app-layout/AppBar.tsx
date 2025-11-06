@@ -1,18 +1,20 @@
+import { useUser } from "@clerk/clerk-react";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Avatar, Box, IconButton, Stack, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import AIButtonChatBot from "./AIButtonChatBot";
 import { useDrawer } from "./DrawerContext";
+import { getDisplayName, getInitials, getRoleLabel } from "./utils";
 
 interface AppBarProps {
   title: ReactNode;
-  TopLeftComponent?: ReactNode;
 }
 
 export default function AppBar({ title }: AppBarProps) {
   const { isDrawerOpen, openDrawer, closeDrawer } = useDrawer();
   const isDesktopScreen = useIsDesktopScreen();
+  const { user, isLoaded } = useUser();
 
   function handleToggle() {
     if (isDrawerOpen) {
@@ -47,7 +49,8 @@ export default function AppBar({ title }: AppBarProps) {
       </Typography>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-        <AIButtonChatBot />
+        {user?.publicMetadata.role != "admin" && <AIButtonChatBot />}
+
         <Box
           sx={{
             marginLeft: "auto",
@@ -56,12 +59,14 @@ export default function AppBar({ title }: AppBarProps) {
             alignItems: "center",
           }}
         >
-          <Avatar sx={{ width: 48, height: 48 }}>JA</Avatar>
-          <Box>
+          <Avatar sx={{ width: 48, height: 48 }} src={user?.imageUrl}>
+            {getInitials(user)}
+          </Avatar>
+          <Box sx={{ display: { xs: "none", sm: "block" } }}>
             <Typography fontWeight={500} fontSize={16}>
-              Hello John
+              {isLoaded ? `${getDisplayName(user)}` : "Hello"}
             </Typography>
-            <Typography variant="body1">Tutor</Typography>
+            <Typography variant="body1">{getRoleLabel(user)}</Typography>
           </Box>
         </Box>
       </Box>

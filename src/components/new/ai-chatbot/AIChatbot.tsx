@@ -29,14 +29,16 @@ type ChatMessageOptions = {
   text: string;
 };
 
+// Default messages shown before Clerk user is loaded. The first one will be
+// updated to include the user's name once Clerk reports the current user.
 const messagesMock: ChatMessageOptions[] = [
   {
     sender: "bot",
-    text: "Hello Javed",
+    text: "Hello",
   },
   {
     sender: "bot",
-    text: "I'm your virtual assistant. You can ask me anything related to your account, policies, or general queries — I’ll be happy to help!",
+    text: "I'm your I Learn Tutor assistant. I am here to help you explore new career directions, education goals, and personal development. How can I support you today?",
   },
 ];
 
@@ -147,7 +149,6 @@ export default function AIChatbot({
               edge="end"
               color="inherit"
               onClick={() => {
-                // setMessages(messagesMock);
                 onClose();
               }}
               aria-label="close"
@@ -171,11 +172,11 @@ export default function AIChatbot({
                   <Box
                     sx={(theme) => ({
                       [theme.breakpoints.down("md")]: {
-                        maxWidth: 300, // Shrinks when content is smaller
+                        maxWidth: 300,
                         minWidth: 80,
                       },
                       [theme.breakpoints.up("md")]: {
-                        maxWidth: 240, // Shrinks when content is smaller
+                        maxWidth: 240,
                         minWidth: 60,
                       },
                     })}
