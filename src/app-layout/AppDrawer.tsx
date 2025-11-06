@@ -1,7 +1,9 @@
 import { Box, Button, Drawer } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
 import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
+import { useAuth } from "@/contexts/AuthContext";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
 import Sidebar from "./Sidebar";
@@ -11,7 +13,19 @@ export const DRAWER_WIDTH_OPEN = 260;
 export default function AppDrawer() {
   const isDesktopScreen = useIsDesktopScreen();
   const { isDrawerOpen, closeDrawer } = useDrawer();
+  const { logout } = useAuth();
   const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    const confirm = window.confirm("Are you sure?");
+
+    if (confirm) {
+      logout();
+      navigate("/");
+    }
+  };
+
   return (
     <Drawer
       sx={{
@@ -84,6 +98,7 @@ export default function AppDrawer() {
           disableRipple
           color="error"
           sx={{ textTransform: "capitalize", gap: "10px", fontSize: 16 }}
+          onClick={handleLogout}
         >
           <LogoutIcon />
           {t("layout.logout.label")}
