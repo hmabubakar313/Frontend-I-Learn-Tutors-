@@ -17,7 +17,7 @@ export const useRedirectBasedOnRole = () => {
 
       if (user.publicMetadata?.role) {
         // Role exists → redirect to respective dashboard
-        navigate(`/${user.publicMetadata?.role}`);
+        navigate(`/${user.publicMetadata?.role}/dashboard`);
       } else {
         // No role found → force to signup page
         try {
