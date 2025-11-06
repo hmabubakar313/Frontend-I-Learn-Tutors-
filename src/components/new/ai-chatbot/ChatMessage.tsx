@@ -1,3 +1,4 @@
+import { useUser } from "@clerk/clerk-react";
 import { Typography } from "@mui/material";
 
 export default function ChatMessage({
@@ -7,6 +8,10 @@ export default function ChatMessage({
   message: string;
   sender: "bot" | "user";
 }) {
+  const { user } = useUser();
+
+  const username = user?.firstName || user?.lastName;
+
   return (
     <>
       <Typography
@@ -15,7 +20,7 @@ export default function ChatMessage({
         }}
         variant="body2"
       >
-        {sender === "user" ? "Javed" : "I Learn Tutors"}
+        {sender === "user" ? username : "I Learn Tutors"}
       </Typography>
       <Typography
         sx={{

@@ -16,7 +16,6 @@ import {
   Typography,
 } from "@mui/material";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { useUser } from "@clerk/clerk-react";
 import ChatMessage from "./ChatMessage";
 
 interface ChatbotModalProps {
@@ -49,30 +48,9 @@ export default function AIChatbot({
   sendData,
   ...props
 }: ChatbotModalProps) {
-  const { user, isLoaded } = useUser();
   const listRef = useRef<HTMLUListElement>(null);
   const [messages, setMessages] = useState<ChatMessageOptions[]>(messagesMock);
   const [isLoading, setIsLoading] = useState(false);
-
-  // Update the initial greeting to include the user's name once Clerk loads.
-  useEffect(() => {
-    if (!isLoaded) return;
-
-    const name = (user as any)?.fullName || (user as any)?.firstName;
-
-    setMessages((prev) => {
-      if (!prev || prev.length === 0) return prev;
-
-      const updated = [...prev];
-      if (updated[0]?.sender === "bot") {
-        updated[0] = {
-          sender: "bot",
-          text: name ? `Hello ${name}` : "Hello",
-        };
-      }
-      return updated;
-    });
-  }, [isLoaded, user]);
 
   function addNewMessage(user: "bot" | "user", text: string) {
     setMessages((prevMessages) => [...prevMessages, { sender: user, text }]);
@@ -171,7 +149,6 @@ export default function AIChatbot({
               edge="end"
               color="inherit"
               onClick={() => {
-                // setMessages(messagesMock);
                 onClose();
               }}
               aria-label="close"
@@ -195,11 +172,11 @@ export default function AIChatbot({
                   <Box
                     sx={(theme) => ({
                       [theme.breakpoints.down("md")]: {
-                        maxWidth: 300, // Shrinks when content is smaller
+                        maxWidth: 300,
                         minWidth: 80,
                       },
                       [theme.breakpoints.up("md")]: {
-                        maxWidth: 240, // Shrinks when content is smaller
+                        maxWidth: 240,
                         minWidth: 60,
                       },
                     })}

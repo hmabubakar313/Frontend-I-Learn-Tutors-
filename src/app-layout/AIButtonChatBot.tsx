@@ -29,9 +29,9 @@ export default function AIButtonChatBot() {
         sx={(theme) => ({
           display: isChatBotOpen ? "block" : "none",
 
+          zIndex: 1500,
           [theme.breakpoints.down("md")]: {
             position: "fixed",
-            zIndex: 1350,
             left: 0,
             top: 0,
             bottom: 0,
