@@ -17,6 +17,7 @@ import { BACKEND_URL } from "../services/api";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import PageLayout from "@/app-layout/PageLayout";
 
 const VisualLearningWorksheets = () => {
   const { user } = useAuth();
@@ -151,7 +152,9 @@ const VisualLearningWorksheets = () => {
           <h1 style="color: #0f4761; font-size: 28pt; font-weight: bold; margin: 0;">
             ${worksheet.title}
           </h1>
-          <p style="color: #666; font-size: 12pt; margin: 10px 0 0 0;">Age ${worksheet.ageGroup} • ${worksheet.description}</p>
+          <p style="color: #666; font-size: 12pt; margin: 10px 0 0 0;">Age ${
+            worksheet.ageGroup
+          } • ${worksheet.description}</p>
         </header>
         
         <div style="margin-bottom: 25px; background: #f8f9fa; padding: 15px; border-radius: 8px;">
@@ -169,7 +172,7 @@ const VisualLearningWorksheets = () => {
               <div style="font-size: 48pt; margin-bottom: 10px;">${item.image}</div>
               <div style="font-size: 18pt; font-weight: bold; color: #0f4761;">${item.word}</div>
             </div>
-          `,
+          `
             )
             .join("")}
         </div>
@@ -199,7 +202,7 @@ const VisualLearningWorksheets = () => {
   const generateWorksheet = async (
     topic,
     level = "basic",
-    ageGroup = "3-6",
+    ageGroup = "3-6"
   ) => {
     // Check user subscription status
     const isSubscribed =
@@ -220,8 +223,10 @@ const VisualLearningWorksheets = () => {
       const confirmed = window.confirm(
         `💳 Premium Feature\n\n` +
           `This visual learning worksheet costs £0.99 to download.\n\n` +
-          `Visual Learning: ${topic.charAt(0).toUpperCase() + topic.slice(1)}\n\n` +
-          `Would you like to proceed to payment?`,
+          `Visual Learning: ${
+            topic.charAt(0).toUpperCase() + topic.slice(1)
+          }\n\n` +
+          `Would you like to proceed to payment?`
       );
 
       if (confirmed) {
@@ -236,10 +241,12 @@ const VisualLearningWorksheets = () => {
               },
               body: JSON.stringify({
                 worksheet_id: `visual_${topic}_${level}_${ageGroup}`,
-                title: `Visual Learning: ${topic.charAt(0).toUpperCase() + topic.slice(1)}`,
+                title: `Visual Learning: ${
+                  topic.charAt(0).toUpperCase() + topic.slice(1)
+                }`,
                 origin_url: window.location.origin,
               }),
-            },
+            }
           );
 
           if (response.ok) {
@@ -280,7 +287,7 @@ const VisualLearningWorksheets = () => {
             level,
             age_group: ageGroup,
           }),
-        },
+        }
       );
 
       const data = await response.json();
@@ -337,8 +344,10 @@ const VisualLearningWorksheets = () => {
       const confirmed = window.confirm(
         `💳 Premium Feature\n\n` +
           `This visual learning worksheet costs £0.99 to download.\n\n` +
-          `Visual Learning: ${topic.charAt(0).toUpperCase() + topic.slice(1)}\n\n` +
-          `Would you like to proceed to payment to access this content?`,
+          `Visual Learning: ${
+            topic.charAt(0).toUpperCase() + topic.slice(1)
+          }\n\n` +
+          `Would you like to proceed to payment to access this content?`
       );
 
       if (confirmed) {
@@ -353,10 +362,12 @@ const VisualLearningWorksheets = () => {
               },
               body: JSON.stringify({
                 worksheet_id: `visual_${topic}_${level}_${ageGroup}`,
-                title: `Visual Learning: ${topic.charAt(0).toUpperCase() + topic.slice(1)}`,
+                title: `Visual Learning: ${
+                  topic.charAt(0).toUpperCase() + topic.slice(1)
+                }`,
                 origin_url: window.location.origin,
               }),
-            },
+            }
           );
 
           if (response.ok) {
@@ -396,7 +407,7 @@ const VisualLearningWorksheets = () => {
             level,
             age_group: ageGroup,
           }),
-        },
+        }
       );
 
       const data = await response.json();
@@ -431,23 +442,23 @@ const VisualLearningWorksheets = () => {
       ? worksheets
       : worksheets.filter((w) => w.topic === selectedTopic);
 
-  if (loading) {
-    return (
-      <div className="p-8">
-        <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-64 bg-gray-200 rounded-lg"></div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="p-8">
+  //       <div className="animate-pulse">
+  //         <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
+  //         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  //           {[1, 2, 3, 4, 5, 6].map((i) => (
+  //             <div key={i} className="h-64 bg-gray-200 rounded-lg"></div>
+  //           ))}
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
-    <div className="p-4">
+    <PageLayout title="Visual Learning Worksheets">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
           Visual Learning Worksheets
@@ -583,7 +594,7 @@ const VisualLearningWorksheets = () => {
                   generateWorksheet(
                     previewModal.topic,
                     previewModal.level,
-                    previewModal.ageGroup,
+                    previewModal.ageGroup
                   )
                 }
                 className="flex-1"
@@ -595,7 +606,7 @@ const VisualLearningWorksheets = () => {
           </div>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

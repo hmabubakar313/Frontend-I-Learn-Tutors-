@@ -27,6 +27,7 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Progress } from "./ui/progress";
+import PageLayout from "@/app-layout/PageLayout";
 
 const PracticeExercises = () => {
   const { user } = useAuth();
@@ -94,7 +95,7 @@ const PracticeExercises = () => {
 
     const days = Math.floor(milliseconds / (1000 * 60 * 60 * 24));
     const hours = Math.floor(
-      (milliseconds % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+      (milliseconds % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
     );
     const minutes = Math.floor((milliseconds % (1000 * 60 * 60)) / (1000 * 60));
 
@@ -224,7 +225,7 @@ const PracticeExercises = () => {
   const calculateScore = useCallback(() => {
     if (selectedExercise && selectedExercise.questions) {
       const correct = selectedExercise.questions.filter(
-        (q, index) => userAnswers[index] === q.correct,
+        (q, index) => userAnswers[index] === q.correct
       ).length;
       setScore(Math.round((correct / selectedExercise.questions.length) * 100));
     }
@@ -352,7 +353,7 @@ const PracticeExercises = () => {
     const currentQ = selectedExercise.questions[currentQuestion];
 
     return (
-      <div className="max-w-4xl mx-auto p-6 space-y-6">
+      <PageLayout title={selectedExercise.title}>
         <div className="text-center space-y-4">
           <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             {selectedExercise.title}
@@ -460,14 +461,14 @@ const PracticeExercises = () => {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </PageLayout>
     );
   }
 
   // Show results if exercise is completed
   if (showResults && selectedExercise) {
     const correct = selectedExercise.questions.filter(
-      (q, index) => userAnswers[index] === q.correct,
+      (q, index) => userAnswers[index] === q.correct
     ).length;
     const total = selectedExercise.questions.length;
 
@@ -501,15 +502,8 @@ const PracticeExercises = () => {
 
   // Main exercises list view
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
+    <PageLayout title="Practice Exercises">
       <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          Practice Exercises
-        </h1>
-        <p className="text-lg text-gray-600">
-          Comprehensive practice across all subjects and levels
-        </p>
-
         {/* Trial Status Display */}
         {user && user.user_type === "student" && (
           <div className="flex justify-center">
@@ -652,7 +646,7 @@ const PracticeExercises = () => {
           </CardContent>
         </Card>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function FindSessions() {
-  return <div>FindSessions</div>;
+  return <PageLayout title="Find Sessions">FindSessions</PageLayout>;
 }

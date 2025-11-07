@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function Leaderboard() {
-  return <div>Leaderboard</div>;
+  return <PageLayout title="Leaderboard">Leaderboard</PageLayout>;
 }

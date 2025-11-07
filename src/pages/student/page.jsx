@@ -80,7 +80,7 @@ export default function StudentDashboard() {
             completedAssignments: 0,
             averageScore: 0,
             studyStreak: 0,
-          },
+          }
         );
       }
     } catch (error) {
@@ -99,7 +99,7 @@ export default function StudentDashboard() {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
           },
-        },
+        }
       );
 
       if (response.ok) {
@@ -148,7 +148,7 @@ export default function StudentDashboard() {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
           },
-        },
+        }
       );
 
       if (response.ok) {
@@ -191,7 +191,7 @@ export default function StudentDashboard() {
       if (diff > 0) {
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor(
-          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
         );
         setTimeRemaining(`${days}d ${hours}h remaining`);
       } else {
@@ -292,9 +292,11 @@ export default function StudentDashboard() {
     );
   }
 
+  console.log("asdasdasdas");
+
   return (
     <div className="flex w-full">
-      <AppSidebar />
+      {/* <AppSidebar /> */}
       <div className="flex flex-col min-h-screen w-full">
         {/* Trial Banner */}
         {user?.subscription_status === "trial" && (
@@ -513,8 +515,8 @@ export default function StudentDashboard() {
                               activity.type === "assignment"
                                 ? "bg-blue-100 text-blue-600"
                                 : activity.type === "session"
-                                  ? "bg-green-100 text-green-600"
-                                  : "bg-purple-100 text-purple-600"
+                                ? "bg-green-100 text-green-600"
+                                : "bg-purple-100 text-purple-600"
                             }`}
                           >
                             {activity.type === "assignment" ? (

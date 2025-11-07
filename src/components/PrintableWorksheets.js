@@ -41,6 +41,8 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import PageLayout from "@/app-layout/PageLayout";
+import { Box } from "@mui/material";
 
 const PrintableWorksheets = () => {
   const { user } = useAuth();
@@ -77,7 +79,7 @@ const PrintableWorksheets = () => {
             title: worksheet.title,
             origin_url: window.location.origin,
           }),
-        },
+        }
       );
 
       if (response.ok) {
@@ -153,7 +155,10 @@ const PrintableWorksheets = () => {
             // Create download link
             const link = document.createElement("a");
             link.href = `data:application/pdf;base64,${data.worksheet_pdf}`;
-            link.download = `${worksheet.title.replace(/[^a-z0-9]/gi, "_")}.pdf`;
+            link.download = `${worksheet.title.replace(
+              /[^a-z0-9]/gi,
+              "_"
+            )}.pdf`;
             link.click();
 
             toast({
@@ -186,7 +191,7 @@ const PrintableWorksheets = () => {
         `💳 Premium Feature\n\n` +
           `This worksheet costs £0.99 to download.\n\n` +
           `"${worksheet.title}"\n\n` +
-          `Would you like to proceed to payment?`,
+          `Would you like to proceed to payment?`
       );
 
       if (confirmed) {
@@ -572,7 +577,7 @@ const PrintableWorksheets = () => {
         item.category.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (item.topics &&
         item.topics.some((topic) =>
-          topic.toLowerCase().includes(searchTerm.toLowerCase()),
+          topic.toLowerCase().includes(searchTerm.toLowerCase())
         ));
 
     const matchesAge = selectedAge === "all" || item.age === selectedAge;
@@ -590,7 +595,11 @@ const PrintableWorksheets = () => {
       console.log("Generating preview for:", worksheet.title);
 
       // Create direct PDF URL for better browser compatibility
-      const directPdfUrl = `${BACKEND_URL}/printables/preview-pdf/${worksheet.id}?title=${encodeURIComponent(worksheet.title)}&category=${encodeURIComponent(selectedCategory)}`;
+      const directPdfUrl = `${BACKEND_URL}/printables/preview-pdf/${
+        worksheet.id
+      }?title=${encodeURIComponent(
+        worksheet.title
+      )}&category=${encodeURIComponent(selectedCategory)}`;
 
       // Also generate preview via API for fallback
       const response = await fetch(`${BACKEND_URL}/printables/preview`, {
@@ -625,7 +634,11 @@ const PrintableWorksheets = () => {
     } catch (error) {
       console.error("Preview failed:", error);
       // Fallback to direct PDF URL
-      const directPdfUrl = `${BACKEND_URL}/printables/preview-pdf/${worksheet.id}?title=${encodeURIComponent(worksheet.title)}&category=${encodeURIComponent(selectedCategory)}`;
+      const directPdfUrl = `${BACKEND_URL}/printables/preview-pdf/${
+        worksheet.id
+      }?title=${encodeURIComponent(
+        worksheet.title
+      )}&category=${encodeURIComponent(selectedCategory)}`;
       setPreviewModal((prev) => ({
         ...prev,
         previewData: {
@@ -708,7 +721,10 @@ const PrintableWorksheets = () => {
                         <p className="text-gray-600 mb-4">PDF Preview Ready</p>
                         <a
                           href={previewModal.previewData.preview_pdf}
-                          download={`Preview_${previewModal.worksheet?.title?.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`}
+                          download={`Preview_${previewModal.worksheet?.title?.replace(
+                            /[^a-zA-Z0-9]/g,
+                            "_"
+                          )}.pdf`}
                           className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                         >
                           <Download className="w-4 h-4 mr-2" />
@@ -739,7 +755,10 @@ const PrintableWorksheets = () => {
                   ) : (
                     <a
                       href={previewModal.previewData.preview_pdf}
-                      download={`Preview_${previewModal.worksheet?.title?.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`}
+                      download={`Preview_${previewModal.worksheet?.title?.replace(
+                        /[^a-zA-Z0-9]/g,
+                        "_"
+                      )}.pdf`}
                       className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
                     >
                       <Eye className="w-4 h-4 mr-2" />
@@ -824,10 +843,10 @@ const PrintableWorksheets = () => {
                 worksheet.difficulty === "Beginner"
                   ? "border-green-300 text-green-700"
                   : worksheet.difficulty === "Intermediate"
-                    ? "border-yellow-300 text-yellow-700"
-                    : worksheet.difficulty === "Advanced"
-                      ? "border-orange-300 text-orange-700"
-                      : "border-red-300 text-red-700"
+                  ? "border-yellow-300 text-yellow-700"
+                  : worksheet.difficulty === "Advanced"
+                  ? "border-orange-300 text-orange-700"
+                  : "border-red-300 text-red-700"
               }`}
             >
               {worksheet.difficulty}
@@ -877,10 +896,8 @@ const PrintableWorksheets = () => {
                 onClick={() => handleDownload(worksheet)}
                 className={`flex-1 ${
                   user &&
-                  (
-                    user.subscription_tier === "premium" ||
-                      user.subscription_tier === "unlimited"
-                  )
+                  (user.subscription_tier === "premium" ||
+                    user.subscription_tier === "unlimited")
                     ? "bg-green-600 hover:bg-green-700 text-white"
                     : "bg-blue-600 hover:bg-blue-700 text-white"
                 }`}
@@ -933,16 +950,17 @@ const PrintableWorksheets = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4">
-      <div className="max-w-7xl mx-auto">
+    <PageLayout
+      title={
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Brain className="w-8 h-8 text-blue-600" />
+          AI-Powered Printable Worksheets
+        </Box>
+      }
+    >
+      <div>
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Brain className="w-8 h-8 text-blue-600" />
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              AI-Powered Printable Worksheets
-            </h1>
-          </div>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Unlimited professionally designed worksheets generated by advanced
             AI for the complete British curriculum. From EYFS to University
@@ -1048,7 +1066,7 @@ const PrintableWorksheets = () => {
         {/* Preview Modal */}
         <PreviewModal />
       </div>
-    </div>
+    </PageLayout>
   );
 };
 

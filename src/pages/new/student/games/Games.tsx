@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function Games() {
-  return <div>Games</div>;
+  return <PageLayout title="Games">Games</PageLayout>;
 }

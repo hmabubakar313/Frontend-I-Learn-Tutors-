@@ -10,6 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import PageLayout from "@/app-layout/PageLayout";
+import { Box } from "@mui/material";
 
 const MySessions = () => {
   const { user } = useAuth();
@@ -34,7 +36,7 @@ const MySessions = () => {
           subject: "Mathematics",
           topic: "Quadratic Equations",
           scheduled_at: new Date(
-            Date.now() + 24 * 60 * 60 * 1000,
+            Date.now() + 24 * 60 * 60 * 1000
           ).toISOString(),
           duration: 60,
           status: "scheduled",
@@ -87,19 +89,14 @@ const MySessions = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center text-2xl">
-            <Calendar className="w-6 h-6 mr-3 text-blue-600" />
-            My Sessions
-          </CardTitle>
-          <CardDescription>
-            View and manage your tutoring sessions
-          </CardDescription>
-        </CardHeader>
-      </Card>
-
+    <PageLayout
+      title={
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Calendar className="w-6 h-6 mr-3 text-blue-600" />
+          My Sessions
+        </Box>
+      }
+    >
       <Card>
         <CardHeader>
           <CardTitle>Your Sessions</CardTitle>
@@ -148,7 +145,7 @@ const MySessions = () => {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 };
 

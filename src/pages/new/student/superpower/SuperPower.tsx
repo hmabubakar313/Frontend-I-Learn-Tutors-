@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function SuperPower() {
-  return <div>SuperPower</div>;
+  return <PageLayout title="SuperPower">SuperPower</PageLayout>;
 }

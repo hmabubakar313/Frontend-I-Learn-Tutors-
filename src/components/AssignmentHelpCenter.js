@@ -15,6 +15,7 @@ import {
 import { useCallback, useRef, useState } from "react";
 import { useToast } from "../hooks/use-toast";
 import { BACKEND_URL } from "../services/api";
+import PageLayout from "@/app-layout/PageLayout";
 
 const AssignmentHelpCenter = () => {
   const { toast } = useToast();
@@ -220,7 +221,7 @@ const AssignmentHelpCenter = () => {
             subject: assignmentForm.subject,
             word_count: assignmentForm.word_count,
           }),
-        },
+        }
       );
       if (response.ok) {
         const data = await response.json();
@@ -264,7 +265,7 @@ const AssignmentHelpCenter = () => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(paymentData),
-        },
+        }
       );
       if (response.ok) {
         const data = await response.json();
@@ -417,13 +418,13 @@ const AssignmentHelpCenter = () => {
         setGeneratedCitation(
           `${author || "Author, A."} (${date || "2024"}). ${
             title || "Title"
-          }. Retrieved from ${url || "URL"}`,
+          }. Retrieved from ${url || "URL"}`
         );
       } else if (citationStyle === "harvard") {
         setGeneratedCitation(
           `${author || "Author, A."} ${date || "2024"}, '${
             title || "Title"
-          }', viewed ${new Date().toLocaleDateString()}, <${url || "URL"}>.`,
+          }', viewed ${new Date().toLocaleDateString()}, <${url || "URL"}>.`
         );
       }
     };
@@ -474,7 +475,7 @@ const AssignmentHelpCenter = () => {
                     onClick={() =>
                       style.free
                         ? setCitationStyle(
-                            style.name.toLowerCase().split(" ")[0],
+                            style.name.toLowerCase().split(" ")[0]
                           )
                         : handlePayment(style)
                     }
@@ -725,7 +726,7 @@ const AssignmentHelpCenter = () => {
                             assignment_type: assignmentForm.assignment_type,
                             academic_level: assignmentForm.academic_level,
                           }),
-                        },
+                        }
                       );
                       if (response.ok) {
                         const data = await response.json();
@@ -736,7 +737,7 @@ const AssignmentHelpCenter = () => {
                             description: `Your ${
                               data.word_count
                             }-word text has been proofread successfully. Cost: £${data.cost.toFixed(
-                              2,
+                              2
                             )}`,
                           });
                         } else {
@@ -806,93 +807,82 @@ const AssignmentHelpCenter = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="p-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            🎓 Assignment Help Center
-          </h1>
-          <p className="text-gray-600 mb-3">
-            Advanced AI tutoring powered by expert teaching methodologies -
-            Comprehensive academic excellence support
+    <PageLayout title="🎓 Assignment Help Center">
+      <div className="mb-8">
+        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg">
+          <h2 className="text-lg font-semibold text-blue-900 mb-2">
+            Our Academic Excellence Methodology
+          </h2>
+          <p className="text-blue-800 text-sm leading-relaxed">
+            We provide comprehensive academic mentorship through our innovative
+            AI tutoring system, powered by proven pedagogical methods from
+            experienced educators. Our approach ensures thorough conceptual
+            understanding before advancing to assignment development,
+            replicating the personalised guidance of premium private tutoring.
           </p>
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg">
-            <h2 className="text-lg font-semibold text-blue-900 mb-2">
-              Our Academic Excellence Methodology
-            </h2>
-            <p className="text-blue-800 text-sm leading-relaxed">
-              We provide comprehensive academic mentorship through our
-              innovative AI tutoring system, powered by proven pedagogical
-              methods from experienced educators. Our approach ensures thorough
-              conceptual understanding before advancing to assignment
-              development, replicating the personalised guidance of premium
-              private tutoring.
-            </p>
-          </div>
         </div>
-        <div className="flex flex-wrap gap-2 mb-6 bg-white p-2 rounded-lg shadow-sm">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
-                activeTab === tab.id
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
-              {tab.icon}
-              {tab.name}
-              {tab.free && (
-                <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">
-                  FREE
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-        {renderTabContent()}
-        {showTermsModal && <TermsModal />}
-        {showPaymentModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-              <h3 className="text-lg font-semibold mb-4">Complete Purchase</h3>
-              <div className="mb-4">
-                <p className="text-gray-600">Service: {selectedTool?.title}</p>
-                <p className="text-gray-600">
-                  Tier: {selectedTool?.tier?.toUpperCase() || "BASIC"}
-                </p>
-                <p className="text-gray-600">
-                  Word Range: {selectedTool?.word_range || "N/A"}
-                </p>
-                <p className="text-xl font-bold text-purple-600">
-                  {selectedTool?.price}
-                </p>
-                <p className="text-sm text-green-600 font-medium mt-2">
-                  Service Type: Guided AI Powered by Real Tutors Teaching
-                  Methods
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => setShowPaymentModal(false)}
-                  className="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={processPayment}
-                  className="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 flex items-center justify-center gap-2"
-                >
-                  <CreditCard className="w-4 h-4" />
-                  Pay Now
-                </button>
-              </div>
+      </div>
+      <div className="flex flex-wrap gap-2 mb-6 bg-white p-2 rounded-lg shadow-sm">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
+              activeTab === tab.id
+                ? "bg-blue-600 text-white"
+                : "text-gray-700 hover:bg-gray-100"
+            }`}
+          >
+            {tab.icon}
+            {tab.name}
+            {tab.free && (
+              <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">
+                FREE
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+      {renderTabContent()}
+      {showTermsModal && <TermsModal />}
+      {showPaymentModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <h3 className="text-lg font-semibold mb-4">Complete Purchase</h3>
+            <div className="mb-4">
+              <p className="text-gray-600">Service: {selectedTool?.title}</p>
+              <p className="text-gray-600">
+                Tier: {selectedTool?.tier?.toUpperCase() || "BASIC"}
+              </p>
+              <p className="text-gray-600">
+                Word Range: {selectedTool?.word_range || "N/A"}
+              </p>
+              <p className="text-xl font-bold text-purple-600">
+                {selectedTool?.price}
+              </p>
+              <p className="text-sm text-green-600 font-medium mt-2">
+                Service Type: Guided AI Powered by Real Tutors Teaching Methods
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowPaymentModal(false)}
+                className="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={processPayment}
+                className="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 flex items-center justify-center gap-2"
+              >
+                <CreditCard className="w-4 h-4" />
+                Pay Now
+              </button>
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+    </PageLayout>
   );
 };
 
@@ -1094,7 +1084,7 @@ const WritingServices = ({
           onClick={() => {
             if (!assignmentForm.subject || !assignmentForm.description) {
               alert(
-                "Please fill in both Subject and Assignment Description before getting pricing.",
+                "Please fill in both Subject and Assignment Description before getting pricing."
               );
               return;
             }
@@ -1109,7 +1099,7 @@ const WritingServices = ({
           onClick={() => {
             if (!assignmentForm.subject || !assignmentForm.description) {
               alert(
-                "Please fill in both Subject and Assignment Description before getting AI guidance.",
+                "Please fill in both Subject and Assignment Description before getting AI guidance."
               );
               return;
             }

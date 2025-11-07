@@ -17,6 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import PageLayout from "@/app-layout/PageLayout";
 
 const StudyMaterialsNew = () => {
   const { toast } = useToast();
@@ -168,7 +169,7 @@ const StudyMaterialsNew = () => {
     // Filter by material type
     if (selectedMaterialType !== "all") {
       filtered = filtered.filter(
-        (material) => material.type === selectedMaterialType,
+        (material) => material.type === selectedMaterialType
       );
     }
 
@@ -181,8 +182,8 @@ const StudyMaterialsNew = () => {
             .toLowerCase()
             .includes(searchTerm.toLowerCase()) ||
           material.topics.some((topic) =>
-            topic.toLowerCase().includes(searchTerm.toLowerCase()),
-          ),
+            topic.toLowerCase().includes(searchTerm.toLowerCase())
+          )
       );
     }
 
@@ -203,14 +204,16 @@ const StudyMaterialsNew = () => {
       keyStage.includes("1") || keyStage.includes("2")
         ? "beginner"
         : keyStage.includes("3")
-          ? "intermediate"
-          : "advanced";
+        ? "intermediate"
+        : "advanced";
 
     const session = sessionTemplate[difficultyLevel];
 
     toast({
       title: "🎓 AI Study Session Started",
-      description: `${session.duration} session on ${material?.title || "General Topics"}`,
+      description: `${session.duration} session on ${
+        material?.title || "General Topics"
+      }`,
     });
   };
 
@@ -266,18 +269,7 @@ const StudyMaterialsNew = () => {
     }
   };
   return (
-    <div className="max-w-7xl mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          British Curriculum Study Materials
-        </h1>
-        <p className="text-lg text-gray-600">
-          Complete worksheets, practice papers and interactive materials for all
-          Key Stages
-        </p>
-      </div>
-
+    <PageLayout title="British Curriculum Study Materials">
       {/* Search and Filters */}
       <Card>
         <CardContent className="p-6">
@@ -436,7 +428,7 @@ const StudyMaterialsNew = () => {
                         startAISession(
                           selectedSubject,
                           selectedKeyStage,
-                          material,
+                          material
                         )
                       }
                       size="sm"
@@ -504,7 +496,7 @@ const StudyMaterialsNew = () => {
               <div className="text-2xl font-bold text-green-600">
                 {
                   Object.keys(userProgress).filter(
-                    (id) => userProgress[id].completed,
+                    (id) => userProgress[id].completed
                   ).length
                 }
               </div>
@@ -525,7 +517,7 @@ const StudyMaterialsNew = () => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 };
 

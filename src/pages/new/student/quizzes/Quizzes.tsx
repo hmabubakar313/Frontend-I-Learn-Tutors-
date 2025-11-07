@@ -1,3 +1,5 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function Quizzes() {
-  return <div>Quizzes</div>;
+  return <PageLayout title="Quizzes">Quizzes</PageLayout>;
 }
