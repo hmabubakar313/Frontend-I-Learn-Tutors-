@@ -23,6 +23,8 @@ import {
 } from "./ui/card";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import PageLayout from "@/app-layout/PageLayout";
+import { Box } from "@mui/material";
 
 const LiveTutoringRequest = () => {
   const { user } = useAuth();
@@ -151,10 +153,17 @@ const LiveTutoringRequest = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <PageLayout
+      title={
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Zap className="w-6 h-6 mr-3 text-blue-600" />
+          Request Live Tutoring
+        </Box>
+      }
+    >
       {/* Request Live Tutoring */}
-      <Card className="border-blue-200 shadow-lg">
-        <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50">
+      <Card className="border-blue-200 shadow-lg mb-4">
+        {/* <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50">
           <CardTitle className="flex items-center text-2xl">
             <Zap className="w-6 h-6 mr-3 text-blue-600" />
             Request Live Tutoring
@@ -162,7 +171,7 @@ const LiveTutoringRequest = () => {
           <CardDescription className="text-base">
             Get instant help from our qualified I Learn Tutors tutors
           </CardDescription>
-        </CardHeader>
+        </CardHeader> */}
         <CardContent className="p-6">
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -333,7 +342,7 @@ const LiveTutoringRequest = () => {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 };
 

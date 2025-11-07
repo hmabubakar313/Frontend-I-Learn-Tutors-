@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Progress } from "./ui/progress";
+import PageLayout from "@/app-layout/PageLayout";
 
 // Language Learning like Arabic.fi
 const LanguageLearning = () => {
@@ -614,7 +615,7 @@ const LanguageLearning = () => {
         // Get available voices for the language
         const voices = speechSynthesis.getVoices();
         const preferredVoice = voices.find((voice) =>
-          voice.lang.startsWith(utterance.lang.substring(0, 2)),
+          voice.lang.startsWith(utterance.lang.substring(0, 2))
         );
 
         if (preferredVoice) {
@@ -695,15 +696,15 @@ const LanguageLearning = () => {
       console.log("Available voices:");
       console.log(
         "Arabic voices:",
-        arabicVoices.map((v) => `${v.name} (${v.lang})`),
+        arabicVoices.map((v) => `${v.name} (${v.lang})`)
       );
       console.log(
         "French voices:",
-        frenchVoices.map((v) => `${v.name} (${v.lang})`),
+        frenchVoices.map((v) => `${v.name} (${v.lang})`)
       );
       console.log(
         "Spanish voices:",
-        spanishVoices.map((v) => `${v.name} (${v.lang})`),
+        spanishVoices.map((v) => `${v.name} (${v.lang})`)
       );
     }
   };
@@ -729,17 +730,7 @@ const LanguageLearning = () => {
   const currentLanguage = languages[selectedLanguage];
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          Language Learning Centre
-        </h1>
-        <p className="text-lg text-gray-600">
-          Interactive lessons with pronunciation guides
-        </p>
-      </div>
-
+    <PageLayout title="Language Learning Centre">
       {/* Language Selection */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {Object.entries(languages).map(([key, lang]) => (
@@ -781,7 +772,7 @@ const LanguageLearning = () => {
                 playAudio(
                   "test.mp3",
                   `Hello, this is a test in ${currentLanguage.name}`,
-                  selectedLanguage,
+                  selectedLanguage
                 )
               }
               disabled={isPlaying}
@@ -934,7 +925,7 @@ const LanguageLearning = () => {
                                 item.audio,
                                 item.arabic || item.french || item.spanish,
                                 selectedLanguage,
-                                index,
+                                index
                               )
                             }
                             disabled={
@@ -1049,7 +1040,7 @@ const LanguageLearning = () => {
                                     phrase.french ||
                                     phrase.spanish,
                                   selectedLanguage,
-                                  phraseIndex,
+                                  phraseIndex
                                 )
                               }
                               disabled={
@@ -1098,7 +1089,7 @@ const LanguageLearning = () => {
                           >
                             {option}
                           </Button>
-                        ),
+                        )
                       )}
                     </div>
                   </Card>
@@ -1122,7 +1113,7 @@ const LanguageLearning = () => {
           </Card>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

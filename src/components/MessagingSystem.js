@@ -17,6 +17,7 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
+import PageLayout from "@/app-layout/PageLayout";
 
 const MessagingSystem = () => {
   const { user } = useAuth();
@@ -64,17 +65,17 @@ const MessagingSystem = () => {
     // Sort messages within each conversation
     Object.values(convos).forEach((convo) => {
       convo.messages.sort(
-        (a, b) => new Date(a.timestamp) - new Date(b.timestamp),
+        (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
       );
     });
 
     return Object.values(convos).sort(
-      (a, b) => new Date(b.timestamp) - new Date(a.timestamp),
+      (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
     );
   }, [messages]);
 
   const filteredConversations = conversations.filter((convo) =>
-    convo.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    convo.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const scrollToBottom = () => {
@@ -139,14 +140,7 @@ const MessagingSystem = () => {
   };
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Messages</h1>
-        <p className="text-gray-600">
-          Connect with your tutors and get instant help
-        </p>
-      </div>
-
+    <PageLayout title="Messages">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[700px]">
         {/* Conversations List */}
         <Card className="lg:col-span-1">
@@ -389,7 +383,7 @@ const MessagingSystem = () => {
           )}
         </Card>
       </div>
-    </div>
+    </PageLayout>
   );
 };
 

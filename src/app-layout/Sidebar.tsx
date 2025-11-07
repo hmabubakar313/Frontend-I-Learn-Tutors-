@@ -1,3 +1,4 @@
+import { useUser } from "@clerk/clerk-react";
 import { ExpandMoreRounded } from "@mui/icons-material";
 import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, type SyntheticEvent, useMemo, useState } from "react";
@@ -6,14 +7,10 @@ import { useMatch, useNavigate } from "react-router-dom";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,
-  type UserDTO,
 } from "./SidebarListConfig";
 
 export default function Sidebar() {
-  const user: UserDTO = {
-    username: "Javed",
-    type: "admin",
-  };
+  const { user, isLoaded } = useUser();
 
   const [value, setValue] = useState(0);
   const navigate = useNavigate();
@@ -25,6 +22,12 @@ export default function Sidebar() {
   const sidebarList = useMemo(() => {
     return getSidebarListConfig(user);
   }, [user]);
+
+  if (!isLoaded) {
+    return <h1> Loading...</h1>;
+  }
+
+  if (!user) return;
 
   return (
     <Tabs
@@ -94,7 +97,7 @@ function SidebarListItem({
         iconPosition="start"
         onClick={() => {
           if (item.children?.length) {
-            onTabClick();
+            // onTabClick();
             setIsCollapsed(!isCollapsed);
           } else if (item.path) {
             onTabClick?.(item.path);
@@ -187,7 +190,7 @@ function SidebarListItem({
                   item={childItem}
                   isChildren
                   index={index}
-                  onTabClick={() => {}}
+                  onTabClick={onTabClick}
                 />
               </Box>
             ))}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BACKEND_URL } from "../services/api";
+import PageLayout from "@/app-layout/PageLayout";
 
 const CompleteWorkingVideoCall = () => {
   const videoRef = useRef(null);
@@ -71,7 +72,7 @@ const CompleteWorkingVideoCall = () => {
             sender_role: "student", // This would be dynamic based on user role
             timestamp: new Date().toISOString(),
           }),
-        },
+        }
       );
 
       if (response.ok) {
@@ -157,9 +158,8 @@ const CompleteWorkingVideoCall = () => {
 
   // Play connection sound
   const playConnectionSound = () => {
-    const audioContext = new (
-      window.AudioContext || window.webkitAudioContext
-    )();
+    const audioContext = new (window.AudioContext ||
+      window.webkitAudioContext)();
     const oscillator = audioContext.createOscillator();
     const gainNode = audioContext.createGain();
 
@@ -172,7 +172,7 @@ const CompleteWorkingVideoCall = () => {
     gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(
       0.01,
-      audioContext.currentTime + 0.5,
+      audioContext.currentTime + 0.5
     );
 
     oscillator.start(audioContext.currentTime);
@@ -183,7 +183,7 @@ const CompleteWorkingVideoCall = () => {
   const generateAgoraToken = async (
     channelName,
     uid = 0,
-    role = "publisher",
+    role = "publisher"
   ) => {
     try {
       const response = await fetch(`${BACKEND_URL}/agora/token`, {
@@ -250,7 +250,7 @@ const CompleteWorkingVideoCall = () => {
 
       console.log(
         "🎥 StartVideo called - GDPR consent status:",
-        gdprConsentGiven,
+        gdprConsentGiven
       );
 
       // Check if GDPR consent is already given
@@ -263,7 +263,7 @@ const CompleteWorkingVideoCall = () => {
         console.log("📋 Showing GDPR consent modal");
         setShowGDPRConsent(true);
         speakText(
-          "Before we start, we need your consent to record this tutoring session for quality and training purposes.",
+          "Before we start, we need your consent to record this tutoring session for quality and training purposes."
         );
       }
     } catch (error) {
@@ -271,7 +271,7 @@ const CompleteWorkingVideoCall = () => {
       setError(error.message);
       setStatus("Failed to start video");
       speakText(
-        "Error starting video connection. Please check your camera and microphone permissions.",
+        "Error starting video connection. Please check your camera and microphone permissions."
       );
     }
   };
@@ -281,7 +281,7 @@ const CompleteWorkingVideoCall = () => {
     try {
       setStatus("Starting video with recording consent...");
       speakText(
-        "Thank you for your consent. Starting your tutoring session with recording enabled for quality and training purposes.",
+        "Thank you for your consent. Starting your tutoring session with recording enabled for quality and training purposes."
       );
 
       // Load session information
@@ -295,7 +295,7 @@ const CompleteWorkingVideoCall = () => {
         const agoraToken = await generateAgoraToken(
           channelName,
           0,
-          "publisher",
+          "publisher"
         );
         console.log("✅ Agora token generated successfully:", {
           appId: agoraToken.appId,
@@ -335,7 +335,7 @@ const CompleteWorkingVideoCall = () => {
       setStatus(
         isRecording
           ? "🔴 Session connected - Recording for training and quality purposes"
-          : "✅ Session connected successfully",
+          : "✅ Session connected successfully"
       );
       setStream(mediaStream);
 
@@ -357,12 +357,12 @@ const CompleteWorkingVideoCall = () => {
             if (videoRef.current && videoRef.current.readyState >= 2) {
               console.log("✅ Video stream is active and ready");
               setStatus(
-                "🔴 Session connected - Recording for training and quality purposes",
+                "🔴 Session connected - Recording for training and quality purposes"
               );
             } else {
               console.warn("⚠️ Video stream may not be displaying properly");
               setError(
-                "Video may not be displaying - please refresh if needed",
+                "Video may not be displaying - please refresh if needed"
               );
             }
           }, 1000);
@@ -374,11 +374,11 @@ const CompleteWorkingVideoCall = () => {
           if (sessionInfo) {
             if (isRecording) {
               speakText(
-                "Your tutoring session is connected and recording for training and quality purposes. Your tutor will join shortly.",
+                "Your tutoring session is connected and recording for training and quality purposes. Your tutor will join shortly."
               );
             } else {
               speakText(
-                "Your tutoring session is connected. Your tutor will join shortly.",
+                "Your tutoring session is connected. Your tutor will join shortly."
               );
             }
           } else {
@@ -387,7 +387,7 @@ const CompleteWorkingVideoCall = () => {
         } catch (playError) {
           console.warn(
             "Autoplay failed, enabling controls and retrying...",
-            playError,
+            playError
           );
           videoRef.current.controls = true;
 
@@ -408,8 +408,16 @@ const CompleteWorkingVideoCall = () => {
 
       // Add session message to chat
       const sessionMessage = sessionInfo
-        ? `🎓 Your tutoring session is connected! Session ID: ${sessionId}. ${isRecording ? "This session is being recorded for training and quality purposes." : ""}`
-        : `📹 Video call started. ${isRecording ? "This session is being recorded for training and quality purposes." : ""}`;
+        ? `🎓 Your tutoring session is connected! Session ID: ${sessionId}. ${
+            isRecording
+              ? "This session is being recorded for training and quality purposes."
+              : ""
+          }`
+        : `📹 Video call started. ${
+            isRecording
+              ? "This session is being recorded for training and quality purposes."
+              : ""
+          }`;
 
       setMessages((prev) => [
         ...prev,
@@ -455,7 +463,7 @@ const CompleteWorkingVideoCall = () => {
     setShowGDPRConsent(false);
     setStatus("Recording declined - Session will continue without recording");
     speakText(
-      "Recording declined. Your tutoring session will continue without being recorded, but this may limit some quality features.",
+      "Recording declined. Your tutoring session will continue without being recorded, but this may limit some quality features."
     );
 
     // Start video without recording
@@ -496,7 +504,7 @@ const CompleteWorkingVideoCall = () => {
           // Play connection sound
           playConnectionSound();
           speakText(
-            "Your tutoring session is now connected without recording.",
+            "Your tutoring session is now connected without recording."
           );
         } catch (playError) {
           console.warn("Autoplay failed, enabling controls");
@@ -519,7 +527,7 @@ const CompleteWorkingVideoCall = () => {
       setError(error.message);
       setStatus("Failed to start video");
       speakText(
-        "Error starting video connection. Please check your camera and microphone permissions.",
+        "Error starting video connection. Please check your camera and microphone permissions."
       );
     } finally {
       setIsStarting(false);
@@ -733,7 +741,7 @@ const CompleteWorkingVideoCall = () => {
         0,
         0,
         canvasRef.current.width,
-        canvasRef.current.height,
+        canvasRef.current.height
       );
     }
   };
@@ -854,9 +862,11 @@ const CompleteWorkingVideoCall = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            message: `[Video Session Context: Student is in a live video tutoring session ${sessionId ? `(Session ID: ${sessionId})` : ""}] ${currentInput}`,
+            message: `[Video Session Context: Student is in a live video tutoring session ${
+              sessionId ? `(Session ID: ${sessionId})` : ""
+            }] ${currentInput}`,
           }),
-        },
+        }
       );
 
       if (response.ok) {
@@ -934,70 +944,22 @@ const CompleteWorkingVideoCall = () => {
   };
 
   return (
-    <div
-      style={{
-        padding: "20px",
-        maxWidth: "100%",
-        margin: "0 auto",
-        backgroundColor: "#f8f9fa",
-        minHeight: "100vh",
-      }}
-    >
-      {/* Header */}
-      <div style={{ textAlign: "center", marginBottom: "20px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            marginBottom: "10px",
-          }}
-        >
-          <img
-            src="/logo.png"
-            alt="I Learn Tutors"
-            style={{ height: "40px", marginRight: "10px" }}
-            onError={(e) => {
-              e.target.src = "/ilearn-tutors-logo.png";
-              e.target.onerror = null;
-            }}
-          />
-          <h1
-            style={{
-              margin: 0,
-              fontSize: "1.5rem",
-              fontWeight: "600",
-              background: "linear-gradient(135deg, #10b981, #059669)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            I Learn Tutors - Video Call
-          </h1>
-        </div>
-        {sessionId && (
-          <div style={{ fontSize: "0.9rem", color: "#6b7280" }}>
-            Session ID: {sessionId}
-          </div>
-        )}
-      </div>
-
+    <PageLayout title="I Learn Tutors - Video Call">
       {/* Status */}
       <div
         style={{
           backgroundColor: status.includes("❌")
             ? "#f8d7da"
             : status.includes("✅") || status.includes("🔴")
-              ? "#d4edda"
-              : "#fff3cd",
+            ? "#d4edda"
+            : "#fff3cd",
           border:
             "1px solid " +
             (status.includes("❌")
               ? "#f5c6cb"
               : status.includes("✅") || status.includes("🔴")
-                ? "#c3e6cb"
-                : "#ffeaa7"),
+              ? "#c3e6cb"
+              : "#ffeaa7"),
           padding: "12px",
           borderRadius: "8px",
           marginBottom: "20px",
@@ -1422,8 +1384,8 @@ const CompleteWorkingVideoCall = () => {
                       message.sender === "user"
                         ? "#007bff"
                         : message.sender === "system"
-                          ? "#f8f9fa"
-                          : "#6f42c1",
+                        ? "#f8f9fa"
+                        : "#6f42c1",
                     color: message.sender === "system" ? "#666" : "white",
                     padding: "8px 12px",
                     borderRadius: "18px",
@@ -1984,7 +1946,7 @@ const CompleteWorkingVideoCall = () => {
           </div>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

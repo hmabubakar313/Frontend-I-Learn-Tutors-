@@ -1,3 +1,4 @@
+import type { UserResource } from "@clerk/types";
 import type { FunctionComponent } from "react";
 import AnnouncementIcon from "@/assets/icons/sidebar/announcement.svg?react";
 import AssignmentIcon from "@/assets/icons/sidebar/assignments.svg?react";
@@ -28,12 +29,18 @@ export interface UserDTO {
   type: "student" | "tutor" | "parent" | "admin"; // update as needed
 }
 
-export function getSidebarListConfig(user?: UserDTO): SidebarItemConfig[] {
+type UserRole = "student" | "tutor" | "parent" | "admin";
+
+export function getSidebarListConfig(
+  user?: UserResource | null,
+): SidebarItemConfig[] {
   if (!user) return [];
+
+  const userType = user.publicMetadata?.role as UserRole;
 
   const { STUDENT } = appPath;
 
-  switch (user.type) {
+  switch (userType) {
     case "student":
       return [
         {

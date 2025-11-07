@@ -104,7 +104,7 @@ const StudentDashboard = () => {
       const loginTimestamp = localStorage.getItem("login_timestamp");
       const lastPasswordReset = localStorage.getItem("last_password_reset");
       const temporaryPasswordLogin = localStorage.getItem(
-        "temporary_password_login",
+        "temporary_password_login"
       );
 
       if (temporaryPasswordLogin === "true") {
@@ -134,7 +134,7 @@ const StudentDashboard = () => {
       if (diff > 0) {
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor(
-          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
         );
         setTimeRemaining(`${days}d ${hours}h remaining`);
       } else {
@@ -245,7 +245,7 @@ const StudentDashboard = () => {
             cancel_url:
               window.location.origin + "/student?subscription=cancelled",
           }),
-        },
+        }
       );
       const data = await response.json();
 
@@ -267,6 +267,8 @@ const StudentDashboard = () => {
     setShowSubscriptionModal(false);
     // Optionally redirect to home or show limited access message
   };
+
+  console.log("asdasdasdasd");
 
   return (
     <SidebarProvider>
@@ -308,7 +310,9 @@ const StudentDashboard = () => {
         <AppSidebar />
         <SidebarInset>
           <div
-            className={`flex-1 overflow-auto ${user?.subscription_status === "trial" ? "pt-20" : ""}`}
+            className={`flex-1 overflow-auto ${
+              user?.subscription_status === "trial" ? "pt-20" : ""
+            }`}
           >
             <Routes>
               <Route path="/" element={<StudentOverview />} />

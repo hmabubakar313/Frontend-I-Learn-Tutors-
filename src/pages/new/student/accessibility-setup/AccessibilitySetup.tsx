@@ -1,3 +1,7 @@
+import PageLayout from "@/app-layout/PageLayout";
+
 export default function AccessibilitySetup() {
-  return <div>AccessibilitySetup</div>;
+  return (
+    <PageLayout title="Accessibility Setup">AccessibilitySetup</PageLayout>
+  );
 }

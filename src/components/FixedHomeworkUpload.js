@@ -17,6 +17,8 @@ import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Progress } from "./ui/progress";
 import { Textarea } from "./ui/textarea";
+import PageLayout from "@/app-layout/PageLayout";
+import { Box } from "@mui/material";
 
 const FixedHomeworkUpload = () => {
   const { user } = useAuth();
@@ -94,7 +96,7 @@ const FixedHomeworkUpload = () => {
 
       if (!allowedTypes.includes(file.type)) {
         alert(
-          `File ${file.name} is not supported. Please use images, PDF, or Word documents.`,
+          `File ${file.name} is not supported. Please use images, PDF, or Word documents.`
         );
         return;
       }
@@ -116,8 +118,8 @@ const FixedHomeworkUpload = () => {
         reader.onload = (e) => {
           setFiles((prev) =>
             prev.map((f) =>
-              f.id === fileObj.id ? { ...f, preview: e.target.result } : f,
-            ),
+              f.id === fileObj.id ? { ...f, preview: e.target.result } : f
+            )
           );
         };
         reader.readAsDataURL(fileObj.file);
@@ -223,7 +225,7 @@ const FixedHomeworkUpload = () => {
 
         setTimeout(() => {
           alert(
-            `✅ Homework uploaded successfully! Homework ID: ${result.homework_id}. You will receive help within 24-48 hours.`,
+            `✅ Homework uploaded successfully! Homework ID: ${result.homework_id}. You will receive help within 24-48 hours.`
           );
 
           // Reset form
@@ -263,7 +265,7 @@ const FixedHomeworkUpload = () => {
         {
           method: "POST",
           body: formData,
-        },
+        }
       );
 
       if (response.ok) {
@@ -284,29 +286,15 @@ const FixedHomeworkUpload = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <PageLayout
+      title={
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Upload className="w-6 h-6 mr-2 text-blue-500" />
+          📚 Homework Upload & Help
+        </Box>
+      }
+    >
       <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold text-gray-900 flex items-center justify-between">
-            <div className="flex items-center">
-              <Upload className="w-6 h-6 mr-2 text-blue-500" />📚 Homework
-              Upload & Help
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={toggleHistory}
-              className="flex items-center"
-            >
-              <History className="w-4 h-4 mr-2" />
-              {showHistory ? "Hide History" : "View History"}
-            </Button>
-          </CardTitle>
-          <p className="text-gray-600">
-            Upload your homework, assignments, or questions and get expert help
-          </p>
-        </CardHeader>
-
         <CardContent className="space-y-6">
           {/* Pricing Notice */}
           {!isSubscriber && (
@@ -563,8 +551,8 @@ const FixedHomeworkUpload = () => {
                             session.status === "uploaded"
                               ? "bg-blue-100 text-blue-800"
                               : session.status === "reviewed"
-                                ? "bg-green-100 text-green-800"
-                                : "bg-gray-100 text-gray-800"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-gray-100 text-gray-800"
                           }
                         >
                           {session.status}
@@ -643,7 +631,7 @@ const FixedHomeworkUpload = () => {
           </div>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

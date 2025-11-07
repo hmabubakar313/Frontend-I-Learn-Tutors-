@@ -21,6 +21,7 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Progress } from "./ui/progress";
+import PageLayout from "@/app-layout/PageLayout";
 
 const KhanAcademyContent = () => {
   const navigate = useNavigate();
@@ -532,12 +533,9 @@ const KhanAcademyContent = () => {
       : subjects[selectedSubject].keyStages[selectedKeyStage] || [];
 
   return (
-    <div className="p-8 space-y-8">
+    <PageLayout title="Learn Anything, For Free, Forever">
       {/* Header Section */}
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-gray-900">
-          Learn Anything, For Free, Forever
-        </h1>
+      <div className="my-4">
         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
           World-class education with UK curriculum. Practice at your own pace,
           get expert tutoring when you need it, and master subjects step by
@@ -689,7 +687,7 @@ const KhanAcademyContent = () => {
                             </span>
                             <div
                               className={`flex items-center px-2 py-1 rounded-full text-xs font-medium ${getMasteryColor(
-                                topic.mastery,
+                                topic.mastery
                               )}`}
                             >
                               {getMasteryIcon(topic.mastery)}
@@ -710,7 +708,7 @@ const KhanAcademyContent = () => {
                           handleStartLesson(
                             selectedSubject,
                             topic.id,
-                            topic.title,
+                            topic.title
                           )
                         }
                       >
@@ -821,7 +819,7 @@ const KhanAcademyContent = () => {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </PageLayout>
   );
 };
 

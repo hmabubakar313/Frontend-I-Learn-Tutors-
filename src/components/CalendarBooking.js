@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { useToast } from "../hooks/use-toast";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import PageLayout from "@/app-layout/PageLayout";
 
 const CalendarBooking = ({
   selectedTutor = null,
@@ -264,7 +265,7 @@ const CalendarBooking = ({
   const selectedSessionType = sessionTypes.find((st) => st.id === sessionType);
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-white">
+    <PageLayout title="Calendar Booking">
       <Card className="bg-white border border-gray-200 shadow-lg">
         <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50">
           <CardTitle className="flex items-center gap-2">
@@ -476,7 +477,7 @@ const CalendarBooking = ({
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 };
 
