@@ -82,7 +82,7 @@ export default function AIChatbot({
           body: JSON.stringify({ message }),
         };
         const response = await fetch(
-          "https://ai-chat-i-learn-tutors-development.up.railway.app/chat",
+          "https://ai-chat-i-learn-tutors-development.up.railway.app/career-advisor/chat",
           requestOptions,
         );
 

@@ -50,6 +50,7 @@ import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
 import WaitingList from "@/components/WaitingList/page";
+import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
 import NewProtectedRoute from "./ProtectedRoutes";
@@ -150,7 +151,8 @@ const appRoutes = (
     <Route element={<NewProtectedRoute requiredRole="student" />}>
       <Route
         path={appPath.STUDENT.DASHBOARD}
-        lazy={() => import("@/pages/new/student/dashboard")}
+        element={<Dashboard />}
+        // lazy={() => import("@/pages/new/student/dashboard")}
       />
       {/* <Route path="/" element={<StudentOverview />} /> */}
       <Route
