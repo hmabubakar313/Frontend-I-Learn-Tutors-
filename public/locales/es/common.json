@@ -14,18 +14,44 @@
       "setting": "Cuenta y Facturación"
     },
     "student": {
-      "dashboard": "Tablero",
-      "learning_hub": "Centro de Aprendizaje",
-      "learning_hub.assignment_help": "Ayuda con Tareas",
+      "dashboard": "Panel de control",
+      "learning_hub": "Centro de aprendizaje",
+      "learning_hub.assignment_help": "Ayuda con tareas",
       "learning_hub.superpower": "Superpoder",
-      "learning_hub.interactive_lessons": "Lecciones Interactivas",
-      "study_materials": "Materiales de Estudio",
+      "learning_hub.interactive_lessons": "Lecciones interactivas",
+
+      "study": "Materiales de estudio",
+      "study.little_learners": "Pequeños aprendices",
+      "study.worksheets": "Hojas de trabajo",
+      "study.visual_learning": "Aprendizaje visual",
+      "study.language_worksheets": "Hojas de idioma",
+      "study.practice_exercises": "Ejercicios prácticos",
+      "study.study_materials": "Materiales de estudio",
+
       "gamification": "Gamificación",
-      "live_tutoring": "Tutoría en Vivo",
-      "student_tools": "Herramientas del Estudiante",
-      "leaderboard": "Tabla de Clasificación",
+      "gamification.quizzes": "Cuestionarios",
+      "gamification.games": "Juegos",
+
+      "live_tutoring": "Tutoría en vivo",
+      "live_tutoring.find_sessions": "Buscar sesiones",
+      "live_tutoring.book_sessions": "Reservar sesiones",
+      "live_tutoring.my_sessions": "Mis sesiones",
+      "live_tutoring.video_call": "Videollamada en vivo",
+      "live_tutoring.request_live_tutor": "Solicitar tutor en vivo",
+
+      "student_tools": "Herramientas para estudiantes",
+      "student_tools.homework_upload": "Subir tarea",
+      "student_tools.messages": "Mensajes",
+      "student_tools.accessibility": "Configuración de accesibilidad",
+      "student_tools.calender": "Calendario",
+
+      "leaderboard": "Tabla de clasificación",
       "reading": "Lectura",
-      "setting": "Cuenta y Facturación"
+
+      "setting": "Cuenta y facturación",
+      "setting.subscription_plan": "Plan de suscripción",
+      "setting.payment_history": "Historial de pagos",
+      "setting.support_education": "Apoyar la educación"
     },
     "parent": {
       "dashboard": "Tablero",

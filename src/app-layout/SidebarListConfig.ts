@@ -74,37 +74,37 @@ export function getSidebarListConfig(
         },
         {
           path: "/study",
-          label: "sidebar.student.study_materials",
+          label: "sidebar.student.study",
           role: "student",
           Icon: LibraryIcon,
           children: [
             {
-              label: "Little Learner",
+              label: "sidebar.student.study.little_learners",
               path: STUDENT.LITTLE_LEARNERS,
               role: "student",
             },
             {
-              label: "Worksheets",
+              label: "sidebar.student.study.worksheets",
               path: STUDENT.WORKSHEETS,
               role: "student",
             },
             {
-              label: "Visual Learning",
+              label: "sidebar.student.study.visual_learning",
               path: STUDENT.VISUAL_LEARNING,
               role: "student",
             },
             {
-              label: "Language Worksheets",
+              label: "sidebar.student.study.language_worksheets",
               path: STUDENT.LANGUAGE_WORKSHEETS,
               role: "student",
             },
             {
-              label: "Practice Exercises",
+              label: "sidebar.student.study.practice_exercises",
               path: STUDENT.PRACITCE_EXERCISES,
               role: "student",
             },
             {
-              label: "Study Materials",
+              label: "sidebar.student.study.study_materials",
               path: STUDENT.STUDY_MATERIALS,
               role: "student",
             },
@@ -117,12 +117,12 @@ export function getSidebarListConfig(
           Icon: GamificationIcon,
           children: [
             {
-              label: "Quizzes",
+              label: "sidebar.student.gamification.quizzes",
               path: STUDENT.QUIZZES,
               role: "student",
             },
             {
-              label: "Games",
+              label: "sidebar.student.gamification.games",
               path: STUDENT.GAMES,
               role: "student",
             },
@@ -135,27 +135,27 @@ export function getSidebarListConfig(
           Icon: TeachingIcon,
           children: [
             {
-              label: "Find Sessions",
+              label: "sidebar.student.live_tutoring.find_sessions",
               path: STUDENT.FIND_SESSIONS,
               role: "student",
             },
             {
-              label: "Book Sessions",
+              label: "sidebar.student.live_tutoring.book_sessions",
               path: STUDENT.BOOK_SESSIONS,
               role: "student",
             },
             {
-              label: "My Sessions",
+              label: "sidebar.student.live_tutoring.my_sessions",
               path: STUDENT.MY_SESSIONS,
               role: "student",
             },
             {
-              label: "Live Video Call",
+              label: "sidebar.student.live_tutoring.video_call",
               path: STUDENT.VIDEO_CALL,
               role: "student",
             },
             {
-              label: "Request Live Tutor",
+              label: "sidebar.student.live_tutoring.request_live_tutor",
               path: STUDENT.REQUEST_LIVE_TUTOR,
               role: "student",
             },
@@ -168,22 +168,22 @@ export function getSidebarListConfig(
           Icon: StudentIcon,
           children: [
             {
-              label: "Homework Upload",
+              label: "sidebar.student.student_tools.homework_upload",
               path: STUDENT.HOMEWORK_UPLOAD,
               role: "student",
             },
             {
-              label: "Messages",
+              label: "sidebar.student.student_tools.messages",
               path: STUDENT.MESSAGES,
               role: "student",
             },
             {
-              label: "Accessibility Setup",
+              label: "sidebar.student.student_tools.accessibility",
               path: STUDENT.ACCESSIBILITY,
               role: "student",
             },
             {
-              label: "Calender",
+              label: "sidebar.student.student_tools.calendar",
               path: STUDENT.CALENDAR,
               role: "student",
             },
@@ -208,17 +208,17 @@ export function getSidebarListConfig(
           Icon: SettingIcon,
           children: [
             {
-              label: "Subscription Plan",
+              label: "sidebar.student.setting.subscription_plan",
               path: STUDENT.SUBSCRIPTION_PLAN,
               role: "student",
             },
             {
-              label: "Payment History",
+              label: "sidebar.student.setting.payment_history",
               path: STUDENT.PAYMENT_HISTORY,
               role: "student",
             },
             {
-              label: "Support Education",
+              label: "sidebar.student.setting.support_education",
               path: STUDENT.SUPPORT_EDUCATION,
               role: "student",
             },

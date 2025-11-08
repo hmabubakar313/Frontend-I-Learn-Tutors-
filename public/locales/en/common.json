@@ -21,13 +21,38 @@
       "learning_hub.superpower": "Superpower",
       "learning_hub.interactive_lessons": "Interactive Lessons",
 
-      "study_materials": "Study Materials",
+      "study": "Study Materials",
+      "study.little_learners": "Little Learners",
+      "study.worksheets": "Worksheets",
+      "study.visual_learning": "Visual Learning",
+      "study.language_worksheets": "Language Worksheets",
+      "study.practice_exercises": "Practice Exercises",
+      "study.study_materials": "Study Materials",
+
       "gamification": "Gamification",
+      "gamification.quizzes": "Quizzes",
+      "gamification.games": "Games",
+
       "live_tutoring": "Live Tutoring",
+      "live_tutoring.find_sessions": "Find Sessions",
+      "live_tutoring.book_sessions": "Book Sessions",
+      "live_tutoring.my_sessions": "My Sessions",
+      "live_tutoring.video_call": "Live Video Call",
+      "live_tutoring.request_live_tutor": "Request Live Tutor",
+
       "student_tools": "Students Tools",
+      "student_tools.homework_upload": "Homework Upload",
+      "student_tools.messages": "Messages",
+      "student_tools.accessibility": "Accessibility Setup",
+      "student_tools.calender": "Calendar",
+
       "leaderboard": "Leaderboard",
       "reading": "Reading",
-      "setting": "Account & Billing"
+
+      "setting": "Account & Billing",
+      "setting.subscription_plan": "Subscription Plan",
+      "setting.payment_history": "Payment History",
+      "setting.support_education": "Support Education"
     },
     "parent": {
       "dashboard": "Dashboard",

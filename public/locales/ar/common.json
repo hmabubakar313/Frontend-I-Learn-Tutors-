@@ -1,0 +1,85 @@
+{
+  "layout": {
+    "logout.label": "تسجيل الخروج"
+  },
+
+  "sidebar": {
+    "tutor": {
+      "dashboard": "لوحة التحكم",
+      "lesson_planner": "مخطط الدروس",
+      "student_progress": "تقدم الطلاب",
+      "assignments": "الواجبات",
+      "live_tutoring": "دروس مباشرة",
+      "schedule": "الجدول الزمني",
+      "chat": "الدردشة",
+      "setting": "الحساب والفواتير"
+    },
+    "student": {
+      "dashboard": "لوحة التحكم",
+      "learning_hub": "مركز التعلم",
+      "learning_hub.assignment_help": "مساعدة الواجبات",
+      "learning_hub.superpower": "قوة خارقة",
+      "learning_hub.interactive_lessons": "دروس تفاعلية",
+
+      "study": "مواد دراسية",
+      "study.little_learners": "المتعلمون الصغار",
+      "study.worksheets": "أوراق عمل",
+      "study.visual_learning": "التعلم البصري",
+      "study.language_worksheets": "أوراق اللغة",
+      "study.practice_exercises": "تمارين تدريبية",
+      "study.study_materials": "مواد دراسية",
+
+      "gamification": "اللعب التعليمي",
+      "gamification.quizzes": "اختبارات",
+      "gamification.games": "ألعاب",
+
+      "live_tutoring": "دروس مباشرة",
+      "live_tutoring.find_sessions": "ابحث عن الجلسات",
+      "live_tutoring.book_sessions": "احجز الجلسات",
+      "live_tutoring.my_sessions": "جلساتي",
+      "live_tutoring.video_call": "مكالمة فيديو مباشرة",
+      "live_tutoring.request_live_tutor": "طلب معلم مباشر",
+
+      "student_tools": "أدوات الطالب",
+      "student_tools.homework_upload": "رفع الواجب",
+      "student_tools.messages": "الرسائل",
+      "student_tools.accessibility": "إعدادات الوصول",
+      "student_tools.calender": "التقويم",
+
+      "leaderboard": "قائمة المتصدرين",
+      "reading": "القراءة",
+
+      "setting": "الحساب والفواتير",
+      "setting.subscription_plan": "خطة الاشتراك",
+      "setting.payment_history": "سجل المدفوعات",
+      "setting.support_education": "دعم التعليم"
+    },
+    "parent": {
+      "dashboard": "لوحة التحكم",
+      "tutor_updates": "تحديثات المعلمين",
+      "progress_reports": "تقارير التقدم",
+      "schedule": "الجدول الزمني",
+      "chat": "الدردشة",
+      "setting": "الحساب والفواتير"
+    }
+  },
+
+  "page_titles": {
+    "dashboard": "لوحة التحكم",
+    "lesson_planner": "مخطط الدروس",
+    "student_progress": "تقدم الطلاب",
+    "assignments": "الواجبات",
+    "live_tutoring": "دروس مباشرة",
+    "schedule": "الجدول الزمني",
+    "chat": "الدردشة",
+    "setting": "الحساب والفواتير",
+    "learning_hub": "مركز التعلم",
+    "study_materials": "مواد دراسية",
+    "gamification": "اللعب التعليمي",
+    "student_tools": "أدوات الطالب",
+    "leaderboard": "قائمة المتصدرين",
+    "reading": "القراءة",
+    "tutor_updates": "تحديثات المعلمين",
+    "progress_reports": "تقارير التقدم"
+  }
+}

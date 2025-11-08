@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import AIButtonChatBot from "./AIButtonChatBot";
 import { useDrawer } from "./DrawerContext";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getDisplayName, getInitials, getRoleLabel } from "./utils";
 
 interface AppBarProps {
@@ -49,6 +50,7 @@ export default function AppBar({ title }: AppBarProps) {
       </Typography>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+        <LanguageSwitcher />
         {user?.publicMetadata.role != "admin" && <AIButtonChatBot />}
 
         <Box

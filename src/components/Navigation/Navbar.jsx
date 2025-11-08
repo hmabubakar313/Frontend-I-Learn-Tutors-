@@ -144,12 +144,12 @@ const Navbar = () => {
                           <span className="text-sm font-medium">
                             {
                               availableLanguages.find(
-                                (lang) => lang.code === currentLanguage,
+                                (lang) => lang.code === currentLanguage
                               )?.flag
                             }{" "}
                             {
                               availableLanguages.find(
-                                (lang) => lang.code === currentLanguage,
+                                (lang) => lang.code === currentLanguage
                               )?.name
                             }
                           </span>
@@ -309,7 +309,7 @@ const Navbar = () => {
                       {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                      },
+                      }
                     );
                     const result = await response.json();
                     if (result.success) {
@@ -331,7 +331,7 @@ const Navbar = () => {
                       {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                      },
+                      }
                     );
                     const result = await response.json();
                     if (result.success) {

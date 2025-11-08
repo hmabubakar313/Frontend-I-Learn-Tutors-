@@ -4,7 +4,6 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { ClerkProvider } from "@clerk/clerk-react";
 import CssBaseline from "@mui/material/CssBaseline";
-import { ThemeProvider } from "@mui/material/styles";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -13,8 +12,9 @@ import {
 import { AuthProvider } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
-import { appTheme } from "./theme";
 import "@/i18n";
+import { RtlProvider } from "./theme/rtlPlugin";
+import ThemeWrapper from "./theme/ThemeWrapper";
 
 const root = document.getElementById("root");
 
@@ -35,14 +35,16 @@ createRoot(root).render(
       frontendApi={clerkFrontendApi}
       publishableKey={PUBLISHABLE_KEY}
     >
-      <ThemeProvider theme={appTheme}>
-        <CssBaseline />
-        <AuthProvider>
-          <LanguageProvider>
-            <RouterProvider router={router} />
-          </LanguageProvider>
-        </AuthProvider>
-      </ThemeProvider>
+      <RtlProvider>
+        <ThemeWrapper>
+          <CssBaseline />
+          <AuthProvider>
+            <LanguageProvider>
+              <RouterProvider router={router} />
+            </LanguageProvider>
+          </AuthProvider>
+        </ThemeWrapper>
+      </RtlProvider>
     </ClerkProvider>
   </StrictMode>,
 );
