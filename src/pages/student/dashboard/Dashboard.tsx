@@ -1,4 +1,12 @@
-import { Box, Card, CardContent, Grid, Typography } from "@mui/material";
+import {
+  Avatar,
+  AvatarGroup,
+  Box,
+  Card,
+  CardContent,
+  Grid,
+  Typography,
+} from "@mui/material";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageLayout from "@/app-layout/PageLayout";
@@ -76,17 +84,42 @@ export default function Dashboard() {
           <Box mt={2}>
             <LectureCard
               subject="math"
-              title="Mathematics"
-              description="Explore equations and problem solving."
+              title="Mathematics - Algebra"
+              TopRightComponent={
+                <CircularProgress iconOverride="40%" type="streak" value={40} />
+              }
             >
-              HEllo bhai log
+              <Typography>37/40 Lectures Completed</Typography>
+              <AvatarGroup max={4} sx={{ width: "fit-content", mt: 2 }}>
+                <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
+                <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
+                <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
+                <Avatar alt="Agnes Walker" src="/static/images/avatar/4.jpg" />
+                <Avatar
+                  alt="Trevor Henderson"
+                  src="/static/images/avatar/5.jpg"
+                />
+              </AvatarGroup>
             </LectureCard>
             <LectureCard
               subject="physics"
-              title="Mathematics"
-              description="Explore equations and problem solving."
+              title="Science - Physics"
+              TopRightComponent={
+                <CircularProgress iconOverride="40%" type="course" value={40} />
+              }
+              sx={{ mt: -6 }}
             >
-              HEllo bhai log
+              <Typography>37/40 Lectures Completed</Typography>
+              <AvatarGroup max={4} sx={{ width: "fit-content", mt: 2 }}>
+                <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
+                <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
+                <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
+                <Avatar alt="Agnes Walker" src="/static/images/avatar/4.jpg" />
+                <Avatar
+                  alt="Trevor Henderson"
+                  src="/static/images/avatar/5.jpg"
+                />
+              </AvatarGroup>
             </LectureCard>
           </Box>
         </Grid>

@@ -12,20 +12,22 @@ interface LectureCardProps extends CardProps {
   subject: SubjectType;
   title: string;
   children?: ReactNode;
-  ProgressComponent?: ReactNode;
+  TopRightComponent?: ReactNode;
 }
 
 export default function LectureCard({
   subject,
   title,
   children,
-  ProgressComponent,
+  TopRightComponent,
+  ...props
 }: LectureCardProps) {
   const config = subjectConfig[subject];
   const textColor = config.titleColor;
 
   return (
     <Card
+      {...props}
       sx={{
         width: "100%",
         height: 230,
@@ -36,6 +38,7 @@ export default function LectureCard({
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
         backgroundPosition: "center",
+        ...props.sx,
       }}
     >
       <CardContent
@@ -43,14 +46,18 @@ export default function LectureCard({
           p: 4,
           height: "100%",
           bgcolor: "transparent",
+          position: "relative",
         }}
       >
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography variant="h5" fontWeight={600} sx={{ color: textColor }}>
-            {title}
-          </Typography>
-          {ProgressComponent && ProgressComponent}
-        </Box>
+        <Typography variant="h5" fontWeight={600} sx={{ color: textColor }}>
+          {title}
+        </Typography>
+        {TopRightComponent && (
+          <Box sx={{ position: "absolute", top: 24, right: 24 }}>
+            {TopRightComponent}
+          </Box>
+        )}
+
         {children && <Box mt={2}>{children}</Box>}
       </CardContent>
     </Card>
