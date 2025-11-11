@@ -1,4 +1,4 @@
-import { Box, useTheme } from "@mui/material";
+import { Box, type SxProps, useTheme } from "@mui/material";
 import MUICircularProgress, {
   type CircularProgressProps,
   circularProgressClasses,
@@ -9,6 +9,8 @@ interface MUICircularProgressProps extends CircularProgressProps {
   type: ProgressType;
   colorOverride?: string;
   iconOverride?: React.ReactNode;
+  iconColorOverride?: string;
+  BoxSx?: SxProps;
 }
 
 export default function CircularProgress({
@@ -18,6 +20,8 @@ export default function CircularProgress({
   size = 80,
   thickness = 4,
   value = 20,
+  iconColorOverride,
+  BoxSx,
   ...props
 }: MUICircularProgressProps) {
   const theme = useTheme();
@@ -38,6 +42,7 @@ export default function CircularProgress({
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
+        ...BoxSx,
       }}
     >
       <MUICircularProgress
