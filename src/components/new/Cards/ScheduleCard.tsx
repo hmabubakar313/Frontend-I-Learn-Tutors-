@@ -1,0 +1,47 @@
+import { Box, Card, Typography, useTheme } from "@mui/material";
+import {
+  type SubjectType,
+  scheduleSubjectConfig,
+} from "@/components/new/Cards/config";
+
+interface ScheduleCardProps {
+  subject: SubjectType;
+  time: string;
+}
+
+export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
+  const theme = useTheme();
+
+  const config = scheduleSubjectConfig[subject];
+
+  if (!config) return null;
+
+  return (
+    <Card
+      sx={{
+        maxWidth: 190,
+        borderRadius: "40px",
+        boxShadow: "none",
+        p: 2,
+        bgcolor: theme.palette.semantic[config.bgColor || "accent2"],
+        display: "flex",
+        alignItems: "center",
+        gap: 1,
+      }}
+    >
+      <Box>
+        <config.icon />
+      </Box>
+      <Box>
+        <Typography
+          variant="body1"
+          fontWeight={500}
+          sx={{ textTransform: "capitalize" }}
+        >
+          {subject}
+        </Typography>
+        <Typography variant="body1">{time}</Typography>
+      </Box>
+    </Card>
+  );
+}

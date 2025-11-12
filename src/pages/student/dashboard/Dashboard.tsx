@@ -2,20 +2,13 @@ import { Box, Grid, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import PageLayout from "@/app-layout/PageLayout";
 import CointIcon from "@/assets/icons/coin.svg?react";
-import AssignmentAndQuizzes from "./AssignmentAndQuizzes";
-import MySchedule from "./MyScheule";
+import AssignmentAndQuizzesWidget from "./AssignmentAndQuizzesWidget";
+import MyScheduleWidget from "./MyScheduleWidget";
 import StudentOverviewWidget from "./StudentOverviewWidget";
+import StudentSubjectProgressBarWidget from "./StudentSubjectProgressBarWidget";
 import StudentSubjectProgressWidget from "./StudentSubjectProgressWidget";
-import SubjectProgressBar from "./SubjectProgressBar";
 import TodayCompletedCard from "./TodayCompletedCard";
 import WeekDayCards from "./WeekDayCards";
-
-const subjects = [
-  { subject: "science" as const, percentage: 40, color: "#9b59b6" },
-  { subject: "biology" as const, percentage: 90, color: "#f4a261" },
-  { subject: "math" as const, percentage: 60, color: "#9b59b6" },
-  { subject: "geography" as const, percentage: 20, color: "#f4a261" },
-];
 
 export default function Dashboard() {
   const { t } = useTranslation(["dashboard", "common"]);
@@ -42,7 +35,6 @@ export default function Dashboard() {
                   alignItems: "center",
                   gap: 2,
                   width: "100%",
-                  mb: 2,
                 }}
                 component="button"
               >
@@ -51,25 +43,14 @@ export default function Dashboard() {
                   {t("dashboard:buy_credits")}
                 </Typography>
               </Box>
-              <AssignmentAndQuizzes />
+              <AssignmentAndQuizzesWidget />
               <TodayCompletedCard />
             </Grid>
             <Grid size={{ xs: 12, lg: 7 }}>
               <WeekDayCards />
-              <Box
-                sx={{
-                  display: "flex",
-                  gap: 4,
-                  justifyContent: "center",
-                  alignItems: "flex-end",
-                  mt: 4,
-                }}
-              >
-                {subjects.map((item, index) => (
-                  <SubjectProgressBar key={index} {...item} />
-                ))}
-              </Box>
-              <MySchedule />
+              <StudentSubjectProgressBarWidget />
+
+              <MyScheduleWidget />
             </Grid>
           </Grid>
         </Grid>

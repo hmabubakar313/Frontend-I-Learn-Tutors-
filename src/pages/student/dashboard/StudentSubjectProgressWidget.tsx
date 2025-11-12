@@ -16,11 +16,9 @@ export default function StudentSubjectProgressWidget() {
 
   const { data, isError, refetch, isLoading } = useSubjectProgressQuery();
 
-  if (isError) return <ErrorUI refetch={() => refetch()} />;
+  if (isError) return <ErrorUI refetch={() => refetch()} sx={{ mt: 4 }} />;
 
   if (isLoading) return <LoadingUI />;
-
-  console.log("data", data);
 
   return (
     <Box mt={4}>
@@ -29,7 +27,7 @@ export default function StudentSubjectProgressWidget() {
           <SubjectCard
             subject={item.subject}
             title={t(`dashboard:${item.title}`)}
-            progress={40}
+            progress={item.percentage}
             key={item.id}
             sx={{ mt: item.id === 1 ? 0 : -6 }}
           >

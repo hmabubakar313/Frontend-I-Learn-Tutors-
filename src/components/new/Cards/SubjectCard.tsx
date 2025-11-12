@@ -7,6 +7,7 @@ import {
   useTheme,
 } from "@mui/material";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import CircularProgress from "../Progress/CircularProgress";
 import { type SubjectType, subjectConfig } from "./config";
 
@@ -25,10 +26,11 @@ export default function SubjectCard({
   ...props
 }: LectureCardProps) {
   const theme = useTheme();
+  const { i18n } = useTranslation();
+  const isRTL = i18n.dir() === "rtl";
 
   const config = subjectConfig[subject];
 
-  console.log("config", config);
   const textColor = config.textColor;
 
   return (
@@ -38,6 +40,7 @@ export default function SubjectCard({
         position: "relative",
         width: "100%",
         height: 230,
+        // direction: i18n.dir() === "rtl" ? "rtl" : "ltr",
         borderRadius: "60px",
         overflow: "hidden",
         boxShadow: "none",
@@ -61,9 +64,14 @@ export default function SubjectCard({
             inset: 0,
             width: "100%",
             height: "100%",
-            objectFit: "cover", // Ensures no black borders
+            objectFit: "cover",
             objectPosition: "center",
             zIndex: 0,
+            // --- Directional change here ---
+            transform: isRTL ? "scaleX(-1)" : "none",
+            backgroundColor: "transparent",
+            border: 0,
+            boxShadow: "none",
           }}
         />
       )}

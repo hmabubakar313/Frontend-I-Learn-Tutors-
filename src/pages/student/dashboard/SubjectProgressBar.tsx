@@ -1,14 +1,33 @@
-import BiotechIcon from "@mui/icons-material/Biotech";
-import ChangeHistoryIcon from "@mui/icons-material/ChangeHistory"; // for math (triangle)
-import PublicIcon from "@mui/icons-material/Public"; // for geography
-import ScienceIcon from "@mui/icons-material/Science";
-import { Box, styled } from "@mui/material";
+import { Box, styled, type Theme, useTheme } from "@mui/material";
+import type { ReactNode } from "react";
+import BiologyIcon from "@/assets/icons/subjects/biology.svg?react";
+import ChemistryIcon from "@/assets/icons/subjects/chemistry.svg?react";
+import GeographyIcon from "@/assets/icons/subjects/geography.svg?react";
+import MathIcon from "@/assets/icons/subjects/mathematics.svg?react";
+import type { SubjectType } from "@/components/new/Cards/config";
 
-const subjectIcons = {
-  science: <ScienceIcon sx={{ fontSize: 32, color: "#8fd3f4" }} />,
-  biology: <BiotechIcon sx={{ fontSize: 32, color: "#8fd3f4" }} />,
-  math: <ChangeHistoryIcon sx={{ fontSize: 32, color: "#ffd54f" }} />,
-  geography: <PublicIcon sx={{ fontSize: 32, color: "#4fc3f7" }} />,
+export interface SubjectConfig {
+  bgColor: keyof Theme["palette"]["progress_bar"];
+  icon: ReactNode;
+}
+
+const subjectIcons: Partial<Record<SubjectType, SubjectConfig>> = {
+  CHEMISTRY: {
+    bgColor: "accent3",
+    icon: <ChemistryIcon />,
+  },
+  BIOLOGY: {
+    bgColor: "accent2",
+    icon: <BiologyIcon />,
+  },
+  MATH: {
+    bgColor: "accent3",
+    icon: <MathIcon />,
+  },
+  GEOGRAPHY: {
+    bgColor: "accent2",
+    icon: <GeographyIcon />,
+  },
 };
 
 // Create a styled wrapper that flips LinearProgress vertically
@@ -40,9 +59,9 @@ const VerticalProgressWrapper = styled(Box)<{
 }));
 
 interface SubjectProgressBarProps {
-  subject: "science" | "biology" | "math" | "geography";
+  subject: SubjectType;
   percentage: number;
-  color: string;
+  color?: string;
 }
 
 export default function SubjectProgressBar({
@@ -50,6 +69,9 @@ export default function SubjectProgressBar({
   percentage,
   color,
 }: SubjectProgressBarProps) {
+  const config = subjectIcons[subject];
+  const theme = useTheme();
+
   return (
     <Box
       sx={{
@@ -78,10 +100,19 @@ export default function SubjectProgressBar({
           zIndex: 10,
         }}
       >
-        {subjectIcons[subject]}
+        {config?.icon}
       </Box>
 
-      <VerticalProgressWrapper value={percentage} barcolor={color} />
+      <VerticalProgressWrapper
+        value={percentage}
+        barcolor={
+          theme.palette.progress_bar[
+            config?.bgColor ||
+              (color as keyof Theme["palette"]["progress_bar"]) ||
+              "accent2"
+          ]
+        }
+      />
       {percentage > 10 && (
         <Box
           sx={{

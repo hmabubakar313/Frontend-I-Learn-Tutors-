@@ -25,7 +25,7 @@ export function appTheme(language: string = "en") {
         accent1: "#D3F9D8",
         accent2: "#FEEFE1",
         accent3: "#F7E5FF",
-        accent4: "#ccc",
+        accent4: "#EAF5FF",
       },
 
       progress_bar: {

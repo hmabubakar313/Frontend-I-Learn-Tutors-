@@ -1,20 +1,14 @@
-import MathImage from "@/assets/images/math.svg";
-import PhysicsImage from "@/assets/images/physics.svg";
+import type { MyScheduleData } from "./queries/useMyScheduleQuery";
 
-export type SubjectType = "math" | "physics";
+const getHour = (time: string) => Number(time.split(":")[0]);
 
-export interface SubjectConfig {
-  bgImage: string;
-  titleColor: string;
+// Group by hour, and collect items where their start time falls in that hour
+export function groupByHour(data: MyScheduleData[]) {
+  const hourGroups: Record<number, MyScheduleData[]> = {};
+  data.forEach((item) => {
+    const hour = getHour(item.time);
+    if (!hourGroups[hour]) hourGroups[hour] = [];
+    hourGroups[hour].push(item);
+  });
+  return hourGroups;
 }
-
-export const subjectConfig: Record<SubjectType, SubjectConfig> = {
-  math: {
-    bgImage: MathImage,
-    titleColor: "#A168BE",
-  },
-  physics: {
-    bgImage: PhysicsImage,
-    titleColor: "#FF9F01",
-  },
-};

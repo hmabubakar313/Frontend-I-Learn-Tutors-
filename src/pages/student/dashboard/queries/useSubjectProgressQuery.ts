@@ -31,7 +31,7 @@ async function fetchStudentSubjectProgress(): Promise<SubjectProgressData[]> {
       title: "mathematics_algebra",
       completed: 37,
       total: 40,
-      percentage: 92,
+      percentage: 82,
       avatars: [
         "/static/images/avatar/1.jpg",
         "/static/images/avatar/2.jpg",
@@ -45,7 +45,7 @@ async function fetchStudentSubjectProgress(): Promise<SubjectProgressData[]> {
       title: "science_physics",
       completed: 25,
       total: 40,
-      percentage: 62,
+      percentage: 52,
       avatars: [
         "/static/images/avatar/1.jpg",
         "/static/images/avatar/2.jpg",
