@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material";
 import type { ProgressType } from "@/components/new/Progress/config";
 
 export interface DashboardCardData {
@@ -6,41 +7,41 @@ export interface DashboardCardData {
   label: string;
   value: number;
   percentage: number;
-  bgColor: string;
-  textColor: string;
+  bgColor: keyof Theme["palette"]["semantic"];
+  textColor: keyof Theme["palette"]["progress_bar"];
 }
 
 export async function fetchDashboardProgress(): Promise<DashboardCardData[]> {
   // simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   return [
     {
       id: 1,
       type: "assignment",
-      label: "Assignments Due",
+      label: "assignment_due",
       value: 12,
       percentage: 80,
-      bgColor: "#D3F9D8",
-      textColor: "#287C74",
+      bgColor: "accent1",
+      textColor: "accent1",
     },
     {
       id: 2,
       type: "course",
-      label: "Courses Completed",
+      label: "courses",
       value: 5,
       percentage: 60,
-      bgColor: "#FEEFE1",
-      textColor: "#FF9F01",
+      bgColor: "accent2",
+      textColor: "accent2",
     },
     {
       id: 3,
       type: "streak",
-      label: "Day Streak",
+      label: "day_streak",
       value: 15,
       percentage: 95,
-      bgColor: "#F7E5FF",
-      textColor: "#A168BE",
+      bgColor: "accent3",
+      textColor: "accent3",
     },
   ];
 }

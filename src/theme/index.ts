@@ -4,7 +4,8 @@ export function appTheme(language: string = "en") {
   const isArabic = language === "ar";
   return createTheme({
     palette: {
-      mode: "light", // or 'dark'
+      mode: "light",
+
       primary: {
         main: "#287C74",
       },
@@ -18,6 +19,20 @@ export function appTheme(language: string = "en") {
       button: {
         primary: "#287C74",
         secondary: "#FF9F01",
+      },
+
+      semantic: {
+        accent1: "#D3F9D8",
+        accent2: "#FEEFE1",
+        accent3: "#F7E5FF",
+        accent4: "#ccc",
+      },
+
+      progress_bar: {
+        accent1: "#287C74",
+        accent2: "#FF9F01",
+        accent3: "#A168BE",
+        accent4: "#379FFE",
       },
 
       subject: {

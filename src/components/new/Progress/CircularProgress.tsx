@@ -29,11 +29,6 @@ export default function CircularProgress({
   const config = progressConfig[type];
 
   const IconComponent = config.icon;
-  const resolvedColor =
-    colorOverride ||
-    theme.palette.progress[
-      config.colorKey as keyof typeof theme.palette.progress
-    ];
 
   return (
     <Box
@@ -42,6 +37,10 @@ export default function CircularProgress({
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
+        "& svg path": {
+          stroke:
+            iconColorOverride || theme.palette.progress_bar[config.colorKey],
+        },
         ...BoxSx,
       }}
     >
@@ -53,7 +52,7 @@ export default function CircularProgress({
         thickness={thickness}
         value={value}
         sx={{
-          color: resolvedColor,
+          color: colorOverride || theme.palette.progress_bar[config.colorKey],
           [`& .${circularProgressClasses.circle}`]: {
             strokeLinecap: "round",
           },
@@ -73,7 +72,9 @@ export default function CircularProgress({
           justifyContent: "center",
         }}
       >
-        {iconOverride ? iconOverride : <IconComponent width={32} height={32} />}
+        {iconOverride
+          ? iconOverride
+          : IconComponent && <IconComponent width={32} height={32} />}
       </Box>
     </Box>
   );

@@ -1,17 +1,19 @@
 import { Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import CircularProgress from "@/components/new/Progress/CircularProgress";
 import { ActivityCard } from "./ActivityCard";
 
 export default function AssignmentAndQuizzes() {
+  const { t } = useTranslation();
   return (
     <>
       <Typography variant="h6" fontWeight={600} mb={2}>
-        Assignments & Quizzes
+        {t("dashboard:assignments_and_quizzes")}
       </Typography>
       <ActivityCard
         type="assignment"
-        title="Active Assignments"
-        subTitle="5 Ongoing"
+        title={t("dashboard:active_assignments")}
+        subTitle={`5 ${t("dashboard:ongoing")}`}
         IconComponent={
           <CircularProgress
             type="assignment"
@@ -23,8 +25,8 @@ export default function AssignmentAndQuizzes() {
       />
       <ActivityCard
         type="graded"
-        title="Recently Graded"
-        subTitle="5 This Week"
+        title={t("dashboard:recently_graded")}
+        subTitle={`2 ${t("dashboard:this_week")}`}
         IconComponent={
           <CircularProgress
             type="course"
@@ -36,7 +38,7 @@ export default function AssignmentAndQuizzes() {
       />
       <ActivityCard
         type="worksheet"
-        title="Worksheets"
+        title={t("dashboard:worksheets")}
         subTitle="5"
         IconComponent={
           <CircularProgress

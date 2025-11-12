@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 
@@ -52,6 +53,8 @@ import GDPRConsentPopup from "./components/GDPRConsentPopup";
 //   </div>
 // );
 
+const queryClient = new QueryClient();
+
 function App() {
   const [showGDPRConsent, setShowGDPRConsent] = useState(false);
 
@@ -80,16 +83,18 @@ function App() {
   };
 
   return (
-    <div className="App w-full min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      <BrandUpdater />
-      {showGDPRConsent && (
-        <GDPRConsentPopup
-          onConsentGiven={handleGDPRConsent}
-          onConsentDeclined={handleGDPRDeclined}
-        />
-      )}
-      <Outlet />
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <div className="App w-full min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+        <BrandUpdater />
+        {showGDPRConsent && (
+          <GDPRConsentPopup
+            onConsentGiven={handleGDPRConsent}
+            onConsentDeclined={handleGDPRDeclined}
+          />
+        )}
+        <Outlet />
+      </div>
+    </QueryClientProvider>
   );
 }
 

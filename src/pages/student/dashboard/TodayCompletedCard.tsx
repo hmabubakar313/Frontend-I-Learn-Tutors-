@@ -6,6 +6,7 @@ import {
   styled,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import DoubleTickIcon from "@/assets/icons/double-tick.svg?react";
 
 const BorderLinearProgress = styled(LinearProgress)(() => ({
@@ -21,6 +22,8 @@ const BorderLinearProgress = styled(LinearProgress)(() => ({
 }));
 
 export default function TodayCompletedCard() {
+  const { t } = useTranslation();
+
   return (
     <Card
       sx={{
@@ -33,7 +36,9 @@ export default function TodayCompletedCard() {
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <DoubleTickIcon />
-        <Typography fontWeight={600}>Completed Modules Today</Typography>
+        <Typography fontWeight={600}>
+          {t("dashboard:completed_modules_today")}
+        </Typography>
       </Box>
 
       <Box mt={2}>

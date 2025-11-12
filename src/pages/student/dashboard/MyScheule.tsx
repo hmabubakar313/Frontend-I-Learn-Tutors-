@@ -3,6 +3,8 @@ import CalculateIcon from "@mui/icons-material/Calculate";
 import PublicIcon from "@mui/icons-material/Public";
 import ScienceIcon from "@mui/icons-material/Science";
 import { Box, Paper, Stack, Typography } from "@mui/material";
+import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 // Subject types and their colors/icons
 const subjects = {
@@ -25,15 +27,16 @@ const subjects = {
 };
 
 interface ScheduleItem {
+  label: string;
   type: keyof typeof subjects;
   time: string;
 }
 
 const sampleSchedule: ScheduleItem[] = [
-  { type: "Chemistry", time: "8:00 - 8:30" },
-  { type: "Biology", time: "8:30 - 9:00" },
-  { type: "Geography", time: "9:00 - 9:30" },
-  { type: "Maths", time: "9:30 - 10:00" },
+  { label: "chemistry", type: "Chemistry", time: "8:00 - 8:30" },
+  { label: "biology", type: "Biology", time: "8:30 - 9:00" },
+  { label: "geography", type: "Geography", time: "9:00 - 9:30" },
+  { label: "maths", type: "Maths", time: "9:30 - 10:00" },
 ];
 
 // Parent Component
@@ -44,10 +47,12 @@ export default function MySchedule() {
     { hour: "9:00", items: sampleSchedule.slice(2, 4) },
   ];
 
+  const { t } = useTranslation();
+
   return (
     <Box mt={6}>
       <Typography variant="h6" fontWeight={600} mb={2}>
-        My Schedule
+        {t("dashboard:my_schedule")}
       </Typography>
       {slots.map((slot) => (
         <Box key={slot.hour} mb={2}>
@@ -70,7 +75,7 @@ export default function MySchedule() {
 }
 
 // Child: Individual schedule card
-function ScheduleCard({ type, time }: ScheduleItem) {
+function ScheduleCard({ type, time, label }: ScheduleItem) {
   return (
     <Paper
       elevation={2}
@@ -88,7 +93,7 @@ function ScheduleCard({ type, time }: ScheduleItem) {
     >
       {subjects[type].icon}
       <Box>
-        <Typography variant="h6">{type}</Typography>
+        <Typography variant="h6">{t(`dashboard:${label}`)}</Typography>
         <Typography variant="body1">{time}</Typography>
       </Box>
     </Paper>

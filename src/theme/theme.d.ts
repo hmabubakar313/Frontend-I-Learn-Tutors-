@@ -23,6 +23,20 @@ declare module "@mui/material/styles" {
       physics: string;
       chemistry: string;
     };
+
+    semantic: {
+      accent1: string;
+      accent2: string;
+      accent3: string;
+      accent4: string;
+    };
+
+    progress_bar: {
+      accent1: string;
+      accent2: string;
+      accent3: string;
+      accent4: string;
+    };
   }
 
   interface Palette extends PaletteOptions {}
