@@ -26,22 +26,20 @@ const AdminDashboard = () => {
   // ];
 
   return (
-    <>
-      <Routes>
-        <Route path="/dashboard" element={<AdminOverview />} />
-        <Route path="/revenue" element={<RevenueDashboard />} />
-        <Route path="/applications" element={<TutorApplications />} />
-        <Route path="/tutors" element={<TutorApplicationManager />} />
+    <Routes>
+      <Route path="/dashboard" element={<AdminOverview />} />
+      <Route path="/revenue" element={<RevenueDashboard />} />
+      <Route path="/applications" element={<TutorApplications />} />
+      <Route path="/tutors" element={<TutorApplicationManager />} />
 
-        {/* <Route path="/create-tutor" element={<ManualTutorCreation  />} /> */}
-        <Route path="/students" element={<StudentManagement />} />
-        <Route path="/sessions" element={<SessionManagement />} />
-        <Route path="/analytics" element={<AdminAnalytics />} />
-        <Route path="/settings" element={<AdminSettings />} />
-        <Route path="/waiting-list" element={<ProfilesDashboard />} />
-        <Route path="/emails" element={<AdminEmailTab />} />
-      </Routes>
-    </>
+      {/* <Route path="/create-tutor" element={<ManualTutorCreation  />} /> */}
+      <Route path="/students" element={<StudentManagement />} />
+      <Route path="/sessions" element={<SessionManagement />} />
+      <Route path="/analytics" element={<AdminAnalytics />} />
+      <Route path="/settings" element={<AdminSettings />} />
+      <Route path="/waiting-list" element={<ProfilesDashboard />} />
+      <Route path="/emails" element={<AdminEmailTab />} />
+    </Routes>
   );
 };
 

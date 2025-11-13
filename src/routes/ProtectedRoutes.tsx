@@ -28,6 +28,9 @@ export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
 
   const role = user?.publicMetadata?.role as UserDTO["type"];
 
+  console.log("role", role);
+  console.log("requiredRole", requiredRole);
+
   return (
     <AppLayout>
       <RenderProtectedContent requiredRole={requiredRole} userRole={role} />
