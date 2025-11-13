@@ -11,6 +11,32 @@ declare module "@mui/material/styles" {
       primary: string;
       secondary: string;
     };
+
+    progress: {
+      assignment: string;
+      course: string;
+      streak: string;
+    };
+
+    subject: {
+      math: string;
+      physics: string;
+      chemistry: string;
+    };
+
+    semantic: {
+      accent1: string;
+      accent2: string;
+      accent3: string;
+      accent4: string;
+    };
+
+    progress_bar: {
+      accent1: string;
+      accent2: string;
+      accent3: string;
+      accent4: string;
+    };
   }
 
   interface Palette extends PaletteOptions {}

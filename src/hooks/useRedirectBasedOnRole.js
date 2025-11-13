@@ -17,11 +17,12 @@ export const useRedirectBasedOnRole = () => {
 
       if (user.publicMetadata?.role) {
         // Role exists → redirect to respective dashboard
-        navigate(`/${user.publicMetadata?.role}/dashboard`);
+        // navigate(`/${user.publicMetadata?.role}/dashboard`);
+        navigate(`/dashboard`);
+
       } else {
         // No role found → force to signup page
         try {
-          console.log("Redirecting based on user type:", userType);
           if (userType === "student") {
             navigate("/apply-student");
           } else if (userType === "tutor") {

@@ -15,17 +15,43 @@
     },
     "student": {
       "dashboard": "Tableau de bord",
-      "learning_hub": "Centre d’apprentissage",
+      "learning_hub": "Centre d'apprentissage",
       "learning_hub.assignment_help": "Aide aux devoirs",
-      "learning_hub.superpower": "Super-pouvoir",
+      "learning_hub.superpower": "Superpouvoir",
       "learning_hub.interactive_lessons": "Leçons interactives",
-      "study_materials": "Matériaux d’étude",
-      "gamification": "Gamification",
+
+      "study": "Matériels d'étude",
+      "study.little_learners": "Jeunes apprenants",
+      "study.worksheets": "Feuilles d'exercices",
+      "study.visual_learning": "Apprentissage visuel",
+      "study.language_worksheets": "Feuilles de langue",
+      "study.practice_exercises": "Exercices pratiques",
+      "study.study_materials": "Matériels d'étude",
+
+      "gamification": "Ludification",
+      "gamification.quizzes": "Quiz",
+      "gamification.games": "Jeux",
+
       "live_tutoring": "Tutorat en direct",
-      "student_tools": "Outils de l’étudiant",
+      "live_tutoring.find_sessions": "Trouver des sessions",
+      "live_tutoring.book_sessions": "Réserver des sessions",
+      "live_tutoring.my_sessions": "Mes sessions",
+      "live_tutoring.video_call": "Appel vidéo en direct",
+      "live_tutoring.request_live_tutor": "Demander un tuteur en direct",
+
+      "student_tools": "Outils pour étudiants",
+      "student_tools.homework_upload": "Téléverser les devoirs",
+      "student_tools.messages": "Messages",
+      "student_tools.accessibility": "Paramètres d'accessibilité",
+      "student_tools.calender": "Calendrier",
+
       "leaderboard": "Classement",
       "reading": "Lecture",
-      "setting": "Compte & Facturation"
+
+      "setting": "Compte et facturation",
+      "setting.subscription_plan": "Plan d'abonnement",
+      "setting.payment_history": "Historique de paiement",
+      "setting.support_education": "Soutenir l'éducation"
     },
     "parent": {
       "dashboard": "Tableau de bord",

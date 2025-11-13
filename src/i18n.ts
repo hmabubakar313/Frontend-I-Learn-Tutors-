@@ -8,20 +8,8 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    // backend: {
-    //   backendOptions: [
-    //     [
-    //       {
-    //         defaultVersion: "v" + BUILD_DATE, // generate a new version every build to refresh
-    //       },
-    //     ],
-    //   ],
-    //   requestOptions: {
-    //     cache: "no-store",
-    //   },
-    // },
     fallbackLng: "en",
-    supportedLngs: ["en", "es", "fr", "de"],
+    supportedLngs: ["en", "es", "ar", "fr", "de"],
 
     ns: ["translation"],
 
@@ -36,5 +24,15 @@ i18n
       useSuspense: true,
     },
   });
+
+export function setDocumentDirection(lang: string) {
+  const dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = dir;
+  document.documentElement.lang = lang;
+}
+
+i18n.on("languageChanged", (lng) => {
+  setDocumentDirection(lng);
+});
 
 export default i18n;

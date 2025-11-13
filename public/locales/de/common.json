@@ -14,18 +14,44 @@
       "setting": "Konto & Abrechnung"
     },
     "student": {
-      "dashboard": "Übersicht",
-      "learning_hub": "Lern-Hub",
+      "dashboard": "Dashboard",
+      "learning_hub": "Lernzentrum",
       "learning_hub.assignment_help": "Aufgabenhilfe",
       "learning_hub.superpower": "Superkraft",
       "learning_hub.interactive_lessons": "Interaktive Lektionen",
-      "study_materials": "Lernmaterialien",
+
+      "study": "Lernmaterialien",
+      "study.little_learners": "Kleine Lernende",
+      "study.worksheets": "Arbeitsblätter",
+      "study.visual_learning": "Visuelles Lernen",
+      "study.language_worksheets": "Spracharbeitsblätter",
+      "study.practice_exercises": "Übungsaufgaben",
+      "study.study_materials": "Lernmaterialien",
+
       "gamification": "Gamifizierung",
+      "gamification.quizzes": "Quizze",
+      "gamification.games": "Spiele",
+
       "live_tutoring": "Live-Nachhilfe",
-      "student_tools": "Studenten-Werkzeuge",
-      "leaderboard": "Rangliste",
+      "live_tutoring.find_sessions": "Sitzungen finden",
+      "live_tutoring.book_sessions": "Sitzungen buchen",
+      "live_tutoring.my_sessions": "Meine Sitzungen",
+      "live_tutoring.video_call": "Live-Videoanruf",
+      "live_tutoring.request_live_tutor": "Live-Tutor anfordern",
+
+      "student_tools": "Schülerwerkzeuge",
+      "student_tools.homework_upload": "Hausaufgaben hochladen",
+      "student_tools.messages": "Nachrichten",
+      "student_tools.accessibility": "Barrierefreiheit",
+      "student_tools.calender": "Kalender",
+
+      "leaderboard": "Bestenliste",
       "reading": "Lesen",
-      "setting": "Konto & Abrechnung"
+
+      "setting": "Konto & Abrechnung",
+      "setting.subscription_plan": "Abonnementplan",
+      "setting.payment_history": "Zahlungsverlauf",
+      "setting.support_education": "Bildung unterstützen"
     },
     "parent": {
       "dashboard": "Übersicht",
