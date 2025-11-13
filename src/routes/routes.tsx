@@ -49,7 +49,6 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
-import WaitingList from "@/components/WaitingList/page";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
@@ -148,10 +147,7 @@ const appRoutes = (
     </Route>
 
     <Route element={<NewProtectedRoute requiredRole="student" />}>
-      <Route
-        path={appPath.STUDENT.DASHBOARD}
-        element={<Dashboard />}
-      />
+      <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
       <Route
         path={appPath.STUDENT.LITTLE_LEARNERS}
         element={<PrintableWorksheets />}
