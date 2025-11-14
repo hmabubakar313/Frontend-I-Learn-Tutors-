@@ -12,9 +12,9 @@ export function LanguageSwitcher() {
       >
         <MenuItem value="en">English</MenuItem>
         <MenuItem value="ar">العربية</MenuItem>
-        <MenuItem value="es">Español</MenuItem>
+        {/* <MenuItem value="es">Español</MenuItem>
         <MenuItem value="fr">Français</MenuItem>
-        <MenuItem value="de">Deutsch</MenuItem>
+        <MenuItem value="de">Deutsch</MenuItem> */}
       </Select>
     </FormControl>
   );
