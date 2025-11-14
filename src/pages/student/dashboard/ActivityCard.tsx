@@ -75,7 +75,6 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
         borderLeft: `6px solid ${progressColor || theme.palette.progress_bar[meta.progressColor] || theme.palette.primary.main}`,
         p: 2.5,
         mb: 2,
-        minWidth: 320,
         boxShadow: "0 1px 6px rgba(120, 120, 120, 0.07)",
         "& svg path": {
           stroke:

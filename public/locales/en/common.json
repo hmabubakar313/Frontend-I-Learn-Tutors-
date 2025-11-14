@@ -81,5 +81,16 @@
     "reading": "Reading",
     "tutor_updates": "Tutor Updates",
     "progress_reports": "Progress Reports"
+  },
+
+  "ai_chatbot": {
+    "emotion_ai.title": "Mr. Maddle",
+    "emotion_ai.description": "Tell me how you feel",
+    "emotion_ai.welcome_message": "I'm I Learn Tutor, here to provide you with emotional support, motivation, and guidance as you work towards your goals. Whether it's about your career, education, or personal development, I'm here to listen and help you find ways to navigate your journey. How can I assist you today?",
+    "career_ai.title": "Mr. Braintree",
+    "career_ai.description": "Talk to me about your goals",
+    "career_ai.welcome_message": "I'm I Learn Tutor, your friendly guide for career development, education, and personal growth. I'm here to help you explore your goals, find the right learning strategies, and support your professional journey. What's something you're curious about or working on right now?",
+    "input_placeholder": "Typing Something...",
+    "loading_message": "AI is thinking..."
   }
 }

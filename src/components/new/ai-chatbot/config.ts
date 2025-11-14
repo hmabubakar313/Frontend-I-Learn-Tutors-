@@ -32,15 +32,15 @@ export const chatbotConfig: Record<
 > = {
   MADDLE_AI: {
     icon: MaddleAIIcon,
-    botName: "Maddle",
-    subtitle: "Tell me how you feel",
+    botName: "ai_chatbot.emotion_ai.title",
+    subtitle: "ai_chatbot.emotion_ai.description",
     endpoint:
-      "https://ai-chat-i-learn-tutors-development.up.railway.app/career-advisor/chat",
+      "https://ai-chat-i-learn-tutors-development.up.railway.app/career-advisor/chat?language",
   },
   BRAINTREE_AI: {
     icon: BrainTreeAIIcon,
-    botName: "Braintree",
-    subtitle: "Talk to me about your goals",
+    botName: "ai_chatbot.career_ai.title",
+    subtitle: "ai_chatbot.career_ai.description",
     endpoint:
       "https://ai-chat-i-learn-tutors-development.up.railway.app/emotion-tutor/chat",
   },

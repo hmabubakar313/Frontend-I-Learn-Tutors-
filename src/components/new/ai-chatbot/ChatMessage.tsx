@@ -1,15 +1,20 @@
-import { Avatar, Box, Typography } from "@mui/material";
+import { Avatar, Box, Typography, useTheme } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { type AIType, chatbotConfig } from "./config";
 
 export default function ChatMessage({
   message,
   sender,
+  type,
 }: {
   message: string;
   sender: "bot" | "user";
+  type: AIType;
 }) {
-  // const { user } = useUser();
+  const { icon: Icon } = chatbotConfig[type];
 
-  // const username = user?.firstName || user?.lastName;
+  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <Box
@@ -19,16 +24,34 @@ export default function ChatMessage({
         gap: 1,
       }}
     >
-      <Avatar variant="circular" />
+      {sender == "bot" ? (
+        <Box
+          component="span"
+          sx={{
+            p: "4px",
+            bgcolor: type == "BRAINTREE_AI" ? "#C8766B" : "#EBE3A4",
+            width: "40px",
+            height: "40px",
+            borderRadius: "50%",
+          }}
+        >
+          <Icon width={32} height={32} />
+        </Box>
+      ) : (
+        <Avatar variant="circular" />
+      )}
 
       <Box
         sx={{
-          p: 0.5,
-          borderRadius: 2,
-          // bgcolor: "red",
+          p: 1,
+          borderRadius: "16px",
           border: "1px solid #E7E7E7",
-          bgcolor: sender === "bot" ? "#FFF5DB" : "#F5F5F5",
-
+          bgcolor:
+            sender == "bot" && type == "BRAINTREE_AI"
+              ? "#FEE1E1"
+              : sender == "bot" && type == "MADDLE_AI"
+                ? theme.palette.semantic.accent2
+                : "#F5F5F5",
           flex: 1,
         }}
       >
@@ -36,11 +59,10 @@ export default function ChatMessage({
           sx={{
             whiteSpace: "pre-line",
             wordBreak: "break-word",
-            // bgcolor: sender === "bot" ? "#F1F5F9" : "#287C74",
           }}
           variant="body1"
         >
-          {message}
+          {t(message)}
         </Typography>
       </Box>
     </Box>

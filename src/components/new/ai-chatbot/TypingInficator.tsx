@@ -1,4 +1,5 @@
 import { Box, keyframes, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 const bounce = keyframes`
   0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
@@ -6,6 +7,8 @@ const bounce = keyframes`
 `;
 
 export default function TypingIndicator() {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -21,7 +24,7 @@ export default function TypingIndicator() {
       }}
     >
       <Typography variant="body2" sx={{ color: "text.secondary", mr: 1 }}>
-        Thinking
+        {t("ai_chatbot.loading_message")}
       </Typography>
       {[0, 1, 2].map((i) => (
         <Box

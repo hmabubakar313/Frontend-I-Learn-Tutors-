@@ -1,3 +1,4 @@
+import { useUser } from "@clerk/clerk-react";
 import {
   Box,
   DialogContent,
@@ -11,7 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-
+import { useTranslation } from "react-i18next";
 import crossIcon from "@/assets/icons/cross.png";
 import SendIcon from "@/assets/icons/sent.svg?react";
 import ChatMessage from "./ChatMessage";
@@ -29,16 +30,22 @@ type ChatMessageOptions = {
   text: string;
 };
 
-const messagesMock: ChatMessageOptions[] = [
-  {
-    sender: "bot",
-    text: "Hello",
-  },
-  {
-    sender: "bot",
-    text: "I'm your I Learn Tutor assistant. I am here to help you explore new career directions, education goals, and personal development. How can I support you today?",
-  },
-];
+function mockMessages(type: AIType): ChatMessageOptions[] {
+  const { user } = useUser();
+  return [
+    {
+      sender: "bot",
+      text: `Hello ${user?.firstName || "there"}!`,
+    },
+    {
+      sender: "bot",
+      text:
+        type == "BRAINTREE_AI"
+          ? "ai_chatbot.emotion_ai.welcome_message"
+          : "ai_chatbot.career_ai.welcome_message",
+    },
+  ];
+}
 
 export default function AIChatbot({
   open,
@@ -46,9 +53,13 @@ export default function AIChatbot({
   type = "MADDLE_AI",
 }: ChatbotModalProps) {
   const { icon: Icon, botName, subtitle, endpoint } = chatbotConfig[type];
+  const { user } = useUser();
+  const { t } = useTranslation();
 
   const listRef = useRef<HTMLUListElement>(null);
-  const [messages, setMessages] = useState<ChatMessageOptions[]>(messagesMock);
+  const [messages, setMessages] = useState<ChatMessageOptions[]>(
+    mockMessages(type),
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   function addNewMessage(user: "bot" | "user", text: string) {
@@ -59,7 +70,7 @@ export default function AIChatbot({
     e.preventDefault();
     // get sent message
     const messageInput = document.getElementById(
-      "chatbot_user_input",
+      `${type}_chatbot_user_input`,
     ) as HTMLInputElement;
     const message = messageInput.value.trim();
 
@@ -78,7 +89,11 @@ export default function AIChatbot({
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ message }),
+          body: JSON.stringify({
+            user_id: user?.id,
+            message,
+            language: "AR",
+          }),
         };
         const response = await fetch(endpoint, requestOptions);
 
@@ -89,7 +104,9 @@ export default function AIChatbot({
 
         addNewMessage(
           "bot",
-          data.response || "I'm sorry, I don't have an answer for that.",
+          data.response ||
+            data.ai_response ||
+            "I'm sorry, I don't have an answer for that.",
         );
       } catch (error) {
         console.error(error);
@@ -147,9 +164,9 @@ export default function AIChatbot({
               </Box>
               <Box>
                 <Typography variant="h6" fontWeight={600}>
-                  Mr. {botName}
+                  {t(botName)}
                 </Typography>
-                <Typography variant="body1">{subtitle}</Typography>
+                <Typography variant="body1">{t(subtitle)}</Typography>
               </Box>
             </Box>
 
@@ -209,6 +226,7 @@ export default function AIChatbot({
                         <ChatMessage
                           message={message.text}
                           sender={message.sender}
+                          type={type}
                         />
                       </Paper>
                     </Box>
@@ -243,9 +261,9 @@ export default function AIChatbot({
                   },
                 },
               }}
-              name="chatbot_user_input"
-              id="chatbot_user_input"
-              placeholder="Typing Something..."
+              name={`${type}_chatbot_user_input`}
+              id={`${type}_chatbot_user_input`}
+              placeholder={t("ai_chatbot.input_placeholder")}
             />
             <IconButton
               sx={{
@@ -254,7 +272,6 @@ export default function AIChatbot({
                 width: 50,
                 "&:hover": { bgcolor: "#287C74", opacity: 0.9 },
               }}
-              // color="primary"
               type="submit"
               disabled={isLoading}
             >
