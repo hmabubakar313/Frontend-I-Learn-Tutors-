@@ -1,36 +1,70 @@
-import { useUser } from "@clerk/clerk-react";
-import { Typography } from "@mui/material";
+import { Avatar, Box, Typography, useTheme } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { type AIType, chatbotConfig } from "./config";
 
 export default function ChatMessage({
   message,
   sender,
+  type,
 }: {
   message: string;
   sender: "bot" | "user";
+  type: AIType;
 }) {
-  const { user } = useUser();
+  const { icon: Icon } = chatbotConfig[type];
 
-  const username = user?.firstName || user?.lastName;
+  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
-    <>
-      <Typography
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: sender === "bot" ? "row" : "row-reverse",
+        gap: 1,
+      }}
+    >
+      {sender == "bot" ? (
+        <Box
+          component="span"
+          sx={{
+            p: "4px",
+            bgcolor: type == "BRAINTREE_AI" ? "#C8766B" : "#EBE3A4",
+            width: "40px",
+            height: "40px",
+            borderRadius: "50%",
+          }}
+        >
+          <Icon width={32} height={32} />
+        </Box>
+      ) : (
+        <Avatar variant="circular" />
+      )}
+
+      <Box
         sx={{
-          color: sender === "bot" ? "#64748B" : "#FFF",
+          p: 1,
+          borderRadius: "16px",
+          border: "1px solid #E7E7E7",
+          bgcolor:
+            sender == "bot" && type == "BRAINTREE_AI"
+              ? "#FEE1E1"
+              : sender == "bot" && type == "MADDLE_AI"
+                ? theme.palette.semantic.accent2
+                : "#F5F5F5",
+          flex: 1,
         }}
-        variant="body2"
       >
-        {sender === "user" ? username : "I Learn Tutors"}
-      </Typography>
-      <Typography
-        sx={{
-          whiteSpace: "pre-line",
-          wordBreak: "break-word",
-        }}
-        variant="body1"
-      >
-        {message}
-      </Typography>
-    </>
+        <Typography
+          sx={{
+            whiteSpace: "pre-line",
+            wordBreak: "break-word",
+          }}
+          variant="body1"
+        >
+          {t(message)}
+        </Typography>
+      </Box>
+    </Box>
   );
 }

@@ -49,7 +49,6 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
-import WaitingList from "@/components/WaitingList/page";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
@@ -143,18 +142,12 @@ const appRoutes = (
     </Route>
 
     {/* Old Admin Layout with new Layout  */}
-
     <Route element={<NewProtectedRoute requiredRole="admin" />}>
-      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/*" element={<AdminDashboard />} />
     </Route>
 
     <Route element={<NewProtectedRoute requiredRole="student" />}>
-      <Route
-        path={appPath.STUDENT.DASHBOARD}
-        element={<Dashboard />}
-        // lazy={() => import("@/pages/new/student/dashboard")}
-      />
-      {/* <Route path="/" element={<StudentOverview />} /> */}
+      <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
       <Route
         path={appPath.STUDENT.LITTLE_LEARNERS}
         element={<PrintableWorksheets />}
@@ -264,7 +257,7 @@ const appRoutes = (
       <Route path="/cookies" element={<CookiePolicy />} />
       <Route path="/visual-learning" element={<VisualLearningWorksheets />} />
       <Route path="/assignment-help" element={<AssignmentHelpCenter />} />
-      <Route path="/waiting-list" element={<WaitingList />} />
+      {/* <Route path="/waiting-list" element={<WaitingList />} /> */}
       <Route path="/waiting-list/register" element={<RegistrationForm />} />
       <Route path="/quiz" element={<JotFormQuiz />} />
       <Route path="/ad-dashboard" element={<AdDashboard />} />

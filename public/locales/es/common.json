@@ -79,5 +79,16 @@
     "reading": "Lectura",
     "tutor_updates": "Actualizaciones del Tutor",
     "progress_reports": "Informes de Progreso"
+  },
+
+  "ai_chatbot": {
+    "emotion_ai.title": "Sr. Maddle",
+    "emotion_ai.description": "Cuéntame cómo te sientes",
+    "emotion_ai.welcome_message": "Soy el tutor I Learn, aquí para brindarte apoyo emocional, motivación y orientación mientras avanzas hacia tus metas. Ya sea sobre tu carrera, educación o desarrollo personal, estoy aquí para escucharte y ayudarte a encontrar maneras de avanzar en tu camino. ¿Cómo puedo ayudarte hoy?",
+    "career_ai.title": "Sr. Braintree",
+    "career_ai.description": "Háblame de tus metas",
+    "career_ai.welcome_message": "Soy el tutor I Learn, tu guía amigable para el desarrollo profesional, la educación y el crecimiento personal. Estoy aquí para ayudarte a explorar tus objetivos, encontrar las mejores estrategias de aprendizaje y apoyarte en tu carrera. ¿En qué estás interesado o trabajando ahora?",
+    "input_placeholder": "Escribe algo...",
+    "loading_message": "La IA está pensando..."
   }
 }

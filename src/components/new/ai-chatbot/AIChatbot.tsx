@@ -1,13 +1,9 @@
-import AssistantIcon from "@mui/icons-material/Assistant";
-import CloseIcon from "@mui/icons-material/Close";
-import SendIcon from "@mui/icons-material/Send";
+import { useUser } from "@clerk/clerk-react";
 import {
   Box,
-  DialogActions,
   DialogContent,
   DialogTitle,
   IconButton,
-  keyframes,
   List,
   ListItem,
   Paper,
@@ -16,12 +12,17 @@ import {
   Typography,
 } from "@mui/material";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import crossIcon from "@/assets/icons/cross.png";
+import SendIcon from "@/assets/icons/sent.svg?react";
 import ChatMessage from "./ChatMessage";
+import { type AIType, chatbotConfig } from "./config";
+import TypingIndicator from "./TypingInficator";
 
 interface ChatbotModalProps {
   open: boolean;
   onClose: () => void;
-  sendData?: () => void;
+  type: AIType;
 }
 
 type ChatMessageOptions = {
@@ -29,27 +30,36 @@ type ChatMessageOptions = {
   text: string;
 };
 
-// Default messages shown before Clerk user is loaded. The first one will be
-// updated to include the user's name once Clerk reports the current user.
-const messagesMock: ChatMessageOptions[] = [
-  {
-    sender: "bot",
-    text: "Hello",
-  },
-  {
-    sender: "bot",
-    text: "I'm your I Learn Tutor assistant. I am here to help you explore new career directions, education goals, and personal development. How can I support you today?",
-  },
-];
+function mockMessages(type: AIType): ChatMessageOptions[] {
+  const { user } = useUser();
+  return [
+    {
+      sender: "bot",
+      text: `Hello ${user?.firstName || "there"}!`,
+    },
+    {
+      sender: "bot",
+      text:
+        type == "BRAINTREE_AI"
+          ? "ai_chatbot.emotion_ai.welcome_message"
+          : "ai_chatbot.career_ai.welcome_message",
+    },
+  ];
+}
 
 export default function AIChatbot({
   open,
   onClose,
-  sendData,
-  ...props
+  type = "MADDLE_AI",
 }: ChatbotModalProps) {
+  const { icon: Icon, botName, subtitle, endpoint } = chatbotConfig[type];
+  const { user } = useUser();
+  const { t } = useTranslation();
+
   const listRef = useRef<HTMLUListElement>(null);
-  const [messages, setMessages] = useState<ChatMessageOptions[]>(messagesMock);
+  const [messages, setMessages] = useState<ChatMessageOptions[]>(
+    mockMessages(type),
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   function addNewMessage(user: "bot" | "user", text: string) {
@@ -60,7 +70,7 @@ export default function AIChatbot({
     e.preventDefault();
     // get sent message
     const messageInput = document.getElementById(
-      "chatbot_user_input",
+      `${type}_chatbot_user_input`,
     ) as HTMLInputElement;
     const message = messageInput.value.trim();
 
@@ -79,12 +89,13 @@ export default function AIChatbot({
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ message }),
+          body: JSON.stringify({
+            user_id: user?.id,
+            message,
+            language: "AR",
+          }),
         };
-        const response = await fetch(
-          "https://ai-chat-i-learn-tutors-development.up.railway.app/career-advisor/chat",
-          requestOptions,
-        );
+        const response = await fetch(endpoint, requestOptions);
 
         if (!response.ok) {
           throw new Error("Error fetching response");
@@ -93,7 +104,9 @@ export default function AIChatbot({
 
         addNewMessage(
           "bot",
-          data.response || "I'm sorry, I don't have an answer for that.",
+          data.response ||
+            data.ai_response ||
+            "I'm sorry, I don't have an answer for that.",
         );
       } catch (error) {
         console.error(error);
@@ -119,17 +132,22 @@ export default function AIChatbot({
     <Slide appear={false} in={open} direction="up" timeout={200}>
       <Paper
         sx={(theme) => ({
-          width: 375,
-          height: 550,
+          width: 600,
+          height: 660,
+          maxWidth: 600,
           display: "flex",
           flexDirection: "column",
+          bgcolor:
+            type == "BRAINTREE_AI" ? "#FEE1E1" : theme.palette.semantic.accent2,
+          borderRadius: "60px",
+          p: 2,
+          border: `1px solid ${type == "BRAINTREE_AI" ? "#F1393A" : theme.palette.progress_bar.accent2}`,
 
           [theme.breakpoints.down("md")]: {
             width: "100%",
             height: "100%",
           },
         })}
-        {...props}
       >
         <DialogTitle>
           <Box
@@ -137,77 +155,88 @@ export default function AIChatbot({
             alignItems="center"
             justifyContent="space-between"
           >
-            <Typography
-              sx={{ display: "flex", alignItems: "center" }}
-              variant="h6"
-            >
-              <span>I Learn Tutors AI Chatbot</span>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Box
+                component="span"
+                sx={{ p: 1, bgcolor: "#fff", borderRadius: "50%" }}
+              >
+                <Icon width={55} height={55} />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={600}>
+                  {t(botName)}
+                </Typography>
+                <Typography variant="body1">{t(subtitle)}</Typography>
+              </Box>
+            </Box>
 
-              <AssistantIcon color="primary" sx={{ ml: 1 }} fontSize="small" />
-            </Typography>
             <IconButton
               edge="end"
-              color="inherit"
+              disableRipple
               onClick={() => {
                 onClose();
               }}
-              aria-label="close"
+              sx={{
+                "&:focus": { scale: 0.9 },
+              }}
             >
-              <CloseIcon />
+              <img src={crossIcon} alt="close" width={46} height={46} />
             </IconButton>
           </Box>
         </DialogTitle>
-        <DialogContent ref={listRef} sx={{ overflowY: "auto" }} dividers>
-          <List>
-            {messages.map((message, index) => (
-              <ListItem key={index} disableGutters>
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent:
-                      message.sender === "user" ? "flex-end" : "flex-start",
-                    width: "100%",
-                  }}
-                >
+        <DialogContent
+          sx={{
+            overflowY: "hidden",
+            bgcolor: "#fff",
+            borderRadius: "60px",
+            p: 4,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            flexGrow: 1,
+            gap: 2,
+            height: "100%",
+          }}
+        >
+          <Box sx={{ overflowY: "auto" }} ref={listRef}>
+            <List>
+              {messages.map((message, index) => (
+                <ListItem key={index} disableGutters>
                   <Box
-                    sx={(theme) => ({
-                      [theme.breakpoints.down("md")]: {
-                        maxWidth: 300,
-                        minWidth: 80,
-                      },
-                      [theme.breakpoints.up("md")]: {
-                        maxWidth: 240,
-                        minWidth: 60,
-                      },
-                    })}
+                    sx={{
+                      display: "flex",
+                      justifyContent:
+                        message.sender === "user" ? "flex-end" : "flex-start",
+                      width: "100%",
+                    }}
                   >
-                    <Paper
-                      elevation={1}
+                    <Box
                       sx={{
-                        p: 1,
-                        bgcolor:
-                          message.sender === "user"
-                            ? "primary.light"
-                            : "grey.100",
-                        color:
-                          message.sender === "user"
-                            ? "primary.contrastText"
-                            : "text.primary",
+                        maxWidth: "75%",
+                        minWidth: 80,
                       }}
                     >
-                      <ChatMessage
-                        message={message.text}
-                        sender={message.sender}
-                      />
-                    </Paper>
+                      <Paper
+                        elevation={1}
+                        sx={{
+                          p: 1,
+                          boxShadow: "none",
+                        }}
+                      >
+                        <ChatMessage
+                          message={message.text}
+                          sender={message.sender}
+                          type={type}
+                        />
+                      </Paper>
+                    </Box>
                   </Box>
-                </Box>
-              </ListItem>
-            ))}
-          </List>
-          {isLoading && <TypingIndicator />}
-        </DialogContent>
-        <DialogActions>
+                </ListItem>
+              ))}
+            </List>
+            {isLoading && <TypingIndicator />}
+          </Box>
+
           <Box
             component="form"
             id="userMessageForm"
@@ -218,62 +247,39 @@ export default function AIChatbot({
             onSubmit={handleSend}
           >
             <TextField
-              sx={{ flex: 1 }}
-              name="chatbot_user_input"
-              id="chatbot_user_input"
-              placeholder={"Write a message"}
+              sx={{
+                flex: 1,
+
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderRadius: "30px",
+                  },
+
+                  "& input": {
+                    bgcolor: "#F5F5F5",
+                    borderRadius: "30px",
+                  },
+                },
+              }}
+              name={`${type}_chatbot_user_input`}
+              id={`${type}_chatbot_user_input`}
+              placeholder={t("ai_chatbot.input_placeholder")}
             />
             <IconButton
-              sx={{ ml: 1 }}
-              color="primary"
+              sx={{
+                ml: 1,
+                bgcolor: "#287C74",
+                width: 50,
+                "&:hover": { bgcolor: "#287C74", opacity: 0.9 },
+              }}
               type="submit"
               disabled={isLoading}
             >
               <SendIcon />
             </IconButton>
           </Box>
-        </DialogActions>
+        </DialogContent>
       </Paper>
     </Slide>
-  );
-}
-
-const bounce = keyframes`
-  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
-  40% { transform: scale(1); opacity: 1; }
-`;
-
-function TypingIndicator() {
-  return (
-    <Box
-      sx={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        px: 2.5,
-        py: 0.5,
-        borderRadius: "16px",
-
-        backgroundColor: (theme) => theme.palette.grey[200],
-        maxWidth: "fit-content",
-      }}
-    >
-      <Typography variant="body2" sx={{ color: "text.secondary", mr: 1 }}>
-        Thinking
-      </Typography>
-      {[0, 1, 2].map((i) => (
-        <Box
-          key={i}
-          sx={{
-            width: 6,
-            height: 6,
-            borderRadius: "50%",
-            backgroundColor: (theme) => theme.palette.text.secondary,
-            mx: 0.3,
-            animation: `${bounce} 1.2s ease-in-out ${i * 0.2}s infinite`,
-          }}
-        />
-      ))}
-    </Box>
   );
 }

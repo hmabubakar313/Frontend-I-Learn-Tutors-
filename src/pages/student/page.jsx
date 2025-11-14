@@ -292,8 +292,6 @@ export default function StudentDashboard() {
     );
   }
 
-  console.log("asdasdasdas");
-
   return (
     <div className="flex w-full">
       {/* <AppSidebar /> */}
