@@ -12,14 +12,18 @@ export const useRedirectBasedOnRole = () => {
     const redirect = async () => {
       if (!isSignedIn || !user) return;
       const waitingUser = await api.waitingList.getWaitingListUser();
-      console.log("Waiting List User:", waitingUser);
+      // console.log("Waiting List User:", waitingUser);
       const userType = waitingUser.exists ? waitingUser.userType : null;
 
       if (user.publicMetadata?.role) {
         // Role exists → redirect to respective dashboard
         // navigate(`/${user.publicMetadata?.role}/dashboard`);
-        navigate(`/dashboard`);
 
+        if (user.publicMetadata?.role === "admin") {
+          navigate(`/admin/dashboard`);
+          return;
+        }
+        navigate(`/dashboard`);
       } else {
         // No role found → force to signup page
         try {
