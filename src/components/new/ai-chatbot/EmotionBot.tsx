@@ -13,9 +13,9 @@ export default function EmotionBot() {
         onClick={() => setIsChatBotOpen(true)}
         aria-label="open ai assistant"
         sx={{
-          bgcolor: "#C8766B",
+          bgcolor: "#EBE3A4",
           "&:hover": {
-            bgcolor: "#C8766B",
+            bgcolor: "#EBE3A4",
             opacity: 0.9,
           },
         }}
@@ -47,7 +47,7 @@ export default function EmotionBot() {
           <AIChatbot
             open={isChatBotOpen}
             onClose={() => setIsChatBotOpen(false)}
-            type="MADDLE_AI"
+            type="MEDDLE_AI"
           />
         </Box>
       </Backdrop>

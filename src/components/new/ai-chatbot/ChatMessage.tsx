@@ -1,5 +1,6 @@
 import { Avatar, Box, Typography, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import ReactMarkdown from "react-markdown";
 import { type AIType, chatbotConfig } from "./config";
 
 export default function ChatMessage({
@@ -49,7 +50,7 @@ export default function ChatMessage({
           bgcolor:
             sender == "bot" && type == "BRAINTREE_AI"
               ? "#FEE1E1"
-              : sender == "bot" && type == "MADDLE_AI"
+              : sender == "bot" && type == "MEDDLE_AI"
                 ? theme.palette.semantic.accent2
                 : "#F5F5F5",
           flex: 1,
@@ -62,7 +63,15 @@ export default function ChatMessage({
           }}
           variant="body1"
         >
-          {t(message)}
+          <ReactMarkdown
+            components={{
+              p: ({ children }) => (
+                <p style={{ margin: "0.1em 0" }}>{children}</p>
+              ),
+            }}
+          >
+            {t(message)}
+          </ReactMarkdown>
         </Typography>
       </Box>
     </Box>

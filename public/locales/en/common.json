@@ -84,13 +84,23 @@
   },
 
   "ai_chatbot": {
-    "emotion_ai.title": "Mr. Maddle",
+    "emotion_ai.title": "Mr. Meddle",
     "emotion_ai.description": "Tell me how you feel",
-    "emotion_ai.welcome_message": "I'm I Learn Tutor, here to provide you with emotional support, motivation, and guidance as you work towards your goals. Whether it's about your career, education, or personal development, I'm here to listen and help you find ways to navigate your journey. How can I assist you today?",
+    "emotion_ai.welcome_message": "I’m your emotion advisor, Mr. Meddle. How can I help you today?",
+    "emotion_ai.typing.label": "Mr. Meddle is typing...",
     "career_ai.title": "Mr. Braintree",
     "career_ai.description": "Talk to me about your goals",
-    "career_ai.welcome_message": "I'm I Learn Tutor, your friendly guide for career development, education, and personal growth. I'm here to help you explore your goals, find the right learning strategies, and support your professional journey. What's something you're curious about or working on right now?",
+    "career_ai.welcome_message": "I’m your career advisor, Mr. Braintree. How can I help you today?",
+    "career_ai.typing.label": "Mr. Braintree is typing...",
     "input_placeholder": "Typing Something...",
     "loading_message": "AI is thinking..."
+  },
+
+  "greetings": {
+    "morning": "Good Morning",
+    "afternoon": "Good Afternoon",
+    "evening": "Good Evening",
+    "night": "Good Night",
+    "hello_user": "Hello, {{name}}! {{greeting}}"
   }
 }

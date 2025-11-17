@@ -1,13 +1,21 @@
 import { Box, keyframes, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import type { AIType } from "./config";
 
 const bounce = keyframes`
   0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
   40% { transform: scale(1); opacity: 1; }
 `;
 
-export default function TypingIndicator() {
+export default function TypingIndicator({ type }: { type: AIType }) {
   const { t } = useTranslation();
+
+  const typingKey =
+    type == "BRAINTREE_AI"
+      ? "ai_chatbot.career_ai.typing.label"
+      : "ai_chatbot.emotion_ai.typing.label";
+
+  // const type =
 
   return (
     <Box
@@ -24,7 +32,7 @@ export default function TypingIndicator() {
       }}
     >
       <Typography variant="body2" sx={{ color: "text.secondary", mr: 1 }}>
-        {t("ai_chatbot.loading_message")}
+        {t(typingKey)}
       </Typography>
       {[0, 1, 2].map((i) => (
         <Box

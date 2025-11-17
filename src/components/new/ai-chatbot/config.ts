@@ -1,8 +1,8 @@
 import type { FunctionComponent, SVGProps } from "react";
 import BrainTreeAIIcon from "@/assets/icons/avatar/braintree-ai.svg?react";
-import MaddleAIIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
+import MeddleAIIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 
-export type AIType = "MADDLE_AI" | "BRAINTREE_AI";
+export type AIType = "MEDDLE_AI" | "BRAINTREE_AI";
 
 export const aiAvatarMapping: Record<
   AIType,
@@ -11,8 +11,8 @@ export const aiAvatarMapping: Record<
     bgColor: string;
   }
 > = {
-  MADDLE_AI: {
-    icon: MaddleAIIcon,
+  MEDDLE_AI: {
+    icon: MeddleAIIcon,
     bgColor: "#EBE3A4",
   },
   BRAINTREE_AI: {
@@ -30,12 +30,12 @@ export const chatbotConfig: Record<
     endpoint: string;
   }
 > = {
-  MADDLE_AI: {
-    icon: MaddleAIIcon,
+  MEDDLE_AI: {
+    icon: MeddleAIIcon,
     botName: "ai_chatbot.emotion_ai.title",
     subtitle: "ai_chatbot.emotion_ai.description",
     endpoint:
-      "https://ai-chat-i-learn-tutors-development.up.railway.app/career-advisor/chat?language",
+      "https://ai-chat-i-learn-tutors-development.up.railway.app/career-advisor/chat",
   },
   BRAINTREE_AI: {
     icon: BrainTreeAIIcon,

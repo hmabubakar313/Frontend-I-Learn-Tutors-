@@ -15,6 +15,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import crossIcon from "@/assets/icons/cross.png";
 import SendIcon from "@/assets/icons/sent.svg?react";
+import getUserGreeting from "@/utils/new/getUserGreeting";
 import ChatMessage from "./ChatMessage";
 import { type AIType, chatbotConfig } from "./config";
 import TypingIndicator from "./TypingInficator";
@@ -32,10 +33,19 @@ type ChatMessageOptions = {
 
 function mockMessages(type: AIType): ChatMessageOptions[] {
   const { user } = useUser();
+  const { t } = useTranslation();
+
+  const greeingKey = getUserGreeting();
+
+  const message = t("greetings.hello_user", {
+    name: user?.firstName,
+    greeting: t(greeingKey),
+  });
+
   return [
     {
       sender: "bot",
-      text: `Hello ${user?.firstName || "there"}!`,
+      text: message,
     },
     {
       sender: "bot",
@@ -50,7 +60,7 @@ function mockMessages(type: AIType): ChatMessageOptions[] {
 export default function AIChatbot({
   open,
   onClose,
-  type = "MADDLE_AI",
+  type = "MEDDLE_AI",
 }: ChatbotModalProps) {
   const { icon: Icon, botName, subtitle, endpoint } = chatbotConfig[type];
   const { user } = useUser();
@@ -60,7 +70,7 @@ export default function AIChatbot({
   const [messages, setMessages] = useState<ChatMessageOptions[]>(
     mockMessages(type),
   );
-  const [isLoading, setIsLoading] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
 
   function addNewMessage(user: "bot" | "user", text: string) {
     setMessages((prevMessages) => [...prevMessages, { sender: user, text }]);
@@ -81,7 +91,7 @@ export default function AIChatbot({
       // Simulate sending user message
       addNewMessage("user", message);
 
-      setIsLoading(true);
+      setIsTyping(true);
 
       try {
         const requestOptions = {
@@ -92,7 +102,6 @@ export default function AIChatbot({
           body: JSON.stringify({
             user_id: user?.id,
             message,
-            language: "AR",
           }),
         };
         const response = await fetch(endpoint, requestOptions);
@@ -115,7 +124,7 @@ export default function AIChatbot({
           "😞 An error occurred while retrieving the response.",
         );
       } finally {
-        setIsLoading(false);
+        setIsTyping(false);
       }
     }
   };
@@ -234,7 +243,7 @@ export default function AIChatbot({
                 </ListItem>
               ))}
             </List>
-            {isLoading && <TypingIndicator />}
+            {isTyping && <TypingIndicator type={type} />}
           </Box>
 
           <Box
@@ -273,7 +282,7 @@ export default function AIChatbot({
                 "&:hover": { bgcolor: "#287C74", opacity: 0.9 },
               }}
               type="submit"
-              disabled={isLoading}
+              disabled={isTyping}
             >
               <SendIcon />
             </IconButton>
