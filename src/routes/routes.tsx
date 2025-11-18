@@ -143,7 +143,7 @@ const appRoutes = (
 
     {/* Old Admin Layout with new Layout  */}
     <Route element={<NewProtectedRoute requiredRole="admin" />}>
-      <Route path="admin/*" element={<AdminDashboard />} />
+      <Route path="/admin/*" element={<AdminDashboard />} />
     </Route>
 
     <Route element={<NewProtectedRoute requiredRole="student" />}>
