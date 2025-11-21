@@ -3,6 +3,7 @@ import {
   Card,
   CardContent,
   type CardProps,
+  circularProgressClasses,
   Typography,
   useTheme,
 } from "@mui/material";
@@ -39,7 +40,7 @@ export default function SubjectCard({
       sx={{
         position: "relative",
         width: "100%",
-        height: 230,
+        height: 232,
         // direction: i18n.dir() === "rtl" ? "rtl" : "ltr",
         borderRadius: "60px",
         overflow: "hidden",
@@ -90,6 +91,7 @@ export default function SubjectCard({
           <Typography
             variant="h5"
             fontWeight={600}
+            fontSize={20}
             sx={{ color: theme.palette.progress_bar[textColor] }}
           >
             {title}
@@ -103,6 +105,7 @@ export default function SubjectCard({
               <Typography
                 variant="h6"
                 fontWeight={600}
+                fontSize={20}
                 sx={{ color: theme.palette.progress_bar[textColor] }}
               >
                 {progress}%
@@ -111,7 +114,31 @@ export default function SubjectCard({
             type="default"
             value={progress}
             size={100}
+            sx={{
+              [`& .${circularProgressClasses.circle}`]: {
+                strokeLinecap: "square",
+              },
+            }}
           />
+
+          {/* <MUICircularProgress
+                  {...props}
+                  enableTrackSlot
+                  variant="determinate"
+                  size={size}
+                  thickness={thickness}
+                  value={value}
+                  sx={{
+                    color: colorOverride || theme.palette.progress_bar[config.colorKey],
+                    [`& .${circularProgressClasses.circle}`]: {
+                      strokeLinecap: "round",
+                    },
+                    [`& .${circularProgressClasses.track}`]: {
+                      opacity: 1,
+                      stroke: "#FFFFFF",
+                    },
+                    ...props.sx,
+                  }} */}
         </Box>
       </CardContent>
     </Card>

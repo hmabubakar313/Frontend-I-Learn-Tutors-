@@ -59,7 +59,6 @@ export default function StudentOverviewWidget() {
 
               <Typography
                 variant="h3"
-                
                 sx={{
                   fontWeight: 600,
                   fontSize: 40,

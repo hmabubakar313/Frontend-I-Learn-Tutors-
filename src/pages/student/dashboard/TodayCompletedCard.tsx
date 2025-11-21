@@ -32,6 +32,7 @@ export default function TodayCompletedCard() {
         py: 2,
         boxShadow: "none",
         borderRadius: "45px",
+        mt: 3,
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
