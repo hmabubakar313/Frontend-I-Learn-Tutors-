@@ -1,5 +1,5 @@
 import type { UserResource } from "@clerk/types";
-import type { FunctionComponent } from "react";
+import type { FunctionComponent, SVGProps } from "react";
 import AnnouncementIcon from "@/assets/icons/sidebar/announcement.svg?react";
 import AssignmentIcon from "@/assets/icons/sidebar/assignments.svg?react";
 import AwardIcon from "@/assets/icons/sidebar/award.svg?react";
@@ -18,7 +18,7 @@ export interface SidebarItemConfig {
   label: string;
   role: UserDTO["type"];
   path?: string;
-  Icon?: FunctionComponent;
+  Icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
   children?: SidebarItemConfig[];
   disabled?: boolean;
 }

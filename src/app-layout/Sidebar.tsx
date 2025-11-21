@@ -93,7 +93,6 @@ function SidebarListItem({
     <>
       <Tab
         key={index}
-        icon={item.Icon ? <item.Icon /> : undefined}
         iconPosition="start"
         onClick={() => {
           if (item.children?.length) {
@@ -108,38 +107,48 @@ function SidebarListItem({
             sx={{
               flex: 1,
               display: "flex",
-              justifyContent: "space-between",
               alignItems: "center",
+              gap: 1,
             }}
           >
-            <Typography
-              fontWeight={500}
-              fontSize={16}
+            {item.Icon && <item.Icon />}
+
+            <Box
               sx={{
-                textTransform: "capitalize",
-                textWrap: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                maxWidth: 150,
+                flex: 1,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 1,
               }}
             >
-              {t(item.label)}
-            </Typography>
-
-            {item.children ? (
-              <ExpandMoreRounded
+              <Typography
+                fontWeight={500}
+                fontSize={16}
                 sx={{
-                  fontSize: 24,
-                  transform: isCollapsed ? "rotate(0deg)" : "rotate(180deg)",
-                  transition: "all 0.3s",
-                  color: "#287C74",
+                  textTransform: "capitalize",
+                  textWrap: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: 150,
                 }}
-              />
-            ) : null}
+              >
+                {t(item.label)}
+              </Typography>
+              {item.children && (
+                <ExpandMoreRounded
+                  fontSize="medium"
+                  sx={{
+                    transform: isCollapsed ? "rotate(0deg)" : "rotate(180deg)",
+                    transition: "all 0.3s",
+                    color: "#287C74",
+                  }}
+                />
+              )}
+            </Box>
           </Box>
         }
         sx={{
-          justifyContent: "start",
           gap: 1,
           mx: 2,
           borderRadius: 8,
