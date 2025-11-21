@@ -102,5 +102,22 @@
     "evening": "Good Evening",
     "night": "Good Night",
     "hello_user": "Hello, {{name}}! {{greeting}}"
+  },
+
+  "cookies_and_privacy": {
+    "title": "Privacy & Cookies",
+    "description": "We use essential cookies to make our site work. We'd also like to set optional cookies to help us improve.",
+    "button.accept_essential": "Accept Essential",
+    "button.manage_preferences": "Manage Preferences",
+    "preferences.title": "Cookie Preferences",
+    "essential.title": "Essential Cookies",
+    "essential.description": "Required for the website to function properly.",
+    "analytics.title": "Analytics Cookies",
+    "analytics.description": "Help us understand how visitors interact with our website",
+
+    "marketing.title": "Marketing Cookies",
+    "marketing.description": "Used to track visitors across websites for advertising",
+    "button.save_preferences": "Save Preferences",
+    "button.cancel": "Cancel"
   }
 }

@@ -81,7 +81,6 @@ export default function AppDrawer() {
             component="img"
             sx={{
               width: 68,
-              // mb: 2,
             }}
             src={LogoILearn}
             alt="I Learn Tutors"

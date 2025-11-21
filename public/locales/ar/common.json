@@ -100,5 +100,22 @@
     "evening": "مساء الخير",
     "night": "تصبح على خير",
     "hello_user": "مرحباً يا {{name}}! {{greeting}}"
+  },
+
+  "cookies_and_privacy": {
+    "title": "الخصوصية وملفات تعريف الارتباط",
+    "description": "نستخدم ملفات تعريف الارتباط الأساسية لتشغيل موقعنا. ونود أيضًا تفعيل ملفات تعريف الارتباط الاختيارية لمساعدتنا على تحسين الموقع.",
+    "button.accept_essential": "قبول الأساسية",
+    "button.manage_preferences": "إدارة التفضيلات",
+    "preferences.title": "تفضيلات ملفات تعريف الارتباط",
+    "essential.title": "ملفات تعريف الارتباط الأساسية",
+    "essential.description": "ضرورية لعمل الموقع بشكل صحيح.",
+    "analytics.title": "ملفات تعريف الارتباط التحليلية",
+    "analytics.description": "تساعدنا على فهم كيفية تفاعل الزوار مع موقعنا",
+
+    "marketing.title": "ملفات تعريف الارتباط التسويقية",
+    "marketing.description": "تُستخدم لتتبع الزوار عبر المواقع لأغراض إعلانية",
+    "button.save_preferences": "حفظ التفضيلات",
+    "button.cancel": "إلغاء"
   }
 }

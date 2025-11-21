@@ -4,6 +4,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../hooks/use-toast";
 import { BACKEND_URL } from "../services/api";
 import { Button } from "./ui/button";
+import { useTranslation } from "react-i18next";
 
 const GDPRConsentPopup = ({
   onConsentGiven,
@@ -20,6 +21,7 @@ const GDPRConsentPopup = ({
     marketing: false,
     recording: false,
   });
+  const { i18n, t } = useTranslation();
 
   const consentText = {
     essential: {
@@ -77,7 +79,7 @@ const GDPRConsentPopup = ({
     // Check if user has already given consent
     const hasConsent = localStorage.getItem("ilearnttutors_gdpr_consent");
     const lastConsentDate = localStorage.getItem(
-      "ilearnttutors_gdpr_consent_date",
+      "ilearnttutors_gdpr_consent_date"
     );
 
     if (!hasConsent || shouldRequestConsentAgain(lastConsentDate)) {
@@ -91,7 +93,7 @@ const GDPRConsentPopup = ({
     // If recording consent is specifically needed
     if (forRecording) {
       const hasRecordingConsent = localStorage.getItem(
-        "ilearnttutors_recording_consent",
+        "ilearnttutors_recording_consent"
       );
       if (!hasRecordingConsent) {
         setSelectedConsents((prev) => ({ ...prev, recording: false }));
@@ -176,11 +178,11 @@ const GDPRConsentPopup = ({
 
       localStorage.setItem(
         "ilearnttutors_gdpr_consent",
-        JSON.stringify(consentData),
+        JSON.stringify(consentData)
       );
       localStorage.setItem(
         "ilearnttutors_gdpr_consent_date",
-        new Date().toISOString(),
+        new Date().toISOString()
       );
 
       if (selectedConsents.recording) {
@@ -238,11 +240,11 @@ const GDPRConsentPopup = ({
 
     localStorage.setItem(
       "ilearnttutors_gdpr_consent",
-      JSON.stringify(minimalConsentData),
+      JSON.stringify(minimalConsentData)
     );
     localStorage.setItem(
       "ilearnttutors_gdpr_consent_date",
-      new Date().toISOString(),
+      new Date().toISOString()
     );
 
     setShowPopup(false);
@@ -261,14 +263,18 @@ const GDPRConsentPopup = ({
   if (!showPopup) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-30 max-w-sm w-80">
+    <div
+      className={`fixed bottom-4 ${
+        i18n.language === "ar" ? "left-4" : "right-4"
+      } z-30 max-w-sm w-80`}
+    >
       <div className="bg-white rounded-lg shadow-2xl border border-gray-200">
         {/* Header */}
         <div className="flex justify-between items-center p-3 border-b">
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-blue-600" />
             <h3 className="text-sm font-semibold text-gray-900">
-              Privacy & Cookies
+              {t("cookies_and_privacy.title")}
             </h3>
           </div>
           <button
@@ -283,8 +289,7 @@ const GDPRConsentPopup = ({
         {/* Content */}
         <div className="p-3">
           <p className="text-xs text-gray-600 mb-3">
-            We use essential cookies to make our site work. We'd also like to
-            set optional cookies to help us improve.
+            {t("cookies_and_privacy.description")}
           </p>
 
           {/* Buttons */}
@@ -294,7 +299,7 @@ const GDPRConsentPopup = ({
               className="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs py-2"
               size="sm"
             >
-              Accept Essential
+              {t("cookies_and_privacy.button.accept_essential")}
             </Button>
             <Button
               onClick={() => setConsentStep(2)}
@@ -302,7 +307,7 @@ const GDPRConsentPopup = ({
               className="w-full text-xs py-2"
               size="sm"
             >
-              Manage Preferences
+              {t("cookies_and_privacy.button.manage_preferences")}
             </Button>
           </div>
         </div>
@@ -312,7 +317,9 @@ const GDPRConsentPopup = ({
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto">
               <div className="flex justify-between items-center p-4 border-b">
-                <h3 className="text-lg font-semibold">Cookie Preferences</h3>
+                <h3 className="text-lg font-semibold">
+                  {t("cookies_and_privacy.preferences.title")}
+                </h3>
                 <button
                   onClick={() => setConsentStep(1)}
                   className="text-gray-400 hover:text-gray-600 text-xl"
@@ -326,10 +333,10 @@ const GDPRConsentPopup = ({
                 <div className="flex items-start justify-between p-3 border rounded-lg">
                   <div className="flex-1">
                     <h4 className="font-medium text-gray-900">
-                      Essential Cookies
+                      {t("cookies_and_privacy.essential.title")}
                     </h4>
                     <p className="text-sm text-gray-600 mt-1">
-                      Required for the website to function properly
+                      {t("cookies_and_privacy.essential.description")}
                     </p>
                   </div>
                   <div className="ml-4">
@@ -346,10 +353,10 @@ const GDPRConsentPopup = ({
                 <div className="flex items-start justify-between p-3 border rounded-lg">
                   <div className="flex-1">
                     <h4 className="font-medium text-gray-900">
-                      Analytics Cookies
+                      {t("cookies_and_privacy.analytics.title")}
                     </h4>
                     <p className="text-sm text-gray-600 mt-1">
-                      Help us understand how visitors interact with our website
+                      {t("cookies_and_privacy.analytics.description")}
                     </p>
                   </div>
                   <div className="ml-4">
@@ -371,10 +378,10 @@ const GDPRConsentPopup = ({
                 <div className="flex items-start justify-between p-3 border rounded-lg">
                   <div className="flex-1">
                     <h4 className="font-medium text-gray-900">
-                      Marketing Cookies
+                      {t("cookies_and_privacy.marketing.title")}
                     </h4>
                     <p className="text-sm text-gray-600 mt-1">
-                      Used to track visitors across websites for advertising
+                      {t("cookies_and_privacy.marketing.description")}
                     </p>
                   </div>
                   <div className="ml-4">
@@ -395,13 +402,13 @@ const GDPRConsentPopup = ({
 
               <div className="flex justify-end gap-3 p-4 border-t">
                 <Button variant="outline" onClick={() => setConsentStep(1)}>
-                  Cancel
+                  {t("cookies_and_privacy.button.cancel")}
                 </Button>
                 <Button
                   onClick={submitConsent}
                   className="bg-blue-600 hover:bg-blue-700 text-white"
                 >
-                  Save Preferences
+                  {t("cookies_and_privacy.button.cancel")}
                 </Button>
               </div>
             </div>
