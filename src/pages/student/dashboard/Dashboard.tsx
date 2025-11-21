@@ -15,7 +15,7 @@ export default function Dashboard() {
 
   return (
     <PageLayout title={t("common:page_titles.dashboard")}>
-      <Grid container spacing={2}>
+      <Grid container spacing="30px">
         <Grid size={{ xs: 12, lg: 5 }}>
           <StudentOverviewWidget />
           <StudentSubjectProgressWidget />
