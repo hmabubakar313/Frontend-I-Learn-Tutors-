@@ -13,6 +13,9 @@ export default function CareerBot() {
         aria-label="open ai assistant"
         sx={{
           bgcolor: "#C8766B",
+          width: 48,
+          height: 48,
+          p: 0,
           "&:hover": {
             bgcolor: "#C8766B",
             opacity: 0.9,

@@ -132,6 +132,7 @@ function SidebarListItem({
                   fontSize: 24,
                   transform: isCollapsed ? "rotate(0deg)" : "rotate(180deg)",
                   transition: "all 0.3s",
+                  color: "#287C74",
                 }}
               />
             ) : null}

@@ -8,7 +8,6 @@ import DashboardIcon from "@/assets/icons/sidebar/dashboard.svg?react";
 import GamificationIcon from "@/assets/icons/sidebar/gamification.svg?react";
 import LessonIcon from "@/assets/icons/sidebar/lesson.svg?react";
 import LibraryIcon from "@/assets/icons/sidebar/library.svg?react";
-import ReadingIcon from "@/assets/icons/sidebar/reading.svg?react";
 import ReportIcon from "@/assets/icons/sidebar/report.svg?react";
 import SettingIcon from "@/assets/icons/sidebar/setting.svg?react";
 import StudentIcon from "@/assets/icons/sidebar/student.svg?react";
@@ -195,12 +194,7 @@ export function getSidebarListConfig(
           role: "student",
           Icon: AwardIcon,
         },
-        {
-          path: STUDENT.READING,
-          label: "sidebar.student.reading",
-          role: "student",
-          Icon: ReadingIcon,
-        },
+
         {
           path: "/setting",
           label: "sidebar.student.setting",

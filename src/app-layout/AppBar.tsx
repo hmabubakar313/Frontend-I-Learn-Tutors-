@@ -31,10 +31,11 @@ export default function AppBar({ title }: AppBarProps) {
       alignItems="center"
       justifyContent="space-between"
       sx={{
-        m: 2,
+        m: 3,
         px: 4,
         py: 2,
         borderRadius: 20,
+        height: 80,
         bgcolor: "#fff",
         borderBottom: "1px solid #ffffff",
       }}
@@ -45,7 +46,7 @@ export default function AppBar({ title }: AppBarProps) {
         </IconButton>
       )}
 
-      <Typography variant="h4" fontWeight={700}>
+      <Typography variant="h4" fontSize={28} fontWeight={600}>
         {title}
       </Typography>
 
@@ -68,7 +69,9 @@ export default function AppBar({ title }: AppBarProps) {
             <Typography fontWeight={500} fontSize={16}>
               {isLoaded ? `${getDisplayName(user)}` : "Hello"}
             </Typography>
-            <Typography variant="body1">{getRoleLabel(user)}</Typography>
+            <Typography variant="body1" fontSize={14}>
+              {getRoleLabel(user)}
+            </Typography>
           </Box>
         </Box>
       </Box>

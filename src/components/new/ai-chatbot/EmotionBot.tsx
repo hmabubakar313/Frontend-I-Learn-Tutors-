@@ -14,6 +14,9 @@ export default function EmotionBot() {
         aria-label="open ai assistant"
         sx={{
           bgcolor: "#EBE3A4",
+          width: 48,
+          height: 48,
+          p: 0,
           "&:hover": {
             bgcolor: "#EBE3A4",
             opacity: 0.9,

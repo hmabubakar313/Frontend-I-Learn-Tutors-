@@ -23,7 +23,7 @@ export default function PageLayout({ title, children }: PageLayoutProps) {
 
       <Box
         sx={{
-          px: 4,
+          px: 3,
           height: "100%",
           width: "100%",
           overflow: "auto",

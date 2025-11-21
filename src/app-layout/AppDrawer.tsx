@@ -39,6 +39,7 @@ export default function AppDrawer() {
             py: 2,
             borderTopRightRadius: "30px",
             borderBottomRightRadius: "30px",
+            border: "none",
 
             [theme.breakpoints.up("md")]: {
               width: DRAWER_WIDTH_OPEN,
@@ -79,8 +80,8 @@ export default function AppDrawer() {
           <Box
             component="img"
             sx={{
-              width: 70,
-              mb: 2,
+              width: 68,
+              // mb: 2,
             }}
             src={LogoILearn}
             alt="I Learn Tutors"
