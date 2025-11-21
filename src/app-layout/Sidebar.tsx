@@ -143,8 +143,8 @@ function SidebarListItem({
           gap: 1,
           mx: 2,
           borderRadius: 8,
-          minHeight: 48,
-          mb: "1em",
+          minHeight: 44,
+          mb: "0.4em",
           opacity: 1,
 
           // Sidebar active Styling

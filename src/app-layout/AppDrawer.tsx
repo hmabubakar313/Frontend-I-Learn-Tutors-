@@ -93,7 +93,7 @@ export default function AppDrawer() {
         <Sidebar />
       </Box>
 
-      <Box sx={{ p: 2 }}>
+      <Box sx={{ px: 2 }}>
         <Button
           disableRipple
           color="error"
