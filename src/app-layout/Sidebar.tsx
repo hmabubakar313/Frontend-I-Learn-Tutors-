@@ -163,7 +163,8 @@ function SidebarListItem({
         <Collapse in={!isCollapsed} timeout="auto" unmountOnExit>
           <Box
             sx={{
-              ml: 2,
+              width: "80%",
+              mx: "auto",
               position: "relative",
               "&::before": {
                 content: '""',
@@ -175,6 +176,7 @@ function SidebarListItem({
                 background:
                   "linear-gradient(to bottom, rgba(40, 124, 116, 0.1) 0%, rgba(40, 124, 116, 0.6) 50%, rgba(40, 124, 116, 0.1) 100%)",
                 borderRadius: "2px",
+                height: "90%",
               },
             }}
           >
@@ -183,7 +185,11 @@ function SidebarListItem({
                 key={`${item.label}_${childItem.label}`}
                 sx={{
                   "& button": {
-                    width: "86%",
+                    width: "90%",
+                  },
+                  "& p": {
+                    fontSize: 14,
+                    fontWeight: 400,
                   },
                 }}
               >
