@@ -4,7 +4,6 @@ import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
-import { position } from "stylis";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,
