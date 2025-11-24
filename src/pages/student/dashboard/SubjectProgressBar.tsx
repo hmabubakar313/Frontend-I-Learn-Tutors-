@@ -38,7 +38,7 @@ const VerticalProgressWrapper = styled(Box)<{
   position: "relative",
   width: "100%",
   height: "100%",
-  borderRadius: 50,
+  borderRadius: 40,
   backgroundColor: "transparent",
   overflow: "hidden",
   display: "flex",
@@ -75,7 +75,8 @@ export default function SubjectProgressBar({
   return (
     <Box
       sx={{
-        width: 110,
+        width: 100,
+        // minWidth: 110,
         height: 320,
         position: "relative",
         backgroundImage:
@@ -116,13 +117,13 @@ export default function SubjectProgressBar({
       {percentage > 10 && (
         <Box
           sx={{
-            width: "40px",
-            height: "40px",
+            width: "25px",
+            height: "25px",
             backgroundColor: "#C9C6E5",
             borderRadius: "50%",
             position: "absolute",
             left: "50%",
-            top: percentage > 100 ? -16 : `${94 - percentage}%`,
+            top: percentage > 100 ? -16 : `${96 - percentage}%`,
             transform: "translateX(-50%)",
             zIndex: 20,
             display: "flex",

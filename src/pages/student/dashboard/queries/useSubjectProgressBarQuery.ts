@@ -1,10 +1,3 @@
-// const subjects = [
-//   { subject: "science" as const, percentage: 40, color: "#9b59b6" },
-//   { subject: "biology" as const, percentage: 90, color: "#f4a261" },
-//   { subject: "math" as const, percentage: 60, color: "#9b59b6" },
-//   { subject: "geography" as const, percentage: 20, color: "#f4a261" },
-// ];
-
 import { useQuery } from "@tanstack/react-query";
 import type { SubjectType } from "@/components/new/Cards/config";
 
@@ -30,7 +23,7 @@ async function fetchStudentProgressBar(): Promise<SubjectProgressBarData[]> {
     {
       id: 1,
       subject: "CHEMISTRY",
-      percentage: 20,
+      percentage: 50,
     },
     {
       id: 2,
