@@ -91,7 +91,9 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
         {IconComponent}
 
         <Box>
-          <Typography fontWeight={500} fontSize={16}>{title}</Typography>
+          <Typography fontWeight={500} fontSize={16}>
+            {title}
+          </Typography>
           <Typography fontWeight={500} fontSize={16} sx={{ color: "#767676" }}>
             {subTitle}
           </Typography>

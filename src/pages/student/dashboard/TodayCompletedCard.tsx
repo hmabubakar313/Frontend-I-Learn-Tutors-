@@ -43,7 +43,13 @@ export default function TodayCompletedCard() {
       </Box>
 
       <Box mt={2}>
-        <Typography variant="h4" fontWeight={600} fontSize={32} color="#287C74" mb={1}>
+        <Typography
+          variant="h4"
+          fontWeight={600}
+          fontSize={32}
+          color="#287C74"
+          mb={1}
+        >
           3/10
         </Typography>
 
