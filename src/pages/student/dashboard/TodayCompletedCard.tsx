@@ -33,6 +33,7 @@ export default function TodayCompletedCard() {
         boxShadow: "none",
         borderRadius: "45px",
         mt: 3,
+        height: 176,
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>

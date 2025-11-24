@@ -15,7 +15,7 @@ export default function StudentSubjectProgressBarWidget() {
       sx={{
         display: "flex",
         gap: 4,
-        mt: 4,
+        mt: "15px",
       }}
     >
       {Array.isArray(data) &&
