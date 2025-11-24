@@ -19,8 +19,10 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
   return (
     <Card
       sx={{
-        maxWidth: 190,
-        borderRadius: "40px",
+        maxWidth: 192,
+        height: 59,
+        width: "100%",
+        borderRadius: "100px",
         boxShadow: "none",
         p: 2,
         bgcolor: theme.palette.semantic[config.bgColor || "accent2"],

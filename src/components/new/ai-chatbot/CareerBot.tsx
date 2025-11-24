@@ -34,8 +34,8 @@ export default function CareerBot() {
           sx={(theme) => ({
             [theme.breakpoints.up("md")]: {
               position: "fixed",
-              bottom: "2%",
-              right: "2%",
+              bottom: "4%",
+              right: "4%",
             },
             [theme.breakpoints.down("md")]: {
               position: "fixed",
