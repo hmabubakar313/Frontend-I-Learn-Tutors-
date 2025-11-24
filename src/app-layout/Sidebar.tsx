@@ -1,9 +1,10 @@
 import { useUser } from "@clerk/clerk-react";
 import { ExpandMoreRounded } from "@mui/icons-material";
 import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
-import { Fragment, type SyntheticEvent, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useMatch, useNavigate } from "react-router-dom";
+import { useLocation, useMatch, useNavigate } from "react-router-dom";
+import { position } from "stylis";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,
@@ -12,12 +13,8 @@ import {
 export default function Sidebar() {
   const { user, isLoaded } = useUser();
 
-  const [value, setValue] = useState(0);
   const navigate = useNavigate();
-
-  const handleChange = (_event: SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-  };
+  const location = useLocation();
 
   const sidebarList = useMemo(() => {
     return getSidebarListConfig(user);
@@ -29,16 +26,20 @@ export default function Sidebar() {
 
   if (!user) return;
 
+  const activeItem = sidebarList.findIndex(
+    (item) => item.path && location.pathname.startsWith(item.path),
+  );
+
   return (
     <Tabs
       orientation="vertical"
       variant="scrollable"
       aria-label="sidebar list"
-      value={value}
-      onChange={handleChange}
+      value={activeItem == -1 ? 0 : activeItem}
       sx={{
         mt: 4,
         "& .MuiTabs-indicator": {
+          display: "none",
           borderRadius: 2,
           width: 4,
           left: 0,
@@ -53,7 +54,7 @@ export default function Sidebar() {
               index={index}
               key={index}
               onTabClick={(path) => {
-                setValue(index);
+                // setValue(index);
                 if (path) {
                   navigate(path);
                 }
