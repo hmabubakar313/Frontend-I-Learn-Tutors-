@@ -36,11 +36,12 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
         <Typography
           variant="body1"
           fontWeight={500}
+          fontSize={14}
           sx={{ textTransform: "capitalize" }}
         >
           {subject}
         </Typography>
-        <Typography variant="body1">{time}</Typography>
+        <Typography variant="body2">{time}</Typography>
       </Box>
     </Card>
   );
