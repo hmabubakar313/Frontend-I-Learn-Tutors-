@@ -90,7 +90,19 @@ function SidebarListItem({
   const selected = item.path !== undefined && pathMatch !== null;
 
   return (
-    <>
+    <Box sx={{ px: 2, position: "relative" }}>
+      <Box
+        sx={{
+          width: "4px",
+          height: "44px",
+          bgcolor: selected && !item.children ? "#287C74" : "transparent",
+          borderRadius: "0 8px 8px 0",
+          position: "absolute",
+          top: 0,
+          left: 0,
+        }}
+      />
+
       <Tab
         key={index}
         iconPosition="start"
@@ -150,10 +162,10 @@ function SidebarListItem({
         }
         sx={{
           gap: 1,
-          mx: 2,
           borderRadius: 8,
           minHeight: 44,
           mb: "0.4em",
+          width: "100%",
           opacity: 1,
 
           // Sidebar active Styling
@@ -194,7 +206,7 @@ function SidebarListItem({
                 key={`${item.label}_${childItem.label}`}
                 sx={{
                   "& button": {
-                    width: "90%",
+                    width: "120%",
                   },
                   "& p": {
                     fontSize: 14,
@@ -213,6 +225,6 @@ function SidebarListItem({
           </Box>
         </Collapse>
       )}
-    </>
+    </Box>
   );
 }

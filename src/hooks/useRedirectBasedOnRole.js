@@ -1,46 +1,53 @@
 import { useUser } from "@clerk/clerk-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
 import api from "../services/api";
 
 export const useRedirectBasedOnRole = () => {
-  const { user, isSignedIn } = useUser();
+  const { user, isSignedIn, isLoaded } = useUser(); // <-- Use isLoaded!
+  const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (!isLoaded) {
+      setIsLoading(true);
+      return;
+    }
+
     const redirect = async () => {
-      if (!isSignedIn || !user) return;
-      const waitingUser = await api.waitingList.getWaitingListUser();
-      // console.log("Waiting List User:", waitingUser);
-      const userType = waitingUser.exists ? waitingUser.userType : null;
+      if (!isSignedIn || !user) {
+        setIsLoading(false);
+        return;
+      }
 
-      if (user.publicMetadata?.role) {
-        // Role exists → redirect to respective dashboard
-        // navigate(`/${user.publicMetadata?.role}/dashboard`);
+      try {
+        const waitingUser = await api.waitingList.getWaitingListUser();
+        const userType = waitingUser.exists ? waitingUser.userType : null;
 
-        if (user.publicMetadata?.role === "admin") {
-          navigate(`/admin/dashboard`);
-          return;
-        }
-        navigate(`/dashboard`);
-      } else {
-        // No role found → force to signup page
-        try {
+        if (user.publicMetadata?.role) {
+          if (user.publicMetadata?.role === "admin") {
+            navigate(`/admin/dashboard`);
+          } else {
+            navigate(`/dashboard`);
+          }
+        } else {
           if (userType === "student") {
             navigate("/apply-student");
           } else if (userType === "tutor") {
             navigate("/apply-tutor");
           } else if (userType === "parent") {
             navigate("/parent/");
-          } else {
-            navigate("/signup");
           }
-        } catch (err) {
-          navigate("/signup");
         }
+      } catch {
+        return;
+      } finally {
+        setIsLoading(false);
       }
     };
+
     redirect();
-  }, [isSignedIn, user, navigate]);
+  }, [isLoaded, isSignedIn, user, navigate]);
+
+  return { isLoading };
 };

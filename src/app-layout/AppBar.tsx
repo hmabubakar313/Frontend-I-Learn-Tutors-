@@ -2,6 +2,7 @@ import { useUser } from "@clerk/clerk-react";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Avatar, Box, IconButton, Stack, Typography } from "@mui/material";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import AIButtonChatBot from "./AIButtonChatBot";
 import { useDrawer } from "./DrawerContext";
@@ -16,6 +17,7 @@ export default function AppBar({ title }: AppBarProps) {
   const { isDrawerOpen, openDrawer, closeDrawer } = useDrawer();
   const isDesktopScreen = useIsDesktopScreen();
   const { user, isLoaded } = useUser();
+  const { t } = useTranslation();
 
   function handleToggle() {
     if (isDrawerOpen) {
@@ -70,7 +72,7 @@ export default function AppBar({ title }: AppBarProps) {
               {isLoaded ? `${getDisplayName(user)}` : "Hello"}
             </Typography>
             <Typography variant="body1" fontSize={14}>
-              {getRoleLabel(user)}
+              {t(getRoleLabel(user))}
             </Typography>
           </Box>
         </Box>

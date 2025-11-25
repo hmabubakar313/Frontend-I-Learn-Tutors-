@@ -3,6 +3,22 @@
     "logout.label": "Logout"
   },
 
+  "role": {
+    "admin": "Admin",
+    "student": "Student",
+    "tutor": "Tutor",
+    "parent": "Parent",
+    "member": "Member"
+  },
+
+  "subject": {
+    "MATH": "MATHS",
+    "SCIENCE": "SCIENCE",
+    "GEOGRAPHY": "GEOGRAPHY",
+    "BIOLOGY": "BIOLOGY",
+    "CHEMISTRY": "CHEMISTRY"
+  },
+
   "sidebar": {
     "tutor": {
       "dashboard": "Dashboard",

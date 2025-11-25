@@ -3,6 +3,22 @@
     "logout.label": "تسجيل الخروج"
   },
 
+  "role": {
+    "admin": "مسؤل",
+    "student": "طالب",
+    "tutor": "مدرس خاص",
+    "parent": "الوالدين",
+    "member": "عضو"
+  },
+
+  "subject": {
+    "MATH": "الرياضيات",
+    "SCIENCE": "علوم",
+    "GEOGRAPHY": "جغرافيا",
+    "BIOLOGY": "علم الأحياء",
+    "CHEMISTRY": "كيمياء"
+  },
+
   "sidebar": {
     "tutor": {
       "dashboard": "لوحة التحكم",
