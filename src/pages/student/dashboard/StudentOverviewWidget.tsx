@@ -51,7 +51,8 @@ export default function StudentOverviewWidget() {
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 2,
-                p: 4,
+                px: 2,
+                py: 4,
                 height: "100%",
               }}
             >
@@ -61,6 +62,7 @@ export default function StudentOverviewWidget() {
                 variant="h3"
                 sx={{
                   fontWeight: 600,
+                  fontSize: 40,
                   color: theme.palette.progress_bar[item.textColor],
                 }}
               >
@@ -70,6 +72,7 @@ export default function StudentOverviewWidget() {
               <Typography
                 variant="body1"
                 fontWeight={500}
+                fontSize={16}
                 sx={{ color: "#000000" }}
               >
                 {t(`dashboard:${item.label}`)}

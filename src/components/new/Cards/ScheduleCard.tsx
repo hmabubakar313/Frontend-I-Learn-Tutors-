@@ -1,4 +1,5 @@
 import { Box, Card, Typography, useTheme } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import {
   type SubjectType,
   scheduleSubjectConfig,
@@ -11,6 +12,7 @@ interface ScheduleCardProps {
 
 export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
   const theme = useTheme();
+  const { t } = useTranslation();
 
   const config = scheduleSubjectConfig[subject];
 
@@ -19,8 +21,10 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
   return (
     <Card
       sx={{
-        maxWidth: 190,
-        borderRadius: "40px",
+        maxWidth: 192,
+        height: 59,
+        width: "100%",
+        borderRadius: "100px",
         boxShadow: "none",
         p: 2,
         bgcolor: theme.palette.semantic[config.bgColor || "accent2"],
@@ -36,11 +40,12 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
         <Typography
           variant="body1"
           fontWeight={500}
+          fontSize={16}
           sx={{ textTransform: "capitalize" }}
         >
-          {subject}
+          {t(`subject.${subject}`)}
         </Typography>
-        <Typography variant="body1">{time}</Typography>
+        <Typography variant="body2">{time}</Typography>
       </Box>
     </Card>
   );

@@ -132,10 +132,6 @@ const appRoutes = (
         lazy={() => import("@/pages/new/student/leaderboard")}
       />
       <Route
-        path={appPath.STUDENT.READING}
-        lazy={() => import("@/pages/new/student/reading")}
-      />
-      <Route
         path={appPath.STUDENT.SUPPORT_EDUCATION}
         lazy={() => import("@/pages/new/student/support-education")}
       />

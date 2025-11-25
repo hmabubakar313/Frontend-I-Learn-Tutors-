@@ -35,10 +35,21 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import { useUser } from "@clerk/clerk-react";
 
-const LandingPage = () => {
+export default function LandingPage() {
+  const { isLoading } = useRedirectBasedOnRole();
+
+  if (isLoading) return <div>Loading...</div>;
+
+  return <LandingPageUI />;
+}
+
+const LandingPageUI = () => {
   const navigate = useNavigate();
-  useRedirectBasedOnRole();
+
+  // const { isLoaded } = useUser();
+
   const { t } = useLanguage();
   const [animatedStats, setAnimatedStats] = useState({
     students: 0,
@@ -68,7 +79,7 @@ const LandingPage = () => {
               donation_type: "one-time",
               donor_message: `Quick donation of £${amount}`,
             }),
-          },
+          }
         );
 
         if (response.ok) {
@@ -1564,7 +1575,7 @@ const LandingPage = () => {
                           {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
-                          },
+                          }
                         );
                         const result = await response.json();
                         if (result.success) {
@@ -2280,7 +2291,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         platformInfo["Find Tutors"].title,
-                        platformInfo["Find Tutors"].content,
+                        platformInfo["Find Tutors"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2293,7 +2304,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         platformInfo["AI Assistant"].title,
-                        platformInfo["AI Assistant"].content,
+                        platformInfo["AI Assistant"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2306,7 +2317,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         platformInfo["Study Materials"].title,
-                        platformInfo["Study Materials"].content,
+                        platformInfo["Study Materials"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2319,7 +2330,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         platformInfo["Practice Tests"].title,
-                        platformInfo["Practice Tests"].content,
+                        platformInfo["Practice Tests"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2337,7 +2348,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Help Center"].title,
-                        supportInfo["Help Center"].content,
+                        supportInfo["Help Center"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2350,7 +2361,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Contact Us"].title,
-                        supportInfo["Contact Us"].content,
+                        supportInfo["Contact Us"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2363,7 +2374,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Safety"].title,
-                        supportInfo["Safety"].content,
+                        supportInfo["Safety"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2376,7 +2387,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Community"].title,
-                        supportInfo["Community"].content,
+                        supportInfo["Community"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2447,7 +2458,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["About Us"].title,
-                        supportInfo["About Us"].content,
+                        supportInfo["About Us"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2460,7 +2471,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Work with us"].title,
-                        supportInfo["Work with us"].content,
+                        supportInfo["Work with us"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left flex items-center"
@@ -2474,7 +2485,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Quality Standards"].title,
-                        supportInfo["Quality Standards"].content,
+                        supportInfo["Quality Standards"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2487,7 +2498,7 @@ const LandingPage = () => {
                     onClick={() =>
                       openModal(
                         supportInfo["Partnerships"].title,
-                        supportInfo["Partnerships"].content,
+                        supportInfo["Partnerships"].content
                       )
                     }
                     className="hover:text-white transition-colours text-left"
@@ -2651,5 +2662,3 @@ const LandingPage = () => {
     </div>
   );
 };
-
-export default LandingPage;

@@ -1,7 +1,7 @@
 import { Box, Grid, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import PageLayout from "@/app-layout/PageLayout";
-import CointIcon from "@/assets/icons/coin.svg?react";
+import CoinIcon from "@/assets/icons/coin.svg?react";
 import AssignmentAndQuizzesWidget from "./AssignmentAndQuizzesWidget";
 import MyScheduleWidget from "./MyScheduleWidget";
 import StudentOverviewWidget from "./StudentOverviewWidget";
@@ -15,7 +15,7 @@ export default function Dashboard() {
 
   return (
     <PageLayout title={t("common:page_titles.dashboard")}>
-      <Grid container spacing={2}>
+      <Grid container spacing="30px">
         <Grid size={{ xs: 12, lg: 5 }}>
           <StudentOverviewWidget />
           <StudentSubjectProgressWidget />
@@ -38,8 +38,13 @@ export default function Dashboard() {
                 }}
                 component="button"
               >
-                <CointIcon height="100%" />
-                <Typography variant="h6" fontWeight={600} color="#FFFFFF">
+                <CoinIcon height="100%" />
+                <Typography
+                  variant="h6"
+                  fontSize={20}
+                  fontWeight={600}
+                  color="#FFFFFF"
+                >
                   {t("dashboard:buy_credits")}
                 </Typography>
               </Box>

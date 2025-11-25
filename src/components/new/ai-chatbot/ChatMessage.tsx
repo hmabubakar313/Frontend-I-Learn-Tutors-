@@ -1,6 +1,7 @@
-import { Avatar, Box, Typography, useTheme } from "@mui/material";
+import { Avatar, Box, IconButton, Typography, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
+import CopyIcon from "@/assets/icons/copy.svg?react";
 import { type AIType, chatbotConfig } from "./config";
 
 export default function ChatMessage({
@@ -16,6 +17,11 @@ export default function ChatMessage({
 
   const theme = useTheme();
   const { t } = useTranslation();
+
+  function copyTextToClipboard(message: string) {
+    navigator.clipboard.writeText(message);
+    alert("Copied to clipboard!");
+  }
 
   return (
     <Box
@@ -42,37 +48,50 @@ export default function ChatMessage({
         <Avatar variant="circular" />
       )}
 
-      <Box
-        sx={{
-          p: 1,
-          borderRadius: "16px",
-          border: "1px solid #E7E7E7",
-          bgcolor:
-            sender == "bot" && type == "BRAINTREE_AI"
-              ? "#FEE1E1"
-              : sender == "bot" && type == "MEDDLE_AI"
-                ? theme.palette.semantic.accent2
-                : "#F5F5F5",
-          flex: 1,
-        }}
-      >
-        <Typography
+      <Box>
+        <Box
           sx={{
-            whiteSpace: "pre-line",
-            wordBreak: "break-word",
+            p: 1,
+            borderRadius: "16px",
+            border: "1px solid #E7E7E7",
+            bgcolor:
+              sender == "bot" && type == "BRAINTREE_AI"
+                ? "#FEE1E1"
+                : sender == "bot" && type == "MEDDLE_AI"
+                  ? theme.palette.semantic.accent2
+                  : "#F5F5F5",
+            flex: 1,
           }}
-          variant="body1"
         >
-          <ReactMarkdown
-            components={{
-              p: ({ children }) => (
-                <p style={{ margin: "0.1em 0" }}>{children}</p>
-              ),
+          <Typography
+            sx={{
+              whiteSpace: "pre-line",
+              wordBreak: "break-word",
             }}
+            variant="body1"
+            fontSize={14}
           >
-            {t(message)}
-          </ReactMarkdown>
-        </Typography>
+            <ReactMarkdown
+              components={{
+                p: ({ children }) => (
+                  <p style={{ margin: "0.1em 0" }}>{children}</p>
+                ),
+              }}
+            >
+              {t(message)}
+            </ReactMarkdown>
+          </Typography>
+        </Box>
+        {sender == "bot" && (
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 1 }}>
+            <IconButton
+              sx={{ p: 0 }}
+              onClick={() => copyTextToClipboard(message)}
+            >
+              <CopyIcon />
+            </IconButton>
+          </Box>
+        )}
       </Box>
     </Box>
   );

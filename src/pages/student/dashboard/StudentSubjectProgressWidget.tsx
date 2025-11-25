@@ -29,9 +29,9 @@ export default function StudentSubjectProgressWidget() {
             title={t(`dashboard:${item.title}`)}
             progress={item.percentage}
             key={item.id}
-            sx={{ mt: item.id === 1 ? 0 : -6 }}
+            sx={{ mt: item.id === 1 ? 0 : -5 }}
           >
-            <Typography>
+            <Typography variant="body1" fontSize={16}>
               {item.completed}/{item.total} {t("dashboard:lectures_completed")}
             </Typography>
             <AvatarGroup max={4} sx={{ width: "fit-content", mt: 2 }}>

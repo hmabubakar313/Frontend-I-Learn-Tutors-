@@ -149,7 +149,7 @@ export default function AIChatbot({
           bgcolor:
             type == "BRAINTREE_AI" ? "#FEE1E1" : theme.palette.semantic.accent2,
           borderRadius: "60px",
-          p: 2,
+          p: "10px",
           border: `1px solid ${type == "BRAINTREE_AI" ? "#F1393A" : theme.palette.progress_bar.accent2}`,
 
           [theme.breakpoints.down("md")]: {
@@ -167,15 +167,23 @@ export default function AIChatbot({
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Box
                 component="span"
-                sx={{ p: 1, bgcolor: "#fff", borderRadius: "50%" }}
+                sx={{
+                  p: 1.4,
+                  bgcolor: "#fff",
+                  borderRadius: "50%",
+                  width: 70,
+                  height: 70,
+                }}
               >
-                <Icon width={55} height={55} />
+                <Icon width="100%" height="100%" />
               </Box>
               <Box>
-                <Typography variant="h6" fontWeight={600}>
+                <Typography variant="h6" fontWeight={600} fontSize={20}>
                   {t(botName)}
                 </Typography>
-                <Typography variant="body1">{t(subtitle)}</Typography>
+                <Typography variant="body1" fontSize={14}>
+                  {t(subtitle)}
+                </Typography>
               </Box>
             </Box>
 
@@ -189,7 +197,7 @@ export default function AIChatbot({
                 "&:focus": { scale: 0.9 },
               }}
             >
-              <img src={crossIcon} alt="close" width={46} height={46} />
+              <img src={crossIcon} alt="close" width={42} />
             </IconButton>
           </Box>
         </DialogTitle>
@@ -198,7 +206,7 @@ export default function AIChatbot({
             overflowY: "hidden",
             bgcolor: "#fff",
             borderRadius: "60px",
-            p: 4,
+            p: 3,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -228,7 +236,7 @@ export default function AIChatbot({
                       <Paper
                         elevation={1}
                         sx={{
-                          p: 1,
+                          py: 1,
                           boxShadow: "none",
                         }}
                       >
@@ -262,6 +270,7 @@ export default function AIChatbot({
                 "& .MuiOutlinedInput-root": {
                   "& fieldset": {
                     borderRadius: "30px",
+                    border: "none",
                   },
 
                   "& input": {
@@ -279,6 +288,7 @@ export default function AIChatbot({
                 ml: 1,
                 bgcolor: "#287C74",
                 width: 50,
+                height: 50,
                 "&:hover": { bgcolor: "#287C74", opacity: 0.9 },
               }}
               type="submit"

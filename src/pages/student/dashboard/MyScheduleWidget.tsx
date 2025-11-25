@@ -48,15 +48,17 @@ function ScheduleUI({ data }: ScheduleTableProps) {
             alignItems: "flex-start",
           }}
         >
-          <Typography sx={{ width: 50, flexShrink: 0 }}>{hour}:00</Typography>
+          <Typography fontSize={16} sx={{ width: 50, flexShrink: 0 }}>
+            {hour}:00
+          </Typography>
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Box sx={{ border: "1px dashed #ccc", mt: 1 }} />
+            <Box sx={{ border: "1px dashed #EFEFEF", mt: "10px" }} />
 
             <Box
               sx={{
-                height: 70,
                 mt: 1,
                 display: "flex",
+                ml: 1,
                 gap: 2,
                 overflowX: "auto",
                 overflowY: "hidden",

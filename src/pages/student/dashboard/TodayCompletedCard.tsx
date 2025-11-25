@@ -32,17 +32,25 @@ export default function TodayCompletedCard() {
         py: 2,
         boxShadow: "none",
         borderRadius: "45px",
+        mt: 3,
+        height: 176,
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <DoubleTickIcon />
-        <Typography fontWeight={600}>
+        <Typography fontWeight={600} fontSize={20}>
           {t("dashboard:completed_modules_today")}
         </Typography>
       </Box>
 
       <Box mt={2}>
-        <Typography variant="h4" fontWeight={600} color="#287C74" mb={1}>
+        <Typography
+          variant="h4"
+          fontWeight={600}
+          fontSize={32}
+          color="#287C74"
+          mb={1}
+        >
           3/10
         </Typography>
 

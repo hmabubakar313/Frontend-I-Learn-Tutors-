@@ -13,6 +13,9 @@ export default function CareerBot() {
         aria-label="open ai assistant"
         sx={{
           bgcolor: "#C8766B",
+          width: 48,
+          height: 48,
+          p: 0,
           "&:hover": {
             bgcolor: "#C8766B",
             opacity: 0.9,
@@ -31,8 +34,8 @@ export default function CareerBot() {
           sx={(theme) => ({
             [theme.breakpoints.up("md")]: {
               position: "fixed",
-              bottom: "2%",
-              right: "2%",
+              bottom: "4%",
+              right: "4%",
             },
             [theme.breakpoints.down("md")]: {
               position: "fixed",

@@ -1,11 +1,11 @@
 import type { UserResource } from "@clerk/types";
 
 const ROLE_LABELS: Record<string, string> = {
-  admin: "Admin",
-  student: "Student",
-  tutor: "Tutor",
-  parent: "Parent",
-  default: "Member",
+  admin: "role.admin",
+  student: "role.student",
+  tutor: "role.tutor",
+  parent: "role.parent",
+  default: "role.member",
 };
 
 export function getDisplayName(user?: UserResource | null | undefined): string {

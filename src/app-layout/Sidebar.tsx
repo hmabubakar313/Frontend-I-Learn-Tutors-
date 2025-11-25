@@ -1,9 +1,9 @@
 import { useUser } from "@clerk/clerk-react";
 import { ExpandMoreRounded } from "@mui/icons-material";
 import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
-import { Fragment, type SyntheticEvent, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useMatch, useNavigate } from "react-router-dom";
+import { useLocation, useMatch, useNavigate } from "react-router-dom";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,
@@ -12,12 +12,8 @@ import {
 export default function Sidebar() {
   const { user, isLoaded } = useUser();
 
-  const [value, setValue] = useState(0);
   const navigate = useNavigate();
-
-  const handleChange = (_event: SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-  };
+  const location = useLocation();
 
   const sidebarList = useMemo(() => {
     return getSidebarListConfig(user);
@@ -29,16 +25,20 @@ export default function Sidebar() {
 
   if (!user) return;
 
+  const activeItem = sidebarList.findIndex(
+    (item) => item.path && location.pathname.startsWith(item.path),
+  );
+
   return (
     <Tabs
       orientation="vertical"
       variant="scrollable"
       aria-label="sidebar list"
-      value={value}
-      onChange={handleChange}
+      value={activeItem == -1 ? 0 : activeItem}
       sx={{
         mt: 4,
         "& .MuiTabs-indicator": {
+          display: "none",
           borderRadius: 2,
           width: 4,
           left: 0,
@@ -53,7 +53,7 @@ export default function Sidebar() {
               index={index}
               key={index}
               onTabClick={(path) => {
-                setValue(index);
+                // setValue(index);
                 if (path) {
                   navigate(path);
                 }
@@ -90,10 +90,21 @@ function SidebarListItem({
   const selected = item.path !== undefined && pathMatch !== null;
 
   return (
-    <>
+    <Box sx={{ px: 2, position: "relative" }}>
+      <Box
+        sx={{
+          width: "4px",
+          height: "44px",
+          bgcolor: selected && !item.children ? "#287C74" : "transparent",
+          borderRadius: "0 8px 8px 0",
+          position: "absolute",
+          top: 0,
+          left: 0,
+        }}
+      />
+
       <Tab
         key={index}
-        icon={item.Icon ? <item.Icon /> : undefined}
         iconPosition="start"
         onClick={() => {
           if (item.children?.length) {
@@ -108,42 +119,53 @@ function SidebarListItem({
             sx={{
               flex: 1,
               display: "flex",
-              justifyContent: "space-between",
               alignItems: "center",
+              gap: 1,
             }}
           >
-            <Typography
-              fontWeight={500}
-              fontSize={16}
+            {item.Icon && <item.Icon />}
+
+            <Box
               sx={{
-                textTransform: "capitalize",
-                textWrap: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                maxWidth: 150,
+                flex: 1,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 1,
               }}
             >
-              {t(item.label)}
-            </Typography>
-
-            {item.children ? (
-              <ExpandMoreRounded
+              <Typography
+                fontWeight={500}
+                fontSize={16}
                 sx={{
-                  fontSize: 24,
-                  transform: isCollapsed ? "rotate(0deg)" : "rotate(180deg)",
-                  transition: "all 0.3s",
+                  textTransform: "capitalize",
+                  textWrap: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: 150,
                 }}
-              />
-            ) : null}
+              >
+                {t(item.label)}
+              </Typography>
+              {item.children && (
+                <ExpandMoreRounded
+                  fontSize="medium"
+                  sx={{
+                    transform: isCollapsed ? "rotate(0deg)" : "rotate(180deg)",
+                    transition: "all 0.3s",
+                    color: "#287C74",
+                  }}
+                />
+              )}
+            </Box>
           </Box>
         }
         sx={{
-          justifyContent: "start",
           gap: 1,
-          mx: 2,
           borderRadius: 8,
-          minHeight: 48,
-          mb: "1em",
+          minHeight: 44,
+          mb: "0.4em",
+          width: "100%",
           opacity: 1,
 
           // Sidebar active Styling
@@ -162,7 +184,8 @@ function SidebarListItem({
         <Collapse in={!isCollapsed} timeout="auto" unmountOnExit>
           <Box
             sx={{
-              ml: 2,
+              width: "80%",
+              mx: "auto",
               position: "relative",
               "&::before": {
                 content: '""',
@@ -174,6 +197,7 @@ function SidebarListItem({
                 background:
                   "linear-gradient(to bottom, rgba(40, 124, 116, 0.1) 0%, rgba(40, 124, 116, 0.6) 50%, rgba(40, 124, 116, 0.1) 100%)",
                 borderRadius: "2px",
+                height: "90%",
               },
             }}
           >
@@ -182,7 +206,11 @@ function SidebarListItem({
                 key={`${item.label}_${childItem.label}`}
                 sx={{
                   "& button": {
-                    width: "86%",
+                    width: "120%",
+                  },
+                  "& p": {
+                    fontSize: 14,
+                    fontWeight: 400,
                   },
                 }}
               >
@@ -197,6 +225,6 @@ function SidebarListItem({
           </Box>
         </Collapse>
       )}
-    </>
+    </Box>
   );
 }
