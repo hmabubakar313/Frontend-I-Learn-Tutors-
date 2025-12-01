@@ -1,0 +1,98 @@
+import { Box, InputLabel, styled } from "@mui/material";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import {
+  DatePicker as MUIDatePicker,
+  type DatePickerProps as MUIDatePickerProps,
+} from "@mui/x-date-pickers/DatePicker";
+import CalenderIcon from "@/assets/icons/calendar.svg?react";
+import type { InputFieldError } from "./types";
+
+export interface DatePickerProps extends MUIDatePickerProps {
+  name: string;
+  label?: React.ReactNode;
+  error?: InputFieldError;
+  isOptionalLabel?: boolean;
+  isRequired?: boolean;
+}
+
+const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
+  ({ theme, error }) => ({
+    "&.MuiFormControl-root": {
+      borderRadius: "60px",
+
+      "& .MuiPickersSectionList-root": {
+        height: 50,
+      },
+
+      "& .MuiButtonBase-root": {
+        marginRight: -8,
+      },
+
+      "& fieldset": {
+        borderRadius: "60px",
+        borderColor: error ? theme.palette.error.main : "#E7E7E7",
+      },
+      "&:hover fieldset": {
+        borderColor: error
+          ? theme.palette.error.main
+          : theme.palette.primary.main,
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: error
+          ? theme.palette.error.main
+          : theme.palette.primary.main,
+        borderWidth: 2,
+      },
+    },
+  }),
+);
+
+export default function DatePicker({
+  label,
+  name,
+  error,
+  isRequired,
+  ...props
+}: DatePickerProps) {
+  const invalid = Boolean(error);
+
+  return (
+    <Box sx={{ mb: 1 }}>
+      {label && (
+        <InputLabel
+          htmlFor={name}
+          error={invalid}
+          sx={{
+            mb: 1,
+            color: "#000",
+            fontWeight: 500,
+            textWrap: "wrap",
+            fontSize: 16,
+          }}
+        >
+          {label}
+          {isRequired && (
+            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+          )}
+        </InputLabel>
+      )}
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <StyledOutlinedDatePicker
+          {...props}
+          format="DD-MM-YYYY"
+          slots={{
+            openPickerIcon: CalenderIcon,
+          }}
+          slotProps={{
+            textField: {
+              fullWidth: true,
+              error: invalid,
+              helperText: error?.message,
+            },
+          }}
+        />
+      </LocalizationProvider>
+    </Box>
+  );
+}
