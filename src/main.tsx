@@ -13,6 +13,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
 import "@/i18n";
+import GlobalSnackbar from "./components/new/GlobalSnackbar";
 import { RtlProvider } from "./theme/rtlPlugin";
 import ThemeWrapper from "./theme/ThemeWrapper";
 
@@ -35,6 +36,7 @@ createRoot(root).render(
       frontendApi={clerkFrontendApi}
       publishableKey={PUBLISHABLE_KEY}
     >
+      <GlobalSnackbar />
       <RtlProvider>
         <ThemeWrapper>
           <CssBaseline />

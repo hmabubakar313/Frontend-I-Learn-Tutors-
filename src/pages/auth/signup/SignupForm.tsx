@@ -1,21 +1,94 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Typography, useTheme } from "@mui/material";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import Button from "@/components/new/Button";
+import useSnackbar from "@/hooks/useSnackbar";
 import AuthWrapper from "../AuthWrapper";
+import AccountSetup from "./AccountSetup";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
+import StudentVerification from "./StudentVerification";
+import { signupSchema } from "./schema";
 import Welcome from "./Welcome";
 
 export default function SignupForm() {
-  const [step, setStep] = useState<1 | 2>(1);
+  const signupForm = useForm({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      name: "",
+      dob: "",
+      stage: {
+        value: "",
+        label: "",
+      },
+      schoolName: "",
+      accessibilityNeed: null,
+      learningPreferences: null,
+      email: "",
+      username: "",
+      password: "",
+      confirmPassword: "",
+    },
+    mode: "onChange",
+  });
+  const { showSnackbar } = useSnackbar();
+
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
   const theme = useTheme();
 
   const steps = {
-    1: <Welcome />,
-    2: <StudentProfile />,
+    1: <Welcome signupForm={signupForm} />,
+    2: <StudentProfile signupForm={signupForm} />,
+    3: <StudentVerification />,
+    4: <AccountSetup signupForm={signupForm} />,
   };
+
+  function handleNext() {
+    if (step === 1) {
+      // Validate only user_type field for step 1
+      signupForm.trigger("user_type").then((isValid) => {
+        if (isValid) {
+          setStep(2);
+        } else {
+          showSnackbar({
+            message: "Select User Type",
+            AlertProps: { severity: "error" },
+          });
+        }
+      });
+    } else if (step === 2) {
+      // Validate name, dob, stage, and schoolName
+      signupForm
+        .trigger([
+          "name",
+          "dob",
+          "stage",
+          "schoolName",
+          "accessibilityNeed",
+          "learningPreferences",
+        ])
+        .then((isValid) => {
+          if (isValid) {
+            console.log(signupForm.getValues());
+            setStep(3);
+          }
+        });
+    } else if (step === 3) {
+      // Validate step 3 fields and submit
+      signupForm.trigger().then((isValid) => {
+        if (isValid) {
+          // Handle form submission
+          signupForm.handleSubmit((data) => {
+            console.log(data);
+            // Submit to API
+          })();
+        }
+      });
+    }
+  }
 
   return (
     <AuthWrapper sx={{ justifyContent: "space-between" }}>
@@ -38,7 +111,9 @@ export default function SignupForm() {
                   opacity: 0.9,
                 },
               }}
-              onClick={() => setStep((prev) => Math.max(prev - 1, 1))}
+              onClick={() =>
+                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4)
+              }
             >
               <ArrowBackIosNewRoundedIcon
                 sx={{ color: "#fff", width: 24, height: 24 }}
@@ -64,7 +139,7 @@ export default function SignupForm() {
           variant="contained"
           sx={{ maxWidth: 300 }}
           fullWidth
-          onClick={() => setStep(2)}
+          onClick={handleNext}
         />
       </Box>
     </AuthWrapper>

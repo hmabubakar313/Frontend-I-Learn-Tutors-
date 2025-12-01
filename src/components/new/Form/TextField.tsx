@@ -1,11 +1,15 @@
 import {
   Box,
+  IconButton,
+  InputAdornment,
   InputLabel,
   TextField as MUITextField,
   type TextFieldProps as MUITextFieldProps,
   styled,
 } from "@mui/material";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
+import EyeIcon from "@/assets/icons/password_eye.svg?react";
+import EyeOffIcon from "@/assets/icons/password_eye-off.svg?react";
 import type { InputFieldError } from "./types";
 
 export interface TextFieldProps extends Omit<MUITextFieldProps, "error"> {
@@ -47,7 +51,11 @@ export default function TextField({
   isRequired,
   ...props
 }: TextFieldProps) {
+  const [showPassword, setShowPassword] = useState(false);
+
   const invalid = Boolean(error);
+
+  const inputType = props.type;
 
   return (
     <Box sx={{ mb: 1 }}>
@@ -71,10 +79,25 @@ export default function TextField({
       )}
 
       <StyledOutlinedTextField
+        {...props}
         id={name}
         name={name}
         error={invalid}
-        {...props}
+        helperText={error?.message}
+        {...(inputType == "password" && {
+          type: showPassword ? "text" : "password",
+          slotProps: {
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword((prev) => !prev)}>
+                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
+          },
+        })}
       />
     </Box>
   );

@@ -1,15 +1,16 @@
 import { Box, Button, styled, Typography, useTheme } from "@mui/material";
-import { useState } from "react";
+import type { UseFormReturn } from "react-hook-form";
 import StudentIcon from "@/assets/icons/avatar/ai-bot.svg?react";
 import TutorIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 import ParentIcon from "@/assets/icons/avatar/parent.svg?react";
 import type { UserRole } from "@/types/user";
+import type { SignupFormType } from "./schema";
 
 const StyledSelectRoleButton = styled(Button, {
   shouldForwardProp: (prop) => prop !== "selected",
-})<{ selected: boolean }>(({ theme, selected }) => ({
+})<{ selected: UserRole | null }>(({ selected }) => ({
   borderRadius: "20px",
-  border: `3px solid ${selected ? theme.palette.primary.main : "transparent"}`,
+  border: `2px solid ${selected === "parent" ? "#F1393A" : selected === "tutor" ? "#FF9F01" : selected === "student" ? "#A168BE" : "transparent"}`,
   height: 237,
   width: "100%",
   flexDirection: "column",
@@ -17,15 +18,29 @@ const StyledSelectRoleButton = styled(Button, {
   bgcolor: "#fff",
   color: "#131313",
   "&:hover": {
-    borderColor: theme.palette.primary.main,
+    borderColor:
+      selected === "parent"
+        ? "#F1393A"
+        : selected === "tutor"
+          ? "#FF9F01"
+          : selected === "student"
+            ? "#A168BE"
+            : "transparent",
     bgcolor: "#f9f9f9",
   },
 }));
 
-export default function Welcome() {
-  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
-
+export default function Welcome({
+  signupForm,
+}: {
+  signupForm: UseFormReturn<SignupFormType>;
+}) {
   const theme = useTheme();
+  const userType = signupForm.watch("user_type");
+
+  function handleSelectRole(role: "student" | "tutor" | "parent") {
+    signupForm.setValue("user_type", role);
+  }
 
   return (
     <Box mt={2}>
@@ -44,8 +59,8 @@ export default function Welcome() {
         <Box sx={{ flex: 1 }}>
           <StyledSelectRoleButton
             sx={{ bgcolor: "#FEE1E1" }}
-            onClick={() => setSelectedRole("parent")}
-            selected={selectedRole === "parent"}
+            onClick={() => handleSelectRole("parent")}
+            selected={userType === "parent" ? "parent" : null}
             disableRipple
           >
             <ParentIcon />
@@ -64,8 +79,8 @@ export default function Welcome() {
         <Box sx={{ flex: 1 }}>
           <StyledSelectRoleButton
             sx={{ bgcolor: theme.palette.semantic.accent2 }}
-            onClick={() => setSelectedRole("tutor")}
-            selected={selectedRole === "tutor"}
+            onClick={() => handleSelectRole("tutor")}
+            selected={userType === "tutor" ? "tutor" : null}
             disableRipple
           >
             <TutorIcon width={167} height={167} />
@@ -83,8 +98,8 @@ export default function Welcome() {
         <Box sx={{ flex: 1 }}>
           <StyledSelectRoleButton
             sx={{ bgcolor: theme.palette.semantic.accent3 }}
-            onClick={() => setSelectedRole("student")}
-            selected={selectedRole === "student"}
+            onClick={() => handleSelectRole("student")}
+            selected={userType === "student" ? "student" : null}
             disableRipple
           >
             <StudentIcon width={167} height={167} />
@@ -96,7 +111,7 @@ export default function Welcome() {
             textAlign="center"
             mt={1}
           >
-            Parent
+            Student
           </Typography>
         </Box>
       </Box>

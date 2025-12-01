@@ -1,11 +1,19 @@
 import { Grid } from "@mui/material";
-import { useForm } from "react-hook-form";
-import Autocomplete from "@/components/new/Form/Autocomplete";
+import type { UseFormReturn } from "react-hook-form";
+import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
+import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
-import DatePicker from "@/components/new/Form/DatePicker";
+import AccessibilityNeeds from "./AccessibilityNeeds";
+import LearningPreferences from "./LearningPreferences";
+import type { SignupFormType } from "./schema";
+import { keyStageOptions } from "./utils";
 
-export default function StudentProfile() {
-  const { control } = useForm();
+export default function StudentProfile({
+  signupForm,
+}: {
+  signupForm: UseFormReturn<SignupFormType>;
+}) {
+  const { control } = signupForm;
 
   return (
     <Grid container mt={4} spacing={2}>
@@ -13,39 +21,46 @@ export default function StudentProfile() {
         <ControlledTextField
           label="Full Name"
           control={control}
-          name="example"
+          name="name"
           placeholder="John Doe"
-          TextFieldProps={{ fullWidth: true, name: "example" }}
+          TextFieldProps={{ fullWidth: true, name: "name" }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
-        <DatePicker name="dateOfBirth" label="Date of Birth" />
+        <ControlledDatePicker
+          control={control}
+          name="dob"
+          label="Date of Birth"
+        />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
-        <Autocomplete
-          name="asds"
-          placeholder=""
+        <ControlledAutocomplete
+          control={control}
+          name="stage"
           label="Keystage"
-          options={[
-            {
-              label: "Option 1",
-              value: "option1",
-            },
-            {
-              label: "Option 2",
-              value: "option2",
-            },
-          ]}
+          options={keyStageOptions}
+          placeholder="Stage 1"
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           label="School Name"
           control={control}
-          name="example"
+          name="schoolName"
           placeholder="St. Mary high school"
-          TextFieldProps={{ fullWidth: true, name: "example" }}
+          TextFieldProps={{ fullWidth: true, name: "schoolName" }}
         />
+      </Grid>
+      <Grid size={{ xs: 12, md: 6 }}>
+        <AccessibilityNeeds
+          form={signupForm}
+          // error={signupForm.formState.errors?.accessibilityNeed}
+          // active={signupForm.watch("accessibilityNeed") ?? undefined}
+          // onSelect={(value) => signupForm.setValue("accessibilityNeed", value)}
+        />
+      </Grid>
+      <Grid size={{ xs: 12, md: 6 }}>
+        <LearningPreferences form={signupForm} />
       </Grid>
     </Grid>
   );

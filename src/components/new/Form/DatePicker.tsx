@@ -84,6 +84,7 @@ export default function DatePicker({
           slots={{
             openPickerIcon: CalenderIcon,
           }}
+          error={invalid}
           slotProps={{
             textField: {
               fullWidth: true,
