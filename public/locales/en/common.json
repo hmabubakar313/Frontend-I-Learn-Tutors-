@@ -138,6 +138,8 @@
   },
 
   "form": {
+    "upload.profile": "Upload Profile",
+    "upload.file": "Upload File",
     "required_role": "Select User Role",
     "required_full_name": "Full name is required",
     "full_name_too_long": "Full name is too long",
@@ -152,6 +154,14 @@
     "username_too_long": "Username must be at most 30 characters long",
     "password_too_short": "Password must be at least 8 characters long",
     "passwords_do_not_match": "Passwords do not match"
+  },
+
+  "upload_errors": {
+    "file_too_large": "File size exceeds the maximum limit of {{maxMb}}MB.",
+    "file_invalid_type": "File type is not supported.",
+    "too_many_files": "Only one file can be uploaded at a time.",
+    "too_few_files": "At least one file must be uploaded.",
+    "default": "Something went wrong. Try again"
   },
 
   "key_stages": {

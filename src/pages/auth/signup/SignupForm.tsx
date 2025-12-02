@@ -45,12 +45,12 @@ export default function SignupForm() {
   const steps = {
     1: <Welcome signupForm={signupForm} />,
     2: <StudentProfile signupForm={signupForm} />,
-    3: <AccountSetup signupForm={signupForm} />,
-    4: <StudentVerification />,
+    3: <StudentVerification />,
+    4: <AccountSetup signupForm={signupForm} />,
   };
 
   function handleNext() {
-    if (step === 1) {
+    if (step == 1) {
       // Validate only user_type field for step 1
       signupForm.trigger("user_type").then((isValid) => {
         if (isValid) {
@@ -62,7 +62,7 @@ export default function SignupForm() {
           });
         }
       });
-    } else if (step === 2) {
+    } else if (step == 2) {
       // Validate name, dob, stage, and schoolName
       signupForm
         .trigger([
@@ -79,7 +79,9 @@ export default function SignupForm() {
             setStep(3);
           }
         });
-    } else if (step === 3) {
+    } else if (step == 3) {
+      setStep(4);
+    } else {
       // Validate step 3 fields and submit
       signupForm.trigger().then((isValid) => {
         if (isValid) {
@@ -142,6 +144,16 @@ export default function SignupForm() {
       </Box>
 
       <Box sx={{ textAlign: "center", mt: 4 }}>
+        {step == 4 && (
+          <Typography
+            sx={{ color: "#FF9F01" }}
+            fontSize={16}
+            fontWeight={600}
+            mb={1}
+          >
+            Start your 3-day free trial. No payment require
+          </Typography>
+        )}
         <Button
           label={t("auth:register.button.next")}
           variant="contained"

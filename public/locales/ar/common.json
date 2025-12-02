@@ -136,6 +136,8 @@
   },
 
   "form": {
+    "upload.profile": "رفع الملف الشخصي",
+    "upload.file": "رفع الملف",
     "required_role": "اختر دور المستخدم",
     "required_full_name": "الاسم الكامل مطلوب",
     "full_name_too_long": "الاسم الكامل طويل جداً",
@@ -150,6 +152,14 @@
     "username_too_long": "اسم المستخدم يجب أن لا يزيد عن ٣٠ حرفاً",
     "password_too_short": "كلمة المرور يجب أن تكون على الأقل ٨ أحرف",
     "passwords_do_not_match": "كلمات المرور غير متطابقة"
+  },
+
+  "upload_errors": {
+    "file_too_large": "حجم الملف يتجاوز الحد الأقصى المسموح وهو {{maxMb}} ميجابايت.",
+    "file_invalid_type": "نوع الملف غير مدعوم.",
+    "too_many_files": "يمكن رفع ملف واحد فقط كل مرة.",
+    "too_few_files": "يجب رفع ملف واحد على الأقل.",
+    "default": "حدث خطأ ما. حاول مرة أخرى."
   },
 
   "key_stages": {
