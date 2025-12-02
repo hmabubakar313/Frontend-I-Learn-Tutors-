@@ -44,7 +44,10 @@ export function appTheme(language: string = "en") {
 
     typography: {
       fontSize: 12,
-      fontFamily: isArabic ? "'Tajawal', sans-serif" : "'Poppins', sans-serif",
+      // "Noto Sans Arabic", sans-serif;
+      fontFamily: isArabic
+        ? "'Noto Sans Arabic', sans-serif"
+        : "'Poppins', sans-serif",
     },
 
     components: {

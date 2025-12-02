@@ -3,46 +3,45 @@ import z from "zod";
 export const signupSchema = z
   .object({
     user_type: z.enum(["student", "tutor", "parent"], {
-      message: "User type is required",
+      message: "form.required_role",
     }),
     name: z
       .string()
-      .min(1, "Full name is required")
-      .max(100, "Full name is too long"),
-    dob: z.string().min(1, "Date of Birth is required"),
+      .min(1, "form.required_full_name")
+      .max(100, "form.full_name_too_long"),
+    dob: z.string().min(1, "form.required_dob"),
     stage: z
       .object({
-        value: z.string().min(1, "Keystage is required"),
-        label: z.string().min(1, "Keystage is required"),
+        value: z.string().min(1, "form.required_keystage"),
+        label: z.string().min(1, "form.required_keystage"),
       })
       .refine(
         (data) => data.value !== "" && data.label !== "",
-        "Keystage is required",
+        "form.required_keystage",
       ),
-    schoolName: z.string().min(1, "School name is required"),
-    otherCountry: z.string().optional(),
+    schoolName: z.string().min(1, "form.required_school_name"),
     accessibilityNeed: z
       .enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"])
       .nullable()
       .refine((val) => val !== null, {
-        message: "Select an accessibility need",
+        message: "form.required_accessibility_needs",
       }),
     learningPreferences: z
       .enum(["VISUAL", "AUDITORY", "KINESTHETIC"])
       .nullable()
       .refine((val) => val !== null, {
-        message: "Select a learning preference",
+        message: "form.required_learning_preferences",
       }),
-    email: z.email("Invalid email address"),
+    email: z.email("form.invalid_email").min(1, "form.required_email"),
     username: z
       .string()
-      .min(3, "Username must be at least 3 characters long")
-      .max(30, "Username must be at most 30 characters long"),
-    password: z.string().min(8, "Password must be at least 8 characters long"),
+      .min(3, "form.username_too_short")
+      .max(30, "form.username_too_long"),
+    password: z.string().min(8, "form.password_too_short"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password == data.confirmPassword, {
-    message: "Passwords do not match",
+    message: "form.passwords_do_not_match",
     path: ["confirmPassword"],
   });
 

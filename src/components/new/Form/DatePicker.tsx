@@ -5,9 +5,14 @@ import {
   DatePicker as MUIDatePicker,
   type DatePickerProps as MUIDatePickerProps,
 } from "@mui/x-date-pickers/DatePicker";
+import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 import CalenderIcon from "@/assets/icons/calendar.svg?react";
 import type { InputFieldError } from "./types";
-
+import "dayjs/locale/en";
+import "dayjs/locale/ar";
+import "dayjs/locale/de";
+import { useEffect } from "react";
 export interface DatePickerProps extends MUIDatePickerProps {
   name: string;
   label?: React.ReactNode;
@@ -56,6 +61,20 @@ export default function DatePicker({
   ...props
 }: DatePickerProps) {
   const invalid = Boolean(error);
+  const { t, i18n } = useTranslation();
+
+  // Dynamically set dayjs locale
+  useEffect(() => {
+    dayjs.locale(i18n.language); // "en", "ar", "de"
+  }, [i18n.language]);
+
+  // Map i18n.language to a dayjs locale
+  function getDayjsLocale(lang: string) {
+    if (["en", "ar", "de"].includes(lang)) return lang;
+    return "en"; // fallback
+  }
+
+  const direction = i18n.language === "ar" ? "rtl" : "ltr";
 
   return (
     <Box sx={{ mb: 1 }}>
@@ -77,7 +96,10 @@ export default function DatePicker({
           )}
         </InputLabel>
       )}
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
+      <LocalizationProvider
+        dateAdapter={AdapterDayjs}
+        adapterLocale={getDayjsLocale(i18n.language)}
+      >
         <StyledOutlinedDatePicker
           {...props}
           format="DD-MM-YYYY"
@@ -89,7 +111,20 @@ export default function DatePicker({
             textField: {
               fullWidth: true,
               error: invalid,
-              helperText: error?.message,
+              helperText: t(error?.message || ""),
+              inputProps: {
+                dir: direction,
+                style: {
+                  textAlign: "right",
+                  // textAlign: direction === "rtl" ? "right" : "left",
+                },
+              },
+            },
+            desktopPaper: {
+              dir: direction,
+            },
+            mobilePaper: {
+              dir: direction,
             },
           }}
         />

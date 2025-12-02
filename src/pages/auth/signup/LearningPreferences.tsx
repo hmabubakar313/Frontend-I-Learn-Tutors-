@@ -7,6 +7,7 @@ import {
 } from "@mui/material";
 import type { FunctionComponent, SVGProps } from "react";
 import type { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import EarIcon from "@/assets/icons/ear.svg?react";
 import EyeIcon from "@/assets/icons/eye.svg?react";
 import HandIcon from "@/assets/icons/hand-full.svg?react";
@@ -24,21 +25,21 @@ type LearningOptionTypes = {
 const learningOptions: LearningOptionTypes[] = [
   {
     icon: EyeIcon,
-    label: "Visual",
+    label: "register.form.learning_preferences.visual",
     value: "VISUAL",
     bgColor: "#EAF5FF",
     activeColor: "#3685C7",
   },
   {
     icon: EarIcon,
-    label: "Auditory",
+    label: "register.form.learning_preferences.auditory",
     value: "AUDITORY",
     bgColor: "#FEEFE1",
     activeColor: "#FF9F01",
   },
   {
     icon: HandIcon,
-    label: "Kinesthetic",
+    label: "register.form.learning_preferences.kinesthetic",
     value: "KINESTHETIC",
     bgColor: "#F7E5FF",
     activeColor: "#A168BE",
@@ -51,6 +52,7 @@ export default function LearningPreferences({
   form: UseFormReturn<SignupFormType>;
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
+  const { t } = useTranslation();
 
   const watchActive = watch("learningPreferences");
 
@@ -77,7 +79,7 @@ export default function LearningPreferences({
           fontSize: 16,
         }}
       >
-        Learning Preferences
+        {t("auth:register.form.learning_preferences")}
       </InputLabel>
       <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
         {learningOptions.map((option) => (
@@ -105,7 +107,7 @@ export default function LearningPreferences({
               fontWeight={500}
               mt={0.4}
             >
-              {option.label}
+              {t(`auth:${option.label}`)}
             </Typography>
           </Box>
         ))}
@@ -113,7 +115,7 @@ export default function LearningPreferences({
 
       {hasError && (
         <FormHelperText error sx={{ mt: 1 }}>
-          {hasError.message}
+          {t(hasError.message)}
         </FormHelperText>
       )}
     </>

@@ -1,5 +1,6 @@
 import { Grid } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import type { SignupFormType } from "./schema";
 
@@ -9,22 +10,24 @@ export default function AccountSetup({
   signupForm: UseFormReturn<SignupFormType>;
 }) {
   const { control } = signupForm;
+  const { t } = useTranslation();
   return (
     <Grid container spacing={2} mt={4}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
           name="email"
-          label="Email"
+          label={t("auth:register.form.email")}
+          placeholder={t("auth:register.form.email.placeholder")}
           TextFieldProps={{ fullWidth: true, name: "email" }}
         />
-        {/* Other form fields can go here */}
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
           name="username"
-          label="Name"
+          label={t("auth:register.form.name")}
+          placeholder={t("auth:register.form.name.placeholder")}
           TextFieldProps={{ fullWidth: true, name: "username" }}
         />
       </Grid>
@@ -32,7 +35,8 @@ export default function AccountSetup({
         <ControlledTextField
           control={control}
           name="password"
-          label="Password"
+          label={t("auth:register.form.password")}
+          placeholder={t("auth:register.form.password.placeholder")}
           TextFieldProps={{
             fullWidth: true,
             name: "password",
@@ -44,7 +48,8 @@ export default function AccountSetup({
         <ControlledTextField
           control={control}
           name="confirmPassword"
-          label="Confirm Password"
+          label={t("auth:register.form.confirm_password")}
+          placeholder={t("auth:register.form.confirm_password.placeholder")}
           TextFieldProps={{
             fullWidth: true,
             name: "confirmPassword",

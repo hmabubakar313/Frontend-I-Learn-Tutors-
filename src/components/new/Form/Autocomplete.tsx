@@ -6,6 +6,7 @@ import {
   Autocomplete as MUIAutocomplete,
   type AutocompleteProps as MUIAutocompleteProps,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import TextField from "./TextField";
 import type { InputFieldError } from "./types";
 
@@ -34,6 +35,7 @@ export default function Autocomplete({
   ...props
 }: AutocompleteProps) {
   const invalid = Boolean(error);
+  const { t } = useTranslation();
 
   return (
     <Box sx={{ mb: 1 }}>
@@ -65,20 +67,22 @@ export default function Autocomplete({
           size="small"
           options={options}
           getOptionLabel={(option) => {
-            return option.label || "";
+            return t(option.label) || "";
           }}
           isOptionEqualToValue={(option, value) => option.value === value.value}
           popupIcon={<ExpandMoreRoundedIcon />}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              name={name}
-              label={null}
-              placeholder={placeholder}
-              error={error}
-              helperText={error?.message}
-            />
-          )}
+          renderInput={(params) => {
+            return (
+              <TextField
+                {...params}
+                name={name}
+                label={null}
+                placeholder={placeholder}
+                error={error}
+                helperText={t(error?.message || "")}
+              />
+            );
+          }}
           {...props}
         />
       </FormControl>

@@ -1,5 +1,6 @@
 import { Box, Button, styled, Typography, useTheme } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import StudentIcon from "@/assets/icons/avatar/ai-bot.svg?react";
 import TutorIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 import ParentIcon from "@/assets/icons/avatar/parent.svg?react";
@@ -10,7 +11,15 @@ const StyledSelectRoleButton = styled(Button, {
   shouldForwardProp: (prop) => prop !== "selected",
 })<{ selected: UserRole | null }>(({ selected }) => ({
   borderRadius: "20px",
-  border: `2px solid ${selected === "parent" ? "#F1393A" : selected === "tutor" ? "#FF9F01" : selected === "student" ? "#A168BE" : "transparent"}`,
+  border: `2px solid ${
+    selected === "parent"
+      ? "#F1393A"
+      : selected === "tutor"
+        ? "#FF9F01"
+        : selected === "student"
+          ? "#A168BE"
+          : "transparent"
+  }`,
   height: 237,
   width: "100%",
   flexDirection: "column",
@@ -36,6 +45,7 @@ export default function Welcome({
   signupForm: UseFormReturn<SignupFormType>;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const userType = signupForm.watch("user_type");
 
   function handleSelectRole(role: "student" | "tutor" | "parent") {
@@ -45,7 +55,7 @@ export default function Welcome({
   return (
     <Box mt={2}>
       <Typography variant="h6" fontWeight={600} fontSize={16} mb={2}>
-        Role Selection
+        {t("auth:register.role.label")}
       </Typography>
 
       <Box
@@ -72,7 +82,7 @@ export default function Welcome({
             textAlign="center"
             mt={1}
           >
-            Parent
+            {t("auth:register.role.parent.label")}
           </Typography>
         </Box>
 
@@ -92,7 +102,7 @@ export default function Welcome({
             textAlign="center"
             mt={1}
           >
-            Parent
+            {t("auth:register.role.tutor.label")}
           </Typography>
         </Box>
         <Box sx={{ flex: 1 }}>
@@ -111,7 +121,7 @@ export default function Welcome({
             textAlign="center"
             mt={1}
           >
-            Student
+            {t("auth:register.role.student.label")}
           </Typography>
         </Box>
       </Box>

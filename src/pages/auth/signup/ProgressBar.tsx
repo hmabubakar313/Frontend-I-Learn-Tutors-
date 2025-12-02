@@ -5,6 +5,7 @@ import {
   styled,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 const BorderLinearProgress = styled(LinearProgress)(() => ({
   height: 15,
@@ -21,11 +22,13 @@ const BorderLinearProgress = styled(LinearProgress)(() => ({
 }));
 
 export default function ProgressBar({ step }: { step: number }) {
+  const { t } = useTranslation();
+
   const steps = [
-    "Welcome",
-    "Profile",
-    "Verification & Consent",
-    "Account Setup",
+    "step_1.label",
+    "step_2.label",
+    "step_3.label",
+    "step_4.label",
   ];
   return (
     <Box sx={{ mt: 4 }}>
@@ -44,7 +47,7 @@ export default function ProgressBar({ step }: { step: number }) {
             fontSize={14}
             color={index + 1 == step ? "#287C74" : "#131313"}
           >
-            {index + 1}. {label}
+            {index + 1}. {t(`auth:register.${label}`)}
           </Typography>
         ))}
       </Box>

@@ -8,6 +8,7 @@ import {
   styled,
 } from "@mui/material";
 import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import EyeIcon from "@/assets/icons/password_eye.svg?react";
 import EyeOffIcon from "@/assets/icons/password_eye-off.svg?react";
 import type { InputFieldError } from "./types";
@@ -51,6 +52,7 @@ export default function TextField({
   isRequired,
   ...props
 }: TextFieldProps) {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
 
   const invalid = Boolean(error);
@@ -83,7 +85,7 @@ export default function TextField({
         id={name}
         name={name}
         error={invalid}
-        helperText={error?.message}
+        helperText={t(error?.message || "")}
         {...(inputType == "password" && {
           type: showPassword ? "text" : "password",
           slotProps: {

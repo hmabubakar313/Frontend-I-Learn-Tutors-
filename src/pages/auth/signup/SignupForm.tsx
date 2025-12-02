@@ -3,6 +3,8 @@ import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRound
 import { Box, IconButton, Typography, useTheme } from "@mui/material";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import useSnackbar from "@/hooks/useSnackbar";
 import AuthWrapper from "../AuthWrapper";
@@ -34,6 +36,7 @@ export default function SignupForm() {
     mode: "onChange",
   });
   const { showSnackbar } = useSnackbar();
+  const { t, i18n } = useTranslation(["common", "auth"]);
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
@@ -42,8 +45,8 @@ export default function SignupForm() {
   const steps = {
     1: <Welcome signupForm={signupForm} />,
     2: <StudentProfile signupForm={signupForm} />,
-    3: <StudentVerification />,
-    4: <AccountSetup signupForm={signupForm} />,
+    3: <AccountSetup signupForm={signupForm} />,
+    4: <StudentVerification />,
   };
 
   function handleNext() {
@@ -54,7 +57,7 @@ export default function SignupForm() {
           setStep(2);
         } else {
           showSnackbar({
-            message: "Select User Type",
+            message: t("form.required_role"),
             AlertProps: { severity: "error" },
           });
         }
@@ -116,7 +119,12 @@ export default function SignupForm() {
               }
             >
               <ArrowBackIosNewRoundedIcon
-                sx={{ color: "#fff", width: 24, height: 24 }}
+                sx={{
+                  color: "#fff",
+                  width: 24,
+                  height: 24,
+                  rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                }}
               />
             </IconButton>
           ) : (
@@ -124,9 +132,9 @@ export default function SignupForm() {
           )}
 
           <Typography fontWeight={600} variant="h5" fontSize={24}>
-            Sign Up
+            {t("auth:register.title")}
           </Typography>
-          <Box />
+          <LanguageSwitcher />
         </Box>
         <ProgressBar step={step} />
 
@@ -135,7 +143,7 @@ export default function SignupForm() {
 
       <Box sx={{ textAlign: "center", mt: 4 }}>
         <Button
-          label="Next"
+          label={t("auth:register.button.next")}
           variant="contained"
           sx={{ maxWidth: 300 }}
           fullWidth
