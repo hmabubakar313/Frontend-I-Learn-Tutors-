@@ -60,7 +60,7 @@
       "student_tools.homework_upload": "رفع الواجب",
       "student_tools.messages": "الرسائل",
       "student_tools.accessibility": "إعدادات الوصول",
-      "student_tools.calender": "التقويم",
+      "student_tools.calendar": "التقويم",
 
       "leaderboard": "قائمة المتصدرين",
       "reading": "القراءة",
@@ -133,5 +133,42 @@
     "marketing.description": "تُستخدم لتتبع الزوار عبر المواقع لأغراض إعلانية",
     "button.save_preferences": "حفظ التفضيلات",
     "button.cancel": "إلغاء"
+  },
+
+  "form": {
+    "upload.profile": "رفع الملف الشخصي",
+    "upload.file": "رفع الملف",
+    "required_role": "اختر دور المستخدم",
+    "required_full_name": "الاسم الكامل مطلوب",
+    "full_name_too_long": "الاسم الكامل طويل جداً",
+    "required_dob": "تاريخ الميلاد مطلوب",
+    "required_keystage": "اختر مرحلة التعليم",
+    "required_school_name": "اسم المدرسة مطلوب",
+    "required_accessibility_needs": "اختر على الأقل احتياج واحد من احتياجات الوصول",
+    "required_learning_preferences": "اختر على الأقل تفضيل تعلم واحد",
+    "required_email": "البريد الإلكتروني مطلوب",
+    "invalid_email": "البريد الإلكتروني غير صالح",
+    "username_too_short": "اسم المستخدم يجب أن يكون على الأقل ٣ أحرف",
+    "username_too_long": "اسم المستخدم يجب أن لا يزيد عن ٣٠ حرفاً",
+    "password_too_short": "كلمة المرور يجب أن تكون على الأقل ٨ أحرف",
+    "passwords_do_not_match": "كلمات المرور غير متطابقة"
+  },
+
+  "upload_errors": {
+    "file_too_large": "حجم الملف يتجاوز الحد الأقصى المسموح وهو {{maxMb}} ميجابايت.",
+    "file_invalid_type": "نوع الملف غير مدعوم.",
+    "too_many_files": "يمكن رفع ملف واحد فقط كل مرة.",
+    "too_few_files": "يجب رفع ملف واحد على الأقل.",
+    "default": "حدث خطأ ما. حاول مرة أخرى."
+  },
+
+  "key_stages": {
+    "stage_1": "المرحلة الأولى (الأعمار ٥-٧)",
+    "stage_2": "المرحلة الثانية (الأعمار ٧-١١)",
+    "stage_3": "المرحلة الثالثة (الأعمار ١١-١٤)",
+    "stage_4": "المرحلة الرابعة (الشهادة الثانوية العامة، الأعمار ١٤-١٦)",
+    "a_levels": "المستويات المتقدمة (الأعمار ١٦-١٨)",
+    "college": "كلية/جامعة",
+    "adult": "متعلم بالغ"
   }
 }

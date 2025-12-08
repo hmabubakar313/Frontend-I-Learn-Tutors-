@@ -9,12 +9,13 @@ export function LanguageSwitcher() {
       <Select
         value={i18n.language}
         onChange={(e) => i18n.changeLanguage(e.target.value)}
+        sx={{ borderRadius: 30 }}
       >
         <MenuItem value="en">English</MenuItem>
         <MenuItem value="ar">العربية</MenuItem>
-        <MenuItem value="es">Español</MenuItem>
+        {/* <MenuItem value="es">Español</MenuItem>
         <MenuItem value="fr">Français</MenuItem>
-        <MenuItem value="de">Deutsch</MenuItem>
+        <MenuItem value="de">Deutsch</MenuItem> */}
       </Select>
     </FormControl>
   );

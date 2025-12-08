@@ -44,26 +44,26 @@ const StudentApplicationForm = () => {
   });
 
   // Populate form if user exists in waiting list
-  useEffect(() => {
-    const getWaitingListUser = async () => {
-      const waitingListUser = await api.waitingList.getWaitingListUser();
+  // useEffect(() => {
+  //   const getWaitingListUser = async () => {
+  //     const waitingListUser = await api.waitingList.getWaitingListUser();
 
-      if (waitingListUser?.profile) {
-        const p = waitingListUser.profile.personalInfo;
-        const g = waitingListUser.profile.userClassification;
-        setForm((prev) => ({
-          ...prev,
-          name: (p.firstName || "") + (p.lastName ? ` ${p.lastName}` : ""),
-          city: p.city || "",
-          country: p.country || "",
-          phone: p.phone || "",
-          dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : "",
-          stage: g.gradeLevel || "",
-        }));
-      }
-    };
-    getWaitingListUser();
-  }, []);
+  //     if (waitingListUser?.profile) {
+  //       const p = waitingListUser.profile.personalInfo;
+  //       const g = waitingListUser.profile.userClassification;
+  //       setForm((prev) => ({
+  //         ...prev,
+  //         name: (p.firstName || "") + (p.lastName ? ` ${p.lastName}` : ""),
+  //         city: p.city || "",
+  //         country: p.country || "",
+  //         phone: p.phone || "",
+  //         dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : "",
+  //         stage: g.gradeLevel || "",
+  //       }));
+  //     }
+  //   };
+  //   getWaitingListUser();
+  // }, []);
 
   // countriesList imported from common-utils
   const [submitting, setSubmitting] = useState(false);

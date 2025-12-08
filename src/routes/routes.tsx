@@ -222,6 +222,8 @@ const appRoutes = (
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
     </Route>
 
+    <Route path="/register" lazy={() => import("@/pages/auth/signup")} />
+
     {/* Old Routes  */}
     <Route path="/auth/:userType" element={<AuthPage />} />
     <Route path="/signup/:userType" element={<EnhancedAuthPage />} />

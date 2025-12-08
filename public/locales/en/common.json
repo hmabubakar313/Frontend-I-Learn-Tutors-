@@ -60,7 +60,7 @@
       "student_tools.homework_upload": "Homework Upload",
       "student_tools.messages": "Messages",
       "student_tools.accessibility": "Accessibility Setup",
-      "student_tools.calender": "Calendar",
+      "student_tools.calendar": "Calendar",
 
       "leaderboard": "Leaderboard",
       "reading": "Reading",
@@ -135,5 +135,42 @@
     "marketing.description": "Used to track visitors across websites for advertising",
     "button.save_preferences": "Save Preferences",
     "button.cancel": "Cancel"
+  },
+
+  "form": {
+    "upload.profile": "Upload Profile",
+    "upload.file": "Upload File",
+    "required_role": "Select User Role",
+    "required_full_name": "Full name is required",
+    "full_name_too_long": "Full name is too long",
+    "required_dob": "Date of birth is required",
+    "required_keystage": "Select Keystage",
+    "required_school_name": "School name is required",
+    "required_accessibility_needs": "Select at least one accessibility need",
+    "required_learning_preferences": "Select at least one learning preference",
+    "required_email": "Email is required",
+    "invalid_email": "Invalid email",
+    "username_too_short": "Username must be at least 3 characters long",
+    "username_too_long": "Username must be at most 30 characters long",
+    "password_too_short": "Password must be at least 8 characters long",
+    "passwords_do_not_match": "Passwords do not match"
+  },
+
+  "upload_errors": {
+    "file_too_large": "File size exceeds the maximum limit of {{maxMb}}MB.",
+    "file_invalid_type": "File type is not supported.",
+    "too_many_files": "Only one file can be uploaded at a time.",
+    "too_few_files": "At least one file must be uploaded.",
+    "default": "Something went wrong. Try again"
+  },
+
+  "key_stages": {
+    "stage_1": "Key Stage 1 (Ages 5-7)",
+    "stage_2": "Key Stage 2 (Ages 7-11)",
+    "stage_3": "Key Stage 3 (Ages 11-14)",
+    "stage_4": "Key Stage 4 (GCSE, Ages 14-16)",
+    "a_levels": "A-Levels (Ages 16-18)",
+    "college": "College/University",
+    "adult": "Adult Learner"
   }
 }
