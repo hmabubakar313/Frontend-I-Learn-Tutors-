@@ -22,7 +22,7 @@ const BorderLinearProgress = styled(LinearProgress)(() => ({
 }));
 
 export default function ProgressBar({ step }: { step: number }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const steps = [
     "step_1.label",
@@ -51,7 +51,13 @@ export default function ProgressBar({ step }: { step: number }) {
           </Typography>
         ))}
       </Box>
-      <BorderLinearProgress variant="determinate" value={(step / 4) * 100} />
+      <BorderLinearProgress
+        variant="determinate"
+        value={(step / 4) * 100}
+        sx={{
+          transform: i18n.language == "ar" ? "scaleX(-1)" : "none",
+        }}
+      />
     </Box>
   );
 }

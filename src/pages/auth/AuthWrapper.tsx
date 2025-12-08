@@ -36,7 +36,7 @@ export default function AuthWrapper({
         sx={{
           ...props.sx,
           bgcolor: "#fff",
-          minWidth: 400,
+          minWidth: 320,
           borderRadius: "20px",
           p: "20px",
           minHeight: 800,

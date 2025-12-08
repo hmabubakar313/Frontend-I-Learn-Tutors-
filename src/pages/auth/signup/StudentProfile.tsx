@@ -25,6 +25,7 @@ export default function StudentProfile({
           control={control}
           name="name"
           placeholder={t("auth:register.form.full_name.placeholder")}
+          isRequired
           TextFieldProps={{ fullWidth: true, name: "name" }}
         />
       </Grid>

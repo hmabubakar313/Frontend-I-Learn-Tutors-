@@ -2,9 +2,6 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import {
   Box,
   Button,
-  Checkbox,
-  FormControlLabel,
-  FormGroup,
   IconButton,
   Paper,
   styled,
@@ -18,6 +15,7 @@ import UploadCloudIcon from "@/assets/icons/upload-cloud.svg?react";
 import useImageFullScreenVisualizer from "@/components/new/FullScreenImageVisualizer";
 import useSnackbar from "@/hooks/useSnackbar";
 import { getUploadErrorMessage } from "@/utils/new/errors";
+import ConditionAndPoliciesCheckboxes from "./ConditionAndPoliciesCheckboxes";
 
 const DEFAULT_ACCEPT = {
   "image/jpeg": [],
@@ -157,42 +155,7 @@ export default function StudentVerification() {
         )}
       </Box>
 
-      <FormGroup sx={{ mt: 2 }}>
-        <FormControlLabel
-          control={<Checkbox defaultChecked />}
-          label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
-              I accept the{" "}
-              <strong>
-                <u> Payment terms</u>
-              </strong>{" "}
-              and confirm card authorization.
-            </Typography>
-          }
-        />
-        <FormControlLabel
-          control={<Checkbox defaultChecked />}
-          label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
-              I agree to the{" "}
-              <strong>
-                <u> GDPR and safeguarding policies</u>
-              </strong>
-            </Typography>
-          }
-        />
-        <FormControlLabel
-          control={<Checkbox defaultChecked />}
-          label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
-              I accept the platform’s
-              <strong>
-                <u> Terms & Conditions</u>
-              </strong>
-            </Typography>
-          }
-        />
-      </FormGroup>
+      <ConditionAndPoliciesCheckboxes />
     </Box>
   );
 }

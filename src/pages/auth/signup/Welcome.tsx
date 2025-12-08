@@ -26,17 +26,6 @@ const StyledSelectRoleButton = styled(Button, {
   gap: 10,
   bgcolor: "#fff",
   color: "#131313",
-  "&:hover": {
-    borderColor:
-      selected === "parent"
-        ? "#F1393A"
-        : selected === "tutor"
-          ? "#FF9F01"
-          : selected === "student"
-            ? "#A168BE"
-            : "transparent",
-    bgcolor: "#f9f9f9",
-  },
 }));
 
 export default function Welcome({

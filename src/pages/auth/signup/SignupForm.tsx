@@ -1,6 +1,7 @@
+import { useUser } from "@clerk/clerk-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
-import { Box, IconButton, Typography, useTheme } from "@mui/material";
+import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -15,11 +16,25 @@ import StudentVerification from "./StudentVerification";
 import { signupSchema } from "./schema";
 import Welcome from "./Welcome";
 
+const shakeAnimation = {
+  "@keyframes shake": {
+    "0%": { transform: "translateX(0)" },
+    "25%": { transform: "translateX(-8px)" },
+    "50%": { transform: "translateX(8px)" },
+    "75%": { transform: "translateX(-8px)" },
+    "100%": { transform: "translateX(0)" },
+  },
+};
+
 export default function SignupForm() {
+  const { user } = useUser();
+
+  console.log("Clerk User:", user?.fullName);
+
   const signupForm = useForm({
     resolver: zodResolver(signupSchema),
     defaultValues: {
-      name: "",
+      name: user?.fullName ?? "",
       dob: "",
       stage: {
         value: "",
@@ -37,8 +52,11 @@ export default function SignupForm() {
   });
   const { showSnackbar } = useSnackbar();
   const { t, i18n } = useTranslation(["common", "auth"]);
+  const isRTL = i18n.language === "ar";
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [direction, setDirection] = useState<"left" | "right">("left");
+  const [shake, setShake] = useState(false);
 
   const theme = useTheme();
 
@@ -50,12 +68,16 @@ export default function SignupForm() {
   };
 
   function handleNext() {
+    if (shake) return;
     if (step == 1) {
       // Validate only user_type field for step 1
       signupForm.trigger("user_type").then((isValid) => {
         if (isValid) {
+          setDirection("left");
           setStep(2);
         } else {
+          setShake(true);
+          setTimeout(() => setShake(false), 1000);
           showSnackbar({
             message: t("form.required_role"),
             AlertProps: { severity: "error" },
@@ -76,11 +98,17 @@ export default function SignupForm() {
         .then((isValid) => {
           if (isValid) {
             console.log(signupForm.getValues());
+            setDirection("left");
+
             setStep(3);
+          } else {
+            setShake(true);
+            setTimeout(() => setShake(false), 1000);
           }
         });
     } else if (step == 3) {
       setStep(4);
+      setDirection("left");
     } else {
       // Validate step 3 fields and submit
       signupForm.trigger().then((isValid) => {
@@ -88,15 +116,25 @@ export default function SignupForm() {
           // Handle form submission
           signupForm.handleSubmit((data) => {
             console.log(data);
+            setDirection("left");
+
             // Submit to API
           })();
+        } else {
+          setShake(true);
+          setTimeout(() => setShake(false), 1000);
         }
       });
     }
   }
 
+  function getSlideDirection(dir: "left" | "right") {
+    if (!isRTL) return dir; // LTR (English)
+    return dir === "left" ? "right" : "left"; // RTL (Arabic)
+  }
+
   return (
-    <AuthWrapper sx={{ justifyContent: "space-between" }}>
+    <AuthWrapper sx={{ justifyContent: "space-between", overflow: "hidden" }}>
       <Box>
         <Box
           sx={{
@@ -116,9 +154,10 @@ export default function SignupForm() {
                   opacity: 0.9,
                 },
               }}
-              onClick={() =>
-                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4)
-              }
+              onClick={() => {
+                setDirection("right");
+                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4);
+              }}
             >
               <ArrowBackIosNewRoundedIcon
                 sx={{
@@ -140,7 +179,25 @@ export default function SignupForm() {
         </Box>
         <ProgressBar step={step} />
 
-        {steps[step]}
+        <Slide
+          key={step}
+          direction={getSlideDirection(direction)}
+          timeout={350}
+          in={true}
+          mountOnEnter
+          unmountOnExit
+        >
+          <Box
+            sx={{
+              ...(shake && {
+                animation: "shake 0.3s",
+              }),
+              ...shakeAnimation,
+            }}
+          >
+            {steps[step]}
+          </Box>
+        </Slide>
       </Box>
 
       <Box sx={{ textAlign: "center", mt: 4 }}>
@@ -151,9 +208,10 @@ export default function SignupForm() {
             fontWeight={600}
             mb={1}
           >
-            Start your 3-day free trial. No payment require
+            {t("auth:register.start_trial")}
           </Typography>
         )}
+
         <Button
           label={t("auth:register.button.next")}
           variant="contained"
