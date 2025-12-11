@@ -90,12 +90,23 @@ export default function LearningPreferences({
                 height: 86,
                 borderRadius: "15px",
                 bgcolor: option.bgColor,
-                ...(option.value === watchActive && {
+                ...(watchActive.includes(option.value) && {
                   border: `2px solid ${option.activeColor}`,
                 }),
               }}
               onClick={() => {
-                setValue("learningPreferences", option.value);
+                const currentValues = watchActive;
+                if (currentValues.includes(option.value)) {
+                  setValue(
+                    "learningPreferences",
+                    currentValues.filter((val) => val !== option.value),
+                  );
+                } else {
+                  setValue("learningPreferences", [
+                    ...currentValues,
+                    option.value,
+                  ]);
+                }
                 trigger("learningPreferences");
               }}
             >

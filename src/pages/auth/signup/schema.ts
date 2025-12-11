@@ -21,17 +21,11 @@ export const signupSchema = z
       ),
     schoolName: z.string().min(1, "form.required_school_name"),
     accessibilityNeed: z
-      .enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"])
-      .nullable()
-      .refine((val) => val !== null, {
-        message: "form.required_accessibility_needs",
-      }),
+      .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))
+      .min(1, "form.required_accessibility_needs"),
     learningPreferences: z
-      .enum(["VISUAL", "AUDITORY", "KINESTHETIC"])
-      .nullable()
-      .refine((val) => val !== null, {
-        message: "form.required_learning_preferences",
-      }),
+      .array(z.enum(["VISUAL", "AUDITORY", "KINESTHETIC"]))
+      .min(1, "form.required_learning_preferences"),
     email: z.email("form.invalid_email").min(1, "form.required_email"),
     username: z
       .string()
