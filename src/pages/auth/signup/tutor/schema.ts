@@ -121,11 +121,11 @@ export const tutorSignupSchema = z
       .min(3, "form.username_too_short")
       .max(30, "form.username_too_long"),
     password: z.string().min(8, "form.password_too_short"),
-    confirmPassword: z.string(),
+    confirm_password: z.string(),
   })
-  .refine((data) => data.password == data.confirmPassword, {
+  .refine((data) => data.password == data.confirm_password, {
     message: "form.passwords_do_not_match",
-    path: ["confirmPassword"],
+    path: ["confirm_password"],
   });
 
 export type TutorSignupFormType = z.infer<typeof tutorSignupSchema>;

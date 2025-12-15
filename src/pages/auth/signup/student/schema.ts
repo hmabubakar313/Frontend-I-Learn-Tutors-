@@ -15,15 +15,26 @@ export const studentSignupSchema = z
       })
       .refine(
         (data) => data.value !== "" && data.label !== "",
-        "form.required_keystage",
+        "form.required_keystage"
       ),
-    gender: z.enum(["male", "female", "other"], {
-      message: "form.required_gender",
-    }),
-    country: z.object({
-      value: z.string().min(1, "form.required_country"),
-      label: z.string().min(1, "form.required_country"),
-    }),
+    gender: z
+      .object({
+        label: z.string().min(1, "form.required_gender"),
+        value: z.string().min(1, "form.required_gender"),
+      })
+      .optional()
+      .refine((val) => val !== undefined, {
+        error: "form.required_gender",
+      }),
+    country: z
+      .object({
+        value: z.string().min(1, "form.required_country"),
+        label: z.string().min(1, "form.required_country"),
+      })
+      .optional()
+      .refine((val) => val !== null && val !== undefined, {
+        error: "form.required_country",
+      }),
     phoneData: z
       .object({
         dirtyPhoneNumber: z.string().min(1, "form.required_phone_number"),
@@ -45,23 +56,23 @@ export const studentSignupSchema = z
           }),
         {
           path: ["dirtyPhoneNumber"],
-          message: "form.invalid_phone_number",
-        },
+          error: "form.invalid_phone_number",
+        }
       ),
-    accessibilityNeed: z
+    accessibility_needs: z
       .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))
       .min(1, "form.required_accessibility_needs"),
-    learningPreferences: z
+    learning_preferences: z
       .array(z.enum(["VISUAL", "AUDITORY", "KINESTHETIC"]))
       .min(1, "form.required_learning_preferences"),
-    governmentId: z
+    government_id: z
       .instanceof(File, { error: "form.required_government_id" })
       .refine((file) => file.size > 0, "form.required_government_id")
       .nullable()
       .refine((data) => data !== null, {
         error: "form.required_government_id",
       }),
-    profilePicture: z
+    profile_picture: z
       .instanceof(File, { error: "form.required_profile_picture" })
       .refine((file) => file.size > 0, "form.required_profile_picture")
       .nullable()
@@ -74,17 +85,17 @@ export const studentSignupSchema = z
       .min(3, "form.username_too_short")
       .max(30, "form.username_too_long"),
     password: z.string().min(8, "form.password_too_short"),
-    confirmPassword: z.string(),
-    gdprAndSafeguard: z.boolean().refine((val) => val === true, {
-      message: "form.required_gdpr_safeguard",
+    confirm_password: z.string(),
+    gdpr_and_safeguard: z.boolean().refine((val) => val === true, {
+      error: "form.required_gdpr_safeguard",
     }),
-    paymentTerms: z.boolean().refine((val) => val === true, {
-      message: "form.required_payment_terms",
+    payment_terms: z.boolean().refine((val) => val === true, {
+      error: "form.required_payment_terms",
     }),
   })
-  .refine((data) => data.password == data.confirmPassword, {
-    message: "form.passwords_do_not_match",
-    path: ["confirmPassword"],
+  .refine((data) => data.password == data.confirm_password, {
+    error: "form.passwords_do_not_match",
+    path: ["confirm_password"],
   });
 
 export type StudentSignupFormType = z.infer<typeof studentSignupSchema>;

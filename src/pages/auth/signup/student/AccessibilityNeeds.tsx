@@ -62,11 +62,11 @@ export default function AccessibilityNeeds({
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();
 
-  const watchActive = watch("accessibilityNeed");
+  const watchActive = watch("accessibility_needs");
 
   let hasError = null;
 
-  const fieldState = getFieldState("accessibilityNeed", formState);
+  const fieldState = getFieldState("accessibility_needs", formState);
   if (fieldState.invalid && fieldState.error?.message) {
     hasError = {
       message: fieldState.error.message,
@@ -105,16 +105,16 @@ export default function AccessibilityNeeds({
                 const currentValues = watchActive;
                 if (currentValues.includes(option.value)) {
                   setValue(
-                    "accessibilityNeed",
-                    currentValues.filter((val) => val !== option.value),
+                    "accessibility_needs",
+                    currentValues.filter((val) => val !== option.value)
                   );
                 } else {
-                  setValue("accessibilityNeed", [
+                  setValue("accessibility_needs", [
                     ...currentValues,
                     option.value,
                   ]);
                 }
-                trigger("accessibilityNeed");
+                trigger("accessibility_needs");
               }}
             >
               <option.icon />

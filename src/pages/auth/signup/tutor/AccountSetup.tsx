@@ -47,12 +47,12 @@ export default function AccountSetup({
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
-          name="confirmPassword"
+          name="confirm_password"
           label={t("auth:register.form.confirm_password")}
           placeholder={t("auth:register.form.confirm_password.placeholder")}
           TextFieldProps={{
             fullWidth: true,
-            name: "confirmPassword",
+            name: "confirm_password",
             type: "password",
           }}
         />

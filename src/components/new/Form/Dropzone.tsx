@@ -19,6 +19,7 @@ export interface CustomDropzoneProps extends DropzoneProps {
   error?: InputFieldError;
   isOptionalLabel?: boolean;
   isRequired?: boolean;
+
 }
 
 const DEFAULT_MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB

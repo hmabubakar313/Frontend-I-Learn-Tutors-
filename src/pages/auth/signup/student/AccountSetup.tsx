@@ -12,7 +12,7 @@ export default function AccountSetup({
   const { control } = signupForm;
   const { t } = useTranslation();
   return (
-    <Grid container spacing={2} mt={4}>
+    <Grid container columnSpacing={1} rowSpacing={0.5} mt={4}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
@@ -47,12 +47,12 @@ export default function AccountSetup({
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
-          name="confirmPassword"
+          name="confirm_password"
           label={t("auth:register.form.confirm_password")}
           placeholder={t("auth:register.form.confirm_password.placeholder")}
           TextFieldProps={{
             fullWidth: true,
-            name: "confirmPassword",
+            name: "confirm_password",
             type: "password",
           }}
         />

@@ -34,13 +34,19 @@ export default function StudentForm() {
         value: "",
         label: "",
       },
-      // schoolName: "",
-      accessibilityNeed: [],
-      learningPreferences: [],
+      phoneData: {
+        countryData: {},
+        dirtyPhoneNumber: "",
+        rawPhoneNumber: 0,
+      },
+      accessibility_needs: [],
+      learning_preferences: [],
       email: "",
       username: "",
       password: "",
-      confirmPassword: "",
+      confirm_password: "",
+      gdpr_and_safeguard: false,
+      payment_terms: false,
     },
     mode: "onChange",
   });
@@ -68,9 +74,12 @@ export default function StudentForm() {
         .trigger([
           "name",
           "dob",
+          "gender",
+          "country",
           "stage",
-          "accessibilityNeed",
-          "learningPreferences",
+          "phoneData",
+          "accessibility_needs",
+          "learning_preferences",
         ])
         .then((isValid) => {
           if (isValid) {
@@ -83,23 +92,29 @@ export default function StudentForm() {
           }
         });
     } else if (step == 2) {
-      signupForm.trigger(["profilePicture", "governmentId"]).then((isValid) => {
-        if (isValid) {
-          setDirection("left");
-          setStep(3);
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 1000);
-        }
-      });
+      signupForm
+        .trigger([
+          "profile_picture",
+          "government_id",
+          "gdpr_and_safeguard",
+          "payment_terms",
+        ])
+        .then((isValid) => {
+          if (isValid) {
+            setDirection("left");
+            setStep(3);
+          } else {
+            setShake(true);
+            setTimeout(() => setShake(false), 1000);
+          }
+        });
     } else {
       // Validate step 3 fields and submit
       signupForm.trigger().then((isValid) => {
         if (isValid) {
           // Handle form submission
           signupForm.handleSubmit((_data) => {
-            setDirection("left");
-
+            alert("Form completed ready to be submitted!");
             // Submit to API
           })();
         } else {

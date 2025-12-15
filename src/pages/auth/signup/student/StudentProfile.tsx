@@ -19,14 +19,13 @@ export default function StudentProfile({
   const { t } = useTranslation();
 
   return (
-    <Grid container mt={4} spacing={1}>
+    <Grid container mt={4} columnSpacing={1} rowSpacing={0.5}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           label={t("auth:register.form.full_name")}
           control={control}
           name="name"
           placeholder={t("auth:register.form.full_name.placeholder")}
-          isRequired
           TextFieldProps={{ fullWidth: true, name: "name" }}
         />
       </Grid>

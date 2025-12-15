@@ -54,11 +54,11 @@ export default function LearningPreferences({
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();
 
-  const watchActive = watch("learningPreferences");
+  const watchActive = watch("learning_preferences");
 
   let hasError = null;
 
-  const fieldState = getFieldState("learningPreferences", formState);
+  const fieldState = getFieldState("learning_preferences", formState);
 
   if (fieldState.invalid && fieldState.error?.message) {
     hasError = {
@@ -98,16 +98,16 @@ export default function LearningPreferences({
                 const currentValues = watchActive;
                 if (currentValues.includes(option.value)) {
                   setValue(
-                    "learningPreferences",
+                    "learning_preferences",
                     currentValues.filter((val) => val !== option.value),
                   );
                 } else {
-                  setValue("learningPreferences", [
+                  setValue("learning_preferences", [
                     ...currentValues,
                     option.value,
                   ]);
                 }
-                trigger("learningPreferences");
+                trigger("learning_preferences");
               }}
             >
               <option.icon />
