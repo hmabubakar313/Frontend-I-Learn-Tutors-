@@ -34,6 +34,7 @@ export default function Dropzone({
   error,
   label,
   isRequired,
+  accept = DEFAULT_ACCEPTED_FILE_TYPES,
   maxFiles = DEFAULT_MAX_FILE_SIZE,
 }: CustomDropzoneProps) {
   const { showSnackbar } = useSnackbar();
@@ -60,7 +61,7 @@ export default function Dropzone({
         });
       });
     },
-    accept: DEFAULT_ACCEPTED_FILE_TYPES,
+    accept,
     multiple: false,
     maxFiles: maxFiles,
     maxSize: DEFAULT_MAX_FILE_SIZE,

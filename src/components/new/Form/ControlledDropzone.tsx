@@ -14,7 +14,7 @@ interface ControlledDropzoneProps<T extends FieldValues> {
   name: Path<T>;
   label?: ReactNode;
   onDropAccepted: (files: File[]) => void;
-  DropzoneProps?: CustomDropzoneProps;
+  DropzoneProps?: Partial<CustomDropzoneProps>;
   isRequired?: boolean;
 }
 

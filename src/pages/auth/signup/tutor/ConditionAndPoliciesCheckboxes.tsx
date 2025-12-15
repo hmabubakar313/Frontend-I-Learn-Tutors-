@@ -72,7 +72,7 @@ interface PoliciesSectionProps {
   description?: string;
   list: string[];
 }
-type OpenStates = "payment" | "gdpr" | "terms";
+type OpenStates = "payment_terms" | "gdpr_and_safeguard";
 
 interface ConditionAndPoliciesCheckboxesProps {
   signupForm: UseFormReturn<TutorSignupFormType>;
@@ -82,22 +82,21 @@ export default function ConditionAndPoliciesCheckboxes({
   signupForm,
 }: ConditionAndPoliciesCheckboxesProps) {
   const { t } = useTranslation();
+  const {
+    setValue,
+    trigger,
+    watch,
+    formState: { errors },
+  } = signupForm;
 
   const [openPolicy, setOpenPolicy] = useState<OpenStates | null>(null);
-  const [policies, setPolicies] = useState({
-    payment: false,
-    gdpr: false,
-    terms: false,
-  });
+
   const updateCheckbox = (key: OpenStates, value: boolean) => {
-    const fieldName = key === "gdpr" ? "gdprAndSafeguard" : "paymentTerms";
-    signupForm.setValue(fieldName, value);
-    setPolicies((prev) => ({ ...prev, [key]: value }));
+    setValue(key, value);
+    trigger(key);
   };
 
   const openDialog = (policy: OpenStates) => setOpenPolicy(policy);
-
-  console.log("signupForm", signupForm.getValues());
 
   return (
     <>
@@ -105,21 +104,22 @@ export default function ConditionAndPoliciesCheckboxes({
         <FormControlLabel
           control={
             <Checkbox
-              checked={signupForm.watch("gdprAndSafeguard")}
+              checked={watch("gdpr_and_safeguard")}
               onChange={(e) => {
-                signupForm.setValue("gdprAndSafeguard", e.target.checked);
+                setValue("gdpr_and_safeguard", e.target.checked);
+                trigger("gdpr_and_safeguard");
               }}
             />
           }
           label={
             <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
               <Trans
-                i18nKey="auth:register.policies.gdpr.checkbox.label"
+                i18nKey="tutor-signup:policies.gdpr_and_safeguard.checkbox.label"
                 components={[
                   <button
                     key="gdpr-policy-link"
                     type="button"
-                    onClick={() => openDialog("gdpr")}
+                    onClick={() => openDialog("gdpr_and_safeguard")}
                     style={{
                       background: "none",
                       border: "none",
@@ -139,21 +139,22 @@ export default function ConditionAndPoliciesCheckboxes({
         <FormControlLabel
           control={
             <Checkbox
-              checked={signupForm.watch("paymentTerms")}
+              checked={watch("payment_terms")}
               onChange={(e) => {
-                signupForm.setValue("paymentTerms", e.target.checked);
+                setValue("payment_terms", e.target.checked);
+                trigger("payment_terms");
               }}
             />
           }
           label={
             <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
               <Trans
-                i18nKey="auth:register.policies.terms.checkbox.label"
+                i18nKey="tutor-signup:policies.payment_terms.checkbox.label"
                 components={[
                   <button
                     key="terms-policy-link"
                     type="button"
-                    onClick={() => openDialog("terms")}
+                    onClick={() => openDialog("payment_terms")}
                     style={{
                       background: "none",
                       border: "none",
@@ -172,18 +173,17 @@ export default function ConditionAndPoliciesCheckboxes({
         />
       </FormGroup>
 
-      {!signupForm.formState.errors.gdprAndSafeguard ||
-        (!signupForm.formState.errors.paymentTerms && (
-          <Typography variant="body2" color="error" mt={1}>
-            {t("form.required_policies")}
-          </Typography>
-        ))}
+      {(errors.gdpr_and_safeguard || errors.payment_terms) && (
+        <Typography variant="body2" color="error" mt={1}>
+          {t("form.required_policies")}
+        </Typography>
+      )}
 
       <PolicyDailog
         open={Boolean(openPolicy)}
         onClose={() => setOpenPolicy(null)}
         policyName={openPolicy}
-        checked={openPolicy ? policies[openPolicy] : false}
+        checked={openPolicy ? watch(openPolicy) : false}
         onChecked={(val) => openPolicy && updateCheckbox(openPolicy, val)}
       />
     </>
@@ -197,7 +197,7 @@ function PolicyDailog(props: PolicyDailogProps) {
   if (!policyName) return null;
 
   const sections = policyName
-    ? (t(`auth:register.policies.${policyName}.sections`, {
+    ? (t(`tutor-signup:policies.${policyName}.sections`, {
         returnObjects: true,
       }) as PoliciesSectionProps[])
     : [];
@@ -216,7 +216,9 @@ function PolicyDailog(props: PolicyDailogProps) {
           sx: {
             bgcolor: "#fff",
             boxShadow: "none",
-            minHeight: 800,
+            minHeight: 810,
+            maxWidth: "810px !important",
+            width: "100%",
             borderRadius: "20px",
             p: 0,
             minWidth: 320,
@@ -262,7 +264,7 @@ function PolicyDailog(props: PolicyDailogProps) {
           fontWeight={600}
           sx={{ color: "#111111" }}
         >
-          <Trans i18nKey={`auth:register.policies.${policyName}.title`} />
+          <Trans i18nKey={`tutor-signup:policies.${policyName}.title`} />
         </Typography>
         <Box />
       </DialogTitle>
@@ -322,7 +324,7 @@ function PolicyDailog(props: PolicyDailogProps) {
                 sx={{ color: "#6C717A", fontWeight: 500, fontSize: "12px" }}
               >
                 <Trans
-                  i18nKey={`auth:register.policies.${policyName}.checkbox.label`}
+                  i18nKey={`tutor-signup:policies.${policyName}.checkbox.label`}
                   components={[
                     <span
                       key="gdpr-policy-link"
@@ -341,7 +343,12 @@ function PolicyDailog(props: PolicyDailogProps) {
       <DialogActions
         sx={{ textAlign: "center", justifyContent: "center", pt: 3, pb: 2 }}
       >
-        <Button variant="contained" label="Confirm" sx={{ minWidth: 300 }} />
+        <Button
+          variant="contained"
+          label={t(`tutor-signup:policies.button.confirm`)}
+          sx={{ minWidth: 300 }}
+          onClick={onClose}
+        />
       </DialogActions>
     </Dialog>
   );

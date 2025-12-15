@@ -35,9 +35,15 @@ export default function TutorForm() {
       city: "",
       postal_code: "",
       country: undefined,
+      experience_years: "",
+      qualification: undefined,
+      bio: "",
       dbs_issue_date: "",
       dbs_reason: "",
       certificate_number: "",
+      hourly_rate: "",
+      password: "",
+      confirm_password: "",
     },
     mode: "onChange",
   });
@@ -86,6 +92,24 @@ export default function TutorForm() {
             setTimeout(() => setShake(false), 300);
           }
         });
+    } else if (step == 2) {
+      signupForm
+        .trigger([
+          "experience_years",
+          "bio",
+          "cv",
+          "certificate",
+          "qualification",
+        ])
+        .then((isValid) => {
+          if (isValid) {
+            setDirection("left");
+            setStep(3);
+          } else {
+            setShake(true);
+            setTimeout(() => setShake(false), 300);
+          }
+        });
     } else if (step == 3) {
       signupForm
         .trigger([
@@ -95,6 +119,8 @@ export default function TutorForm() {
           "dbs_issue_date",
           "dbs_reason",
           "certificate_number",
+          "gdpr_and_safeguard",
+          "payment_terms",
         ])
         .then((isValid) => {
           if (isValid) {
@@ -105,11 +131,34 @@ export default function TutorForm() {
             setTimeout(() => setShake(false), 300);
           }
         });
+    } else if (step == 4) {
+      signupForm.trigger(["hourly_rate", "currency"]).then((isValid) => {
+        if (isValid) {
+          setDirection("left");
+          setStep(5);
+        } else {
+          setShake(true);
+          setTimeout(() => setShake(false), 300);
+        }
+      });
     } else {
-      setDirection("left");
-      setStep((prev) => (prev + 1) as 1 | 2 | 3 | 4 | 5);
+      // Validate step 3 fields and submit
+      signupForm.trigger().then((isValid) => {
+        if (isValid) {
+          // Handle form submission
+          signupForm.handleSubmit((_data) => {
+            alert("Form completed ready to be submitted!");
+            // Submit to API
+          })();
+        } else {
+          setShake(true);
+          setTimeout(() => setShake(false), 1000);
+        }
+      });
     }
   }
+
+  console.log('sin', signupForm.formState.errors)
 
   function getSlideDirection(dir: "left" | "right") {
     if (!isRTL) return dir; // LTR (English)

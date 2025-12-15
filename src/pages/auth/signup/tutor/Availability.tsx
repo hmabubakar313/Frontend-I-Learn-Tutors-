@@ -49,7 +49,7 @@ export default function Availability({
 
           <ControlledAutocomplete
             control={control}
-            name="country"
+            name="currency"
             label={"."}
             options={[
               {

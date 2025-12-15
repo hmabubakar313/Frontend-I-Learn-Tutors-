@@ -41,7 +41,7 @@ export const tutorSignupSchema = z
         {
           path: ["dirtyPhoneNumber"],
           message: "form.invalid_phone_number",
-        },
+        }
       ),
     address_line1: z.string().min(1, "form.required_address_line1"),
     address_line2: z.string().optional(),
@@ -57,11 +57,7 @@ export const tutorSignupSchema = z
         message: "form.required_country",
       }),
     experience_years: z.string().min(1, "form.required_experience_years"),
-    bio: z
-      .string()
-      .min(1, "form.required_bio")
-      .max(1000, "form.bio_too_long")
-      .optional(),
+    bio: z.string().min(1, "form.required_bio").max(1000, "form.bio_too_long"),
     cv: z
       .instanceof(File, { error: "form.required_cv" })
       .refine((file) => file.size > 0, "form.required_cv")
@@ -76,19 +72,24 @@ export const tutorSignupSchema = z
       .refine((data) => data !== null, {
         error: "form.required_certificate",
       }),
-    qualification: z.object({
-      value: z.string().min(1, "form.required_qualification"),
-      label: z.string().min(1, "form.required_qualification"),
-    }),
-    other_certifications: z
-      .array(z.string().min(1, "form.other_certifications"))
-      .min(1, "form.required_other_certifications"),
-    teaching_subjects: z
-      .array(z.string().min(1, "form.required_teaching_subjects"))
-      .min(1, "form.required_teaching_subjects"),
-    age_group: z
-      .array(z.string().min(1, "form.required_age_group"))
-      .min(1, "form.required_age_group"),
+    qualification: z
+      .object({
+        value: z.string().min(1, "form.required_qualification"),
+        label: z.string().min(1, "form.required_qualification"),
+      })
+      .optional()
+      .refine((val) => val !== undefined, {
+        error: "form.required_qualification",
+      }),
+    // other_certifications: z
+    //   .array(z.string().min(1, "form.other_certifications"))
+    //   .min(1, "form.required_other_certifications"),
+    // teaching_subjects: z
+    //   .array(z.string().min(1, "form.required_teaching_subjects"))
+    //   .min(1, "form.required_teaching_subjects"),
+    // age_group: z
+    //   .array(z.string().min(1, "form.required_age_group"))
+    //   .min(1, "form.required_age_group"),
     profile_picture: z
       .instanceof(File, { error: "form.required_profile_picture" })
       .refine((file) => file.size > 0, "form.required_profile_picture")
@@ -103,6 +104,12 @@ export const tutorSignupSchema = z
       .refine((data) => data !== null, {
         error: "form.required_government_id",
       }),
+    gdpr_and_safeguard: z.boolean().refine((val) => val === true, {
+      error: "form.required_gdpr_safeguard",
+    }),
+    payment_terms: z.boolean().refine((val) => val === true, {
+      error: "form.required_payment_terms",
+    }),
     dbs_check: z
       .instanceof(File, { error: "form.required_dbs_check" })
       .refine((file) => file.size > 0, "form.required_dbs_check")
@@ -114,8 +121,17 @@ export const tutorSignupSchema = z
     certificate_number: z.string().min(1, "form.required_certificate_number"),
     dbs_reason: z.string().min(1, "form.required_dbs_reason"),
     hourly_rate: z.string().min(1, "form.required_hourly_rate"),
-    currency: z.string().min(1, "form.required_currency"),
-    teaching_mode: z.string().min(1, "form.required_teaching_mode"),
+    currency: z
+      .object({
+        value: z.string().min(1, "form.required_currency"),
+        label: z.string().min(1, "form.required_currency"),
+      })
+      .optional()
+      .refine((val) => val !== null && val !== undefined, {
+        message: "form.required_currency",
+      }),
+    // teaching_mode: z.string().min(1, "form.required_teaching_mode"),
+
     username: z
       .string()
       .min(3, "form.username_too_short")

@@ -31,6 +31,13 @@ export default function ProgressBar({ step }: { step: number }) {
     "step_4.label",
     "step_5.label",
   ];
+
+  function calculateProgressValue(step: number, totalSteps: number) {
+    if (step == 1) return 12;
+
+    return (step / totalSteps) * 100;
+  }
+
   return (
     <Box sx={{ mt: 4 }}>
       <Box
@@ -60,7 +67,7 @@ export default function ProgressBar({ step }: { step: number }) {
       </Box>
       <BorderLinearProgress
         variant="determinate"
-        value={(step / steps.length) * 100}
+        value={calculateProgressValue(step, steps.length)}
         sx={{
           transform: i18n.language == "ar" ? "scaleX(-1)" : "none",
         }}

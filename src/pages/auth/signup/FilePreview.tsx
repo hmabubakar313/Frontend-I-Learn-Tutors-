@@ -11,6 +11,9 @@ export default function FilePreview({
 }) {
   const { ImageFullScreenVisualizer, setImageUrl } =
     useImageFullScreenVisualizer();
+
+  const isImage = imageFile.type.startsWith("image/");
+
   return (
     <>
       <Paper
@@ -26,6 +29,7 @@ export default function FilePreview({
           alignItems: "center",
           gap: 2,
           mt: 1,
+          mb: 0.5,
         }}
       >
         <Box>
@@ -40,6 +44,7 @@ export default function FilePreview({
               },
             }}
             onClick={() => {
+              if (!isImage) return;
               const imageUrl = URL.createObjectURL(imageFile);
               setImageUrl(imageUrl);
             }}

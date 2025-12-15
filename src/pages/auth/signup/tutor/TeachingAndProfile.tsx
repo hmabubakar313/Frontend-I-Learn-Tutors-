@@ -49,6 +49,9 @@ export default function TeachingAndProfile({
           control={control}
           name="cv"
           label={t("tutor-signup:form.upload.cv.label")}
+          DropzoneProps={{
+            accept: { "application/pdf": [".pdf"] },
+          }}
           onDropAccepted={(accepted) => {
             setValue("cv", accepted[0]);
             trigger("cv");
@@ -56,8 +59,11 @@ export default function TeachingAndProfile({
         />
         <ControlledDropzone
           control={control}
-          name="cv"
+          name="certificate"
           label={t("tutor-signup:form.teaching_certificate.label")}
+          DropzoneProps={{
+            accept: { "application/pdf": [".pdf"] },
+          }}
           onDropAccepted={(accepted) => {
             setValue("certificate", accepted[0]);
             trigger("certificate");
