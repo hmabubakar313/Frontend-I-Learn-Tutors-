@@ -76,12 +76,12 @@ export default function Welcome() {
     path: `/${signupPath.main}/${signupPath.student}`,
     end: true,
   });
-  const teacherFormPath = useMatch({
-    path: `/${signupPath.main}/${signupPath.teacher}`,
+  const tutorFormPath = useMatch({
+    path: `/${signupPath.main}/${signupPath.tutor}`,
     end: false,
   });
 
-  if (studentFormPathMatch || teacherFormPath) {
+  if (studentFormPathMatch || tutorFormPath) {
     return <Outlet />;
   }
 

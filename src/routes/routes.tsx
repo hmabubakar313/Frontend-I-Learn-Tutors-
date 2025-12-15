@@ -232,6 +232,10 @@ const appRoutes = (
         path={signupPath.student}
         lazy={() => import("@/pages/auth/signup/student")}
       />
+      <Route
+        path={signupPath.tutor}
+        lazy={() => import("@/pages/auth/signup/tutor")}
+      />
     </Route>
 
     {/* Old Routes  */}

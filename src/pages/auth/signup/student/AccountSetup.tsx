@@ -2,12 +2,12 @@ import { Grid } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
-import type { SignupFormType } from "./schema";
+import type { StudentSignupFormType } from "./schema";
 
 export default function AccountSetup({
   signupForm,
 }: {
-  signupForm: UseFormReturn<SignupFormType>;
+  signupForm: UseFormReturn<StudentSignupFormType>;
 }) {
   const { control } = signupForm;
   const { t } = useTranslation();

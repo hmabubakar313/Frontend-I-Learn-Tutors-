@@ -1,11 +1,8 @@
 import { type CountryCode, isValidPhoneNumber } from "libphonenumber-js";
 import z from "zod";
 
-export const signupSchema = z
+export const studentSignupSchema = z
   .object({
-    user_type: z.enum(["student", "tutor", "parent"], {
-      message: "form.required_role",
-    }),
     name: z
       .string()
       .min(1, "form.required_full_name")
@@ -58,18 +55,18 @@ export const signupSchema = z
       .array(z.enum(["VISUAL", "AUDITORY", "KINESTHETIC"]))
       .min(1, "form.required_learning_preferences"),
     governmentId: z
-      .instanceof(File, { message: "form.required_government_id" })
+      .instanceof(File, { error: "form.required_government_id" })
       .refine((file) => file.size > 0, "form.required_government_id")
       .nullable()
       .refine((data) => data !== null, {
-        message: "form.required_government_id",
+        error: "form.required_government_id",
       }),
     profilePicture: z
-      .instanceof(File, { message: "form.required_profile_picture" })
+      .instanceof(File, { error: "form.required_profile_picture" })
       .refine((file) => file.size > 0, "form.required_profile_picture")
       .nullable()
       .refine((data) => data !== null, {
-        message: "form.required_profile_picture",
+        error: "form.required_profile_picture",
       }),
     email: z.email("form.invalid_email").min(1, "form.required_email"),
     username: z
@@ -90,4 +87,4 @@ export const signupSchema = z
     path: ["confirmPassword"],
   });
 
-export type SignupFormType = z.infer<typeof signupSchema>;
+export type StudentSignupFormType = z.infer<typeof studentSignupSchema>;

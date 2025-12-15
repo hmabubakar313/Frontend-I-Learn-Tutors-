@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import EarIcon from "@/assets/icons/ear.svg?react";
 import EyeIcon from "@/assets/icons/eye.svg?react";
 import HandIcon from "@/assets/icons/hand-full.svg?react";
-import type { SignupFormType } from "./schema";
+import type { StudentSignupFormType } from "./schema";
 import type { LearningPreferenceType } from "./types";
 
 type LearningOptionTypes = {
@@ -49,7 +49,7 @@ const learningOptions: LearningOptionTypes[] = [
 export default function LearningPreferences({
   form,
 }: {
-  form: UseFormReturn<SignupFormType>;
+  form: UseFormReturn<StudentSignupFormType>;
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();

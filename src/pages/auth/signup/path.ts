@@ -3,5 +3,5 @@ export const signupPath = {
   main: "register",
   student: "student",
   parent: "parent",
-  teacher: "teacher",
+  tutor: "tutor",
 };

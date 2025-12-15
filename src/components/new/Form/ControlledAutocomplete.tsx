@@ -51,7 +51,7 @@ export default function ControlledAutocomplete<T extends FieldValues>({
             error={hasError}
             isRequired={isRequired}
             onChange={(_, newValue) => {
-              field.onChange(newValue);
+              field.onChange(newValue ? newValue : undefined);
             }}
           />
         );

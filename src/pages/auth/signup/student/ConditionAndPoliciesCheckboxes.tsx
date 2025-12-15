@@ -18,7 +18,7 @@ import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
-import type { SignupFormType } from "./schema";
+import type { StudentSignupFormType } from "./schema";
 
 const BpIcon = styled("span")({
   borderRadius: "6px",
@@ -75,7 +75,7 @@ interface PoliciesSectionProps {
 type OpenStates = "payment" | "gdpr" | "terms";
 
 interface ConditionAndPoliciesCheckboxesProps {
-  signupForm: UseFormReturn<SignupFormType>;
+  signupForm: UseFormReturn<StudentSignupFormType>;
 }
 
 export default function ConditionAndPoliciesCheckboxes({

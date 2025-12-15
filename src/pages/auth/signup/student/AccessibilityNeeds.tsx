@@ -12,7 +12,7 @@ import AbcdIcon from "@/assets/icons/abcd.svg?react";
 import BookIcon from "@/assets/icons/book.svg?react";
 import HandIcon from "@/assets/icons/hand.svg?react";
 import PuzzleIcon from "@/assets/icons/puzzle.svg?react";
-import type { SignupFormType } from "./schema";
+import type { StudentSignupFormType } from "./schema";
 import type { AccessibilityNeedType } from "./types";
 
 type AccessibilityOptionTypes = {
@@ -57,7 +57,7 @@ const accessibilityOptions: AccessibilityOptionTypes[] = [
 export default function AccessibilityNeeds({
   form,
 }: {
-  form: UseFormReturn<SignupFormType>;
+  form: UseFormReturn<StudentSignupFormType>;
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();

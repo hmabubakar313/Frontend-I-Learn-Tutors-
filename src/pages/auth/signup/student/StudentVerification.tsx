@@ -16,7 +16,7 @@ import useImageFullScreenVisualizer from "@/components/new/FullScreenImageVisual
 import useSnackbar from "@/hooks/useSnackbar";
 import { getUploadErrorMessage } from "@/utils/new/errors";
 import ConditionAndPoliciesCheckboxes from "./ConditionAndPoliciesCheckboxes";
-import type { SignupFormType } from "./schema";
+import type { StudentSignupFormType } from "./schema";
 
 const DEFAULT_ACCEPT = {
   "image/jpeg": [],
@@ -40,7 +40,7 @@ const StyledUploadPaper = styled(Paper)<{ isDragActive?: boolean }>(
 );
 
 interface StudentVerificationProps {
-  signupForm: UseFormReturn<SignupFormType>;
+  signupForm: UseFormReturn<StudentSignupFormType>;
 }
 
 export default function StudentVerification({

@@ -160,7 +160,26 @@
     "required_country": "Select Country",
     "required_phone_number": "Phone number is required",
     "invalid_phone_number": "Invalid phone number",
-    "required_policies": "You must accept the policies to proceed"
+    "required_policies": "You must accept the policies to proceed",
+    "required_address_line1": "Address Line 1 is required",
+    "required_city": "City is required",
+    "required_postal_code": "Postal Code is required",
+    "required_experience_years": "Select years of teaching experience",
+    "required_bio": "Bio is required",
+    "bio_too_long": "Bio must be at most 1000 characters long",
+    "required_cv": "Upload your CV",
+    "required_certificate": " Upload your teaching certificate",
+    "required_qualification": "Select your highest qualification",
+    "other_certifications": "Select at least one certification",
+    "required_teaching_subjects": "Select at least one teaching subject",
+    "required_age_group": "Select at least one age group",
+    "required_dbs_check": "Background Check is required",
+    "required_dbs_issue_date": "DBS Issue Date is required",
+    "required_certificate_number": "Certificate Number is required",
+    "required_dbs_reason": "Why DBS is required",
+    "required_hourly_rate": "Hourly rate is required",
+    "required_currency": "Currency is required",
+    "required_teaching_mode": "Select teaching mode"
   },
 
   "upload_errors": {

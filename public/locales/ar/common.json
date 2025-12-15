@@ -2,23 +2,20 @@
   "layout": {
     "logout.label": "تسجيل الخروج"
   },
-
   "role": {
-    "admin": "مسؤل",
+    "admin": "مسؤول",
     "student": "طالب",
-    "tutor": "مدرس خاص",
-    "parent": "الوالدين",
+    "tutor": "معلم",
+    "parent": "ولي أمر",
     "member": "عضو"
   },
-
   "subject": {
     "MATH": "الرياضيات",
-    "SCIENCE": "علوم",
-    "GEOGRAPHY": "جغرافيا",
-    "BIOLOGY": "علم الأحياء",
-    "CHEMISTRY": "كيمياء"
+    "SCIENCE": "العلوم",
+    "GEOGRAPHY": "الجغرافيا",
+    "BIOLOGY": "الأحياء",
+    "CHEMISTRY": "الكيمياء"
   },
-
   "sidebar": {
     "tutor": {
       "dashboard": "لوحة التحكم",
@@ -26,151 +23,166 @@
       "student_progress": "تقدم الطلاب",
       "assignments": "الواجبات",
       "live_tutoring": "دروس مباشرة",
-      "schedule": "الجدول الزمني",
+      "schedule": "الجدول",
       "chat": "الدردشة",
-      "setting": "الحساب والفواتير"
+      "setting": "الحساب والفوترة"
     },
     "student": {
       "dashboard": "لوحة التحكم",
       "learning_hub": "مركز التعلم",
       "learning_hub.assignment_help": "مساعدة الواجبات",
-      "learning_hub.superpower": "قوة خارقة",
+      "learning_hub.superpower": "القوة الفائقة",
       "learning_hub.interactive_lessons": "دروس تفاعلية",
-
       "study": "مواد دراسية",
       "study.little_learners": "المتعلمون الصغار",
       "study.worksheets": "أوراق عمل",
-      "study.visual_learning": "التعلم البصري",
-      "study.language_worksheets": "أوراق اللغة",
+      "study.visual_learning": "تعلم بصري",
+      "study.language_worksheets": "أوراق عمل لغوية",
       "study.practice_exercises": "تمارين تدريبية",
       "study.study_materials": "مواد دراسية",
-
-      "gamification": "اللعب التعليمي",
+      "gamification": "التلعيب",
       "gamification.quizzes": "اختبارات",
       "gamification.games": "ألعاب",
-
       "live_tutoring": "دروس مباشرة",
-      "live_tutoring.find_sessions": "ابحث عن الجلسات",
-      "live_tutoring.book_sessions": "احجز الجلسات",
+      "live_tutoring.find_sessions": "ابحث عن جلسات",
+      "live_tutoring.book_sessions": "احجز جلسات",
       "live_tutoring.my_sessions": "جلساتي",
       "live_tutoring.video_call": "مكالمة فيديو مباشرة",
       "live_tutoring.request_live_tutor": "طلب معلم مباشر",
-
-      "student_tools": "أدوات الطالب",
+      "student_tools": "أدوات الطلاب",
       "student_tools.homework_upload": "رفع الواجب",
       "student_tools.messages": "الرسائل",
       "student_tools.accessibility": "إعدادات الوصول",
       "student_tools.calendar": "التقويم",
-
-      "leaderboard": "قائمة المتصدرين",
+      "leaderboard": "لوحة المتصدرين",
       "reading": "القراءة",
-
-      "setting": "الحساب والفواتير",
+      "setting": "الحساب والفوترة",
       "setting.subscription_plan": "خطة الاشتراك",
       "setting.payment_history": "سجل المدفوعات",
       "setting.support_education": "دعم التعليم"
     },
     "parent": {
       "dashboard": "لوحة التحكم",
-      "tutor_updates": "تحديثات المعلمين",
+      "tutor_updates": "تحديثات المعلم",
       "progress_reports": "تقارير التقدم",
-      "schedule": "الجدول الزمني",
+      "schedule": "الجدول",
       "chat": "الدردشة",
-      "setting": "الحساب والفواتير"
+      "setting": "الحساب والفوترة"
     }
   },
-
   "page_titles": {
     "dashboard": "لوحة التحكم",
     "lesson_planner": "مخطط الدروس",
     "student_progress": "تقدم الطلاب",
     "assignments": "الواجبات",
     "live_tutoring": "دروس مباشرة",
-    "schedule": "الجدول الزمني",
+    "schedule": "الجدول",
     "chat": "الدردشة",
-    "setting": "الحساب والفواتير",
+    "setting": "الحساب والفوترة",
     "learning_hub": "مركز التعلم",
     "study_materials": "مواد دراسية",
-    "gamification": "اللعب التعليمي",
-    "student_tools": "أدوات الطالب",
-    "leaderboard": "قائمة المتصدرين",
+    "gamification": "التلعيب",
+    "student_tools": "أدوات الطلاب",
+    "leaderboard": "لوحة المتصدرين",
     "reading": "القراءة",
-    "tutor_updates": "تحديثات المعلمين",
+    "tutor_updates": "تحديثات المعلم",
     "progress_reports": "تقارير التقدم"
   },
-
   "ai_chatbot": {
-    "emotion_ai.title": "السيد مادل",
+    "emotion_ai.title": "السيد ميدل",
     "emotion_ai.description": "أخبرني كيف تشعر",
     "emotion_ai.welcome_message": "أنا مستشارك العاطفي، السيد ميدل. كيف يمكنني مساعدتك اليوم؟",
+    "emotion_ai.typing.label": "السيد ميدل يكتب...",
     "career_ai.title": "السيد برينتري",
-    "career_ai.description": "حدثني عن أهدافك",
+    "career_ai.description": "تحدث معي عن أهدافك",
     "career_ai.welcome_message": "أنا مستشارك المهني، السيد برينتري. كيف يمكنني مساعدتك اليوم؟",
-    "input_placeholder": "اكتب شيئًا...",
+    "career_ai.typing.label": "السيد برينتري يكتب...",
+    "input_placeholder": "أدخل شيئًا...",
     "loading_message": "الذكاء الاصطناعي يفكر..."
   },
-
   "greetings": {
     "morning": "صباح الخير",
-    "afternoon": "مساء الخير",
+    "afternoon": "مساء الخير (بعد الظهر)",
     "evening": "مساء الخير",
     "night": "تصبح على خير",
-    "hello_user": "مرحباً يا {{name}}! {{greeting}}"
+    "hello_user": "مرحبًا، {{name}}! {{greeting}}"
   },
-
   "cookies_and_privacy": {
     "title": "الخصوصية وملفات تعريف الارتباط",
-    "description": "نستخدم ملفات تعريف الارتباط الأساسية لتشغيل موقعنا. ونود أيضًا تفعيل ملفات تعريف الارتباط الاختيارية لمساعدتنا على تحسين الموقع.",
+    "description": "نستخدم ملفات تعريف الارتباط الأساسية لتشغيل موقعنا. ونود أيضًا استخدام ملفات اختيارية لتحسينه.",
     "button.accept_essential": "قبول الأساسية",
     "button.manage_preferences": "إدارة التفضيلات",
-    "preferences.title": "تفضيلات ملفات تعريف الارتباط",
-    "essential.title": "ملفات تعريف الارتباط الأساسية",
-    "essential.description": "ضرورية لعمل الموقع بشكل صحيح.",
-    "analytics.title": "ملفات تعريف الارتباط التحليلية",
+    "preferences.title": "تفضيلات ملفات الارتباط",
+    "essential.title": "ملفات الارتباط الأساسية",
+    "essential.description": "مطلوبة لعمل الموقع بشكل صحيح.",
+    "analytics.title": "ملفات الارتباط التحليلية",
     "analytics.description": "تساعدنا على فهم كيفية تفاعل الزوار مع موقعنا",
-
-    "marketing.title": "ملفات تعريف الارتباط التسويقية",
-    "marketing.description": "تُستخدم لتتبع الزوار عبر المواقع لأغراض إعلانية",
+    "marketing.title": "ملفات الارتباط التسويقية",
+    "marketing.description": "تُستخدم لتتبع الزوار عبر المواقع لأغراض الإعلان",
     "button.save_preferences": "حفظ التفضيلات",
     "button.cancel": "إلغاء"
   },
-
   "form": {
     "upload.profile": "رفع الملف الشخصي",
-    "upload.file": "رفع الملف",
+    "upload.file": "رفع ملف",
     "required_role": "اختر دور المستخدم",
     "required_full_name": "الاسم الكامل مطلوب",
-    "full_name_too_long": "الاسم الكامل طويل جداً",
+    "full_name_too_long": "الاسم الكامل طويل جدًا",
     "required_dob": "تاريخ الميلاد مطلوب",
-    "required_keystage": "اختر مرحلة التعليم",
+    "required_keystage": "اختر المرحلة الدراسية",
     "required_school_name": "اسم المدرسة مطلوب",
-    "required_accessibility_needs": "اختر على الأقل احتياج واحد من احتياجات الوصول",
-    "required_learning_preferences": "اختر على الأقل تفضيل تعلم واحد",
-    "required_government_id": "مطلوب معرف الحكومة",
-    "required_profile_picture": "الصورة الشخصية مطلوبة",
+    "required_accessibility_needs": "اختر حاجة وصول واحدة على الأقل",
+    "required_learning_preferences": "اختر تفضيل تعلم واحد على الأقل",
+    "required_government_id": "الهوية الحكومية مطلوبة",
+    "required_profile_picture": "صورة الملف الشخصي مطلوبة",
     "required_email": "البريد الإلكتروني مطلوب",
-    "invalid_email": "البريد الإلكتروني غير صالح",
-    "username_too_short": "اسم المستخدم يجب أن يكون على الأقل ٣ أحرف",
-    "username_too_long": "اسم المستخدم يجب أن لا يزيد عن ٣٠ حرفاً",
-    "password_too_short": "كلمة المرور يجب أن تكون على الأقل ٨ أحرف",
-    "passwords_do_not_match": "كلمات المرور غير متطابقة"
+    "invalid_email": "بريد إلكتروني غير صالح",
+    "username_too_short": "اسم المستخدم يجب أن لا يقل عن 3 أحرف",
+    "username_too_long": "اسم المستخدم يجب أن لا يزيد عن 30 حرفًا",
+    "password_too_short": "كلمة المرور يجب أن لا تقل عن 8 أحرف",
+    "passwords_do_not_match": "كلمتا المرور غير متطابقتين",
+    "required_gender": "اختر الجنس",
+    "required_country": "اختر البلد",
+    "required_phone_number": "رقم الهاتف مطلوب",
+    "invalid_phone_number": "رقم هاتف غير صالح",
+    "required_policies": "يجب قبول السياسات للمتابعة",
+    "required_address_line1": "العنوان الأول مطلوب",
+    "required_city": "المدينة مطلوبة",
+    "required_postal_code": "الرمز البريدي مطلوب",
+    "required_experience_years": "اختر سنوات الخبرة في التدريس",
+    "required_bio": "نبذة مطلوبة",
+    "bio_too_long": "يجب أن لا تتجاوز النبذة 1000 حرف",
+    "required_cv": "يُرجى رفع سيرتك الذاتية",
+    "required_certificate": "يُرجى رفع شهادة التدريس",
+    "required_qualification": "اختر أعلى مؤهل",
+    "other_certifications": "اختر شهادة واحدة على الأقل",
+    "required_teaching_subjects": "اختر مادة تدريس واحدة على الأقل",
+    "required_age_group": "اختر فئة عمرية واحدة على الأقل",
+    "required_dbs_check": "فحص الخلفية مطلوب",
+    "required_dbs_issue_date": "تاريخ إصدار DBS مطلوب",
+    "required_certificate_number": "رقم الشهادة مطلوب",
+    "required_dbs_reason": "سبب طلب DBS مطلوب",
+    "required_hourly_rate": "الأجر بالساعة مطلوب",
+    "required_currency": "العملة مطلوبة",
+    "required_teaching_mode": "اختر وضع التدريس"
   },
-
   "upload_errors": {
-    "file_too_large": "حجم الملف يتجاوز الحد الأقصى المسموح وهو {{maxMb}} ميجابايت.",
+    "file_too_large": "يتجاوز حجم الملف الحد الأقصى وهو {{maxMb}} ميجابايت.",
     "file_invalid_type": "نوع الملف غير مدعوم.",
-    "too_many_files": "يمكن رفع ملف واحد فقط كل مرة.",
+    "too_many_files": "يمكن رفع ملف واحد فقط في كل مرة.",
     "too_few_files": "يجب رفع ملف واحد على الأقل.",
-    "default": "حدث خطأ ما. حاول مرة أخرى."
+    "default": "حدث خطأ ما. حاول مرة أخرى"
   },
-
   "key_stages": {
-    "stage_1": "المرحلة الأولى (الأعمار ٥-٧)",
-    "stage_2": "المرحلة الثانية (الأعمار ٧-١١)",
-    "stage_3": "المرحلة الثالثة (الأعمار ١١-١٤)",
-    "stage_4": "المرحلة الرابعة (الشهادة الثانوية العامة، الأعمار ١٤-١٦)",
-    "a_levels": "المستويات المتقدمة (الأعمار ١٦-١٨)",
-    "college": "كلية/جامعة",
+    "stage_1": "المرحلة الأساسية 1 (الأعمار 5-7)",
+    "stage_2": "المرحلة الأساسية 2 (الأعمار 7-11)",
+    "stage_3": "المرحلة الأساسية 3 (الأعمار 11-14)",
+    "stage_4": "المرحلة الأساسية 4 (GCSE، الأعمار 14-16)",
+    "a_levels": "A-Levels (الأعمار 16-18)",
+    "college": "الكلية/الجامعة",
     "adult": "متعلم بالغ"
-  }
+  },
+  "gender.male": "ذكر",
+  "gender.female": "أنثى",
+  "gender.other": "آخر"
 }

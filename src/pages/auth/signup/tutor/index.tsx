@@ -1,3 +1,3 @@
-export default function TutorForm() {
-  return <div>index</div>;
-}
+import TutorForm from "./TutorForm";
+
+export { TutorForm as Component };

@@ -7,13 +7,13 @@ import ControlledPhoneTextField from "@/components/new/Form/ControlledPhoneTextF
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import AccessibilityNeeds from "./AccessibilityNeeds";
 import LearningPreferences from "./LearningPreferences";
-import type { SignupFormType } from "./schema";
+import type { StudentSignupFormType } from "./schema";
 import { countriesOptions, genderOptions, keyStageOptions } from "./utils";
 
 export default function StudentProfile({
   signupForm,
 }: {
-  signupForm: UseFormReturn<SignupFormType>;
+  signupForm: UseFormReturn<StudentSignupFormType>;
 }) {
   const { control } = signupForm;
   const { t } = useTranslation();

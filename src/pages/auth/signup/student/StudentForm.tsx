@@ -1,4 +1,3 @@
-import { useUser } from "@clerk/clerk-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
@@ -13,9 +12,9 @@ import AccountSetup from "./AccountSetup";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
 import StudentVerification from "./StudentVerification";
-import { signupSchema } from "./schema";
+import { studentSignupSchema } from "./schema";
 
-const shakeAnimation = {
+export const shakeAnimation = {
   "@keyframes shake": {
     "0%": { transform: "translateX(0)" },
     "25%": { transform: "translateX(-8px)" },
@@ -26,12 +25,10 @@ const shakeAnimation = {
 };
 
 export default function StudentForm() {
-  const { user } = useUser();
-
   const signupForm = useForm({
-    resolver: zodResolver(signupSchema),
+    resolver: zodResolver(studentSignupSchema),
     defaultValues: {
-      name: user?.fullName ?? "",
+      name: "",
       dob: "",
       stage: {
         value: "",

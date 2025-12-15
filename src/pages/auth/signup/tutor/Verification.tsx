@@ -1,0 +1,99 @@
+import { Box, Grid } from "@mui/material";
+import type { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
+import ControlledDropzone from "@/components/new/Form/ControlledDropzone";
+import ControlledTextField from "@/components/new/Form/ControlledTextField";
+import type { InputFieldError } from "@/components/new/Form/types";
+import FilePreview from "../FilePreview";
+import ProfileUpload from "../ProfileUpload";
+import ConditionAndPoliciesCheckboxes from "./ConditionAndPoliciesCheckboxes";
+import type { TutorSignupFormType } from "./schema";
+
+export default function Verification({
+  signupForm,
+}: {
+  signupForm: UseFormReturn<TutorSignupFormType>;
+}) {
+  const { setValue, trigger, watch, control } = signupForm;
+  const { t } = useTranslation();
+
+  return (
+    <Box mt={4}>
+      <ProfileUpload
+        onDropAccepted={(acceptedFile) => {
+          setValue("profile_picture", acceptedFile);
+          trigger("profile_picture");
+        }}
+        error={signupForm.formState.errors.profile_picture as InputFieldError}
+      />
+
+      {watch("profile_picture") && (
+        <FilePreview
+          imageFile={watch("profile_picture") as File}
+          onClear={() => {
+            setValue("profile_picture", null);
+            trigger("profile_picture");
+          }}
+        />
+      )}
+
+      <Grid container columnSpacing="13px" mt={2}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <ControlledDropzone
+            control={control}
+            name="government_id"
+            label={t("tutor-signup:form.upload.government_id.label")}
+            onDropAccepted={(acceptedFiles) => {
+              setValue("government_id", acceptedFiles[0]);
+              trigger("government_id");
+            }}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <ControlledDropzone
+            control={control}
+            name="dbs_check"
+            label={t("tutor-signup:form.upload.dbs_check.label")}
+            onDropAccepted={(acceptedFiles) => {
+              setValue("dbs_check", acceptedFiles[0]);
+              trigger("dbs_check");
+            }}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <ControlledDatePicker
+            control={control}
+            name="dbs_issue_date"
+            label={t("tutor-signup:form.dbs_issue_date.label")}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <ControlledTextField
+            control={control}
+            name="certificate_number"
+            label={t("tutor-signup:form.certificate_number.label")}
+            placeholder={t("tutor-signup:form.certificate_number.placeholder")}
+            TextFieldProps={{ fullWidth: true, name: "certificate_number" }}
+          />
+        </Grid>
+        <Grid size={{ xs: 12 }}>
+          <ControlledTextField
+            control={control}
+            name="dbs_reason"
+            label={t("tutor-signup:form.why_dbs_required.label")}
+            placeholder={t("tutor-signup:form.why_dbs_required.placeholder")}
+            TextFieldProps={{
+              fullWidth: true,
+              name: "dbs_reason",
+              multiline: true,
+              minRows: 3,
+              maxRows: 3,
+            }}
+          />
+        </Grid>
+      </Grid>
+      <ConditionAndPoliciesCheckboxes signupForm={signupForm} />
+    </Box>
+  );
+}

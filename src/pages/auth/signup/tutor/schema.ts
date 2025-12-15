@@ -1,0 +1,131 @@
+import { type CountryCode, isValidPhoneNumber } from "libphonenumber-js";
+import z from "zod";
+
+export const tutorSignupSchema = z
+  .object({
+    name: z
+      .string()
+      .min(1, "form.required_full_name")
+      .max(100, "form.full_name_too_long"),
+    email: z.email("form.invalid_email").min(1, "form.required_email"),
+
+    dob: z.string().min(1, "form.required_dob"),
+    gender: z
+      .object({
+        label: z.string().min(1, "form.required_gender"),
+        value: z.string().min(1, "form.required_gender"),
+      })
+      .optional()
+      .refine((val) => val !== undefined, {
+        error: "form.required_gender",
+      }),
+    phoneData: z
+      .object({
+        dirtyPhoneNumber: z.string().min(1, "form.required_phone_number"),
+        rawPhoneNumber: z.number(),
+        countryData: z
+          .object({
+            name: z.string(),
+            dialCode: z.string(),
+            countryCode: z.string(),
+            format: z.string(),
+          })
+          .optional(),
+      })
+      .refine(
+        (data) =>
+          isValidPhoneNumber(data.rawPhoneNumber.toString(), {
+            defaultCountry:
+              data.countryData?.countryCode.toUpperCase() as CountryCode,
+          }),
+        {
+          path: ["dirtyPhoneNumber"],
+          message: "form.invalid_phone_number",
+        },
+      ),
+    address_line1: z.string().min(1, "form.required_address_line1"),
+    address_line2: z.string().optional(),
+    city: z.string().min(1, "form.required_city"),
+    postal_code: z.string().min(1, "form.required_postal_code"),
+    country: z
+      .object({
+        value: z.string().min(1, "form.required_country"),
+        label: z.string().min(1, "form.required_country"),
+      })
+      .optional()
+      .refine((val) => val !== null && val !== undefined, {
+        message: "form.required_country",
+      }),
+    experience_years: z.string().min(1, "form.required_experience_years"),
+    bio: z
+      .string()
+      .min(1, "form.required_bio")
+      .max(1000, "form.bio_too_long")
+      .optional(),
+    cv: z
+      .instanceof(File, { error: "form.required_cv" })
+      .refine((file) => file.size > 0, "form.required_cv")
+      .nullable()
+      .refine((data) => data !== null, {
+        error: "form.required_cv",
+      }),
+    certificate: z
+      .instanceof(File, { error: "form.required_certificate" })
+      .refine((file) => file.size > 0, "form.required_certificate")
+      .nullable()
+      .refine((data) => data !== null, {
+        error: "form.required_certificate",
+      }),
+    qualification: z.object({
+      value: z.string().min(1, "form.required_qualification"),
+      label: z.string().min(1, "form.required_qualification"),
+    }),
+    other_certifications: z
+      .array(z.string().min(1, "form.other_certifications"))
+      .min(1, "form.required_other_certifications"),
+    teaching_subjects: z
+      .array(z.string().min(1, "form.required_teaching_subjects"))
+      .min(1, "form.required_teaching_subjects"),
+    age_group: z
+      .array(z.string().min(1, "form.required_age_group"))
+      .min(1, "form.required_age_group"),
+    profile_picture: z
+      .instanceof(File, { error: "form.required_profile_picture" })
+      .refine((file) => file.size > 0, "form.required_profile_picture")
+      .nullable()
+      .refine((data) => data !== null, {
+        error: "form.required_profile_picture",
+      }),
+    government_id: z
+      .instanceof(File, { error: "form.required_government_id" })
+      .refine((file) => file.size > 0, "form.required_government_id")
+      .nullable()
+      .refine((data) => data !== null, {
+        error: "form.required_government_id",
+      }),
+    dbs_check: z
+      .instanceof(File, { error: "form.required_dbs_check" })
+      .refine((file) => file.size > 0, "form.required_dbs_check")
+      .nullable()
+      .refine((data) => data !== null, {
+        error: "form.required_dbs_check",
+      }),
+    dbs_issue_date: z.string().min(1, "form.required_dbs_issue_date"),
+    certificate_number: z.string().min(1, "form.required_certificate_number"),
+    dbs_reason: z.string().min(1, "form.required_dbs_reason"),
+    hourly_rate: z.string().min(1, "form.required_hourly_rate"),
+    currency: z.string().min(1, "form.required_currency"),
+    teaching_mode: z.string().min(1, "form.required_teaching_mode"),
+    username: z
+      .string()
+      .min(3, "form.username_too_short")
+      .max(30, "form.username_too_long"),
+    password: z.string().min(8, "form.password_too_short"),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password == data.confirmPassword, {
+    message: "form.passwords_do_not_match",
+    path: ["confirmPassword"],
+  });
+
+export type TutorSignupFormType = z.infer<typeof tutorSignupSchema>;
