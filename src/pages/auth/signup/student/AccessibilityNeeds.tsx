@@ -88,7 +88,7 @@ export default function AccessibilityNeeds({
       >
         {t("auth:register.form.accessibility_needs")}
       </InputLabel>
-      <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+      <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
         {accessibilityOptions.map((option) => (
           <Box key={option.label}>
             <Button
@@ -106,7 +106,7 @@ export default function AccessibilityNeeds({
                 if (currentValues.includes(option.value)) {
                   setValue(
                     "accessibilityNeed",
-                    currentValues.filter((val) => val !== option.value),
+                    currentValues.filter((val) => val !== option.value)
                   );
                 } else {
                   setValue("accessibilityNeed", [

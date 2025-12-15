@@ -38,12 +38,12 @@ export default function AuthWrapper({
           bgcolor: "#fff",
           minWidth: 320,
           borderRadius: "20px",
+          maxWidth: "810px !important",
           p: "20px",
-          minHeight: 800,
+          minHeight: 810,
           display: "flex",
           flexDirection: "column",
         }}
-        maxWidth="lg"
       >
         {children}
       </Container>

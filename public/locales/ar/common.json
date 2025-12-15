@@ -146,6 +146,8 @@
     "required_school_name": "اسم المدرسة مطلوب",
     "required_accessibility_needs": "اختر على الأقل احتياج واحد من احتياجات الوصول",
     "required_learning_preferences": "اختر على الأقل تفضيل تعلم واحد",
+    "required_government_id": "مطلوب معرف الحكومة",
+    "required_profile_picture": "الصورة الشخصية مطلوبة",
     "required_email": "البريد الإلكتروني مطلوب",
     "invalid_email": "البريد الإلكتروني غير صالح",
     "username_too_short": "اسم المستخدم يجب أن يكون على الأقل ٣ أحرف",

@@ -9,14 +9,17 @@ import {
   DialogTitle,
   FormControlLabel,
   FormGroup,
+  FormHelperText,
   IconButton,
   Checkbox as MUICheckbox,
   styled,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
+import type { UseFormReturn } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
+import type { SignupFormType } from "./schema";
 
 const BpIcon = styled("span")({
   borderRadius: "6px",
@@ -72,7 +75,15 @@ interface PoliciesSectionProps {
 }
 type OpenStates = "payment" | "gdpr" | "terms";
 
-export default function ConditionAndPoliciesCheckboxes() {
+interface ConditionAndPoliciesCheckboxesProps {
+  signupForm: UseFormReturn<SignupFormType>;
+}
+
+export default function ConditionAndPoliciesCheckboxes({
+  signupForm,
+}: ConditionAndPoliciesCheckboxesProps) {
+  const { t } = useTranslation();
+
   const [openPolicy, setOpenPolicy] = useState<OpenStates | null>(null);
   const [policies, setPolicies] = useState({
     payment: false,
@@ -80,11 +91,14 @@ export default function ConditionAndPoliciesCheckboxes() {
     terms: false,
   });
   const updateCheckbox = (key: OpenStates, value: boolean) => {
-    console.log("key", key);
+    const fieldName = key === "gdpr" ? "gdprAndSafeguard" : "paymentTerms";
+    signupForm.setValue(fieldName, value);
     setPolicies((prev) => ({ ...prev, [key]: value }));
   };
 
   const openDialog = (policy: OpenStates) => setOpenPolicy(policy);
+
+  console.log("signupForm", signupForm.getValues());
 
   return (
     <>
@@ -119,8 +133,10 @@ export default function ConditionAndPoliciesCheckboxes() {
         <FormControlLabel
           control={
             <Checkbox
-              checked={policies.gdpr}
-              onChange={(e) => updateCheckbox("gdpr", e.target.checked)}
+              checked={signupForm.watch("gdprAndSafeguard")}
+              onChange={(e) => {
+                signupForm.setValue("gdprAndSafeguard", e.target.checked);
+              }}
             />
           }
           label={
@@ -151,8 +167,10 @@ export default function ConditionAndPoliciesCheckboxes() {
         <FormControlLabel
           control={
             <Checkbox
-              checked={policies.terms}
-              onChange={(e) => updateCheckbox("terms", e.target.checked)}
+              checked={signupForm.watch("paymentTerms")}
+              onChange={(e) => {
+                signupForm.setValue("paymentTerms", e.target.checked);
+              }}
             />
           }
           label={
@@ -181,6 +199,14 @@ export default function ConditionAndPoliciesCheckboxes() {
           }
         />
       </FormGroup>
+
+      {!signupForm.formState.errors.gdprAndSafeguard ||
+        (!signupForm.formState.errors.paymentTerms && (
+          <Typography variant="body2" color="error" mt={1}>
+            {t("form.required_policies")}
+          </Typography>
+        ))}
+
       <PolicyDailog
         open={Boolean(openPolicy)}
         onClose={() => setOpenPolicy(null)}

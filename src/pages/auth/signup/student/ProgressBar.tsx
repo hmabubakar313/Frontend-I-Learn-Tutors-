@@ -24,12 +24,7 @@ const BorderLinearProgress = styled(LinearProgress)(() => ({
 export default function ProgressBar({ step }: { step: number }) {
   const { t, i18n } = useTranslation();
 
-  const steps = [
-    "step_1.label",
-    "step_2.label",
-    "step_3.label",
-    "step_4.label",
-  ];
+  const steps = ["step_1.label", "step_2.label", "step_3.label"];
   return (
     <Box sx={{ mt: 4 }}>
       <Box
@@ -38,22 +33,28 @@ export default function ProgressBar({ step }: { step: number }) {
           alignItems: "center",
           justifyContent: "space-between",
           mb: 1,
+          gap: { xs: 0.5, sm: 1 },
         }}
       >
         {steps.map((label, index) => (
           <Typography
             key={label}
             fontWeight={600}
-            fontSize={14}
+            fontSize={{ xs: 10, sm: 12, md: 14 }}
             color={index + 1 == step ? "#287C74" : "#131313"}
+            sx={{
+              whiteSpace: { xs: "nowrap", sm: "normal" },
+              overflow: { xs: "hidden", sm: "visible" },
+              textOverflow: { xs: "ellipsis", sm: "clip" },
+            }}
           >
-            {index + 1}. {t(`auth:register.${label}`)}
+            {index + 1}. {t(`auth:register.student.${label}`)}
           </Typography>
         ))}
       </Box>
       <BorderLinearProgress
         variant="determinate"
-        value={(step / 4) * 100}
+        value={(step / steps.length) * 100}
         sx={{
           transform: i18n.language == "ar" ? "scaleX(-1)" : "none",
         }}

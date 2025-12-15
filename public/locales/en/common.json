@@ -148,12 +148,19 @@
     "required_school_name": "School name is required",
     "required_accessibility_needs": "Select at least one accessibility need",
     "required_learning_preferences": "Select at least one learning preference",
+    "required_government_id": "Government ID is required",
+    "required_profile_picture": "Profile picture is required",
     "required_email": "Email is required",
     "invalid_email": "Invalid email",
     "username_too_short": "Username must be at least 3 characters long",
     "username_too_long": "Username must be at most 30 characters long",
     "password_too_short": "Password must be at least 8 characters long",
-    "passwords_do_not_match": "Passwords do not match"
+    "passwords_do_not_match": "Passwords do not match",
+    "required_gender": "Select Gender",
+    "required_country": "Select Country",
+    "required_phone_number": "Phone number is required",
+    "invalid_phone_number": "Invalid phone number",
+    "required_policies": "You must accept the policies to proceed"
   },
 
   "upload_errors": {
@@ -172,5 +179,9 @@
     "a_levels": "A-Levels (Ages 16-18)",
     "college": "College/University",
     "adult": "Adult Learner"
-  }
+  },
+
+  "gender.male": "Male",
+  "gender.female": "Female",
+  "gender.other": "Other"
 }

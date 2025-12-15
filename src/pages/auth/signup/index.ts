@@ -1,3 +1,4 @@
-import SignupForm from "./SignupForm";
+// import SignupForm from "./SignupForm";
+import Welcome from "./Welcome";
 
-export { SignupForm as Component };
+export { Welcome as Component };

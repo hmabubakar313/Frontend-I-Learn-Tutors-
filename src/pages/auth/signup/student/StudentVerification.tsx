@@ -7,8 +7,8 @@ import {
   styled,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
 import { useDropzone } from "react-dropzone";
+import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import UploadIcon from "@/assets/icons/upload.svg?react";
 import UploadCloudIcon from "@/assets/icons/upload-cloud.svg?react";
@@ -16,6 +16,7 @@ import useImageFullScreenVisualizer from "@/components/new/FullScreenImageVisual
 import useSnackbar from "@/hooks/useSnackbar";
 import { getUploadErrorMessage } from "@/utils/new/errors";
 import ConditionAndPoliciesCheckboxes from "./ConditionAndPoliciesCheckboxes";
+import type { SignupFormType } from "./schema";
 
 const DEFAULT_ACCEPT = {
   "image/jpeg": [],
@@ -35,20 +36,24 @@ const StyledUploadPaper = styled(Paper)<{ isDragActive?: boolean }>(
     cursor: "pointer",
     borderRadius: "12px",
     mt: 1,
-  }),
+  })
 );
 
-export default function StudentVerification() {
+interface StudentVerificationProps {
+  signupForm: UseFormReturn<SignupFormType>;
+}
+
+export default function StudentVerification({
+  signupForm,
+}: StudentVerificationProps) {
   const { showSnackbar } = useSnackbar();
   const { t } = useTranslation();
-
-  const [profileImage, setProfileImage] = useState<File | null>(null);
-  const [governmentId, setGovernmentId] = useState<File | null>(null);
 
   const uploadProfileDropzone = useDropzone({
     onDropAccepted: (acceptedFiles: File[]) => {
       if (acceptedFiles.length > 0) {
-        setProfileImage(acceptedFiles[0]);
+        signupForm.setValue("profilePicture", acceptedFiles[0]);
+        signupForm.trigger("profilePicture");
       }
     },
     onDropRejected: (rejectedFiles) => {
@@ -76,7 +81,8 @@ export default function StudentVerification() {
   const uploadIdDropzone = useDropzone({
     onDropAccepted: (acceptedFiles: File[]) => {
       if (acceptedFiles.length > 0) {
-        setGovernmentId(acceptedFiles[0]);
+        signupForm.setValue("governmentId", acceptedFiles[0]);
+        signupForm.trigger("governmentId");
       }
     },
     onDropRejected: (rejectedFiles) => {
@@ -118,10 +124,16 @@ export default function StudentVerification() {
         </Box>
       </StyledUploadPaper>
 
-      {profileImage && (
+      {signupForm.formState.errors.profilePicture && (
+        <Typography variant="body2" color="error" mt={1}>
+          {t(signupForm.formState.errors.profilePicture.message || "")}
+        </Typography>
+      )}
+
+      {signupForm.watch("profilePicture") && (
         <SelectedFilePreview
-          imageFile={profileImage}
-          onClear={() => setProfileImage(null)}
+          imageFile={signupForm.watch("profilePicture") as File}
+          onClear={() => signupForm.setValue("profilePicture", null)}
         />
       )}
 
@@ -147,15 +159,21 @@ export default function StudentVerification() {
             </Typography>
           </Box>
         </StyledUploadPaper>
-        {governmentId && (
+
+        {signupForm.formState.errors.governmentId && (
+          <Typography variant="body2" color="error" mt={1}>
+            {t(signupForm.formState.errors.governmentId.message || "")}
+          </Typography>
+        )}
+        {signupForm.watch("governmentId") && (
           <SelectedFilePreview
-            imageFile={governmentId}
-            onClear={() => setGovernmentId(null)}
+            imageFile={signupForm.watch("governmentId") as File}
+            onClear={() => signupForm.setValue("governmentId", null)}
           />
         )}
       </Box>
 
-      <ConditionAndPoliciesCheckboxes />
+      <ConditionAndPoliciesCheckboxes signupForm={signupForm} />
     </Box>
   );
 }

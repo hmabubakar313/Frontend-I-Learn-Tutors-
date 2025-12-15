@@ -17,6 +17,8 @@ import GlobalSnackbar from "./components/new/GlobalSnackbar";
 import { RtlProvider } from "./theme/rtlPlugin";
 import ThemeWrapper from "./theme/ThemeWrapper";
 
+import "react-phone-input-2/lib/style.css";
+
 const root = document.getElementById("root");
 
 if (!root) {
@@ -48,5 +50,5 @@ createRoot(root).render(
         </ThemeWrapper>
       </RtlProvider>
     </ClerkProvider>
-  </StrictMode>,
+  </StrictMode>
 );
