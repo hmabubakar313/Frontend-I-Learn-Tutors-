@@ -50,5 +50,5 @@ createRoot(root).render(
         </ThemeWrapper>
       </RtlProvider>
     </ClerkProvider>
-  </StrictMode>
+  </StrictMode>,
 );

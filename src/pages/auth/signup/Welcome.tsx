@@ -37,10 +37,10 @@ const StyledSelectRoleButton = styled(MUIButton, {
     selected === "parent"
       ? "#F1393A"
       : selected === "tutor"
-      ? "#FF9F01"
-      : selected === "student"
-      ? "#A168BE"
-      : "transparent"
+        ? "#FF9F01"
+        : selected === "student"
+          ? "#A168BE"
+          : "transparent"
   }`,
   height: 237,
   width: "100%",

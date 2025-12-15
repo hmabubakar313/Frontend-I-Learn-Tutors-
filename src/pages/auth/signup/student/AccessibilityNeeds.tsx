@@ -106,7 +106,7 @@ export default function AccessibilityNeeds({
                 if (currentValues.includes(option.value)) {
                   setValue(
                     "accessibilityNeed",
-                    currentValues.filter((val) => val !== option.value)
+                    currentValues.filter((val) => val !== option.value),
                   );
                 } else {
                   setValue("accessibilityNeed", [

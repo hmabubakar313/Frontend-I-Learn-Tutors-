@@ -36,7 +36,7 @@ const StyledUploadPaper = styled(Paper)<{ isDragActive?: boolean }>(
     cursor: "pointer",
     borderRadius: "12px",
     mt: 1,
-  })
+  }),
 );
 
 interface StudentVerificationProps {

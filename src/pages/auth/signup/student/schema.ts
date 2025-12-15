@@ -18,7 +18,7 @@ export const signupSchema = z
       })
       .refine(
         (data) => data.value !== "" && data.label !== "",
-        "form.required_keystage"
+        "form.required_keystage",
       ),
     gender: z.enum(["male", "female", "other"], {
       message: "form.required_gender",
@@ -49,7 +49,7 @@ export const signupSchema = z
         {
           path: ["dirtyPhoneNumber"],
           message: "form.invalid_phone_number",
-        }
+        },
       ),
     accessibilityNeed: z
       .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))

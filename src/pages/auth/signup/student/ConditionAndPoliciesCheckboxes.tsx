@@ -9,7 +9,6 @@ import {
   DialogTitle,
   FormControlLabel,
   FormGroup,
-  FormHelperText,
   IconButton,
   Checkbox as MUICheckbox,
   styled,
