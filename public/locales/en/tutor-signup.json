@@ -1,0 +1,214 @@
+{
+  "step_1.label": "Profile",
+  "step_2.label": "Teaching Profile & Subjects",
+  "step_3.label": "Verification",
+  "step_4.label": "Availability",
+  "step_5.label": "Account Setup",
+  "button.next": "Next",
+  "button.submit": "Create Free Account",
+  "form": {
+    "full_name.label": "Full Name",
+    "full_name.placeholder": "Enter your full name",
+    "date_of_birth.label": "Date of Birth",
+    "date_of_birth.placeholder": "Select your date of birth",
+    "email.label": "Email",
+    "email.placeholder": "Enter your email address",
+    "gender.label": "Gender",
+    "gender.placeholder": "Select your gender",
+    "phone_number.label": "Phone Number",
+    "address_line1.label": "Address Line 1",
+    "address_line1.placeholder": "Enter your address line 1",
+    "address_line2.label": "Address Line 2",
+    "address_line2.placeholder": "Enter your address line 2 (optional)",
+    "city.label": "City",
+    "city.placeholder": "Enter your city",
+    "postal_code.label": "Postal Code",
+    "postal_code.placeholder": "Enter your postal code",
+    "country.label": "Country",
+    "country.placeholder": "Select your country",
+    "experience_years.label": "Teaching Experience (Years)",
+    "experience_years.placeholder": "0-1",
+    "bio.label": "Short Bio/ Teaching Philosophy",
+    "bio.placeholder": "Write",
+    "upload.cv.label": "Upload CV(PDF/DOC)",
+    "upload.file.label": "Upload File",
+    "teaching_certificate.label": "Upload Teaching Certificate (optional)",
+    "qualification.label": "Highest Qualification",
+    "qualification.placeholder": "Highest qualification",
+    "other_certifications": {
+      "label": "Other Certifications",
+      "tesol": "TESOL Certified",
+      "child_psychology_basics": "Child Psychology Basics",
+      "online_teaching": "Online Teaching Certification",
+      "sen_training": "(SEN) Training",
+      "dbs": "DBS Certified",
+      "safeguarding": "Safeguarding Certified"
+    },
+    "age_group": {
+      "label": "Age Groups you can teach",
+      "preschool": "5-7 (Years)",
+      "primary": "8-12 (Years)",
+      "school": "13-16 (Years)",
+      "adult": "Adults"
+    },
+    "teaching_subjects": {
+      "label": "Subjects You can Teach",
+      "math": "Mathematics",
+      "science": "Science",
+      "english": "English",
+      "history": "History",
+      "geography": "Geography",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "biology": "Biology",
+      "computer_science": "Computer Science",
+      "art": "Art",
+      "music": "Music",
+      "languages": "Languages",
+      "sign_language": "Sign Language",
+      "special_education": "Special Education",
+      "test_preparation": "Test Preparation",
+      "coding": "Coding",
+      "web_development": "Web Development",
+      "graphic_design": "Graphic Design",
+      "psychology": "Psychology",
+      "economics": "Economics",
+      "sociology": "Sociology",
+      "law": "Law",
+      "philosophy": "Philosophy",
+      "business_studies": "Business Studies"
+    },
+    "upload.government_id.label": "Government ID",
+    "upload.dbs_check.label": "DBS/ Background Check",
+    "dbs_issue_date.label": "DBS Issue Date",
+    "certificate_number.label": "Certificate Number",
+    "certificate_number.placeholder": "CERT-AX92-5581",
+    "why_dbs_required.label": "Why DBS Required",
+    "why_dbs_required.placeholder": "Reason...",
+    "step.label": "Step",
+    "weekly_availability.label": "Weekly Availability",
+    "custom_availability_note.label": "Custom Availability (Optional)",
+
+    "hourly_rate.label": "Hourly Rate",
+    "hourly_rate.placeholder": "50",
+    "teaching_mode.label": "Teaching Mode",
+    "teaching_mode.online.label": "Online",
+    "teaching_mode.in_person.label": "In-Person",
+    "teaching_mode.both.label": "Hybrid",
+    "teaching_radius.label": "Teaching Radius",
+    "teaching_radius.km.label": "km",
+    "first_free_class.label": "Offer First Class Free",
+    "first_free_class.description": "Attract more students with a trial class.",
+
+    "qualfication_options": {
+      "high_school": "High School",
+      "intermediate": "Intermediate / Higher Secondary",
+      "diploma": "Diploma / Certificate",
+      "bachelors": "Bachelor's Degree",
+      "masters": "Master's Degree",
+      "mphil": "MPhil",
+      "phd": "Doctorate / PhD",
+      "certification": "Professional Certification"
+    }
+  },
+  "policies": {
+    "payment_terms": {
+      "checkbox.label": "I accept the <0>Payment terms</0> and confirm card authorization.",
+      "title": "Terms & Conditions",
+      "sections": [
+        {
+          "title": "<strong>1. What We Offer</strong>",
+          "description": "At iLearn Tutors, your child’s learning journey is supported through:",
+          "list": [
+            "One-on-one online tutoring with qualified educators",
+            "Smart, AI-powered academic assistance",
+            "Access to curated study materials and interactive tools",
+            "A school tracking and management dashboard",
+            "Progress reports and performance analytics"
+          ]
+        },
+        {
+          "title": "<strong>2. What We Expect from You</strong>",
+          "description": "To ensure a smooth and supportive experience:",
+          "list": [
+            "Provide accurate details during registration",
+            "Encourage respectful behavior during sessions",
+            "Make timely payments for services",
+            "Help maintain professional boundaries between tutors and students",
+            "Follow platform guidelines and policies"
+          ]
+        },
+        {
+          "title": "<strong>3. Payment & Trial Sessions</strong>",
+          "description": "",
+          "list": [
+            "All payments are securely handled via Stripe",
+            "Trial sessions are available at £5 for 30 minutes (non-refundable)",
+            "Refunds may be considered if tutor performance falls short of expectations"
+          ]
+        },
+        {
+          "title": "<strong>4. Platform Fees & Subscriptions</strong>",
+          "description": "",
+          "list": [
+            "iLearn Tutors retains a 20% commission from each session fee",
+            "All transactions are subject to a no-refund policy",
+            "Cancelling a subscription stops future charges but does not refund past payments"
+          ]
+        },
+        {
+          "title": "<strong>5. Intellectual Property & Privacy</strong>",
+          "description": "",
+          "list": [
+            "All platform technology and branding belong to iLearn Tutors",
+            "Study materials are owned by the platform",
+            "You retain rights to any personal content you share",
+            "Session recordings are used only for safeguarding purposes",
+            "Sharing or distributing platform content without permission is not allowed"
+          ]
+        }
+      ]
+    },
+    "gdpr_and_safeguard": {
+      "title": "GDPR & Safeguarding Consent",
+      "checkbox.label": "I agree to the <0>GDPR and safeguarding policies</0>",
+
+      "sections": [
+        {
+          "title": "<strong>1. Data Protection (GDPR Compliance)</strong>",
+          "list": [
+            "Your personal data—including contact details, session history, and progress reports—is securely stored and processed in accordance with the General Data Protection Regulation (GDPR).",
+            "Data is used solely to deliver educational services, improve platform functionality, and ensure safeguarding.",
+            "You have the right to access, correct, or request deletion of your data at any time.",
+            "We do not sell or share your data with third parties for marketing purposes."
+          ]
+        },
+        {
+          "title": "<strong>2. Safeguarding Commitments</strong>",
+          "list": [
+            "All tutors are vetted and hold valid Enhanced DBS certifications.",
+            "Sessions may be recorded for safeguarding and quality assurance. These recordings are stored securely and accessed only when necessary.",
+            "Tutors are trained to maintain professional boundaries and uphold child protection standards.",
+            "Any safeguarding concerns will be addressed immediately, and may result in service suspension or termination."
+          ]
+        },
+        {
+          "title": "<strong>3. Parental Responsibility</strong>",
+          "list": [
+            "Parents/guardians are responsible for ensuring appropriate supervision and behavior during sessions.",
+            "You agree to report any concerns related to tutor conduct, platform safety, or student wellbeing."
+          ]
+        },
+        {
+          "title": "<strong>4. Consent</strong>",
+          "description": "By checking the box below, you confirm that:",
+          "list": [
+            "You understand and accept our data protection and safeguarding policies.",
+            "You consent to the secure processing of your data and session recordings for the purposes outlined above."
+          ]
+        }
+      ]
+    },
+    "button.confirm": "Confirm"
+  }
+}

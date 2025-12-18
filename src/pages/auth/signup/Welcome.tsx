@@ -1,13 +1,35 @@
-import { Box, Button, styled, Typography, useTheme } from "@mui/material";
-import type { UseFormReturn } from "react-hook-form";
+import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
+import {
+  Box,
+  IconButton,
+  Button as MUIButton,
+  styled,
+  Typography,
+  useTheme,
+} from "@mui/material";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Outlet, useMatch, useNavigate } from "react-router-dom";
+import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import StudentIcon from "@/assets/icons/avatar/ai-bot.svg?react";
 import TutorIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 import ParentIcon from "@/assets/icons/avatar/parent.svg?react";
+import Button from "@/components/new/Button";
 import type { UserRole } from "@/types/user";
-import type { SignupFormType } from "./schema";
+import AuthWrapper from "../AuthWrapper";
+import { signupPath } from "./path";
 
-const StyledSelectRoleButton = styled(Button, {
+export const shakeAnimation = {
+  "@keyframes shake": {
+    "0%": { transform: "translateX(0)" },
+    "25%": { transform: "translateX(-8px)" },
+    "50%": { transform: "translateX(8px)" },
+    "75%": { transform: "translateX(-8px)" },
+    "100%": { transform: "translateX(0)" },
+  },
+};
+
+const StyledSelectRoleButton = styled(MUIButton, {
   shouldForwardProp: (prop) => prop !== "selected",
 })<{ selected: UserRole | null }>(({ selected }) => ({
   borderRadius: "20px",
@@ -28,92 +50,169 @@ const StyledSelectRoleButton = styled(Button, {
   color: "#131313",
 }));
 
-export default function Welcome({
-  signupForm,
-}: {
-  signupForm: UseFormReturn<SignupFormType>;
-}) {
+export default function Welcome() {
   const theme = useTheme();
-  const { t } = useTranslation();
-  const userType = signupForm.watch("user_type");
+  const { t, i18n } = useTranslation(["common", "auth"]);
 
-  function handleSelectRole(role: "student" | "tutor" | "parent") {
-    signupForm.setValue("user_type", role);
+  const [shake, setShake] = useState(false);
+  const [userType, setUserType] = useState<UserRole | null>(null);
+  const navigate = useNavigate();
+
+  function handleSelectRole(role: UserRole) {
+    setUserType(role);
+  }
+
+  function handleNext() {
+    if (!userType) {
+      setShake(true);
+      setTimeout(() => setShake(false), 1000);
+      return;
+    }
+
+    navigate(userType);
+  }
+
+  const studentFormPathMatch = useMatch({
+    path: `/${signupPath.main}/${signupPath.student}`,
+    end: true,
+  });
+  const tutorFormPath = useMatch({
+    path: `/${signupPath.main}/${signupPath.tutor}`,
+    end: false,
+  });
+
+  if (studentFormPathMatch || tutorFormPath) {
+    return <Outlet />;
   }
 
   return (
-    <Box mt={2}>
-      <Typography variant="h6" fontWeight={600} fontSize={16} mb={2}>
-        {t("auth:register.role.label")}
-      </Typography>
-
+    <AuthWrapper
+      sx={{
+        ...(shake && {
+          animation: "shake 0.3s",
+        }),
+        ...shakeAnimation,
+      }}
+    >
       <Box
         sx={{
           display: "flex",
-          flexWrap: "wrap",
           alignItems: "center",
-          gap: 2,
+          justifyContent: "space-between",
         }}
       >
-        <Box sx={{ flex: 1 }}>
-          <StyledSelectRoleButton
-            sx={{ bgcolor: "#FEE1E1" }}
-            onClick={() => handleSelectRole("parent")}
-            selected={userType === "parent" ? "parent" : null}
-            disableRipple
-          >
-            <ParentIcon />
-          </StyledSelectRoleButton>
-          <Typography
-            fontSize={16}
-            variant="h6"
-            fontWeight={600}
-            textAlign="center"
-            mt={1}
-          >
-            {t("auth:register.role.parent.label")}
-          </Typography>
-        </Box>
+        <IconButton
+          sx={{
+            width: 40,
+            height: 40,
+            bgcolor: theme.palette.button.secondary,
+            "&:hover": {
+              bgcolor: theme.palette.button.secondary,
+              opacity: 0.9,
+            },
+          }}
+          onClick={() => {
+            navigate("/");
+          }}
+        >
+          <ArrowBackIosNewRoundedIcon
+            sx={{
+              color: "#fff",
+              width: 24,
+              height: 24,
+              rotate: i18n.language === "ar" ? "180deg" : "0deg",
+            }}
+          />
+        </IconButton>
 
-        <Box sx={{ flex: 1 }}>
-          <StyledSelectRoleButton
-            sx={{ bgcolor: theme.palette.semantic.accent2 }}
-            onClick={() => handleSelectRole("tutor")}
-            selected={userType === "tutor" ? "tutor" : null}
-            disableRipple
-          >
-            <TutorIcon width={167} height={167} />
-          </StyledSelectRoleButton>
-          <Typography
-            fontSize={16}
-            variant="h6"
-            fontWeight={600}
-            textAlign="center"
-            mt={1}
-          >
-            {t("auth:register.role.tutor.label")}
-          </Typography>
+        <Typography fontWeight={600} variant="h5" fontSize={24}>
+          {t("auth:register.title")}
+        </Typography>
+        <LanguageSwitcher />
+      </Box>
+      <Box mt={2}>
+        <Typography variant="h6" fontWeight={600} fontSize={16} mb={2}>
+          {t("auth:register.role.label")}
+        </Typography>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: 2,
+          }}
+        >
+          <Box sx={{ flex: 1 }}>
+            <StyledSelectRoleButton
+              sx={{ bgcolor: "#FEE1E1" }}
+              onClick={() => handleSelectRole("parent")}
+              selected={userType === "parent" ? "parent" : null}
+              disableRipple
+              disabled
+            >
+              <ParentIcon />
+            </StyledSelectRoleButton>
+            <Typography
+              fontSize={16}
+              variant="h6"
+              fontWeight={600}
+              textAlign="center"
+              mt={1}
+            >
+              {t("auth:register.role.parent.label")}
+            </Typography>
+          </Box>
+
+          <Box sx={{ flex: 1 }}>
+            <StyledSelectRoleButton
+              sx={{ bgcolor: theme.palette.semantic.accent2 }}
+              onClick={() => handleSelectRole("tutor")}
+              selected={userType === "tutor" ? "tutor" : null}
+              disableRipple
+            >
+              <TutorIcon width={167} height={167} />
+            </StyledSelectRoleButton>
+            <Typography
+              fontSize={16}
+              variant="h6"
+              fontWeight={600}
+              textAlign="center"
+              mt={1}
+            >
+              {t("auth:register.role.tutor.label")}
+            </Typography>
+          </Box>
+          <Box sx={{ flex: 1 }}>
+            <StyledSelectRoleButton
+              sx={{ bgcolor: theme.palette.semantic.accent3 }}
+              onClick={() => handleSelectRole("student")}
+              selected={userType === "student" ? "student" : null}
+              disableRipple
+            >
+              <StudentIcon width={167} height={167} />
+            </StyledSelectRoleButton>
+            <Typography
+              fontSize={16}
+              variant="h6"
+              fontWeight={600}
+              textAlign="center"
+              mt={1}
+            >
+              {t("auth:register.role.student.label")}
+            </Typography>
+          </Box>
         </Box>
-        <Box sx={{ flex: 1 }}>
-          <StyledSelectRoleButton
-            sx={{ bgcolor: theme.palette.semantic.accent3 }}
-            onClick={() => handleSelectRole("student")}
-            selected={userType === "student" ? "student" : null}
-            disableRipple
-          >
-            <StudentIcon width={167} height={167} />
-          </StyledSelectRoleButton>
-          <Typography
-            fontSize={16}
-            variant="h6"
-            fontWeight={600}
-            textAlign="center"
-            mt={1}
-          >
-            {t("auth:register.role.student.label")}
-          </Typography>
+        <Box sx={{ textAlign: "center", mt: 4 }}>
+          <Button
+            label={t("auth:register.button.next")}
+            variant="contained"
+            sx={{ maxWidth: 390 }}
+            fullWidth
+            onClick={handleNext}
+          />
         </Box>
       </Box>
-    </Box>
+    </AuthWrapper>
   );
 }

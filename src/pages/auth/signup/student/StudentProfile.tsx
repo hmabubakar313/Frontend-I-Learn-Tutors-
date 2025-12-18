@@ -3,29 +3,29 @@ import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
 import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
+import ControlledPhoneTextField from "@/components/new/Form/ControlledPhoneTextField";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import AccessibilityNeeds from "./AccessibilityNeeds";
 import LearningPreferences from "./LearningPreferences";
-import type { SignupFormType } from "./schema";
-import { keyStageOptions } from "./utils";
+import type { StudentSignupFormType } from "./schema";
+import { countriesOptions, genderOptions, keyStageOptions } from "./utils";
 
 export default function StudentProfile({
   signupForm,
 }: {
-  signupForm: UseFormReturn<SignupFormType>;
+  signupForm: UseFormReturn<StudentSignupFormType>;
 }) {
   const { control } = signupForm;
   const { t } = useTranslation();
 
   return (
-    <Grid container mt={4} spacing={2}>
+    <Grid container mt={4} columnSpacing={1} rowSpacing={0.5}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           label={t("auth:register.form.full_name")}
           control={control}
           name="name"
           placeholder={t("auth:register.form.full_name.placeholder")}
-          isRequired
           TextFieldProps={{ fullWidth: true, name: "name" }}
         />
       </Grid>
@@ -50,12 +50,32 @@ export default function StudentProfile({
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
-        <ControlledTextField
-          label={t("auth:register.form.school_name")}
+        <ControlledAutocomplete
           control={control}
-          name="schoolName"
-          placeholder={t("auth:register.form.school_name.placeholder")}
-          TextFieldProps={{ fullWidth: true, name: "schoolName" }}
+          name="gender"
+          label={t("auth:register.form.gender")}
+          options={genderOptions}
+          placeholder={t("auth:register.form.gender.placeholder")}
+        />
+      </Grid>
+      <Grid size={{ xs: 12, md: 6 }}>
+        <ControlledAutocomplete
+          control={control}
+          name="country"
+          label={t("auth:register.form.country")}
+          options={countriesOptions}
+          placeholder={t("auth:register.form.country.placeholder")}
+        />
+      </Grid>
+      <Grid size={{ xs: 12, md: 6 }}>
+        <ControlledPhoneTextField
+          control={control}
+          name="phoneData.dirtyPhoneNumber"
+          label={t("auth:register.form.phone")}
+          onPhoneNumberChange={(rawPhone, country) => {
+            signupForm.setValue("phoneData.rawPhoneNumber", rawPhone);
+            signupForm.setValue("phoneData.countryData", country);
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>

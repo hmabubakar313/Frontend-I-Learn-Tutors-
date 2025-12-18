@@ -21,11 +21,11 @@ export interface TextFieldProps extends Omit<MUITextFieldProps, "error"> {
 }
 
 const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
-  ({ theme, error }) => ({
+  ({ theme, multiline, error }) => ({
     "& .MuiOutlinedInput-root": {
-      borderRadius: "60px",
+      borderRadius: multiline ? "20px" : "60px",
       fontSize: 14,
-      height: "50px !important",
+      height: multiline ? "auto" : "50px !important",
 
       "& fieldset": {
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -59,6 +59,8 @@ export default function TextField({
 
   const inputType = props.type;
 
+  const multiline = props.multiline || false;
+
   return (
     <Box sx={{ mb: 1 }}>
       {label && (
@@ -86,6 +88,7 @@ export default function TextField({
         name={name}
         error={invalid}
         helperText={t(error?.message || "")}
+        multiline={multiline}
         {...(inputType == "password" && {
           type: showPassword ? "text" : "password",
           slotProps: {

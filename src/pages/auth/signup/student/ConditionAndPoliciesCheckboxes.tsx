@@ -15,8 +15,10 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
+import type { UseFormReturn } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
+import type { StudentSignupFormType } from "./schema";
 
 const BpIcon = styled("span")({
   borderRadius: "6px",
@@ -70,18 +72,23 @@ interface PoliciesSectionProps {
   description?: string;
   list: string[];
 }
-type OpenStates = "payment" | "gdpr" | "terms";
+type OpenStates = "payment_terms" | "gdpr_and_safeguard";
 
-export default function ConditionAndPoliciesCheckboxes() {
+interface ConditionAndPoliciesCheckboxesProps {
+  signupForm: UseFormReturn<StudentSignupFormType>;
+}
+
+export default function ConditionAndPoliciesCheckboxes({
+  signupForm,
+}: ConditionAndPoliciesCheckboxesProps) {
+  const { t } = useTranslation();
+  const { setValue, trigger, watch } = signupForm;
+
   const [openPolicy, setOpenPolicy] = useState<OpenStates | null>(null);
-  const [policies, setPolicies] = useState({
-    payment: false,
-    gdpr: false,
-    terms: false,
-  });
+
   const updateCheckbox = (key: OpenStates, value: boolean) => {
-    console.log("key", key);
-    setPolicies((prev) => ({ ...prev, [key]: value }));
+    setValue(key, value);
+    trigger(key);
   };
 
   const openDialog = (policy: OpenStates) => setOpenPolicy(policy);
@@ -119,19 +126,22 @@ export default function ConditionAndPoliciesCheckboxes() {
         <FormControlLabel
           control={
             <Checkbox
-              checked={policies.gdpr}
-              onChange={(e) => updateCheckbox("gdpr", e.target.checked)}
+              checked={signupForm.watch("gdpr_and_safeguard")}
+              onChange={(e) => {
+                setValue("gdpr_and_safeguard", e.target.checked);
+                trigger("gdpr_and_safeguard");
+              }}
             />
           }
           label={
             <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
               <Trans
-                i18nKey="auth:register.policies.gdpr.checkbox.label"
+                i18nKey="auth:register.policies.gdpr_and_safeguard.checkbox.label"
                 components={[
                   <button
                     key="gdpr-policy-link"
                     type="button"
-                    onClick={() => openDialog("gdpr")}
+                    onClick={() => openDialog("gdpr_and_safeguard")}
                     style={{
                       background: "none",
                       border: "none",
@@ -151,19 +161,22 @@ export default function ConditionAndPoliciesCheckboxes() {
         <FormControlLabel
           control={
             <Checkbox
-              checked={policies.terms}
-              onChange={(e) => updateCheckbox("terms", e.target.checked)}
+              checked={signupForm.watch("payment_terms")}
+              onChange={(e) => {
+                setValue("payment_terms", e.target.checked);
+                trigger("payment_terms");
+              }}
             />
           }
           label={
             <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
               <Trans
-                i18nKey="auth:register.policies.terms.checkbox.label"
+                i18nKey="auth:register.policies.payment_terms.checkbox.label"
                 components={[
                   <button
                     key="terms-policy-link"
                     type="button"
-                    onClick={() => openDialog("terms")}
+                    onClick={() => openDialog("payment_terms")}
                     style={{
                       background: "none",
                       border: "none",
@@ -181,12 +194,22 @@ export default function ConditionAndPoliciesCheckboxes() {
           }
         />
       </FormGroup>
+
+      {(signupForm.formState.errors.gdpr_and_safeguard ||
+        signupForm.formState.errors.payment_terms) && (
+        <Typography variant="body2" color="error" mt={1}>
+          {t("form.required_policies")}
+        </Typography>
+      )}
+
       <PolicyDailog
         open={Boolean(openPolicy)}
         onClose={() => setOpenPolicy(null)}
         policyName={openPolicy}
-        checked={openPolicy ? policies[openPolicy] : false}
-        onChecked={(val) => openPolicy && updateCheckbox(openPolicy, val)}
+        checked={openPolicy ? watch(openPolicy) : false}
+        onChecked={(val) => {
+          openPolicy && updateCheckbox(openPolicy, val);
+        }}
       />
     </>
   );
@@ -218,7 +241,8 @@ function PolicyDailog(props: PolicyDailogProps) {
           sx: {
             bgcolor: "#fff",
             boxShadow: "none",
-            minHeight: 800,
+            width: "100%",
+            maxWidth: "810px !important",
             borderRadius: "20px",
             p: 0,
             minWidth: 320,
@@ -343,7 +367,12 @@ function PolicyDailog(props: PolicyDailogProps) {
       <DialogActions
         sx={{ textAlign: "center", justifyContent: "center", pt: 3, pb: 2 }}
       >
-        <Button variant="contained" label="Confirm" sx={{ minWidth: 300 }} />
+        <Button
+          variant="contained"
+          label={t(`auth:register.policies.button.confirm`)}
+          sx={{ minWidth: 300 }}
+          onClick={onClose}
+        />
       </DialogActions>
     </Dialog>
   );

@@ -8,65 +8,58 @@ import {
 import type { FunctionComponent, SVGProps } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import AbcdIcon from "@/assets/icons/abcd.svg?react";
-import BookIcon from "@/assets/icons/book.svg?react";
-import HandIcon from "@/assets/icons/hand.svg?react";
-import PuzzleIcon from "@/assets/icons/puzzle.svg?react";
-import type { SignupFormType } from "./schema";
-import type { AccessibilityNeedType } from "./types";
+import EarIcon from "@/assets/icons/ear.svg?react";
+import EyeIcon from "@/assets/icons/eye.svg?react";
+import HandIcon from "@/assets/icons/hand-full.svg?react";
+import type { StudentSignupFormType } from "./schema";
+import type { LearningPreferenceType } from "./types";
 
-type AccessibilityOptionTypes = {
+type LearningOptionTypes = {
   icon: FunctionComponent<SVGProps<SVGSVGElement>>;
   label: string;
-  value: AccessibilityNeedType;
+  value: LearningPreferenceType;
   bgColor?: string;
   activeColor: string;
 };
 
-const accessibilityOptions: AccessibilityOptionTypes[] = [
+const learningOptions: LearningOptionTypes[] = [
   {
-    icon: HandIcon,
-    label: "register.form.accessibility_needs.bsl",
-    value: "BSL",
-    bgColor: "#FEE1E1",
-    activeColor: "#F8201D",
+    icon: EyeIcon,
+    label: "register.form.learning_preferences.visual",
+    value: "VISUAL",
+    bgColor: "#EAF5FF",
+    activeColor: "#3685C7",
   },
   {
-    icon: BookIcon,
-    label: "register.form.accessibility_needs.braille",
-    value: "BRAILLE",
+    icon: EarIcon,
+    label: "register.form.learning_preferences.auditory",
+    value: "AUDITORY",
     bgColor: "#FEEFE1",
     activeColor: "#FF9F01",
   },
   {
-    icon: AbcdIcon,
-    label: "register.form.accessibility_needs.dyslexia_font",
-    value: "DYSLEXIA_FONT",
+    icon: HandIcon,
+    label: "register.form.learning_preferences.kinesthetic",
+    value: "KINESTHETIC",
     bgColor: "#F7E5FF",
     activeColor: "#A168BE",
   },
-  {
-    icon: PuzzleIcon,
-    label: "register.form.accessibility_needs.autism_friendly",
-    value: "AUTISM_FRIENDLY",
-    bgColor: "#D3F9D8",
-    activeColor: "#287C74",
-  },
 ];
 
-export default function AccessibilityNeeds({
+export default function LearningPreferences({
   form,
 }: {
-  form: UseFormReturn<SignupFormType>;
+  form: UseFormReturn<StudentSignupFormType>;
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();
 
-  const watchActive = watch("accessibilityNeed");
+  const watchActive = watch("learning_preferences");
 
   let hasError = null;
 
-  const fieldState = getFieldState("accessibilityNeed", formState);
+  const fieldState = getFieldState("learning_preferences", formState);
+
   if (fieldState.invalid && fieldState.error?.message) {
     hasError = {
       message: fieldState.error.message,
@@ -76,20 +69,20 @@ export default function AccessibilityNeeds({
   return (
     <>
       <InputLabel
-        htmlFor={hasError ? "accessibility-needs-error" : undefined}
-        error={!!hasError}
+        htmlFor="Learning Preferences"
+        error={Boolean(hasError)}
         sx={{
           mb: 1,
           color: "#000",
           fontWeight: 500,
-          textWrap: "wrap",
+          whiteSpace: "normal",
           fontSize: 16,
         }}
       >
-        {t("auth:register.form.accessibility_needs")}
+        {t("auth:register.form.learning_preferences")}
       </InputLabel>
       <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-        {accessibilityOptions.map((option) => (
+        {learningOptions.map((option) => (
           <Box key={option.label}>
             <Button
               sx={{
@@ -97,13 +90,24 @@ export default function AccessibilityNeeds({
                 height: 86,
                 borderRadius: "15px",
                 bgcolor: option.bgColor,
-                ...(option.value === watchActive && {
+                ...(watchActive.includes(option.value) && {
                   border: `2px solid ${option.activeColor}`,
                 }),
               }}
               onClick={() => {
-                setValue("accessibilityNeed", option.value);
-                trigger("accessibilityNeed");
+                const currentValues = watchActive;
+                if (currentValues.includes(option.value)) {
+                  setValue(
+                    "learning_preferences",
+                    currentValues.filter((val) => val !== option.value),
+                  );
+                } else {
+                  setValue("learning_preferences", [
+                    ...currentValues,
+                    option.value,
+                  ]);
+                }
+                trigger("learning_preferences");
               }}
             >
               <option.icon />
@@ -119,6 +123,7 @@ export default function AccessibilityNeeds({
           </Box>
         ))}
       </Box>
+
       {hasError && (
         <FormHelperText error sx={{ mt: 1 }}>
           {t(hasError.message)}

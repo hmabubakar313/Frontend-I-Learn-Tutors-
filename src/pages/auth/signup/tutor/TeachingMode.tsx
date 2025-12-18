@@ -5,67 +5,66 @@ import {
   InputLabel,
   Typography,
 } from "@mui/material";
-import type { FunctionComponent, SVGProps } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import EarIcon from "@/assets/icons/ear.svg?react";
-import EyeIcon from "@/assets/icons/eye.svg?react";
-import HandIcon from "@/assets/icons/hand-full.svg?react";
-import type { SignupFormType } from "./schema";
-import type { LearningPreferenceType } from "./types";
+import InPersonIcon from "@/assets/icons/in_person.png";
+import BothIcon from "@/assets/icons/internet.png";
+import LaptopIcon from "@/assets/icons/laptop.png";
+import type { TutorSignupFormType } from "./schema";
 
-type LearningOptionTypes = {
-  icon: FunctionComponent<SVGProps<SVGSVGElement>>;
+type TeachingModeTypes = "ONLINE" | "IN_PERSON" | "BOTH";
+
+type TeachingModeOptionTypes = {
+  icon: string;
   label: string;
-  value: LearningPreferenceType;
+  value: TeachingModeTypes;
   bgColor?: string;
   activeColor: string;
 };
 
-const learningOptions: LearningOptionTypes[] = [
+const teachingModeOption: TeachingModeOptionTypes[] = [
   {
-    icon: EyeIcon,
-    label: "register.form.learning_preferences.visual",
-    value: "VISUAL",
+    icon: LaptopIcon,
+    label: "form.teaching_mode.online.label",
+    value: "ONLINE",
     bgColor: "#EAF5FF",
     activeColor: "#3685C7",
   },
   {
-    icon: EarIcon,
-    label: "register.form.learning_preferences.auditory",
-    value: "AUDITORY",
+    icon: InPersonIcon,
+    label: "form.teaching_mode.in_person.label",
+    value: "IN_PERSON",
     bgColor: "#FEEFE1",
     activeColor: "#FF9F01",
   },
   {
-    icon: HandIcon,
-    label: "register.form.learning_preferences.kinesthetic",
-    value: "KINESTHETIC",
+    icon: BothIcon,
+    label: "form.teaching_mode.both.label",
+    value: "BOTH",
     bgColor: "#F7E5FF",
     activeColor: "#A168BE",
   },
 ];
 
-export default function LearningPreferences({
+export default function TeachingMode({
   form,
 }: {
-  form: UseFormReturn<SignupFormType>;
+  form: UseFormReturn<TutorSignupFormType>;
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();
 
-  const watchActive = watch("learningPreferences");
+  const watchActive = watch("teaching_mode");
 
   let hasError = null;
 
-  const fieldState = getFieldState("learningPreferences", formState);
+  const fieldState = getFieldState("teaching_mode", formState);
 
   if (fieldState.invalid && fieldState.error?.message) {
     hasError = {
       message: fieldState.error.message,
     };
   }
-
   return (
     <>
       <InputLabel
@@ -79,10 +78,10 @@ export default function LearningPreferences({
           fontSize: 16,
         }}
       >
-        {t("auth:register.form.learning_preferences")}
+        {t("tutor-signup:form.teaching_mode.label")}
       </InputLabel>
       <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-        {learningOptions.map((option) => (
+        {teachingModeOption.map((option) => (
           <Box key={option.label}>
             <Button
               sx={{
@@ -90,16 +89,21 @@ export default function LearningPreferences({
                 height: 86,
                 borderRadius: "15px",
                 bgcolor: option.bgColor,
-                ...(option.value === watchActive && {
+                ...(watchActive == option.value && {
                   border: `2px solid ${option.activeColor}`,
                 }),
               }}
               onClick={() => {
-                setValue("learningPreferences", option.value);
-                trigger("learningPreferences");
+                setValue("teaching_mode", option.value);
+                trigger("teaching_mode");
               }}
             >
-              <option.icon />
+              <img
+                src={option.icon}
+                alt={t(`tutor-signup:${option.label}`)}
+                width={36}
+                height={53}
+              />
             </Button>
             <Typography
               textAlign="center"
@@ -107,7 +111,7 @@ export default function LearningPreferences({
               fontWeight={500}
               mt={0.4}
             >
-              {t(`auth:${option.label}`)}
+              {t(`tutor-signup:${option.label}`)}
             </Typography>
           </Box>
         ))}

@@ -38,7 +38,7 @@ export default function Autocomplete({
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ mb: 1 }}>
+    <Box>
       {label && (
         <InputLabel
           htmlFor={name}

@@ -49,6 +49,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
+import { signupPath } from "@/pages/auth/signup/path";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
@@ -222,7 +223,20 @@ const appRoutes = (
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
     </Route>
 
-    <Route path="/register" lazy={() => import("@/pages/auth/signup")} />
+    <Route
+      path={signupPath.main}
+      id={signupPath.ROUTE_ID}
+      lazy={() => import("@/pages/auth/signup")}
+    >
+      <Route
+        path={signupPath.student}
+        lazy={() => import("@/pages/auth/signup/student")}
+      />
+      <Route
+        path={signupPath.tutor}
+        lazy={() => import("@/pages/auth/signup/tutor")}
+      />
+    </Route>
 
     {/* Old Routes  */}
     <Route path="/auth/:userType" element={<AuthPage />} />
@@ -309,6 +323,8 @@ const appRoutes = (
         }
       /> */}
     </Route>
+
+    <Route path="/apply-student" element={<StudentApplicationForm />} />
   </Route>
 );
 

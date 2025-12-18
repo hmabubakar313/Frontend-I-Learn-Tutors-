@@ -2,12 +2,12 @@ import { Grid } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
-import type { SignupFormType } from "./schema";
+import type { TutorSignupFormType } from "./schema";
 
 export default function AccountSetup({
   signupForm,
 }: {
-  signupForm: UseFormReturn<SignupFormType>;
+  signupForm: UseFormReturn<TutorSignupFormType>;
 }) {
   const { control } = signupForm;
   const { t } = useTranslation();
@@ -47,12 +47,12 @@ export default function AccountSetup({
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
-          name="confirmPassword"
+          name="confirm_password"
           label={t("auth:register.form.confirm_password")}
           placeholder={t("auth:register.form.confirm_password.placeholder")}
           TextFieldProps={{
             fullWidth: true,
-            name: "confirmPassword",
+            name: "confirm_password",
             type: "password",
           }}
         />

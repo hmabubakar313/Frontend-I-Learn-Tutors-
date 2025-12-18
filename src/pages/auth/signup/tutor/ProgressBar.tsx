@@ -29,7 +29,15 @@ export default function ProgressBar({ step }: { step: number }) {
     "step_2.label",
     "step_3.label",
     "step_4.label",
+    "step_5.label",
   ];
+
+  function calculateProgressValue(step: number, totalSteps: number) {
+    if (step == 1) return 12;
+
+    return (step / totalSteps) * 100;
+  }
+
   return (
     <Box sx={{ mt: 4 }}>
       <Box
@@ -38,22 +46,28 @@ export default function ProgressBar({ step }: { step: number }) {
           alignItems: "center",
           justifyContent: "space-between",
           mb: 1,
+          gap: { xs: 0.5, sm: 1 },
         }}
       >
         {steps.map((label, index) => (
           <Typography
             key={label}
             fontWeight={600}
-            fontSize={14}
+            fontSize={{ xs: 10, sm: 12, md: 14 }}
             color={index + 1 == step ? "#287C74" : "#131313"}
+            sx={{
+              whiteSpace: { xs: "nowrap", sm: "normal" },
+              overflow: { xs: "hidden", sm: "visible" },
+              textOverflow: { xs: "ellipsis", sm: "clip" },
+            }}
           >
-            {index + 1}. {t(`auth:register.${label}`)}
+            {index + 1}. {t(`tutor-signup:${label}`)}
           </Typography>
         ))}
       </Box>
       <BorderLinearProgress
         variant="determinate"
-        value={(step / 4) * 100}
+        value={calculateProgressValue(step, steps.length)}
         sx={{
           transform: i18n.language == "ar" ? "scaleX(-1)" : "none",
         }}
