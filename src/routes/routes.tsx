@@ -323,6 +323,8 @@ const appRoutes = (
         }
       /> */}
     </Route>
+
+    <Route path="/apply-student" element={<StudentApplicationForm />} />
   </Route>
 );
 

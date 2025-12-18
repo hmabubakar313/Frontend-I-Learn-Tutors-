@@ -37,11 +37,25 @@ export default function TutorForm() {
       country: undefined,
       experience_years: "",
       qualification: undefined,
+      other_certifications: [],
+      age_group: [],
+      teaching_subjects: [],
+      cv: null,
       bio: "",
       dbs_issue_date: "",
       dbs_reason: "",
       certificate_number: "",
+      availability: {
+        monday: [],
+        tuesday: [],
+        wednesday: [],
+        thursday: [],
+        friday: [],
+        saturday: [],
+      },
+      customAvailabilityNote: "",
       hourly_rate: "",
+      teaching_mode: "",
       password: "",
       confirm_password: "",
     },
@@ -62,7 +76,13 @@ export default function TutorForm() {
     1: <Profile signupForm={signupForm} />,
     2: <TeachingAndProfile signupForm={signupForm} />,
     3: <Verification signupForm={signupForm} />,
-    4: <Availability signupForm={signupForm} />,
+    4: (
+      <Availability
+        signupForm={signupForm}
+        setCurrentStep={setStep}
+        setShake={setShake}
+      />
+    ),
     5: <AccountSetup signupForm={signupForm} />,
   };
 
@@ -100,6 +120,9 @@ export default function TutorForm() {
           "cv",
           "certificate",
           "qualification",
+          "other_certifications",
+          "age_group",
+          "teaching_subjects",
         ])
         .then((isValid) => {
           if (isValid) {
@@ -157,8 +180,6 @@ export default function TutorForm() {
       });
     }
   }
-
-  console.log('sin', signupForm.formState.errors)
 
   function getSlideDirection(dir: "left" | "right") {
     if (!isRTL) return dir; // LTR (English)
@@ -232,26 +253,17 @@ export default function TutorForm() {
         </Slide>
       </Box>
 
-      <Box sx={{ textAlign: "center", mt: 4 }}>
-        {/* {step == 3 && (
-          <Typography
-            sx={{ color: "#FF9F01" }}
-            fontSize={16}
-            fontWeight={600}
-            mb={1}
-          >
-            {t("auth:register.start_trial")}
-          </Typography>
-        )} */}
-
-        <Button
-          label={t("tutor-signup:button.next")}
-          variant="contained"
-          sx={{ maxWidth: 300 }}
-          fullWidth
-          onClick={handleNext}
-        />
-      </Box>
+      {step != 4 && (
+        <Box sx={{ textAlign: "center", mt: 4 }}>
+          <Button
+            label={t("tutor-signup:button.next")}
+            variant="contained"
+            sx={{ maxWidth: 300 }}
+            fullWidth
+            onClick={handleNext}
+          />
+        </Box>
+      )}
     </AuthWrapper>
   );
 }

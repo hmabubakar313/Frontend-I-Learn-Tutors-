@@ -113,7 +113,8 @@ export default function StudentForm() {
       signupForm.trigger().then((isValid) => {
         if (isValid) {
           // Handle form submission
-          signupForm.handleSubmit((_data) => {
+          signupForm.handleSubmit((data) => {
+            console.log("data", data);
             alert("Form completed ready to be submitted!");
             // Submit to API
           })();
@@ -198,7 +199,7 @@ export default function StudentForm() {
       </Box>
 
       <Box sx={{ textAlign: "center", mt: 4 }}>
-        {step == 3 && (
+        {/* {step == 3 && (
           <Typography
             sx={{ color: "#FF9F01" }}
             fontSize={16}
@@ -207,7 +208,7 @@ export default function StudentForm() {
           >
             {t("auth:register.start_trial")}
           </Typography>
-        )}
+        )} */}
 
         <Button
           label={t("auth:register.button.next")}

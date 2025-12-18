@@ -90,35 +90,35 @@ const TutorApplicationForm = () => {
   });
 
   // Populate form if user exists in waiting list
-  useEffect(() => {
-    const getWaitingListUser = async () => {
-      try {
-        const waitingListUser = await api.waitingList.getWaitingListUser();
+  // useEffect(() => {
+  //   const getWaitingListUser = async () => {
+  //     try {
+  //       const waitingListUser = await api.waitingList.getWaitingListUser();
 
-        if (waitingListUser && waitingListUser.profile) {
-          const p = waitingListUser.profile.personalInfo;
-          const g = waitingListUser.profile.userClassification;
-          const t = waitingListUser.profile.tutorInfo;
+  //       if (waitingListUser && waitingListUser.profile) {
+  //         const p = waitingListUser.profile.personalInfo;
+  //         const g = waitingListUser.profile.userClassification;
+  //         const t = waitingListUser.profile.tutorInfo;
 
-          setForm((prev) => ({
-            ...prev,
-            name: (p.firstName || "") + (p.lastName ? " " + p.lastName : ""),
-            city: p.city || "",
-            country: p.country || "",
-            phone: p.phone || "",
-            dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : "",
-            gradeLevel: g.gradeLevel || "",
-            experienceLevel: g.experienceLevel || "beginner",
-            qualifications: t?.qualifications || "",
-            availability: t?.availableHours || "",
-          }));
-        }
-      } catch (error) {
-        console.error("Error fetching waiting list user:", error);
-      }
-    };
-    getWaitingListUser();
-  }, []);
+  //         setForm((prev) => ({
+  //           ...prev,
+  //           name: (p.firstName || "") + (p.lastName ? " " + p.lastName : ""),
+  //           city: p.city || "",
+  //           country: p.country || "",
+  //           phone: p.phone || "",
+  //           dob: p.dateOfBirth ? p.dateOfBirth.substring(0, 10) : "",
+  //           gradeLevel: g.gradeLevel || "",
+  //           experienceLevel: g.experienceLevel || "beginner",
+  //           qualifications: t?.qualifications || "",
+  //           availability: t?.availableHours || "",
+  //         }));
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching waiting list user:", error);
+  //     }
+  //   };
+  //   getWaitingListUser();
+  // }, []);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);

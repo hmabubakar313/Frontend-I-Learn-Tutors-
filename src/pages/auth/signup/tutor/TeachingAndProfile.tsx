@@ -4,6 +4,9 @@ import { useTranslation } from "react-i18next";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
 import ControlledDropzone from "@/components/new/Form/ControlledDropzone";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
+import ControlledAgeGroup from "./ControlledAgeGroup";
+import ControlledOtherCertification from "./ControlledOtherCertification";
+import ControlledTeachingSubject from "./ControlledTeachingSubject";
 import type { TutorSignupFormType } from "./schema";
 import { qualificationOptions } from "./utils";
 
@@ -40,8 +43,8 @@ export default function TeachingAndProfile({
             fullWidth: true,
             name: "bio",
             multiline: true,
-            minRows: 4,
-            maxRows: 4,
+            minRows: 5,
+            maxRows: 5,
           }}
         />
 
@@ -79,7 +82,13 @@ export default function TeachingAndProfile({
           options={qualificationOptions}
         />
 
-        {/* First  */}
+        <ControlledOtherCertification
+          control={control}
+          name="other_certifications"
+        />
+        <ControlledTeachingSubject control={control} name="teaching_subjects" />
+
+        <ControlledAgeGroup control={control} name="age_group" />
       </Grid>
     </Grid>
   );

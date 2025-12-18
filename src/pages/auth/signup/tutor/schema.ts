@@ -41,7 +41,7 @@ export const tutorSignupSchema = z
         {
           path: ["dirtyPhoneNumber"],
           message: "form.invalid_phone_number",
-        }
+        },
       ),
     address_line1: z.string().min(1, "form.required_address_line1"),
     address_line2: z.string().optional(),
@@ -56,8 +56,13 @@ export const tutorSignupSchema = z
       .refine((val) => val !== null && val !== undefined, {
         message: "form.required_country",
       }),
-    experience_years: z.string().min(1, "form.required_experience_years"),
-    bio: z.string().min(1, "form.required_bio").max(1000, "form.bio_too_long"),
+    experience_years: z
+      .string()
+      .min(1, "form.required_experience_years")
+      .refine((val) => Number(val) >= 0, {
+        message: "form.experience_years_must_be_positive",
+      }),
+    bio: z.string().min(60, "form.required_bio").max(1000, "form.bio_too_long"),
     cv: z
       .instanceof(File, { error: "form.required_cv" })
       .refine((file) => file.size > 0, "form.required_cv")
@@ -81,15 +86,15 @@ export const tutorSignupSchema = z
       .refine((val) => val !== undefined, {
         error: "form.required_qualification",
       }),
-    // other_certifications: z
-    //   .array(z.string().min(1, "form.other_certifications"))
-    //   .min(1, "form.required_other_certifications"),
-    // teaching_subjects: z
-    //   .array(z.string().min(1, "form.required_teaching_subjects"))
-    //   .min(1, "form.required_teaching_subjects"),
-    // age_group: z
-    //   .array(z.string().min(1, "form.required_age_group"))
-    //   .min(1, "form.required_age_group"),
+    other_certifications: z
+      .array(z.string().min(1, "form.required_other_certifications"))
+      .min(1, "form.required_other_certifications"),
+    teaching_subjects: z
+      .array(z.string().min(1, "form.required_teaching_subjects"))
+      .min(1, "form.required_teaching_subjects"),
+    age_group: z
+      .array(z.string().min(1, "form.required_age_group"))
+      .min(1, "form.required_age_group"),
     profile_picture: z
       .instanceof(File, { error: "form.required_profile_picture" })
       .refine((file) => file.size > 0, "form.required_profile_picture")
@@ -120,7 +125,43 @@ export const tutorSignupSchema = z
     dbs_issue_date: z.string().min(1, "form.required_dbs_issue_date"),
     certificate_number: z.string().min(1, "form.required_certificate_number"),
     dbs_reason: z.string().min(1, "form.required_dbs_reason"),
-    hourly_rate: z.string().min(1, "form.required_hourly_rate"),
+    availability: z
+      .strictObject({
+        monday: z.array(z.string()),
+        tuesday: z.array(z.string()),
+        wednesday: z.array(z.string()),
+        thursday: z.array(z.string()),
+        friday: z.array(z.string()),
+        saturday: z.array(z.string()),
+      })
+      .default({
+        monday: [],
+        tuesday: [],
+        wednesday: [],
+        thursday: [],
+        friday: [],
+        saturday: [],
+      })
+      .refine(
+        (data) => {
+          // Check if at least one day has availability
+          return Object.values(data).some((day) => day.length > 0);
+        },
+        {
+          message: "form.required_availability",
+        },
+      ),
+
+    customAvailabilityNote: z
+      .string()
+      .max(500, "form.availability_note_too_long")
+      .optional(),
+    hourly_rate: z
+      .string()
+      .min(1, "form.required_hourly_rate")
+      .refine((val) => Number(val) > 0, {
+        message: "form.hourly_rate_must_be_positive",
+      }),
     currency: z
       .object({
         value: z.string().min(1, "form.required_currency"),
@@ -130,7 +171,7 @@ export const tutorSignupSchema = z
       .refine((val) => val !== null && val !== undefined, {
         message: "form.required_currency",
       }),
-    // teaching_mode: z.string().min(1, "form.required_teaching_mode"),
+    teaching_mode: z.string().min(1, "form.required_teaching_mode"),
 
     username: z
       .string()
@@ -145,3 +186,22 @@ export const tutorSignupSchema = z
   });
 
 export type TutorSignupFormType = z.infer<typeof tutorSignupSchema>;
+
+// availability: z
+//   .object({
+//     monday: z.array(z.string()).default([]),
+//     tuesday: z.array(z.string()).default([]),
+//     wednesday: z.array(z.string()).default([]),
+//     thursday: z.array(z.string()).default([]),
+//     friday: z.array(z.string()).default([]),
+//     saturday: z.array(z.string()).default([]),
+//   })
+//   .refine(
+//     (data) => {
+//       // Check if at least one day has availability
+//       return Object.values(data).some((day) => day.length > 0);
+//     },
+//     {
+//       message: "form.required_availability",
+//     }
+//   ),
