@@ -79,7 +79,7 @@
       "philosophy": "Philosophy",
       "business_studies": "Business Studies"
     },
-    "upload.government_id.label": "Government ID",
+    "upload.government_id.label": "Upload Government ID",
     "upload.dbs_check.label": "DBS/ Background Check",
     "dbs_issue_date.label": "DBS Issue Date",
     "certificate_number.label": "Certificate Number",

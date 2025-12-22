@@ -42,7 +42,7 @@ const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
         borderWidth: 2,
       },
     },
-  }),
+  })
 );
 
 export default function TextField({
@@ -68,7 +68,7 @@ export default function TextField({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
