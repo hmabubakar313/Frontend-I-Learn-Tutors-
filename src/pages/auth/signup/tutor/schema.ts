@@ -41,7 +41,7 @@ export const tutorSignupSchema = z
         {
           path: ["dirtyPhoneNumber"],
           message: "form.invalid_phone_number",
-        }
+        },
       ),
     address_line1: z.string().min(1, "form.required_address_line1"),
     address_line2: z.string().optional(),
@@ -152,7 +152,7 @@ export const tutorSignupSchema = z
         },
         {
           message: "form.required_availability",
-        }
+        },
       ),
 
     customAvailabilityNote: z

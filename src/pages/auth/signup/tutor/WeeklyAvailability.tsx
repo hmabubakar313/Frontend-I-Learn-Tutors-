@@ -42,7 +42,7 @@ const makeSlots = (startHour = 7, endHour = 23, stepMinutes = 60) => {
   for (let h = startHour; h <= endHour; h++) {
     for (let m = 0; m < 60; m += stepMinutes) {
       slots.push(
-        `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`
+        `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`,
       );
     }
   }
@@ -104,7 +104,7 @@ export default function WeeklyAvailability({
             {t("tutor-signup:form.weekly_availability.label")}
           </Typography>
 
-          <Box >
+          <Box>
             <StyledTabs
               value={selectedDayIndex}
               onChange={handleTabChange}
@@ -215,7 +215,9 @@ export default function WeeklyAvailability({
             control={control}
             name="customAvailabilityNote"
             label={t("tutor-signup:form.custom_availability_note.label")}
-            placeholder={t("tutor-signup:form.custom_availability_note.placeholder")}
+            placeholder={t(
+              "tutor-signup:form.custom_availability_note.placeholder",
+            )}
             TextFieldProps={{
               fullWidth: true,
               name: "customAvailabilityNote",
