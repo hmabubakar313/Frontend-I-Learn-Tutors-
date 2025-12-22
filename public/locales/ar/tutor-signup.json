@@ -88,6 +88,7 @@
     "step.label": "خطوة",
     "weekly_availability.label": "التوافر الأسبوعي",
     "custom_availability_note.label": "ملاحظة التوافر (اختياري)",
+    "custom_availability_note.placeholder": "اكتب",
 
     "hourly_rate.label": "السعر بالساعة",
     "hourly_rate.placeholder": "50",
@@ -208,6 +209,9 @@
           ]
         }
       ]
+    },
+    "upload_consent": {
+      "checkbox.label": "أؤكد أن جميع المستندات المحملة أصلية."
     },
     "button.confirm": "تأكيد"
   }

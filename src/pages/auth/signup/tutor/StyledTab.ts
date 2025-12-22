@@ -5,7 +5,7 @@ export const StyledTabs = styled(Tabs)(({ theme }) => ({
     width: 120,
     borderRadius: "15px",
     height: 86,
-    marginRight: 6,
+    marginRight: 8,
     backgroundColor: "#F4F5F7",
 
     [theme.breakpoints.down("sm")]: {

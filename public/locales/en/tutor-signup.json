@@ -89,6 +89,7 @@
     "step.label": "Step",
     "weekly_availability.label": "Weekly Availability",
     "custom_availability_note.label": "Custom Availability (Optional)",
+    "custom_availability_note.placeholder": "Write",
 
     "hourly_rate.label": "Hourly Rate",
     "hourly_rate.placeholder": "50",
@@ -114,7 +115,7 @@
   },
   "policies": {
     "payment_terms": {
-      "checkbox.label": "I accept the <0>Payment terms</0> and confirm card authorization.",
+      "checkbox.label": "<0>Payment terms</0> and confirm card authorization.",
       "title": "Terms & Conditions",
       "sections": [
         {
@@ -209,6 +210,9 @@
           ]
         }
       ]
+    },
+    "upload_consent": {
+      "checkbox.label": "I confirm that all uploaded documents are authentic."
     },
     "button.confirm": "Confirm"
   }

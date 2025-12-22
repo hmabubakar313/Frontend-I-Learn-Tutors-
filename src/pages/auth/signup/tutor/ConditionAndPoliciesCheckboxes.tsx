@@ -100,7 +100,23 @@ export default function ConditionAndPoliciesCheckboxes({
 
   return (
     <>
-      <FormGroup sx={{ mt: 2 }}>
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={watch("upload_consent")}
+            onChange={(e) => {
+              setValue("upload_consent", e.target.checked);
+              trigger("upload_consent");
+            }}
+          />
+        }
+        label={
+          <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Trans i18nKey="tutor-signup:policies.upload_consent.checkbox.label" />
+          </Typography>
+        }
+      />
+      <FormGroup>
         <FormControlLabel
           control={
             <Checkbox
@@ -173,7 +189,9 @@ export default function ConditionAndPoliciesCheckboxes({
         />
       </FormGroup>
 
-      {(errors.gdpr_and_safeguard || errors.payment_terms) && (
+      {(errors.gdpr_and_safeguard ||
+        errors.payment_terms ||
+        errors.upload_consent) && (
         <Typography variant="body2" color="error" mt={1}>
           {t("form.required_policies")}
         </Typography>

@@ -37,18 +37,18 @@ const formatTo12Hour = (time24: string): string => {
 };
 
 // 1-hour slots by default: 09:00, 10:00 ... 20:00 (24h format)
-const makeSlots = (startHour = 9, endHour = 24, stepMinutes = 60) => {
+const makeSlots = (startHour = 7, endHour = 23, stepMinutes = 60) => {
   const slots: string[] = [];
   for (let h = startHour; h <= endHour; h++) {
     for (let m = 0; m < 60; m += stepMinutes) {
       slots.push(
-        `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`,
+        `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`
       );
     }
   }
 
   // Add 00:00 (12 AM) if endHour is 24
-  if (endHour === 24) {
+  if (endHour === 23) {
     slots.push("00:00");
   }
   return slots;
@@ -61,7 +61,7 @@ export default function WeeklyAvailability({
 }) {
   const { t } = useTranslation();
 
-  const defaultSlots = useMemo(() => makeSlots(7, 24, 60), []);
+  const defaultSlots = useMemo(() => makeSlots(7, 23, 60), []);
   const workingDays = useMemo(buildWeekWorklyDays, []);
 
   // State to track the selected day tab
@@ -104,7 +104,7 @@ export default function WeeklyAvailability({
             {t("tutor-signup:form.weekly_availability.label")}
           </Typography>
 
-          <Box sx={{ position: "relative" }}>
+          <Box >
             <StyledTabs
               value={selectedDayIndex}
               onChange={handleTabChange}
@@ -215,6 +215,7 @@ export default function WeeklyAvailability({
             control={control}
             name="customAvailabilityNote"
             label={t("tutor-signup:form.custom_availability_note.label")}
+            placeholder={t("tutor-signup:form.custom_availability_note.placeholder")}
             TextFieldProps={{
               fullWidth: true,
               name: "customAvailabilityNote",

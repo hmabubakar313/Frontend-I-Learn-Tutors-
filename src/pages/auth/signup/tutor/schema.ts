@@ -41,7 +41,7 @@ export const tutorSignupSchema = z
         {
           path: ["dirtyPhoneNumber"],
           message: "form.invalid_phone_number",
-        },
+        }
       ),
     address_line1: z.string().min(1, "form.required_address_line1"),
     address_line2: z.string().optional(),
@@ -115,6 +115,9 @@ export const tutorSignupSchema = z
     payment_terms: z.boolean().refine((val) => val === true, {
       error: "form.required_payment_terms",
     }),
+    upload_consent: z.boolean().refine((val) => val === true, {
+      error: "form.required_upload_consent",
+    }),
     dbs_check: z
       .instanceof(File, { error: "form.required_dbs_check" })
       .refine((file) => file.size > 0, "form.required_dbs_check")
@@ -149,7 +152,7 @@ export const tutorSignupSchema = z
         },
         {
           message: "form.required_availability",
-        },
+        }
       ),
 
     customAvailabilityNote: z
