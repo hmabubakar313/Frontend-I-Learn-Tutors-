@@ -19,7 +19,7 @@ export default function Verification({
   const { t } = useTranslation();
 
   return (
-    <Box mt={4}>
+    <Box>
       <ProfileUpload
         onDropAccepted={(acceptedFile) => {
           setValue("profile_picture", acceptedFile);

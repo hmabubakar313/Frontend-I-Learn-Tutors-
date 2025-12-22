@@ -20,7 +20,7 @@ export default function TeachingAndProfile({
   const { t } = useTranslation();
 
   return (
-    <Grid container spacing="13px" mt={4}>
+    <Grid container spacing="13px" sx={{ width: "100%" }}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}

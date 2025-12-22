@@ -78,7 +78,7 @@ export default function ProfileUpload({
   const invalid = Boolean(error);
 
   return (
-    <Box mt={4}>
+    <Box>
       <StyledUploadPaper
         {...uploadProfileDropzone.getRootProps()}
         isDragActive={uploadProfileDropzone.isDragActive}
@@ -92,7 +92,7 @@ export default function ProfileUpload({
             variant="body2"
             mt={1}
             fontWeight={500}
-            sx={{ color: invalid ? "red" : "#6C717A" }}
+            sx={{ color: invalid ? "red" : "#000000" }}
           >
             {t("form.upload.profile")}
           </Typography>

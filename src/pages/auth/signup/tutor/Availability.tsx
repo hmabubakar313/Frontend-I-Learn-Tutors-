@@ -63,7 +63,6 @@ export default function Availability({
       <Box sx={{ flex: 1 }}>
         <Typography
           textAlign="center"
-          mt={1}
           fontSize={14}
           sx={{ color: "#287C74" }}
           fontWeight={600}

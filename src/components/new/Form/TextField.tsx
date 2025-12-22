@@ -26,6 +26,7 @@ const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
       borderRadius: multiline ? "20px" : "60px",
       fontSize: 14,
       height: multiline ? "auto" : "50px !important",
+      padding: "13px",
 
       "& fieldset": {
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -42,7 +43,7 @@ const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
         borderWidth: 2,
       },
     },
-  })
+  }),
 );
 
 export default function TextField({

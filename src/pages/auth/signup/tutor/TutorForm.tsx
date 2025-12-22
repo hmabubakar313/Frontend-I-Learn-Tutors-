@@ -70,7 +70,7 @@ export default function TutorForm() {
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(3);
+  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(2);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [shake, setShake] = useState(false);
 
@@ -197,7 +197,7 @@ export default function TutorForm() {
         sx={{
           display: "flex",
           flexDirection: "column",
-          gap: 3,
+          gap: "30px",
         }}
       >
         <Box>

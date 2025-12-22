@@ -84,7 +84,7 @@ const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
         },
       },
     };
-  }
+  },
 );
 
 export default function PhoneTextField({

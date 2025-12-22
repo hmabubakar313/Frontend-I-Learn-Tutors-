@@ -18,7 +18,7 @@ export default function Profile({
   const { t } = useTranslation();
 
   return (
-    <Grid container mt={4} columnSpacing={1}>
+    <Grid container columnSpacing={1}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           label={t("tutor-signup:form.full_name.label")}

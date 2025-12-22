@@ -50,7 +50,7 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
         borderWidth: 2,
       },
     },
-  })
+  }),
 );
 
 export default function DatePicker({
