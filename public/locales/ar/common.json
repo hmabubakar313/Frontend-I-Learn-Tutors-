@@ -139,7 +139,7 @@
 
   "form": {
     "upload.profile": "رفع الملف الشخصي",
-    "upload. file": "رفع ملف",
+    "upload.file": "رفع ملف",
     "required_role": "اختر دور المستخدم",
     "required_full_name": "الاسم الكامل مطلوب",
     "full_name_too_long": "الاسم الكامل طويل جداً",
