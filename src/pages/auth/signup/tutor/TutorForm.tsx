@@ -58,6 +58,10 @@ export default function TutorForm() {
       teaching_mode: "",
       password: "",
       confirm_password: "",
+      currency: {
+        label: "currency.usd",
+        value: "USD",
+      },
     },
     mode: "onChange",
   });
@@ -66,7 +70,7 @@ export default function TutorForm() {
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(4);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [shake, setShake] = useState(false);
 
@@ -187,50 +191,59 @@ export default function TutorForm() {
   }
 
   return (
-    <AuthWrapper sx={{ justifyContent: "space-between", overflow: "hidden" }}>
-      <Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <IconButton
+    <AuthWrapper sx={{ overflow: "hidden" }}>
+      <Box
+        flex={1}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 3,
+        }}
+      >
+        <Box>
+          <Box
             sx={{
-              width: 40,
-              height: 40,
-              bgcolor: theme.palette.button.secondary,
-              "&:hover": {
-                bgcolor: theme.palette.button.secondary,
-                opacity: 0.9,
-              },
-            }}
-            onClick={() => {
-              if (step == 1) {
-                return navigate("..");
-              }
-
-              setDirection("right");
-              setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
             }}
           >
-            <ArrowBackIosNewRoundedIcon
+            <IconButton
               sx={{
-                color: "#fff",
-                width: 24,
-                height: 24,
-                rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                width: 40,
+                height: 40,
+                bgcolor: theme.palette.button.secondary,
+                "&:hover": {
+                  bgcolor: theme.palette.button.secondary,
+                  opacity: 0.9,
+                },
               }}
-            />
-          </IconButton>
+              onClick={() => {
+                if (step == 1) {
+                  return navigate("..");
+                }
 
-          <Typography fontWeight={600} variant="h5" fontSize={24}>
-            {t("auth:register.title")}
-          </Typography>
-          <LanguageSwitcher />
+                setDirection("right");
+                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
+              }}
+            >
+              <ArrowBackIosNewRoundedIcon
+                sx={{
+                  color: "#fff",
+                  width: 24,
+                  height: 24,
+                  rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                }}
+              />
+            </IconButton>
+
+            <Typography fontWeight={600} variant="h5" fontSize={24}>
+              {t("auth:register.title")}
+            </Typography>
+            <LanguageSwitcher />
+          </Box>
+          <ProgressBar step={step} />
         </Box>
-        <ProgressBar step={step} />
 
         <Slide
           key={step}
@@ -239,6 +252,7 @@ export default function TutorForm() {
           in={true}
           mountOnEnter
           unmountOnExit
+          style={{ display: "flex" }}
         >
           <Box
             sx={{
@@ -246,6 +260,7 @@ export default function TutorForm() {
                 animation: "shake 0.3s",
               }),
               ...shakeAnimation,
+              flex: 1,
             }}
           >
             {steps[step]}

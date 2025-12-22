@@ -52,106 +52,128 @@ export default function Availability({
   }
 
   return (
-    <Box>
-      <Typography
-        textAlign="center"
-        mt={1}
-        fontSize={14}
-        sx={{ color: "#287C74" }}
-        fontWeight={600}
-      >
-        {t("tutor-signup:form.step.label")} {step}/2
-      </Typography>
+    <Box
+      sx={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
+      <Box sx={{ flex: 1 }}>
+        <Typography
+          textAlign="center"
+          mt={1}
+          fontSize={14}
+          sx={{ color: "#287C74" }}
+          fontWeight={600}
+        >
+          {t("tutor-signup:form.step.label")} {step}/2
+        </Typography>
 
-      {step == 1 ? (
-        <WeeklyAvailability signupForm={signupForm} />
-      ) : step == 2 ? (
-        <Box mt={2}>
-          <Box sx={{ display: "flex", gap: 1 }}>
-            <Box sx={{ flex: 1 }}>
-              <ControlledTextField
+        {step == 1 ? (
+          <WeeklyAvailability signupForm={signupForm} />
+        ) : step == 2 ? (
+          <Box mt={2}>
+            <Box sx={{ display: "flex", gap: 1 }}>
+              <Box sx={{ flex: 1 }}>
+                <ControlledTextField
+                  control={control}
+                  name="hourly_rate"
+                  label={t("tutor-signup:form.hourly_rate.label")}
+                  placeholder="50"
+                  TextFieldProps={{
+                    fullWidth: true,
+                    name: "hourly_rate",
+                    type: "number",
+                    inputMode: "numeric",
+                  }}
+                />
+              </Box>
+
+              <ControlledAutocomplete
                 control={control}
-                name="hourly_rate"
-                label={t("tutor-signup:form.hourly_rate.label")}
-                placeholder="50"
-                TextFieldProps={{
-                  fullWidth: true,
-                  name: "hourly_rate",
-                  type: "number",
-                  inputMode: "numeric",
-                }}
+                name="currency"
+                label={"."}
+                options={currencyOptions}
               />
             </Box>
+            <TeachingMode form={signupForm} />
+            <Box mt={1}>
+              <InputLabel
+                sx={{
+                  mb: 1,
+                  color: "#000",
+                  fontWeight: 500,
+                  textWrap: "wrap",
+                  fontSize: 16,
+                }}
+              >
+                {t("tutor-signup:form.teaching_radius.label")}
+              </InputLabel>
+              <Slider
+                size="medium"
+                sx={{
+                  height: 8,
+                  "&.MuiSlider-root": {
+                    "& .MuiSlider-thumb": {
+                      width: 24,
+                      height: 24,
+                    },
+                  },
+                }}
+                defaultValue={50}
+                aria-label="Default"
+              />
 
-            <ControlledAutocomplete
-              control={control}
-              name="currency"
-              label={"."}
-              options={currencyOptions}
-            />
-          </Box>
-          <TeachingMode form={signupForm} />
-          <Box mt={1}>
-            <InputLabel
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 0.5,
+                }}
+              >
+                <Typography
+                  variant="body2"
+                  fontWeight={500}
+                  sx={{ color: "#111111" }}
+                >
+                  5 {t("tutor-signup:form.teaching_radius.km.label")}
+                </Typography>
+                <Typography
+                  variant="body2"
+                  fontWeight={500}
+                  sx={{ color: "#111111" }}
+                >
+                  35 {t("tutor-signup:form.teaching_radius.km.label")}
+                </Typography>
+              </Box>
+            </Box>
+            <Card
               sx={{
-                mb: 1,
-                color: "#000",
-                fontWeight: 500,
-                textWrap: "wrap",
-                fontSize: 16,
-              }}
-            >
-              {t("tutor-signup:form.teaching_radius.label")}
-            </InputLabel>
-            <Slider defaultValue={50} aria-label="Default" />
-
-            <Box
-              sx={{
+                bgcolor: "#E6FDFB",
+                boxShadow: "none",
+                p: "15px",
+                borderRadius: "10px",
+                mt: 1,
                 display: "flex",
+                alignItems: "center",
                 justifyContent: "space-between",
-                gap: 0.5,
               }}
             >
-              <Typography
-                variant="body2"
-                fontWeight={500}
-                sx={{ color: "#111111" }}
-              >
-                5 {t("tutor-signup:form.teaching_radius.km.label")}
-              </Typography>
-              <Typography
-                variant="body2"
-                fontWeight={500}
-                sx={{ color: "#111111" }}
-              >
-                35 {t("tutor-signup:form.teaching_radius.km.label")}
-              </Typography>
-            </Box>
+              <Box>
+                <Typography variant="body2" fontWeight={500} fontSize={16}>
+                  {t("tutor-signup:form.first_free_class.label")}
+                </Typography>
+                <Typography variant="body2" sx={{ color: "#6C717A", mt: 0.5 }}>
+                  {t("tutor-signup:form.first_free_class.description")}
+                </Typography>
+              </Box>
+              <Switch />
+            </Card>
           </Box>
-          <Card
-            sx={{
-              bgcolor: "#E6FDFB",
-              boxShadow: "none",
-              p: "15px",
-              borderRadius: "10px",
-              mt: 1,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Box>
-              <Typography variant="body2" fontWeight={500} fontSize={16}>
-                {t("tutor-signup:form.first_free_class.label")}
-              </Typography>
-              <Typography variant="body2" sx={{ color: "#6C717A", mt: 0.5 }}>
-                {t("tutor-signup:form.first_free_class.description")}
-              </Typography>
-            </Box>
-            <Switch />
-          </Card>
-        </Box>
-      ) : null}
+        ) : null}
+      </Box>
 
       <Box sx={{ textAlign: "center", mt: 4 }}>
         <Button
