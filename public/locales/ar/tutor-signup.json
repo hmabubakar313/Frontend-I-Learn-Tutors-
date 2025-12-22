@@ -84,7 +84,7 @@
     "certificate_number.label": "رقم الشهادة",
     "certificate_number.placeholder": "CERT-AX92-5581",
     "why_dbs_required.label": "لماذا يُطلب DBS",
-    "why_dbs_required. placeholder": "السبب...",
+    "why_dbs_required.placeholder": "اكتب",
     "step.label": "خطوة",
     "weekly_availability.label": "التوافر الأسبوعي",
     "custom_availability_note.label": "ملاحظة التوافر (اختياري)",

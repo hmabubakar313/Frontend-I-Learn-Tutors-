@@ -70,7 +70,7 @@ export default function TutorForm() {
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(3);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [shake, setShake] = useState(false);
 

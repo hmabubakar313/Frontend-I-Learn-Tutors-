@@ -85,7 +85,7 @@
     "certificate_number.label": "Certificate Number",
     "certificate_number.placeholder": "CERT-AX92-5581",
     "why_dbs_required.label": "Why DBS Required",
-    "why_dbs_required.placeholder": "Reason...",
+    "why_dbs_required.placeholder": "Write",
     "step.label": "Step",
     "weekly_availability.label": "Weekly Availability",
     "custom_availability_note.label": "Custom Availability (Optional)",
