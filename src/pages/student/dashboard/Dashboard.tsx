@@ -11,7 +11,7 @@ import TodayCompletedCard from "./TodayCompletedCard";
 import WeekDayCards from "./WeekDayCards";
 
 export default function Dashboard() {
-  const { t } = useTranslation(["dashboard", "common"]);
+  const { t } = useTranslation(["dashboard"]);
 
   return (
     <PageLayout title={t("common:page_titles.dashboard")}>

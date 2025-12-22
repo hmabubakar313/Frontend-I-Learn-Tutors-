@@ -175,7 +175,7 @@ export const tutorSignupSchema = z
 
     username: z
       .string()
-      .min(3, "form.username_too_short")
+      .min(5, "form.username_too_short")
       .max(30, "form.username_too_long"),
     password: z.string().min(8, "form.password_too_short"),
     confirm_password: z.string(),

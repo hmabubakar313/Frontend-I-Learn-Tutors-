@@ -157,7 +157,7 @@ export default function Availability({
         <Button
           label={t("tutor-signup:button.next")}
           variant="contained"
-          sx={{ maxWidth: 300 }}
+          sx={{ height: "45px", maxWidth: 390 }}
           fullWidth
           onClick={handleNext}
         />

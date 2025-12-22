@@ -256,9 +256,9 @@ export default function TutorForm() {
       {step != 4 && (
         <Box sx={{ textAlign: "center", mt: 4 }}>
           <Button
-            label={t("tutor-signup:button.next")}
+            label={t(`tutor-signup:button.${step == 5 ? "submit" : "next"}`)}
             variant="contained"
-            sx={{ maxWidth: 300 }}
+            sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
           />

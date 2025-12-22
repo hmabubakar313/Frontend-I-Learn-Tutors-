@@ -152,7 +152,7 @@
     "required_profile_picture": "Profile picture is required",
     "required_email": "Email is required",
     "invalid_email": "Invalid email",
-    "username_too_short": "Username must be at least 3 characters long",
+    "username_too_short": "Username must be at least 5 characters long",
     "username_too_long": "Username must be at most 30 characters long",
     "password_too_short": "Password must be at least 8 characters long",
     "passwords_do_not_match": "Passwords do not match",

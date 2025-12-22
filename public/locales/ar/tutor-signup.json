@@ -5,7 +5,7 @@
   "step_4.label": "التوافر",
   "step_5.label": "إعداد الحساب",
   "button.next": "التالي",
-  "button. submit": "إنشاء حساب مجاني",
+  "button.submit": "إنشاء حساب مجاني",
   "form": {
     "full_name.label": "الاسم الكامل",
     "full_name.placeholder": "أدخل اسمك الكامل",
@@ -88,7 +88,6 @@
     "step.label": "خطوة",
     "weekly_availability.label": "التوافر الأسبوعي",
     "custom_availability_note.label": "ملاحظة التوافر (اختياري)",
-
 
     "hourly_rate.label": "السعر بالساعة",
     "hourly_rate.placeholder": "50",

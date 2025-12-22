@@ -211,7 +211,7 @@ export default function StudentForm() {
         )} */}
 
         <Button
-          label={t("auth:register.button.next")}
+          label={t(`auth:register.button.${step == 3 ? "submit" : "next"}`)}
           variant="contained"
           sx={{ maxWidth: 300 }}
           fullWidth
