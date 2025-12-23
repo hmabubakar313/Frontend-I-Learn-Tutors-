@@ -26,7 +26,10 @@ const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
       borderRadius: multiline ? "20px" : "60px",
       fontSize: 14,
       height: multiline ? "auto" : "50px !important",
-      padding: "13px",
+
+      "& .MuiOutlinedInput-input": {
+        padding: "9px 20px",
+      },
 
       "& fieldset": {
         borderColor: error ? theme.palette.error.main : "#E7E7E7",

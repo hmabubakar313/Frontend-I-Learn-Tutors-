@@ -13,6 +13,7 @@ import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
 import StudentVerification from "./StudentVerification";
 import { studentSignupSchema } from "./schema";
+import { stepFields } from "./utils";
 
 export const shakeAnimation = {
   "@keyframes shake": {
@@ -50,6 +51,7 @@ export default function StudentForm() {
     },
     mode: "onChange",
   });
+
   const { t, i18n } = useTranslation(["common", "auth"]);
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
@@ -66,64 +68,56 @@ export default function StudentForm() {
     3: <AccountSetup signupForm={signupForm} />,
   };
 
+  const isCurrentStepValid = stepFields[step].every(
+    (field) =>
+      !signupForm.formState.errors?.[
+        field as keyof typeof signupForm.formState.errors
+      ] &&
+      (() => {
+        const value = signupForm.getValues(field);
+        if (Array.isArray(value)) return value.length > 0;
+        if (typeof value === "object")
+          return value && Object.keys(value).length > 0;
+        return Boolean(value);
+      })(),
+  );
+
+  function validateCurrentStep() {
+    return signupForm.trigger(stepFields[step]);
+  }
+
+  function shakeNow() {
+    setShake(true);
+    setTimeout(() => setShake(false), 1000);
+  }
+
   function handleNext() {
     if (shake) return;
-    if (step == 1) {
-      // Validate name, dob, stage, and schoolName
-      signupForm
-        .trigger([
-          "name",
-          "dob",
-          "gender",
-          "country",
-          "stage",
-          "phoneData",
-          "accessibility_needs",
-          "learning_preferences",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
 
-            setStep(2);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 1000);
-          }
-        });
-    } else if (step == 2) {
-      signupForm
-        .trigger([
-          "profile_picture",
-          "government_id",
-          "gdpr_and_safeguard",
-          "payment_terms",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(3);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 1000);
-          }
-        });
-    } else {
-      // Validate step 3 fields and submit
-      signupForm.trigger().then((isValid) => {
-        if (isValid) {
-          // Handle form submission
-          signupForm.handleSubmit((data) => {
-            console.log("data", data);
-            alert("Form completed ready to be submitted!");
-            // Submit to API
-          })();
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 1000);
-        }
-      });
+    if (step == 3) {
+      signupForm.handleSubmit(
+        (data) => {
+          console.log("data", data);
+          alert("Form completed ready to be submitted!");
+          // submit to API here
+        },
+        () => {
+          // invalid submit
+          shakeNow();
+        },
+      )();
+      return;
     }
+
+    validateCurrentStep().then((isValid) => {
+      if (!isValid) {
+        shakeNow();
+        return;
+      }
+
+      setDirection("left");
+      setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
+    });
   }
 
   function getSlideDirection(dir: "left" | "right") {
@@ -216,6 +210,7 @@ export default function StudentForm() {
           sx={{ maxWidth: 300 }}
           fullWidth
           onClick={handleNext}
+          disabled={!isCurrentStepValid}
         />
       </Box>
     </AuthWrapper>

@@ -1,6 +1,19 @@
 import { type CountryCode, isValidPhoneNumber } from "libphonenumber-js";
 import z from "zod";
 
+const availabilitySchema = z
+  .object({
+    monday: z.array(z.string()),
+    tuesday: z.array(z.string()),
+    wednesday: z.array(z.string()),
+    thursday: z.array(z.string()),
+    friday: z.array(z.string()),
+    saturday: z.array(z.string()),
+  })
+  .strict()
+  .refine((data) => Object.values(data).some((day) => day.length > 0), {
+    message: "form.required_availability",
+  });
 export const tutorSignupSchema = z
   .object({
     name: z
@@ -126,32 +139,7 @@ export const tutorSignupSchema = z
     dbs_issue_date: z.string().min(1, "form.required_dbs_issue_date"),
     certificate_number: z.string().min(1, "form.required_certificate_number"),
     dbs_reason: z.string().min(1, "form.required_dbs_reason"),
-    availability: z
-      .strictObject({
-        monday: z.array(z.string()),
-        tuesday: z.array(z.string()),
-        wednesday: z.array(z.string()),
-        thursday: z.array(z.string()),
-        friday: z.array(z.string()),
-        saturday: z.array(z.string()),
-      })
-      .default({
-        monday: [],
-        tuesday: [],
-        wednesday: [],
-        thursday: [],
-        friday: [],
-        saturday: [],
-      })
-      .refine(
-        (data) => {
-          // Check if at least one day has availability
-          return Object.values(data).some((day) => day.length > 0);
-        },
-        {
-          message: "form.required_availability",
-        },
-      ),
+    availability: availabilitySchema,
 
     customAvailabilityNote: z
       .string()

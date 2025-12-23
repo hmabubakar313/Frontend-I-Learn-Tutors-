@@ -15,6 +15,7 @@ import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
 import { tutorSignupSchema } from "./schema";
 import TeachingAndProfile from "./TeachingAndProfile";
+import { stepFields } from "./utils";
 import Verification from "./Verification";
 
 export default function TutorForm() {
@@ -70,7 +71,7 @@ export default function TutorForm() {
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(2);
+  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [shake, setShake] = useState(false);
 
@@ -90,99 +91,56 @@ export default function TutorForm() {
     5: <AccountSetup signupForm={signupForm} />,
   };
 
+  const isCurrentStepValid = stepFields[step].every(
+    (field) =>
+      !signupForm.formState.errors?.[
+        field as keyof typeof signupForm.formState.errors
+      ] &&
+      (() => {
+        const value = signupForm.getValues(field);
+        if (Array.isArray(value)) return value.length > 0;
+        if (typeof value === "object")
+          return value && Object.keys(value).length > 0;
+        return Boolean(value);
+      })(),
+  );
+
+  function validateCurrentStep() {
+    return signupForm.trigger(stepFields[step]);
+  }
+
+  function shakeNow() {
+    setShake(true);
+    setTimeout(() => setShake(false), 1000);
+  }
+
   function handleNext() {
     if (shake) return;
 
-    if (step == 1) {
-      signupForm
-        .trigger([
-          "name",
-          "email",
-          "dob",
-          "gender",
-          "phoneData",
-          "address_line1",
-          "address_line2",
-          "city",
-          "postal_code",
-          "country",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(2);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
-    } else if (step == 2) {
-      signupForm
-        .trigger([
-          "experience_years",
-          "bio",
-          "cv",
-          "certificate",
-          "qualification",
-          "other_certifications",
-          "age_group",
-          "teaching_subjects",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(3);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
-    } else if (step == 3) {
-      signupForm
-        .trigger([
-          "profile_picture",
-          "government_id",
-          "dbs_check",
-          "dbs_issue_date",
-          "dbs_reason",
-          "certificate_number",
-          "gdpr_and_safeguard",
-          "payment_terms",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(4);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
-    } else if (step == 4) {
-      signupForm.trigger(["hourly_rate", "currency"]).then((isValid) => {
-        if (isValid) {
-          setDirection("left");
-          setStep(5);
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 300);
-        }
-      });
-    } else {
-      // Validate step 3 fields and submit
-      signupForm.trigger().then((isValid) => {
-        if (isValid) {
-          // Handle form submission
-          signupForm.handleSubmit((_data) => {
-            alert("Form completed ready to be submitted!");
-            // Submit to API
-          })();
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 1000);
-        }
-      });
+    if (step == 5) {
+      signupForm.handleSubmit(
+        (data) => {
+          console.log("data", data);
+          alert("Form completed ready to be submitted!");
+          // submit to API here
+        },
+        () => {
+          // invalid submit
+          shakeNow();
+        },
+      )();
+      return;
     }
+
+    validateCurrentStep().then((isValid) => {
+      if (!isValid) {
+        shakeNow();
+        return;
+      }
+
+      setDirection("left");
+      setStep((prev) => (prev + 1) as 1 | 2 | 3 | 4 | 5);
+    });
   }
 
   function getSlideDirection(dir: "left" | "right") {
@@ -276,6 +234,7 @@ export default function TutorForm() {
             sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
+            disabled={!isCurrentStepValid}
           />
         </Box>
       )}

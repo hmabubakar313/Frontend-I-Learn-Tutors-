@@ -17,39 +17,54 @@ export default function Availability({
   setShake,
 }: {
   signupForm: UseFormReturn<TutorSignupFormType>;
-  setCurrentStep: (step: number) => void;
-  setShake: (shake: boolean) => void;
+  setCurrentStep: React.Dispatch<React.SetStateAction<1 | 2 | 3 | 4 | 5>>;
+  setShake: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   const [step, setStep] = useState<1 | 2>(1);
 
   const { t } = useTranslation();
   const { control } = signupForm;
 
+  const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
+    1: ["availability"],
+    2: ["hourly_rate", "currency", "teaching_mode"],
+  };
+
   function handleNext() {
     if (step == 1) {
-      signupForm
-        .trigger(["availability", "customAvailabilityNote"])
-        .then((isValid) => {
-          if (isValid) {
-            setStep(2);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
+      signupForm.trigger(stepFields[step]).then((isValid) => {
+        if (isValid) {
+          setStep(2);
+        } else {
+          setShake(true);
+          setTimeout(() => setShake(false), 300);
+        }
+      });
     } else if (step == 2) {
-      signupForm
-        .trigger(["hourly_rate", "currency", "teaching_mode"])
-        .then((isValid) => {
-          if (isValid) {
-            setCurrentStep(5);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
+      signupForm.trigger(stepFields[step]).then((isValid) => {
+        if (isValid) {
+          setCurrentStep(5);
+        } else {
+          setShake(true);
+          setTimeout(() => setShake(false), 300);
+        }
+      });
     }
   }
+
+  const isCurrentStepValid = stepFields[step].every(
+    (field) =>
+      !signupForm.formState.errors?.[
+        field as keyof typeof signupForm.formState.errors
+      ] &&
+      (() => {
+        const value = signupForm.getValues(field);
+        if (Array.isArray(value)) return value.length > 0;
+        if (typeof value === "object")
+          return value && Object.keys(value).length > 0;
+        return Boolean(value);
+      })(),
+  );
 
   return (
     <Box
@@ -181,6 +196,7 @@ export default function Availability({
           sx={{ height: "45px", maxWidth: 390 }}
           fullWidth
           onClick={handleNext}
+          disabled={!isCurrentStepValid}
         />
       </Box>
     </Box>

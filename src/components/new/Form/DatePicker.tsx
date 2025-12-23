@@ -26,6 +26,11 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
     "&.MuiFormControl-root": {
       borderRadius: "60px",
 
+      "& .MuiPickersInputBase-root": {
+        height: "50px !important",
+        padding: "auto 20px !important",
+      },
+
       "& .MuiPickersSectionList-root": {
         height: 50,
       },

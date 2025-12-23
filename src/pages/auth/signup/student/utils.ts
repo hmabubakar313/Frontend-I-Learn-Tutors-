@@ -1,4 +1,5 @@
 import type { AutocompleteOption } from "@/components/new/Form/Autocomplete";
+import type { StudentSignupFormType } from "./schema";
 
 export const keyStageOptions: AutocompleteOption[] = [
   { value: "key_stage_1", label: "key_stages.stage_1" },
@@ -266,3 +267,23 @@ export const countriesOptions: AutocompleteOption[] = [
   { value: "ZM", label: "Zambia" },
   { value: "ZW", label: "Zimbabwe" },
 ];
+
+export const stepFields: Record<number, (keyof StudentSignupFormType)[]> = {
+  1: [
+    "name",
+    "dob",
+    "gender",
+    "country",
+    "stage",
+    "phoneData",
+    "accessibility_needs",
+    "learning_preferences",
+  ],
+  2: [
+    "profile_picture",
+    "government_id",
+    "gdpr_and_safeguard",
+    "payment_terms",
+  ],
+  3: ["email", "username", "password", "confirm_password"],
+};
