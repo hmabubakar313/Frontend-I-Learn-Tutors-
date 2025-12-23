@@ -78,7 +78,7 @@ export default function StudentForm() {
         if (typeof value === "object")
           return value && Object.keys(value).length > 0;
         return Boolean(value);
-      })()
+      })(),
   );
 
   function validateCurrentStep() {
@@ -103,7 +103,7 @@ export default function StudentForm() {
         () => {
           // invalid submit
           shakeNow();
-        }
+        },
       )();
       return;
     }

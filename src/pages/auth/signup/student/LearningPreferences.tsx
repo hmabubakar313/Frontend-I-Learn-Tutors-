@@ -100,7 +100,7 @@ export default function LearningPreferences({
                 if (currentValues.includes(option.value)) {
                   setValue(
                     "learning_preferences",
-                    currentValues.filter((val) => val !== option.value)
+                    currentValues.filter((val) => val !== option.value),
                   );
                 } else {
                   setValue("learning_preferences", [

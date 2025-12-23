@@ -19,7 +19,7 @@ interface ControlledPhoneInputProps<T extends FieldValues> {
   onPhoneNumberChange: (
     rawPhone: number,
     country: CountryData,
-    inputValue: string
+    inputValue: string,
   ) => void;
   ControllerProps?: ControllerProps<T>;
 }
@@ -37,7 +37,7 @@ export default function ControlledPhoneTextField<T extends FieldValues>({
       value: string,
       country: CountryData,
       _event: ChangeEvent<HTMLInputElement> | null,
-      _formatted?: string
+      _formatted?: string,
     ) => {
       const localNumber =
         country?.dialCode && value?.startsWith(`+${country.dialCode}`)
