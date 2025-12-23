@@ -44,6 +44,7 @@ export default function Verification({
             control={control}
             name="government_id"
             label={t("tutor-signup:form.upload.government_id.label")}
+            isRequired
             onDropAccepted={(acceptedFiles) => {
               setValue("government_id", acceptedFiles[0]);
               trigger("government_id");
@@ -55,6 +56,7 @@ export default function Verification({
             control={control}
             name="dbs_check"
             label={t("tutor-signup:form.upload.dbs_check.label")}
+            isRequired
             onDropAccepted={(acceptedFiles) => {
               setValue("dbs_check", acceptedFiles[0]);
               trigger("dbs_check");
@@ -66,6 +68,7 @@ export default function Verification({
             control={control}
             name="dbs_issue_date"
             label={t("tutor-signup:form.dbs_issue_date.label")}
+            isRequired
           />
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
@@ -74,6 +77,7 @@ export default function Verification({
             name="certificate_number"
             label={t("tutor-signup:form.certificate_number.label")}
             placeholder={t("tutor-signup:form.certificate_number.placeholder")}
+            isRequired
             TextFieldProps={{ fullWidth: true, name: "certificate_number" }}
           />
         </Grid>
@@ -83,6 +87,7 @@ export default function Verification({
             name="dbs_reason"
             label={t("tutor-signup:form.why_dbs_required.label")}
             placeholder={t("tutor-signup:form.why_dbs_required.placeholder")}
+            isRequired
             TextFieldProps={{
               fullWidth: true,
               name: "dbs_reason",

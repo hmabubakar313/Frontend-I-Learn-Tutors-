@@ -421,7 +421,7 @@ export const currencyOptions: AutocompleteOption[] = [
 
 export const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
   1: [
-    "name",
+    "username",
     "email",
     "dob",
     "gender",

@@ -79,6 +79,7 @@ export default function TeachingMode({
         }}
       >
         {t("tutor-signup:form.teaching_mode.label")}
+        <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
       <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
         {teachingModeOption.map((option) => (

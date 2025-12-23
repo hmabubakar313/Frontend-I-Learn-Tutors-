@@ -16,10 +16,10 @@ const availabilitySchema = z
   });
 export const tutorSignupSchema = z
   .object({
-    name: z
+    username: z
       .string()
-      .min(1, "form.required_full_name")
-      .max(100, "form.full_name_too_long"),
+      .min(5, "form.username_too_short")
+      .max(30, "form.username_too_long"),
     email: z.email("form.invalid_email").min(1, "form.required_email"),
 
     dob: z.string().min(1, "form.required_dob"),
@@ -161,11 +161,6 @@ export const tutorSignupSchema = z
         message: "form.required_currency",
       }),
     teaching_mode: z.string().min(1, "form.required_teaching_mode"),
-
-    username: z
-      .string()
-      .min(5, "form.username_too_short")
-      .max(30, "form.username_too_long"),
     password: z.string().min(8, "form.password_too_short"),
     confirm_password: z.string(),
   })

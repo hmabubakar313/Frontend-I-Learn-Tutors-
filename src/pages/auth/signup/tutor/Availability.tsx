@@ -96,6 +96,7 @@ export default function Availability({
                   name="hourly_rate"
                   label={t("tutor-signup:form.hourly_rate.label")}
                   placeholder="50"
+                  isRequired
                   TextFieldProps={{
                     fullWidth: true,
                     name: "hourly_rate",

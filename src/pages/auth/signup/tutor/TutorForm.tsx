@@ -22,7 +22,7 @@ export default function TutorForm() {
   const signupForm = useForm({
     resolver: zodResolver(tutorSignupSchema),
     defaultValues: {
-      name: "",
+      username: "",
       phoneData: {
         countryData: {},
         dirtyPhoneNumber: "",

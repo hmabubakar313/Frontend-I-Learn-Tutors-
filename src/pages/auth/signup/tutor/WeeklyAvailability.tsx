@@ -102,6 +102,7 @@ export default function WeeklyAvailability({
         <Stack spacing={3}>
           <Typography variant="h6" fontWeight={500} fontSize={16}>
             {t("tutor-signup:form.weekly_availability.label")}
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           </Typography>
 
           <Box>

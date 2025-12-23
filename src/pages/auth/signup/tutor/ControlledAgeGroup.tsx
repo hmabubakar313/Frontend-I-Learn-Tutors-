@@ -62,6 +62,7 @@ export default function ControlledAgeGroup<T extends FieldValues>({
               }}
             >
               {t("tutor-signup:form.age_group.label")}
+              <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
             </InputLabel>
             <FormGroup>
               {ageGroupOptions.map((option) => (
