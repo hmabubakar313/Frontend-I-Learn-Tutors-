@@ -62,8 +62,10 @@ const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
 
           ...(isRTL && {
             "& .flag": {
-              left: 0,
-              // display: "none",
+              left: 10,
+              "& .arrow": {
+                left: 22,
+              },
             },
           }),
         },
