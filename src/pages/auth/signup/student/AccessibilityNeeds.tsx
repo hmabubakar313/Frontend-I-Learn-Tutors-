@@ -86,7 +86,8 @@ export default function AccessibilityNeeds({
           fontSize: 16,
         }}
       >
-        {t("auth:register.form.accessibility_needs")}
+        {t("auth:register.form.accessibility_needs")}{" "}
+        <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
       <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
         {accessibilityOptions.map((option) => (
@@ -106,7 +107,7 @@ export default function AccessibilityNeeds({
                 if (currentValues.includes(option.value)) {
                   setValue(
                     "accessibility_needs",
-                    currentValues.filter((val) => val !== option.value),
+                    currentValues.filter((val) => val !== option.value)
                   );
                 } else {
                   setValue("accessibility_needs", [

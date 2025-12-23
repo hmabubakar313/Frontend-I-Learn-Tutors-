@@ -15,10 +15,11 @@ interface ControlledPhoneInputProps<T extends FieldValues> {
   control: Control<T>;
   name: Path<T>;
   label: string;
+  isRequired?: boolean;
   onPhoneNumberChange: (
     rawPhone: number,
     country: CountryData,
-    inputValue: string,
+    inputValue: string
   ) => void;
   ControllerProps?: ControllerProps<T>;
 }
@@ -27,6 +28,7 @@ export default function ControlledPhoneTextField<T extends FieldValues>({
   control,
   name,
   label,
+  isRequired,
   onPhoneNumberChange,
   ControllerProps,
 }: ControlledPhoneInputProps<T>) {
@@ -35,7 +37,7 @@ export default function ControlledPhoneTextField<T extends FieldValues>({
       value: string,
       country: CountryData,
       _event: ChangeEvent<HTMLInputElement> | null,
-      _formatted?: string,
+      _formatted?: string
     ) => {
       const localNumber =
         country?.dialCode && value?.startsWith(`+${country.dialCode}`)
@@ -67,6 +69,7 @@ export default function ControlledPhoneTextField<T extends FieldValues>({
               name={name}
               label={label}
               error={hasError}
+              isRequired={isRequired}
               onChange={handleOnChange(field)}
             />
           );

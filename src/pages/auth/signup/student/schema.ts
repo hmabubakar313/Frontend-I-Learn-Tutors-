@@ -3,10 +3,10 @@ import z from "zod";
 
 export const studentSignupSchema = z
   .object({
-    name: z
+    username: z
       .string()
-      .min(1, "form.required_full_name")
-      .max(100, "form.full_name_too_long"),
+      .min(3, "form.username_too_short")
+      .max(30, "form.username_too_long"),
     dob: z.string().min(1, "form.required_dob"),
     stage: z
       .object({
@@ -15,7 +15,7 @@ export const studentSignupSchema = z
       })
       .refine(
         (data) => data.value !== "" && data.label !== "",
-        "form.required_keystage",
+        "form.required_keystage"
       ),
     gender: z
       .object({
@@ -57,7 +57,7 @@ export const studentSignupSchema = z
         {
           path: ["dirtyPhoneNumber"],
           error: "form.invalid_phone_number",
-        },
+        }
       ),
     accessibility_needs: z
       .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))
@@ -80,10 +80,6 @@ export const studentSignupSchema = z
         error: "form.required_profile_picture",
       }),
     email: z.email("form.invalid_email").min(1, "form.required_email"),
-    username: z
-      .string()
-      .min(3, "form.username_too_short")
-      .max(30, "form.username_too_long"),
     password: z.string().min(8, "form.password_too_short"),
     confirm_password: z.string(),
     gdpr_and_safeguard: z.boolean().refine((val) => val === true, {

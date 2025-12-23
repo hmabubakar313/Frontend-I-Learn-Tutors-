@@ -79,7 +79,8 @@ export default function LearningPreferences({
           fontSize: 16,
         }}
       >
-        {t("auth:register.form.learning_preferences")}
+        {t("auth:register.form.learning_preferences")}{" "}
+        <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
       <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
         {learningOptions.map((option) => (
@@ -99,7 +100,7 @@ export default function LearningPreferences({
                 if (currentValues.includes(option.value)) {
                   setValue(
                     "learning_preferences",
-                    currentValues.filter((val) => val !== option.value),
+                    currentValues.filter((val) => val !== option.value)
                   );
                 } else {
                   setValue("learning_preferences", [

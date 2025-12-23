@@ -24,8 +24,9 @@ export default function StudentProfile({
         <ControlledTextField
           label={t("auth:register.form.full_name")}
           control={control}
-          name="name"
+          name="username"
           placeholder={t("auth:register.form.full_name.placeholder")}
+          isRequired
           TextFieldProps={{ fullWidth: true, name: "name" }}
         />
       </Grid>
@@ -34,6 +35,7 @@ export default function StudentProfile({
           control={control}
           name="dob"
           label={t("auth:register.form.dob")}
+          isRequired
           DatePickerProps={{
             name: "dob",
             disableFuture: true,
@@ -46,6 +48,7 @@ export default function StudentProfile({
           name="stage"
           label={t("auth:register.form.stage")}
           options={keyStageOptions}
+          isRequired
           placeholder={t("auth:register.form.stage.placeholder")}
         />
       </Grid>
@@ -55,6 +58,7 @@ export default function StudentProfile({
           name="gender"
           label={t("auth:register.form.gender")}
           options={genderOptions}
+          isRequired
           placeholder={t("auth:register.form.gender.placeholder")}
         />
       </Grid>
@@ -64,6 +68,7 @@ export default function StudentProfile({
           name="country"
           label={t("auth:register.form.country")}
           options={countriesOptions}
+          isRequired
           placeholder={t("auth:register.form.country.placeholder")}
         />
       </Grid>
@@ -72,6 +77,7 @@ export default function StudentProfile({
           control={control}
           name="phoneData.dirtyPhoneNumber"
           label={t("auth:register.form.phone")}
+          isRequired
           onPhoneNumberChange={(rawPhone, country) => {
             signupForm.setValue("phoneData.rawPhoneNumber", rawPhone);
             signupForm.setValue("phoneData.countryData", country);

@@ -55,7 +55,7 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
         borderWidth: 2,
       },
     },
-  }),
+  })
 );
 
 export default function DatePicker({
@@ -97,7 +97,7 @@ export default function DatePicker({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}

@@ -270,7 +270,7 @@ export const countriesOptions: AutocompleteOption[] = [
 
 export const stepFields: Record<number, (keyof StudentSignupFormType)[]> = {
   1: [
-    "name",
+    "username",
     "dob",
     "gender",
     "country",

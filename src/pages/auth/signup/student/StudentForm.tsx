@@ -29,7 +29,7 @@ export default function StudentForm() {
   const signupForm = useForm({
     resolver: zodResolver(studentSignupSchema),
     defaultValues: {
-      name: "",
+      username: "",
       dob: "",
       stage: {
         value: "",
@@ -43,7 +43,6 @@ export default function StudentForm() {
       accessibility_needs: [],
       learning_preferences: [],
       email: "",
-      username: "",
       password: "",
       confirm_password: "",
       gdpr_and_safeguard: false,
@@ -79,7 +78,7 @@ export default function StudentForm() {
         if (typeof value === "object")
           return value && Object.keys(value).length > 0;
         return Boolean(value);
-      })(),
+      })()
   );
 
   function validateCurrentStep() {
@@ -104,7 +103,7 @@ export default function StudentForm() {
         () => {
           // invalid submit
           shakeNow();
-        },
+        }
       )();
       return;
     }
