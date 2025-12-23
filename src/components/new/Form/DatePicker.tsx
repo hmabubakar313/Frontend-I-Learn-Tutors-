@@ -24,21 +24,6 @@ export interface DatePickerProps extends MUIDatePickerProps {
 const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
   ({ theme, error }) => ({
     "&.MuiFormControl-root": {
-      borderRadius: "60px",
-
-      "& .MuiPickersInputBase-root": {
-        height: "50px !important",
-        padding: "auto 20px !important",
-      },
-
-      "& .MuiPickersSectionList-root": {
-        height: 50,
-      },
-
-      "& .MuiButtonBase-root": {
-        marginRight: -8,
-      },
-
       "& fieldset": {
         borderRadius: "60px",
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -53,6 +38,13 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
           ? theme.palette.error.main
           : theme.palette.primary.main,
         borderWidth: 2,
+      },
+
+      "& .MuiPickersInputBase-root": {
+        height: "50px !important",
+        borderRadius: 60,
+        paddingRight: "20px",
+        paddingLeft: "20px",
       },
     },
   }),
@@ -76,7 +68,7 @@ export default function DatePicker({
   // Map i18n.language to a dayjs locale
   function getDayjsLocale(lang: string) {
     if (["en", "ar", "de"].includes(lang)) return lang;
-    return "en"; // fallback
+    return "en"; //
   }
 
   const direction = i18n.language === "ar" ? "rtl" : "ltr";

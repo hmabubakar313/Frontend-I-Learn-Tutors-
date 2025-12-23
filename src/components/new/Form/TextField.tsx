@@ -26,9 +26,14 @@ const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
       borderRadius: multiline ? "20px" : "60px",
       fontSize: 14,
       height: multiline ? "auto" : "50px !important",
+      boxSizing: "border-box",
 
       "& .MuiOutlinedInput-input": {
-        padding: "9px 20px",
+        boxSizing: "border-box",
+        height: "100%",
+
+        paddingLeft: multiline ? "6px" : "20px",
+        paddingRight: "20px",
       },
 
       "& fieldset": {
