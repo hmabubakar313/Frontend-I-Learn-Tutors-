@@ -184,7 +184,16 @@
     "required_hourly_rate": "السعر بالساعة مطلوب",
     "hourly_rate_must_be_positive": "السعر بالساعة يجب أن يكون رقماً موجباً",
     "required_currency": "العملة مطلوبة",
-    "required_teaching_mode": "اختر نمط التدريس"
+    "required_teaching_mode": "اختر نمط التدريس",
+    "required_password": "كلمة المرور مطلوبة",
+    "password_min_length": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+    "password_lowercase": "يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل",
+    "password_uppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+    "password_number": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+    "password_special_char": "يجب أن تحتوي كلمة المرور على حرف خاص واحد على الأقل",
+    "password_strength.weak": "ضعيفة",
+    "password_strength.medium": "متوسطة",
+    "password_strength.strong": "قوية"
   },
 
   "upload_errors": {

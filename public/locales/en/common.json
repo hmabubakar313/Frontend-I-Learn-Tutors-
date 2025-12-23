@@ -184,7 +184,16 @@
     "required_hourly_rate": "Hourly rate is required",
     "hourly_rate_must_be_positive": "Hourly rate must be a positive number",
     "required_currency": "Currency is required",
-    "required_teaching_mode": "Select teaching mode"
+    "required_teaching_mode": "Select teaching mode",
+    "required_password": "Password is required",
+    "password_min_length": "Password must be at least 8 characters long",
+    "password_lowercase": "Password must contain at least 1 lowercase letter",
+    "password_uppercase": "Password must contain at least 1 uppercase letter",
+    "password_number": "Password must contain at least 1 number",
+    "password_special_char": "Password must contain at least 1 special character",
+    "password_strength.weak": "Weak",
+    "password_strength.medium": "Medium",
+    "password_strength.strong": "Strong"
   },
 
   "upload_errors": {

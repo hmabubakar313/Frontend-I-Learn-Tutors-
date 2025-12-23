@@ -2,6 +2,7 @@ import { Box, Grid } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
+import PasswordStrength from "../../PasswordStrength";
 import type { TutorSignupFormType } from "./schema";
 
 export default function AccountSetup({
@@ -49,6 +50,7 @@ export default function AccountSetup({
               type: "password",
             }}
           />
+          <PasswordStrength password={signupForm.watch("password")} />
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
           <ControlledTextField

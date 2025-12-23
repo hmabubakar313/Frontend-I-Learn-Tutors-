@@ -1,5 +1,6 @@
 import { type CountryCode, isValidPhoneNumber } from "libphonenumber-js";
 import z from "zod";
+import { passwordSchema } from "../../password.schema";
 
 const availabilitySchema = z
   .object({
@@ -161,7 +162,7 @@ export const tutorSignupSchema = z
         message: "form.required_currency",
       }),
     teaching_mode: z.string().min(1, "form.required_teaching_mode"),
-    password: z.string().min(8, "form.password_too_short"),
+    password: passwordSchema,
     confirm_password: z.string(),
   })
   .refine((data) => data.password == data.confirm_password, {
