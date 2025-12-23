@@ -32,7 +32,7 @@ export default function ProgressBar({ step }: { step: number }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          mb: 1,
+          mb: "15px",
           gap: { xs: 0.5, sm: 1 },
         }}
       >

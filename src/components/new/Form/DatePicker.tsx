@@ -107,7 +107,7 @@ export default function DatePicker({
       >
         <StyledOutlinedDatePicker
           {...props}
-          format="DD-MM-YYYY"
+          format="DD/MM/YYYY"
           slots={{
             openPickerIcon: CalenderIcon,
           }}
