@@ -79,7 +79,7 @@ export default function Dropzone({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -88,7 +88,7 @@ export default function Dropzone({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}

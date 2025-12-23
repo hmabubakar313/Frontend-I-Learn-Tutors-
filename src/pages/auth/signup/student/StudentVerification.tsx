@@ -41,6 +41,7 @@ export default function StudentVerification({
           control={signupForm.control}
           name="government_id"
           label={t("auth:register.form.upload.government.id")}
+          isRequired
           onDropAccepted={(acceptedFiles) => {
             signupForm.setValue("government_id", acceptedFiles[0]);
             signupForm.trigger("government_id");

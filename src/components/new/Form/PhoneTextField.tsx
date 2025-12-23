@@ -62,8 +62,10 @@ const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
 
           ...(isRTL && {
             "& .flag": {
-              left: 0,
-              // display: "none",
+              left: 10,
+              "& .arrow": {
+                left: 22,
+              },
             },
           }),
         },
@@ -104,7 +106,7 @@ export default function PhoneTextField({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -113,7 +115,7 @@ export default function PhoneTextField({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}

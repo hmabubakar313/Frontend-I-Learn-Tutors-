@@ -44,7 +44,7 @@ export default function Autocomplete({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -53,7 +53,7 @@ export default function Autocomplete({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}
@@ -82,6 +82,16 @@ export default function Autocomplete({
                 helperText={t(error?.message || "")}
               />
             );
+          }}
+          sx={{
+            "& .MuiInputBase-root": {
+              paddingLeft: "12px !important",
+
+              "& .MuiAutocomplete-endAdornment": {
+                // display: "none",
+                right: "14px",
+              },
+            },
           }}
           {...props}
         />

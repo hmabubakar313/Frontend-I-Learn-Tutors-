@@ -2,6 +2,7 @@ import { Grid } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
+import PasswordStrength from "../../PasswordStrength";
 import type { StudentSignupFormType } from "./schema";
 
 export default function AccountSetup({
@@ -18,6 +19,7 @@ export default function AccountSetup({
           control={control}
           name="email"
           label={t("auth:register.form.email")}
+          isRequired
           placeholder={t("auth:register.form.email.placeholder")}
           TextFieldProps={{ fullWidth: true, name: "email" }}
         />
@@ -28,7 +30,7 @@ export default function AccountSetup({
           name="username"
           label={t("auth:register.form.name")}
           placeholder={t("auth:register.form.name.placeholder")}
-          TextFieldProps={{ fullWidth: true, name: "username" }}
+          TextFieldProps={{ fullWidth: true, name: "username", disabled: true }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
@@ -37,12 +39,14 @@ export default function AccountSetup({
           name="password"
           label={t("auth:register.form.password")}
           placeholder={t("auth:register.form.password.placeholder")}
+          isRequired
           TextFieldProps={{
             fullWidth: true,
             name: "password",
             type: "password",
           }}
         />
+        <PasswordStrength password={signupForm.watch("password")} />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
@@ -50,6 +54,7 @@ export default function AccountSetup({
           name="confirm_password"
           label={t("auth:register.form.confirm_password")}
           placeholder={t("auth:register.form.confirm_password.placeholder")}
+          isRequired
           TextFieldProps={{
             fullWidth: true,
             name: "confirm_password",

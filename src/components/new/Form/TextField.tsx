@@ -26,6 +26,15 @@ const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
       borderRadius: multiline ? "20px" : "60px",
       fontSize: 14,
       height: multiline ? "auto" : "50px !important",
+      boxSizing: "border-box",
+
+      "& .MuiOutlinedInput-input": {
+        boxSizing: "border-box",
+        height: "100%",
+
+        paddingLeft: multiline ? "6px" : "20px",
+        paddingRight: "20px",
+      },
 
       "& fieldset": {
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -68,7 +77,7 @@ export default function TextField({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -77,7 +86,7 @@ export default function TextField({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}

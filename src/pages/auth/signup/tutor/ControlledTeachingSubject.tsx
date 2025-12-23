@@ -63,6 +63,7 @@ export default function ControlledTeachingSubject<T extends FieldValues>({
               }}
             >
               {t("tutor-signup:form.teaching_subjects.label")}
+              <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
             </InputLabel>
             <Box sx={{ maxHeight: 130, overflowY: "auto", mb: 1 }}>
               <FormGroup sx={{ ml: 0.3 }}>

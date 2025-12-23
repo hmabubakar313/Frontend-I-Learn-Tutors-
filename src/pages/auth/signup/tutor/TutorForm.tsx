@@ -15,13 +15,14 @@ import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
 import { tutorSignupSchema } from "./schema";
 import TeachingAndProfile from "./TeachingAndProfile";
+import { stepFields } from "./utils";
 import Verification from "./Verification";
 
 export default function TutorForm() {
   const signupForm = useForm({
     resolver: zodResolver(tutorSignupSchema),
     defaultValues: {
-      name: "",
+      username: "",
       phoneData: {
         countryData: {},
         dirtyPhoneNumber: "",
@@ -58,6 +59,10 @@ export default function TutorForm() {
       teaching_mode: "",
       password: "",
       confirm_password: "",
+      currency: {
+        label: "currency.usd",
+        value: "USD",
+      },
     },
     mode: "onChange",
   });
@@ -86,99 +91,56 @@ export default function TutorForm() {
     5: <AccountSetup signupForm={signupForm} />,
   };
 
+  const isCurrentStepValid = stepFields[step].every(
+    (field) =>
+      !signupForm.formState.errors?.[
+        field as keyof typeof signupForm.formState.errors
+      ] &&
+      (() => {
+        const value = signupForm.getValues(field);
+        if (Array.isArray(value)) return value.length > 0;
+        if (typeof value === "object")
+          return value && Object.keys(value).length > 0;
+        return Boolean(value);
+      })(),
+  );
+
+  function validateCurrentStep() {
+    return signupForm.trigger(stepFields[step]);
+  }
+
+  function shakeNow() {
+    setShake(true);
+    setTimeout(() => setShake(false), 1000);
+  }
+
   function handleNext() {
     if (shake) return;
 
-    if (step == 1) {
-      signupForm
-        .trigger([
-          "name",
-          "email",
-          "dob",
-          "gender",
-          "phoneData",
-          "address_line1",
-          "address_line2",
-          "city",
-          "postal_code",
-          "country",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(2);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
-    } else if (step == 2) {
-      signupForm
-        .trigger([
-          "experience_years",
-          "bio",
-          "cv",
-          "certificate",
-          "qualification",
-          "other_certifications",
-          "age_group",
-          "teaching_subjects",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(3);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
-    } else if (step == 3) {
-      signupForm
-        .trigger([
-          "profile_picture",
-          "government_id",
-          "dbs_check",
-          "dbs_issue_date",
-          "dbs_reason",
-          "certificate_number",
-          "gdpr_and_safeguard",
-          "payment_terms",
-        ])
-        .then((isValid) => {
-          if (isValid) {
-            setDirection("left");
-            setStep(4);
-          } else {
-            setShake(true);
-            setTimeout(() => setShake(false), 300);
-          }
-        });
-    } else if (step == 4) {
-      signupForm.trigger(["hourly_rate", "currency"]).then((isValid) => {
-        if (isValid) {
-          setDirection("left");
-          setStep(5);
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 300);
-        }
-      });
-    } else {
-      // Validate step 3 fields and submit
-      signupForm.trigger().then((isValid) => {
-        if (isValid) {
-          // Handle form submission
-          signupForm.handleSubmit((_data) => {
-            alert("Form completed ready to be submitted!");
-            // Submit to API
-          })();
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 1000);
-        }
-      });
+    if (step == 5) {
+      signupForm.handleSubmit(
+        (data) => {
+          console.log("data", data);
+          alert("Form completed ready to be submitted!");
+          // submit to API here
+        },
+        () => {
+          // invalid submit
+          shakeNow();
+        },
+      )();
+      return;
     }
+
+    validateCurrentStep().then((isValid) => {
+      if (!isValid) {
+        shakeNow();
+        return;
+      }
+
+      setDirection("left");
+      setStep((prev) => (prev + 1) as 1 | 2 | 3 | 4 | 5);
+    });
   }
 
   function getSlideDirection(dir: "left" | "right") {
@@ -187,50 +149,59 @@ export default function TutorForm() {
   }
 
   return (
-    <AuthWrapper sx={{ justifyContent: "space-between", overflow: "hidden" }}>
-      <Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <IconButton
+    <AuthWrapper sx={{ overflow: "hidden" }}>
+      <Box
+        flex={1}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "30px",
+        }}
+      >
+        <Box>
+          <Box
             sx={{
-              width: 40,
-              height: 40,
-              bgcolor: theme.palette.button.secondary,
-              "&:hover": {
-                bgcolor: theme.palette.button.secondary,
-                opacity: 0.9,
-              },
-            }}
-            onClick={() => {
-              if (step == 1) {
-                return navigate("..");
-              }
-
-              setDirection("right");
-              setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
             }}
           >
-            <ArrowBackIosNewRoundedIcon
+            <IconButton
               sx={{
-                color: "#fff",
-                width: 24,
-                height: 24,
-                rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                width: 40,
+                height: 40,
+                bgcolor: theme.palette.button.secondary,
+                "&:hover": {
+                  bgcolor: theme.palette.button.secondary,
+                  opacity: 0.9,
+                },
               }}
-            />
-          </IconButton>
+              onClick={() => {
+                if (step == 1) {
+                  return navigate("..");
+                }
 
-          <Typography fontWeight={600} variant="h5" fontSize={24}>
-            {t("auth:register.title")}
-          </Typography>
-          <LanguageSwitcher />
+                setDirection("right");
+                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
+              }}
+            >
+              <ArrowBackIosNewRoundedIcon
+                sx={{
+                  color: "#fff",
+                  width: 24,
+                  height: 24,
+                  rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                }}
+              />
+            </IconButton>
+
+            <Typography fontWeight={600} variant="h5" fontSize={24}>
+              {t("auth:register.title")}
+            </Typography>
+            <LanguageSwitcher />
+          </Box>
+          <ProgressBar step={step} />
         </Box>
-        <ProgressBar step={step} />
 
         <Slide
           key={step}
@@ -239,6 +210,7 @@ export default function TutorForm() {
           in={true}
           mountOnEnter
           unmountOnExit
+          style={{ display: "flex" }}
         >
           <Box
             sx={{
@@ -246,6 +218,7 @@ export default function TutorForm() {
                 animation: "shake 0.3s",
               }),
               ...shakeAnimation,
+              flex: 1,
             }}
           >
             {steps[step]}
@@ -256,11 +229,12 @@ export default function TutorForm() {
       {step != 4 && (
         <Box sx={{ textAlign: "center", mt: 4 }}>
           <Button
-            label={t("tutor-signup:button.next")}
+            label={t(`tutor-signup:button.${step == 5 ? "submit" : "next"}`)}
             variant="contained"
-            sx={{ maxWidth: 300 }}
+            sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
+            disabled={!isCurrentStepValid}
           />
         </Box>
       )}

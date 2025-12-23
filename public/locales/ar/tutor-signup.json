@@ -5,7 +5,7 @@
   "step_4.label": "التوافر",
   "step_5.label": "إعداد الحساب",
   "button.next": "التالي",
-  "button. submit": "إنشاء حساب مجاني",
+  "button.submit": "إنشاء حساب مجاني",
   "form": {
     "full_name.label": "الاسم الكامل",
     "full_name.placeholder": "أدخل اسمك الكامل",
@@ -78,24 +78,24 @@
       "philosophy": "الفلسفة",
       "business_studies": "دراسات الأعمال"
     },
-    "upload.government_id.label": "الهوية الحكومية",
+    "upload.government_id.label": "تحميل الهوية الحكومية",
     "upload.dbs_check.label": "فحص DBS / فحص السجل الجنائي",
     "dbs_issue_date.label": "تاريخ إصدار DBS",
     "certificate_number.label": "رقم الشهادة",
     "certificate_number.placeholder": "CERT-AX92-5581",
     "why_dbs_required.label": "لماذا يُطلب DBS",
-    "why_dbs_required. placeholder": "السبب...",
+    "why_dbs_required.placeholder": "اكتب",
     "step.label": "خطوة",
     "weekly_availability.label": "التوافر الأسبوعي",
     "custom_availability_note.label": "ملاحظة التوافر (اختياري)",
-
+    "custom_availability_note.placeholder": "اكتب",
 
     "hourly_rate.label": "السعر بالساعة",
     "hourly_rate.placeholder": "50",
     "teaching_mode.label": "نمط التدريس",
     "teaching_mode.online.label": "عبر الإنترنت",
     "teaching_mode.in_person.label": "شخصياً",
-    "teaching_mode.both.label": "مختلط",
+    "teaching_mode.both.label": "كلاهما",
     "teaching_radius. label": "نطاق التدريس",
     "teaching_radius.km.label": "كم",
     "first_free_class.label": "تقديم الحصة الأولى مجاناً",
@@ -209,6 +209,9 @@
           ]
         }
       ]
+    },
+    "upload_consent": {
+      "checkbox.label": "أؤكد أن جميع المستندات المحملة أصلية."
     },
     "button.confirm": "تأكيد"
   }

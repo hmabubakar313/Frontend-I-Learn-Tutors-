@@ -20,13 +20,14 @@ export default function TeachingAndProfile({
   const { t } = useTranslation();
 
   return (
-    <Grid container spacing="13px" mt={4}>
+    <Grid container spacing="13px" sx={{ width: "100%" }}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           control={control}
           name="experience_years"
           label={t("tutor-signup:form.experience_years.label")}
           placeholder={t("tutor-signup:form.experience_years.placeholder")}
+          isRequired
           TextFieldProps={{
             fullWidth: true,
             name: "experience_years",
@@ -39,6 +40,7 @@ export default function TeachingAndProfile({
           name="bio"
           label={t("tutor-signup:form.bio.label")}
           placeholder={t("tutor-signup:form.bio.placeholder")}
+          isRequired
           TextFieldProps={{
             fullWidth: true,
             name: "bio",
@@ -52,6 +54,7 @@ export default function TeachingAndProfile({
           control={control}
           name="cv"
           label={t("tutor-signup:form.upload.cv.label")}
+          isRequired
           DropzoneProps={{
             accept: { "application/pdf": [".pdf"] },
           }}
@@ -79,6 +82,7 @@ export default function TeachingAndProfile({
           name="qualification"
           label={t("tutor-signup:form.qualification.label")}
           placeholder={t("tutor-signup:form.qualification.placeholder")}
+          isRequired
           options={qualificationOptions}
         />
 

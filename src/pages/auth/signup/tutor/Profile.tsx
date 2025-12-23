@@ -18,12 +18,12 @@ export default function Profile({
   const { t } = useTranslation();
 
   return (
-    <Grid container mt={4} columnSpacing={1}>
+    <Grid container columnSpacing={1}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
           label={t("tutor-signup:form.full_name.label")}
           control={control}
-          name="name"
+          name="username"
           placeholder={t("tutor-signup:form.full_name.placeholder")}
           isRequired
           TextFieldProps={{ fullWidth: true, name: "name" }}
@@ -48,6 +48,7 @@ export default function Profile({
           control={control}
           name="dob"
           label={t("tutor-signup:form.date_of_birth.label")}
+          isRequired
           DatePickerProps={{
             name: "dob",
             disableFuture: true,
@@ -60,6 +61,7 @@ export default function Profile({
           name="gender"
           label={t("tutor-signup:form.gender.label")}
           options={genderOptions}
+          isRequired
           placeholder={t("tutor-signup:form.gender.placeholder")}
         />
       </Grid>
@@ -68,6 +70,7 @@ export default function Profile({
           control={control}
           name="phoneData.dirtyPhoneNumber"
           label={t("tutor-signup:form.phone_number.label")}
+          isRequired
           onPhoneNumberChange={(rawPhone, country) => {
             signupForm.setValue("phoneData.rawPhoneNumber", rawPhone);
             signupForm.setValue("phoneData.countryData", country);
@@ -119,6 +122,7 @@ export default function Profile({
           name="country"
           label={t("tutor-signup:form.country.label")}
           options={countriesOptions}
+          isRequired
           placeholder={t("tutor-signup:form.country.placeholder")}
         />
       </Grid>

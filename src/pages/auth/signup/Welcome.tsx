@@ -140,7 +140,7 @@ export default function Welcome() {
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: 2,
+            gap: "19px",
           }}
         >
           <Box sx={{ flex: 1 }}>
@@ -207,7 +207,7 @@ export default function Welcome() {
           <Button
             label={t("auth:register.button.next")}
             variant="contained"
-            sx={{ maxWidth: 390 }}
+            sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
           />

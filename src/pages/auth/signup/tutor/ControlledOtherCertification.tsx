@@ -62,7 +62,8 @@ export default function ControlledOtherCertification<T extends FieldValues>({
                 fontSize: 16,
               }}
             >
-              {t("tutor-signup:form.other_certifications.label")}
+              {t("tutor-signup:form.other_certifications.label")}{" "}
+              <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
             </InputLabel>
             <FormGroup sx={{ ml: 0.3 }}>
               {otherCertificationOptions.map((option) => (

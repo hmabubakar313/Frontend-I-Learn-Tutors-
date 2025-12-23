@@ -6,6 +6,7 @@
   "step_5.label": "Account Setup",
   "button.next": "Next",
   "button.submit": "Create Free Account",
+
   "form": {
     "full_name.label": "Full Name",
     "full_name.placeholder": "Enter your full name",
@@ -78,23 +79,24 @@
       "philosophy": "Philosophy",
       "business_studies": "Business Studies"
     },
-    "upload.government_id.label": "Government ID",
+    "upload.government_id.label": "Upload Government ID",
     "upload.dbs_check.label": "DBS/ Background Check",
     "dbs_issue_date.label": "DBS Issue Date",
     "certificate_number.label": "Certificate Number",
     "certificate_number.placeholder": "CERT-AX92-5581",
     "why_dbs_required.label": "Why DBS Required",
-    "why_dbs_required.placeholder": "Reason...",
+    "why_dbs_required.placeholder": "Write",
     "step.label": "Step",
     "weekly_availability.label": "Weekly Availability",
     "custom_availability_note.label": "Custom Availability (Optional)",
+    "custom_availability_note.placeholder": "Write",
 
     "hourly_rate.label": "Hourly Rate",
     "hourly_rate.placeholder": "50",
     "teaching_mode.label": "Teaching Mode",
     "teaching_mode.online.label": "Online",
     "teaching_mode.in_person.label": "In-Person",
-    "teaching_mode.both.label": "Hybrid",
+    "teaching_mode.both.label": "Both",
     "teaching_radius.label": "Teaching Radius",
     "teaching_radius.km.label": "km",
     "first_free_class.label": "Offer First Class Free",
@@ -113,7 +115,7 @@
   },
   "policies": {
     "payment_terms": {
-      "checkbox.label": "I accept the <0>Payment terms</0> and confirm card authorization.",
+      "checkbox.label": "<0>Payment terms</0> and confirm card authorization.",
       "title": "Terms & Conditions",
       "sections": [
         {
@@ -208,6 +210,9 @@
           ]
         }
       ]
+    },
+    "upload_consent": {
+      "checkbox.label": "I confirm that all uploaded documents are authentic."
     },
     "button.confirm": "Confirm"
   }

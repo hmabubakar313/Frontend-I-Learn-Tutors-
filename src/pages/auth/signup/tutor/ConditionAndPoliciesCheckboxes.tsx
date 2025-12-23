@@ -100,7 +100,23 @@ export default function ConditionAndPoliciesCheckboxes({
 
   return (
     <>
-      <FormGroup sx={{ mt: 2 }}>
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={watch("upload_consent")}
+            onChange={(e) => {
+              setValue("upload_consent", e.target.checked);
+              trigger("upload_consent");
+            }}
+          />
+        }
+        label={
+          <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Trans i18nKey="tutor-signup:policies.upload_consent.checkbox.label" />
+          </Typography>
+        }
+      />
+      <FormGroup>
         <FormControlLabel
           control={
             <Checkbox
@@ -123,7 +139,7 @@ export default function ConditionAndPoliciesCheckboxes({
                     style={{
                       background: "none",
                       border: "none",
-                      color: "inherit",
+                      color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,
@@ -158,7 +174,7 @@ export default function ConditionAndPoliciesCheckboxes({
                     style={{
                       background: "none",
                       border: "none",
-                      color: "inherit",
+                      color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,
@@ -173,7 +189,9 @@ export default function ConditionAndPoliciesCheckboxes({
         />
       </FormGroup>
 
-      {(errors.gdpr_and_safeguard || errors.payment_terms) && (
+      {(errors.gdpr_and_safeguard ||
+        errors.payment_terms ||
+        errors.upload_consent) && (
         <Typography variant="body2" color="error" mt={1}>
           {t("form.required_policies")}
         </Typography>
@@ -207,7 +225,7 @@ function PolicyDailog(props: PolicyDailogProps) {
       open={open}
       sx={{
         "& .MuiBackdrop-root": {
-          bgcolor: "transparent",
+          bgcolor: "#F5F5F5",
         },
       }}
       PaperComponent={Container}
@@ -273,34 +291,44 @@ function PolicyDailog(props: PolicyDailogProps) {
           border: "1px solid #E7E7E7",
           borderRadius: "20px",
           p: 0,
+          display: "flex",
+          flexDirection: "column",
         }}
       >
-        {sections.map((policy) => (
-          <Box key={`payment-${policy.title}`} p={2}>
-            <Typography fontSize={14} fontWeight={700}>
-              <Trans i18nKey={policy.title} />
-            </Typography>
+        <Box sx={{ flex: 1, p: 2 }}>
+          {sections.map((policy) => (
+            <Box key={`payment-${policy.title}`}>
+              <Typography fontSize={14} fontWeight={700}>
+                <Trans i18nKey={policy.title} />
+              </Typography>
 
-            <Typography fontSize={14} fontWeight={500} color="#6C717A">
-              <Trans i18nKey={policy.description} />
-            </Typography>
-            <br />
-            <ul
-              style={{
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#6C717A",
-                listStyle: "disc",
-                listStylePosition: "inside",
-                paddingLeft: "10px",
-              }}
-            >
-              {policy.list.map((item) => (
-                <li key={`what_we_offer-${item}`}>{item}</li>
-              ))}
-            </ul>
-          </Box>
-        ))}
+              {policy.description && (
+                <Typography
+                  fontSize={14}
+                  fontWeight={500}
+                  color="#6C717A"
+                  mb={2}
+                >
+                  <Trans i18nKey={policy.description} />
+                </Typography>
+              )}
+              <ul
+                style={{
+                  fontWeight: 500,
+                  listStyle: "disc",
+                  fontSize: 14,
+                  paddingLeft: "17px",
+                  color: "#575757",
+                }}
+              >
+                {policy.list.map((item) => (
+                  <li key={`what_we_offer-${item}`}>{item}</li>
+                ))}
+              </ul>
+            </Box>
+          ))}
+        </Box>
+
         <Box
           pl={2}
           sx={{
@@ -331,6 +359,7 @@ function PolicyDailog(props: PolicyDailogProps) {
                       style={{
                         textDecoration: "underline",
                         fontWeight: 700,
+                        color: "#287C74",
                       }}
                     />,
                   ]}

@@ -1,4 +1,5 @@
 import type { AutocompleteOption } from "@/components/new/Form/Autocomplete";
+import type { TutorSignupFormType } from "./schema";
 
 export const qualificationOptions: AutocompleteOption[] = [
   {
@@ -417,3 +418,38 @@ export const currencyOptions: AutocompleteOption[] = [
   { label: "currency.zmw", value: "ZMW" }, // Zambian Kwacha
   { label: "currency.zwl", value: "ZWL" }, // Zimbabwean Dollar
 ];
+
+export const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
+  1: [
+    "username",
+    "email",
+    "dob",
+    "gender",
+    "phoneData",
+    "address_line1",
+    "city",
+    "postal_code",
+    "country",
+  ],
+  2: [
+    "experience_years",
+    "bio",
+    "cv",
+    "qualification",
+    "other_certifications",
+    "age_group",
+    "teaching_subjects",
+  ],
+  3: [
+    "profile_picture",
+    "government_id",
+    "dbs_check",
+    "dbs_issue_date",
+    "dbs_reason",
+    "certificate_number",
+    "gdpr_and_safeguard",
+    "payment_terms",
+  ],
+  4: ["hourly_rate", "currency"],
+  5: ["email", "username", "password", "confirm_password"],
+};

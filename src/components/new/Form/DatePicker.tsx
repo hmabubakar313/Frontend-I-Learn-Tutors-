@@ -24,16 +24,6 @@ export interface DatePickerProps extends MUIDatePickerProps {
 const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
   ({ theme, error }) => ({
     "&.MuiFormControl-root": {
-      borderRadius: "60px",
-
-      "& .MuiPickersSectionList-root": {
-        height: 50,
-      },
-
-      "& .MuiButtonBase-root": {
-        marginRight: -8,
-      },
-
       "& fieldset": {
         borderRadius: "60px",
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -48,6 +38,13 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
           ? theme.palette.error.main
           : theme.palette.primary.main,
         borderWidth: 2,
+      },
+
+      "& .MuiPickersInputBase-root": {
+        height: "50px !important",
+        borderRadius: 60,
+        paddingRight: "20px",
+        paddingLeft: "20px",
       },
     },
   }),
@@ -71,7 +68,7 @@ export default function DatePicker({
   // Map i18n.language to a dayjs locale
   function getDayjsLocale(lang: string) {
     if (["en", "ar", "de"].includes(lang)) return lang;
-    return "en"; // fallback
+    return "en"; //
   }
 
   const direction = i18n.language === "ar" ? "rtl" : "ltr";
@@ -83,7 +80,7 @@ export default function DatePicker({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -92,7 +89,7 @@ export default function DatePicker({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}
@@ -102,7 +99,7 @@ export default function DatePicker({
       >
         <StyledOutlinedDatePicker
           {...props}
-          format="DD-MM-YYYY"
+          format="DD/MM/YYYY"
           slots={{
             openPickerIcon: CalenderIcon,
           }}

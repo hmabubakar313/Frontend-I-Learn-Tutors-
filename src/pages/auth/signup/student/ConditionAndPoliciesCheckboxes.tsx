@@ -110,7 +110,7 @@ export default function ConditionAndPoliciesCheckboxes({
                     style={{
                       background: "none",
                       border: "none",
-                      color: "inherit",
+                      color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,
@@ -145,7 +145,7 @@ export default function ConditionAndPoliciesCheckboxes({
                     style={{
                       background: "none",
                       border: "none",
-                      color: "inherit",
+                      color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,
@@ -180,7 +180,7 @@ export default function ConditionAndPoliciesCheckboxes({
                     style={{
                       background: "none",
                       border: "none",
-                      color: "inherit",
+                      color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,

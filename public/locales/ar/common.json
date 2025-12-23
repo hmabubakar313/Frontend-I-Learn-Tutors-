@@ -139,7 +139,7 @@
 
   "form": {
     "upload.profile": "رفع الملف الشخصي",
-    "upload. file": "رفع ملف",
+    "upload.file": "رفع ملف",
     "required_role": "اختر دور المستخدم",
     "required_full_name": "الاسم الكامل مطلوب",
     "full_name_too_long": "الاسم الكامل طويل جداً",
@@ -152,7 +152,7 @@
     "required_profile_picture": "صورة الملف الشخصي مطلوبة",
     "required_email": "البريد الإلكتروني مطلوب",
     "invalid_email": "البريد الإلكتروني غير صالح",
-    "username_too_short": "اسم المستخدم يجب أن يكون 3 أحرف على الأقل",
+    "username_too_short": "اسم المستخدم يجب أن يكون 5 أحرف على الأقل",
     "username_too_long": "اسم المستخدم يجب ألا يزيد عن 30 حرفاً",
     "password_too_short": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
     "passwords_do_not_match": "كلمات المرور غير متطابقة",
@@ -184,7 +184,16 @@
     "required_hourly_rate": "السعر بالساعة مطلوب",
     "hourly_rate_must_be_positive": "السعر بالساعة يجب أن يكون رقماً موجباً",
     "required_currency": "العملة مطلوبة",
-    "required_teaching_mode": "اختر نمط التدريس"
+    "required_teaching_mode": "اختر نمط التدريس",
+    "required_password": "كلمة المرور مطلوبة",
+    "password_min_length": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+    "password_lowercase": "يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل",
+    "password_uppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+    "password_number": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+    "password_special_char": "يجب أن تحتوي كلمة المرور على حرف خاص واحد على الأقل",
+    "password_strength.weak": "ضعيفة",
+    "password_strength.medium": "متوسطة",
+    "password_strength.strong": "قوية"
   },
 
   "upload_errors": {
