@@ -35,6 +35,21 @@ export function appTheme(language: string = "en") {
         accent4: "#379FFE",
       },
 
+      keystage: {
+        stage1_bg: "#F9ECFF",
+        stage1_text: "#A168BE",
+        stage2_bg: "#EAF5FF",
+        stage2_text: "#3685C7",
+        stage3_bg: "#D3F9D8",
+        stage3_text: "#287C74",
+        stage4_bg: "#FEEFE1",
+        stage4_text: "#FF9F01",
+        aLevels_bg: "#FEE1E1",
+        aLevels_text: "#E51E1E",
+        university_bg: "#EEE1FE",
+        university_text: "#991EE5",
+      },
+
       subject: {
         math: "#F7E5FF",
         physics: "#FFF5DB",
@@ -44,7 +59,6 @@ export function appTheme(language: string = "en") {
 
     typography: {
       fontSize: 12,
-      // "Noto Sans Arabic", sans-serif;
       fontFamily: isArabic
         ? "'Noto Sans Arabic', sans-serif"
         : "'Poppins', sans-serif",
