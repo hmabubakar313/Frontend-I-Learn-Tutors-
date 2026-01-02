@@ -2,6 +2,8 @@
   "tabs.all": "All",
   "tabs.pending": "Pending",
   "tabs.completed": "Completed",
+  "button.ai_hint": "AI Hint",
+  "button.upload": "Upload",
   "key_stages": {
     "stage_1": "Key Stage 1",
     "stage_2": "Key Stage 2",

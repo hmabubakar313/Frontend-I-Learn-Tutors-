@@ -113,12 +113,7 @@ export default function AssignmentHelp() {
                         color: theme.palette.keystage[option.textColor],
                       }}
                     >
-                      {option.label}
-                      {/* {t(
-                        `assignment-help:subjects.${option.label
-                          .replace(/\s+/g, "_")
-                          .toLowerCase()}`
-                      )} */}
+                      {t(`common:subject.${option.label}`)}
                     </Typography>
                   }
                 />

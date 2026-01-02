@@ -7,6 +7,7 @@ import {
   useTheme,
 } from "@mui/material";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import CloudUploadIcon from "@/assets/icons/cloud-upload.svg?react";
 import AIHintIcon from "@/assets/icons/idea.svg?react";
 
@@ -22,6 +23,7 @@ export default function AssignmentCard({
   sx?: SxProps;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <Card
@@ -55,6 +57,7 @@ export default function AssignmentCard({
           fullWidth
           variant="contained"
           sx={{
+            textTransform: "none",
             height: "42px",
             borderRadius: "60px",
             boxShadow: "none",
@@ -67,12 +70,13 @@ export default function AssignmentCard({
           }}
           startIcon={<AIHintIcon width={20} height={20} />}
         >
-          AI Hint
+          {t("assignment-help:button.ai_hint")}
         </Button>
         <Button
           fullWidth
           variant="contained"
           sx={{
+            textTransform: "none",
             height: "42px",
             boxShadow: "none",
             borderRadius: "60px",
@@ -85,7 +89,7 @@ export default function AssignmentCard({
           }}
           startIcon={<CloudUploadIcon width={20} height={20} />}
         >
-          Upload
+          {t("assignment-help:button.upload")}
         </Button>
       </Box>
     </Card>

@@ -68,37 +68,37 @@ export const keyStageOptionsWithIcon: OptionsWithIcon[] = [
 
 export const subjectOptions: Omit<OptionsWithIcon, "value">[] = [
   {
-    label: "General Knowledge",
+    label: "general_knowledge",
     bgColor: "stage3_bg",
     textColor: "stage3_text",
     icon: GeneralKnowledgeIcon,
   },
   {
-    label: "Shakespeare Essay",
+    label: "shakespeare_essay",
     bgColor: "stage1_bg",
     textColor: "stage1_text",
     icon: ShakespeareIcon,
   },
   {
-    label: "Drawing",
+    label: "drawing",
     bgColor: "stage2_bg",
     textColor: "stage2_text",
     icon: DrawingIcon,
   },
   {
-    label: "General Science",
+    label: "general_science",
     bgColor: "stage4_bg",
     textColor: "stage4_text",
     icon: GeneralScienceIcon,
   },
   {
-    label: "Science Labs",
+    label: "science_labs",
     bgColor: "stage1_bg",
     textColor: "stage1_text",
     icon: ScienceLabs,
   },
   {
-    label: "Algebra Problems",
+    label: "algebra_problems",
     bgColor: "stage2_bg",
     textColor: "stage2_text",
     icon: AlgebraProblemsIcon,

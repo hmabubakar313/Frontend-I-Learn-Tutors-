@@ -2,6 +2,8 @@
   "tabs.all": "الكل",
   "tabs.pending": "قيد الانتظار",
   "tabs.completed": "مكتمل",
+  "button.ai_hint": "تلميح الذكاء الاصطناعي",
+  "button.upload": "رفع",
   "key_stages": {
     "stage_1": "المرحلة الأساسية الأولى",
     "stage_2": "المرحلة الأساسية الثانية",
