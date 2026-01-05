@@ -1,7 +1,8 @@
 export const appPath = {
   STUDENT: {
     DASHBOARD: "/dashboard",
-    ASSIGNMENT_HELP: "/assignment-help",
+
+    ASSIGNMENT_HELP: "/learning/assignment-help",
     SUPERPOWER: "/new/learning-hub/superpower",
     INTERACTIVE_LESSONS: "/learn",
     LITTLE_LEARNERS: "/printables",

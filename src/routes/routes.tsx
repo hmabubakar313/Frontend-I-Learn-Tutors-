@@ -143,16 +143,23 @@ const appRoutes = (
       <Route path="/admin/*" element={<AdminDashboard />} />
     </Route>
 
+    {/* Student routes  */}
     <Route element={<NewProtectedRoute requiredRole="student" />}>
       <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
+      {/* Learning Hub  */}
+      <Route
+        path={appPath.STUDENT.ASSIGNMENT_HELP}
+        lazy={() => import("@/pages/student/assignment-help")}
+      />
+
       <Route
         path={appPath.STUDENT.LITTLE_LEARNERS}
         element={<PrintableWorksheets />}
       />
-      <Route
+      {/* <Route
         path={appPath.STUDENT.ASSIGNMENT_HELP}
         element={<AssignmentHelpCenter />}
-      />
+      /> */}
       <Route
         path={appPath.STUDENT.VISUAL_LEARNING}
         element={<VisualLearningWorksheets />}
