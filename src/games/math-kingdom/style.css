@@ -1,46 +1,39 @@
-body {
-  margin: 0;
-  padding: 0;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #000000;
+@font-face {
+	font-family: "regular";
+	src: url("assets/fonts/regular.OTF") format("opentype");
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "medium";
+	src: url("assets/fonts/medium.OTF") format("opentype");
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "bold";
+	src: url("assets/fonts/bold.OTF") format("opentype");
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "heavyItalic";
+	src: url("assets/fonts/heavyItalic.OTF") format("opentype");
+	font-weight: normal;
+	font-style: normal;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  outline: none;
+	outline: none;
 }
 
-#app {
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-@font-face {
-  font-family: "regular";
-  src: url("assets/fonts/regular.OTF") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: "medium";
-  src: url("assets/fonts/medium.OTF") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: "bold";
-  src: url("assets/fonts/bold.OTF") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: "heavyItalic";
-  src: url("assets/fonts/heavyItalic.OTF") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-}
+/* #game-container {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+} */
