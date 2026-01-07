@@ -118,6 +118,10 @@ const appRoutes = (
         lazy={() => import("@/pages/new/student/games")}
       />
       <Route
+        path={appPath.STUDENT.GAME_DETAILS}
+        lazy={() => import("@/pages/new/student/games/details")}
+      />
+      <Route
         path={appPath.STUDENT.FIND_SESSIONS}
         lazy={() => import("@/pages/new/student/find-sessions")}
       />
@@ -191,7 +195,7 @@ const appRoutes = (
       <Route path="/practice" element={<PracticeExercises />} />
       <Route path="/audio-setup" element={<AudioSetup />} />
       <Route path={appPath.STUDENT.MESSAGES} element={<MessagingSystem />} />
-      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route
         path={appPath.STUDENT.PAYMENT_HISTORY}
         element={
@@ -238,7 +242,7 @@ const appRoutes = (
       <Route path="/reset-password" element={<QuickPasswordReset />} />
       <Route path="/reset-password/:token" element={<PasswordResetPage />} />
       <Route path="/subscription" element={<SubscriptionTiers />} />
-      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route path="/printable-worksheets" element={<PrintableWorksheets />} />
       <Route
         path="/british-curriculum"
