@@ -1,6 +1,14 @@
 import { Scene } from "phaser";
 import { apiClient } from "@/services/api";
-import { type IGame, type IGameQuestion, type IGameStage, type QuestionCategory, QuestionDifficulty, QuestionType } from "../../../types";
+import {
+	type IGame,
+	IGameProfile,
+	type IGameQuestion,
+	type IGameStage,
+	type QuestionCategory,
+	QuestionDifficulty,
+	QuestionType,
+} from "../../../types";
 
 const BACKGROUND_TEXTURES = ["division", "multiplication", "subtraction", "addition", "decimals", "geometry", "fraction", "percent"];
 
@@ -13,7 +21,7 @@ export class GameScene extends Scene {
 	private hintBtn!: Phaser.GameObjects.Image;
 	private submitBtn!: Phaser.GameObjects.Image;
 
-	private scoreText!: Phaser.GameObjects.Text;
+	private xpText!: Phaser.GameObjects.Text;
 	private timerText!: Phaser.GameObjects.Text;
 
 	private titleText!: Phaser.GameObjects.Text;
@@ -36,7 +44,7 @@ export class GameScene extends Scene {
 	private width!: number;
 	private height!: number;
 	private title!: string;
-	private score: number = 0;
+	private xp: number = 0;
 	private gameTime: number = 60;
 
 	private paused: boolean = false;
@@ -47,11 +55,16 @@ export class GameScene extends Scene {
 	private question: IGameQuestion | undefined;
 
 	private quizIndex: number = 0;
-	private selectedOption?: string;
+	private selectedAnswer?: string;
 	private answerChecking: boolean = false;
 	private letterColors: number[] = [0x000000, 0xffffff];
 	private optionColors: number[] = [0x000000, 0xffffff];
 	private optionBgTextures: string[] = ["optionBg", "optionBgHover", "correctOptionBg", "wrongOptionBg"];
+	private gameData!: {
+		profile: IGameProfile;
+		game: IGame;
+		stage: IGameStage;
+	};
 
 	constructor() {
 		super("GameScene");
@@ -64,7 +77,7 @@ export class GameScene extends Scene {
 		this.height = this.scale.height;
 
 		this.quizIndex = 0;
-		this.score = 0;
+		this.xp = 0;
 		this.title = this.capitalizeFirstLetter(data.category);
 
 		this.mainBg = this.add.image(this.width / 2, this.height / 2, "library");
@@ -73,8 +86,6 @@ export class GameScene extends Scene {
 		this.gameBg = this.add.image(this.width / 2, this.height / 2, this.bgTexture);
 		this.gameBg.setScale(this.height / this.gameBg.height).setAlpha(1);
 		this.add.rectangle(this.width / 2, this.height / 2, this.width, this.height, 0x000000, 0.5);
-
-		this.addUi();
 
 		this.loadingText = this.add
 			.text(this.width / 2, 180, `Loading...`, {
@@ -86,10 +97,15 @@ export class GameScene extends Scene {
 			})
 			.setOrigin(0.5, 0);
 
-		const gameData = this.game.registry.get("gameData") as {
+		this.gameData = this.game.registry.get("gameData") as {
+			profile: IGameProfile;
 			game: IGame;
 			stage: IGameStage;
 		};
+
+		console.log(this.gameData);
+
+		this.xp = this.gameData.profile.exp;
 
 		this.resultText = this.add
 			.text(this.width / 2, this.height / 2 + 30, "Correct!", {
@@ -102,26 +118,10 @@ export class GameScene extends Scene {
 			.setOrigin(0.5)
 			.setAlpha(0);
 
-		this.fetchGameQuestions(gameData.stage._id, data.category);
-	}
+		this.addUi();
 
-	// Fetch upcoming sessions
-	fetchGameQuestions = async (stageId: string, category: QuestionCategory) => {
-		try {
-			const res = await apiClient.get<{ questions: IGameQuestion[] }>(`/gamification/stages/${stageId}/questions?category=${category}`);
-			const { questions } = res.data;
-			this.questions = questions;
-			if (questions.length <= 0) {
-				this.loadingText.setText("No more questions!");
-				return;
-			}
-			this.loadingText.setVisible(false);
-			this.nextQuiz(this.quizIndex);
-		} catch (err) {
-			console.error("Error fetching games:", err);
-			this.loadingText.setText("Error loading questions!");
-		}
-	};
+		this.fetchGameQuestions(this.gameData.stage._id, data.category);
+	}
 
 	addUi(): void {
 		const gameWidth = this.gameBg.displayWidth;
@@ -156,8 +156,8 @@ export class GameScene extends Scene {
 			.image(this.width / 2 + gameWidth / 2 - 10, 10, "xpIcon")
 			.setScale(0.25)
 			.setOrigin(1, 0);
-		this.scoreText = this.add
-			.text(this.width / 2 + gameWidth / 2 - 60, 16, `${this.score}`, {
+		this.xpText = this.add
+			.text(this.width / 2 + gameWidth / 2 - 60, 16, `${this.xp}`, {
 				color: "white",
 				align: "right",
 				fontSize: "38px",
@@ -184,10 +184,10 @@ export class GameScene extends Scene {
 			.setOrigin(1, 1)
 			.setInteractive({ useHandCursor: true });
 		this.submitBtn.on("pointerup", () => {
-			if (!this.submitted && !this.paused && this.selectedOption) {
+			if (!this.submitted && !this.paused && this.selectedAnswer) {
 				this.paused = true;
 				this.submitted = true;
-				this.checkAnswer(this.selectedOption);
+				this.checkAnswer(this.selectedAnswer);
 			}
 		});
 
@@ -212,8 +212,9 @@ export class GameScene extends Scene {
 
 	nextQuiz(index: number): void {
 		this.paused = false;
-		this.submitted = false;
 		this.hintIndex = 0;
+		this.submitted = false;
+		this.answerChecking = false;
 
 		this.nextBtn.setVisible(false);
 		this.submitBtn.setAlpha(0.9).setVisible(true);
@@ -221,7 +222,7 @@ export class GameScene extends Scene {
 		this.questionText?.destroy();
 		this.optionsUI.forEach((ui) => ui.destroy());
 		this.optionsUI = [];
-		this.selectedOption = undefined;
+		this.selectedAnswer = undefined;
 
 		this.question = this.questions[index];
 		this.addTimer();
@@ -260,8 +261,6 @@ export class GameScene extends Scene {
 	createQuiz() {
 		if (!this.question) return;
 
-		this.answerChecking = false;
-
 		this.letterColors = [0x000000, 0xffffff];
 		this.optionColors = [0x000000, 0xffffff];
 		this.optionBgTextures = ["optionBg", "optionBgHover", "optionBgCorrect", "optionBgWrong"];
@@ -281,7 +280,7 @@ export class GameScene extends Scene {
 		const startY = this.questionText.y + this.questionText.height + 60;
 		const gap = 85;
 
-		if (this.question.type == QuestionType.choice || this.question.type == QuestionType.boolean) {
+		if (this.question.type == QuestionType.choice) {
 			for (const [i, option] of this.question.options.entries()) {
 				const letter = letters[i];
 				const optionUI = this.add.container(this.width / 2, startY + i * gap + 10);
@@ -315,7 +314,7 @@ export class GameScene extends Scene {
 						}
 					})
 					.on("pointerout", () => {
-						if (!this.paused && !this.answerChecking && this.selectedOption !== option) {
+						if (!this.paused && !this.answerChecking && this.selectedAnswer !== option) {
 							optionBg.setTexture(this.optionBgTextures[1]);
 						}
 					})
@@ -329,7 +328,7 @@ export class GameScene extends Scene {
 							optionBg.setTexture(this.optionBgTextures[0]);
 
 							this.submitBtn.setAlpha(1);
-							this.selectedOption = option;
+							this.selectedAnswer = option;
 
 							this.tweens.add({
 								targets: optionBg,
@@ -356,60 +355,66 @@ export class GameScene extends Scene {
 			textInput.addListener("input");
 			textInput.on("input", (event: any) => {
 				const inputText = event.target.value;
-				this.selectedOption = inputText;
+				this.selectedAnswer = inputText;
 			});
 			optionUI.add([optionBg, textInput]);
 			this.optionsUI.push(optionUI);
 		}
 	}
 
-	checkAnswer(selectedOption: string) {
+	async checkAnswer(selectedAnswer: string) {
 		if (!this.question) return;
 		this.answerChecking = true;
+		const result = await this.checkQuestionAnswer(this.question._id, selectedAnswer.trim().toLowerCase());
+		if (result) {
+			if (this.question.type == QuestionType.choice) {
+				const selectedIndex = this.question.options.indexOf(selectedAnswer);
+				const correctIndex = this.question.options.indexOf(result.answer);
 
-		if (this.question.type == QuestionType.choice || this.question.type == QuestionType.boolean) {
-			const selectedIndex = this.question.options.indexOf(selectedOption);
-			const correctIndex = this.question.options.indexOf(this.question.answer);
+				const optionBg = this.optionsUI[selectedIndex].getByName("optionBg") as Phaser.GameObjects.Image;
+				const letterBg = this.optionsUI[selectedIndex].getByName("letterBg") as Phaser.GameObjects.Image;
+				const letterText = this.optionsUI[selectedIndex].getByName("letterText") as Phaser.GameObjects.Text;
+				const optionText = this.optionsUI[selectedIndex].getByName("optionText") as Phaser.GameObjects.Text;
 
-			const optionBg = this.optionsUI[selectedIndex].getByName("optionBg") as Phaser.GameObjects.Image;
-			const letterBg = this.optionsUI[selectedIndex].getByName("letterBg") as Phaser.GameObjects.Image;
-			const letterText = this.optionsUI[selectedIndex].getByName("letterText") as Phaser.GameObjects.Text;
-			const optionText = this.optionsUI[selectedIndex].getByName("optionText") as Phaser.GameObjects.Text;
+				if (result.correct) {
+					if (result.exp) {
+						this.xp = result.exp;
+					}
+					this.xpText.setText(this.xp.toString());
+					optionBg.setTexture(this.optionBgTextures[2]);
+					letterBg.setTexture("letterBgAnswer");
+					letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[0]).rgba);
+					optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[1]).rgba);
 
-			if (selectedOption === this.question.answer) {
-				this.score += 1;
-				this.scoreText.setText(this.score.toString());
-				optionBg.setTexture(this.optionBgTextures[2]);
-				letterBg.setTexture("letterBgAnswer");
-				letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[0]).rgba);
-				optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[1]).rgba);
+					this.showResult(true);
+				} else {
+					optionBg.setTexture(this.optionBgTextures[3]);
+					letterBg.setTexture("letterBgAnswer");
+					letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[0]).rgba);
+					optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[1]).rgba);
 
-				this.showResult(true);
-			} else {
-				optionBg.setTexture(this.optionBgTextures[3]);
-				letterBg.setTexture("letterBgAnswer");
-				letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[0]).rgba);
-				optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[1]).rgba);
+					const optionBgCorrect = this.optionsUI[correctIndex].getByName("optionBg") as Phaser.GameObjects.Image;
+					const letterBgCorrect = this.optionsUI[correctIndex].getByName("letterBg") as Phaser.GameObjects.Image;
+					const letterTextCorrect = this.optionsUI[correctIndex].getByName("letterText") as Phaser.GameObjects.Text;
+					const optionTextCorrect = this.optionsUI[correctIndex].getByName("optionText") as Phaser.GameObjects.Text;
 
-				const optionBgCorrect = this.optionsUI[correctIndex].getByName("optionBg") as Phaser.GameObjects.Image;
-				const letterBgCorrect = this.optionsUI[correctIndex].getByName("letterBg") as Phaser.GameObjects.Image;
-				const letterTextCorrect = this.optionsUI[correctIndex].getByName("letterText") as Phaser.GameObjects.Text;
-				const optionTextCorrect = this.optionsUI[correctIndex].getByName("optionText") as Phaser.GameObjects.Text;
+					optionBgCorrect.setTexture(this.optionBgTextures[2]);
+					letterBgCorrect.setTexture("letterBgAnswer");
+					letterTextCorrect.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[0]).rgba);
+					optionTextCorrect.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[1]).rgba);
 
-				optionBgCorrect.setTexture(this.optionBgTextures[2]);
-				letterBgCorrect.setTexture("letterBgAnswer");
-				letterTextCorrect.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[0]).rgba);
-				optionTextCorrect.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[1]).rgba);
-
-				this.showResult(false);
-			}
-		} else if (this.question.type === QuestionType.writing) {
-			if (selectedOption.trim().toLowerCase() === this.question.answer.trim().toLowerCase()) {
-				this.score += 1;
-				this.scoreText.setText(this.score.toString());
-				this.showResult(true);
-			} else {
-				this.showResult(false);
+					this.showResult(false);
+				}
+			} else if (this.question.type === QuestionType.writing) {
+				if (result.correct) {
+					if (result.exp) {
+						this.xp = result.exp;
+					}
+					this.xpText.setText(this.xp.toString());
+					this.showResult(true);
+				} else {
+					this.showResult(false);
+				}
 			}
 		}
 	}
@@ -443,16 +448,18 @@ export class GameScene extends Scene {
 					this.submitted = false;
 					this.answerChecking = false;
 
-					for (let i = 0; i < this.optionsUI.length; i++) {
-						const optionBg = this.optionsUI[i].getByName("optionBg") as Phaser.GameObjects.Image;
-						const letterBg = this.optionsUI[i].getByName("letterBg") as Phaser.GameObjects.Image;
-						const letterText = this.optionsUI[i].getByName("letterText") as Phaser.GameObjects.Text;
-						const optionText = this.optionsUI[i].getByName("optionText") as Phaser.GameObjects.Text;
+					if (this.question?.type == QuestionType.choice) {
+						for (let i = 0; i < this.optionsUI.length; i++) {
+							const optionBg = this.optionsUI[i].getByName("optionBg") as Phaser.GameObjects.Image;
+							const letterBg = this.optionsUI[i].getByName("letterBg") as Phaser.GameObjects.Image;
+							const letterText = this.optionsUI[i].getByName("letterText") as Phaser.GameObjects.Text;
+							const optionText = this.optionsUI[i].getByName("optionText") as Phaser.GameObjects.Text;
 
-						optionBg.setTexture(this.optionBgTextures[1]);
-						letterBg.setTexture("letterBg");
-						letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[1]).rgba);
-						optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[0]).rgba);
+							optionBg.setTexture(this.optionBgTextures[1]);
+							letterBg.setTexture("letterBg");
+							letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[1]).rgba);
+							optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[0]).rgba);
+						}
 					}
 				},
 				[],
@@ -469,7 +476,17 @@ export class GameScene extends Scene {
 				this.resultText.setAlpha(1).setVisible(true);
 			},
 			onComplete: () => {
-				this.resultText.setAlpha(0).setVisible(false);
+				this.time.delayedCall(1000, () => {
+					this.tweens.add({
+						targets: this.resultText,
+						alpha: { from: 1, to: 0 },
+						duration: 1000,
+						ease: "Sine.easeInOut",
+						onComplete: () => {
+							this.resultText.setAlpha(0).setVisible(false);
+						},
+					});
+				});
 			},
 		});
 	}
@@ -477,7 +494,7 @@ export class GameScene extends Scene {
 	onTimeUp() {
 		if (!this.question) return;
 		this.paused = true;
-		if (this.question.type === QuestionType.choice || this.question.type === QuestionType.boolean) {
+		if (this.question.type === QuestionType.choice) {
 			const correctIndex = this.question.options.indexOf(this.question.answer);
 			const optionBgCorrect = this.optionsUI[correctIndex].getByName("optionBg") as Phaser.GameObjects.Image;
 			const letterBgCorrect = this.optionsUI[correctIndex].getByName("letterBg") as Phaser.GameObjects.Image;
@@ -509,52 +526,56 @@ export class GameScene extends Scene {
 		}
 	}
 
-	showHint() {
+	async showHint() {
 		if (!this.question) return;
 		this.paused = true;
-		const gameWidth = this.gameBg.displayWidth;
-		const hints = this.question.hints;
-		const hint = hints[this.hintIndex];
 
-		this.hintBg = this.createRoundedRect(this.width / 2, this.height / 2, gameWidth * 0.9, this.height * 0.55, 20, 0xbcd9e1, 1);
-		this.hintText = this.add
-			.text(this.width / 2, this.height / 2, `${hint}`, {
-				fontFamily: "heavyItalic",
-				fontSize: "30px",
-				color: "#414141ff",
-				align: "center",
-				fixedWidth: this.gameBg.displayWidth * 0.8,
-			})
-			.setOrigin(0.5);
+		const result = await this.getQuestionHint(this.question._id, this.hintIndex);
+		if (result) {
+			this.hintIndex += 1;
 
-		this.hintIndex += 1;
-		if (this.hintIndex >= hints.length) {
-			this.hintBtn.setTexture("hintFinished");
-		}
+			this.xp = result.exp;
+			this.xpText.setText(this.xp.toString());
 
-		this.crossBtn = this.add
-			.image(this.width / 2 + (gameWidth * 0.9) / 2, this.height / 2 - (this.height * 0.55) / 2, "crossBtn")
-			.setOrigin(1, 0)
-			.setScale(0.6)
-			.setInteractive({ useHandCursor: true });
-		this.crossBtn.on("pointerup", () => {
-			this.tweens.add({
-				targets: this.crossBtn,
-				duration: 100,
-				onComplete: () => {
-					this.tweens.add({
-						targets: this.crossBtn,
-						duration: 120,
-						onComplete: () => {
-							this.paused = false;
-							this.hintBg.destroy();
-							this.hintText.destroy();
-							this.crossBtn.destroy();
-						},
-					});
-				},
+			const gameWidth = this.gameBg.displayWidth;
+
+			this.hintBg = this.createRoundedRect(this.width / 2, this.height / 2, gameWidth * 0.9, this.height * 0.55, 20, 0xbcd9e1, 1);
+			this.hintText = this.add
+				.text(this.width / 2, this.height / 2, `${result.hint}`, {
+					fontFamily: "heavyItalic",
+					fontSize: "30px",
+					color: "#414141ff",
+					align: "center",
+					fixedWidth: gameWidth * 0.8,
+				})
+				.setOrigin(0.5);
+
+			this.crossBtn = this.add
+				.image(this.width / 2 + (gameWidth * 0.9) / 2, this.height / 2 - (this.height * 0.55) / 2, "crossBtn")
+				.setOrigin(1, 0)
+				.setScale(0.6)
+				.setInteractive({ useHandCursor: true });
+			this.crossBtn.on("pointerup", () => {
+				this.tweens.add({
+					targets: this.crossBtn,
+					duration: 100,
+					onComplete: () => {
+						this.tweens.add({
+							targets: this.crossBtn,
+							duration: 120,
+							onComplete: () => {
+								this.paused = false;
+								this.hintBg.destroy();
+								this.hintText.destroy();
+								this.crossBtn.destroy();
+							},
+						});
+					},
+				});
 			});
-		});
+		} else {
+			this.paused = false;
+		}
 	}
 
 	createRoundedRect(x: number, y: number, width: number, height: number, radius = 20, color = 0xffffff, alpha = 1) {
@@ -572,4 +593,43 @@ export class GameScene extends Scene {
 		}
 		return parts.join(" ");
 	}
+
+	fetchGameQuestions = async (stageId: string, category: QuestionCategory) => {
+		try {
+			const res = await apiClient.get<{ questions: IGameQuestion[] }>(`/gamification/stages/${stageId}/questions?category=${category}`);
+			const { questions } = res.data;
+			this.questions = questions;
+			if (questions.length <= 0) {
+				this.loadingText.setText("No more questions!");
+				return;
+			}
+			this.loadingText.setVisible(false);
+			this.nextQuiz(this.quizIndex);
+		} catch (err) {
+			console.error(err);
+			this.loadingText.setText("Error loading questions!");
+		}
+	};
+
+	getQuestionHint = async (questionId: string, hintIndex: number) => {
+		try {
+			const res = await apiClient.post<{ hint: string; exp: number }>(`/gamification/questions/${questionId}/get_hint?index=${hintIndex}`);
+			return res.data;
+		} catch (err) {
+			console.error(err);
+			this.resultText.setText("Error getting hint!");
+		}
+	};
+
+	checkQuestionAnswer = async (questionId: string, selectedAnswer: string) => {
+		try {
+			const res = await apiClient.post<{ correct: boolean; exp?: number; answer: string; message: string }>(
+				`/gamification/questions/${questionId}/check_result?answer=${selectedAnswer}`,
+			);
+			return res.data;
+		} catch (err) {
+			console.error(err);
+			this.resultText.setText("Error checking result!");
+		}
+	};
 }

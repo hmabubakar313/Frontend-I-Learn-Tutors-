@@ -1,5 +1,5 @@
 import { AUTO, DOM, Game } from "phaser";
-import type { IGame, IGameStage } from "@/games/types";
+import type { IGame, IGameProfile, IGameStage } from "@/games/types";
 import { BootScene } from "./scenes/BootScene";
 import { GameScene } from "./scenes/GameScene";
 import { MapScene } from "./scenes/MapScene";
@@ -7,25 +7,22 @@ import { MenuScene } from "./scenes/MenuScene";
 import { PreloaderScene } from "./scenes/PreloaderScene";
 
 const config = {
-  type: AUTO,
-  width: 1280,
-  height: 720,
-  backgroundColor: "#030303ff",
-  dom: { createContainer: true },
-  scale: {
-    mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
-  },
-  scene: [BootScene, PreloaderScene, MenuScene, MapScene, GameScene],
+	type: AUTO,
+	width: 1280,
+	height: 720,
+	backgroundColor: "#030303ff",
+	dom: { createContainer: true },
+	scale: {
+		mode: Phaser.Scale.FIT,
+		autoCenter: Phaser.Scale.CENTER_BOTH,
+	},
+	scene: [BootScene, PreloaderScene, MenuScene, MapScene, GameScene],
 };
 
-const StartGame = (
-  parent: string,
-  gameData: { game: IGame; stage: IGameStage },
-) => {
-  const game = new Game({ ...config, parent });
-  game.registry.set("gameData", gameData);
-  return game;
+const StartGame = (parent: string, gameData: { profile: IGameProfile; game: IGame; stage: IGameStage }) => {
+	const game = new Game({ ...config, parent });
+	game.registry.set("gameData", gameData);
+	return game;
 };
 
 export default StartGame;
