@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BACKEND_URL } from "../services/api";
 import PageLayout from "@/app-layout/PageLayout";
+import { AIAvatarDialog } from "./AIAvatarDialog";
 
 const CompleteWorkingVideoCall = () => {
   const videoRef = useRef(null);
@@ -46,6 +47,7 @@ const CompleteWorkingVideoCall = () => {
   const [aiInput, setAIInput] = useState("");
   const [aiLoading, setAILoading] = useState(false);
   const [aiSessionId, setAISessionId] = useState(null);
+  const [showAIAvatarDialog, setShowAIAvatarDialog] = useState(false);
 
   // 📧 Notification System for Video Calls
   const [showNotificationPanel, setShowNotificationPanel] = useState(false);
@@ -408,16 +410,14 @@ const CompleteWorkingVideoCall = () => {
 
       // Add session message to chat
       const sessionMessage = sessionInfo
-        ? `🎓 Your tutoring session is connected! Session ID: ${sessionId}. ${
-            isRecording
-              ? "This session is being recorded for training and quality purposes."
-              : ""
-          }`
-        : `📹 Video call started. ${
-            isRecording
-              ? "This session is being recorded for training and quality purposes."
-              : ""
-          }`;
+        ? `🎓 Your tutoring session is connected! Session ID: ${sessionId}. ${isRecording
+          ? "This session is being recorded for training and quality purposes."
+          : ""
+        }`
+        : `📹 Video call started. ${isRecording
+          ? "This session is being recorded for training and quality purposes."
+          : ""
+        }`;
 
       setMessages((prev) => [
         ...prev,
@@ -862,9 +862,8 @@ const CompleteWorkingVideoCall = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            message: `[Video Session Context: Student is in a live video tutoring session ${
-              sessionId ? `(Session ID: ${sessionId})` : ""
-            }] ${currentInput}`,
+            message: `[Video Session Context: Student is in a live video tutoring session ${sessionId ? `(Session ID: ${sessionId})` : ""
+              }] ${currentInput}`,
           }),
         }
       );
@@ -951,15 +950,15 @@ const CompleteWorkingVideoCall = () => {
           backgroundColor: status.includes("❌")
             ? "#f8d7da"
             : status.includes("✅") || status.includes("🔴")
-            ? "#d4edda"
-            : "#fff3cd",
+              ? "#d4edda"
+              : "#fff3cd",
           border:
             "1px solid " +
             (status.includes("❌")
               ? "#f5c6cb"
               : status.includes("✅") || status.includes("🔴")
-              ? "#c3e6cb"
-              : "#ffeaa7"),
+                ? "#c3e6cb"
+                : "#ffeaa7"),
           padding: "12px",
           borderRadius: "8px",
           marginBottom: "20px",
@@ -1150,7 +1149,7 @@ const CompleteWorkingVideoCall = () => {
 
           {/* Main Controls */}
           {!stream ? (
-            <div style={{ textAlign: "center" }}>
+            <div style={{ textAlign: "center", display: "flex", gap: "15px", justifyContent: "center", flexWrap: "wrap" }}>
               <button
                 onClick={startVideo}
                 disabled={isStarting}
@@ -1162,12 +1161,43 @@ const CompleteWorkingVideoCall = () => {
                   border: "none",
                   borderRadius: "25px",
                   cursor: isStarting ? "not-allowed" : "pointer",
-                  width: "80%",
-                  maxWidth: "300px",
+                  minWidth: "250px",
                   fontWeight: "600",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseOver={(e) => {
+                  if (!isStarting) e.target.style.backgroundColor = "#059669";
+                }}
+                onMouseOut={(e) => {
+                  if (!isStarting) e.target.style.backgroundColor = "#10b981";
                 }}
               >
                 {isStarting ? "⏳ Connecting..." : "🎥 Start Video Call"}
+              </button>
+
+              <button
+                onClick={() => setShowAIAvatarDialog(true)}
+                disabled={isStarting}
+                style={{
+                  padding: "15px 30px",
+                  fontSize: "18px",
+                  backgroundColor: isStarting ? "#6c757d" : "#8b5cf6",
+                  color: "white",
+                  border: "none",
+                  borderRadius: "25px",
+                  cursor: isStarting ? "not-allowed" : "pointer",
+                  minWidth: "250px",
+                  fontWeight: "600",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseOver={(e) => {
+                  if (!isStarting) e.target.style.backgroundColor = "#7c3aed";
+                }}
+                onMouseOut={(e) => {
+                  if (!isStarting) e.target.style.backgroundColor = "#8b5cf6";
+                }}
+              >
+                {isStarting ? "⏳ Connecting..." : "🤖 Start AI Call"}
               </button>
             </div>
           ) : (
@@ -1384,8 +1414,8 @@ const CompleteWorkingVideoCall = () => {
                       message.sender === "user"
                         ? "#007bff"
                         : message.sender === "system"
-                        ? "#f8f9fa"
-                        : "#6f42c1",
+                          ? "#f8f9fa"
+                          : "#6f42c1",
                     color: message.sender === "system" ? "#666" : "white",
                     padding: "8px 12px",
                     borderRadius: "18px",
@@ -1946,6 +1976,12 @@ const CompleteWorkingVideoCall = () => {
           </div>
         </div>
       )}
+
+      {/* AI Avatar Dialog */}
+      <AIAvatarDialog
+        isOpen={showAIAvatarDialog}
+        onClose={() => setShowAIAvatarDialog(false)}
+      />
     </PageLayout>
   );
 };
