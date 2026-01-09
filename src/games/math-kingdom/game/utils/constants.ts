@@ -1,0 +1,16 @@
+export const MAP_LAYERS = {
+  home: "Home",
+  addition: "Addition",
+  subtraction: "Subtraction-Valley",
+  multiplication: "Multiplication-Mountain",
+  division: "Division-Forest",
+  decimals: "Decimals",
+  geometry: "Geometry",
+  algebra: "Algebra-Dellnd",
+  archipelago: "Archipelago",
+  addition_island: "Addition-Island",
+  calculus_cliffs: "Calculus-Cliffs",
+  statistics_summit: "Statistics-Summit",
+  fraction_fields: "Fraction-Fields",
+  percent_peninsula: "Percent-Peninsula",
+};
