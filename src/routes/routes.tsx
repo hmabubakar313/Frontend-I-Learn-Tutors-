@@ -26,7 +26,7 @@ import LiveTutoringRequest from "@/components/LiveTutoringRequest";
 import MessagingSystem from "@/components/MessagingSystem";
 import MySessions from "@/components/MySessions";
 import ErrorBoundary from "@/components/new/Error/ErrorBoundary";
-import ParentDashboard from "@/components/ParentDashboard";
+// import ParentDashboard from "@/components/ParentDashboard";
 import PasswordResetPage from "@/components/PasswordResetPage";
 import PaymentCancelled from "@/components/PaymentCancelled";
 import PaymentSuccess from "@/components/PaymentSuccess";
@@ -236,6 +236,10 @@ const appRoutes = (
       lazy={() => import("@/pages/auth/signup")}
     >
       <Route
+        path={signupPath.parent}
+        lazy={() => import("@/pages/auth/signup/parent")}
+      />
+      <Route
         path={signupPath.student}
         lazy={() => import("@/pages/auth/signup/student")}
       />
@@ -297,14 +301,14 @@ const appRoutes = (
           </ProtectedRoute>
         }
       />
-      <Route
+      {/* <Route
         path="/parent/*"
         element={
           <ProtectedRoute>
             <ParentDashboard />
           </ProtectedRoute>
         }
-      />
+      /> */}
       <Route path="/video-test" element={<VideoTestQuick />} />
       <Route path="/video-call" element={<RealVideoCall />} />
       <Route path="/UserProfile" element={<UserProfile />} />
