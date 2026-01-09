@@ -25,16 +25,16 @@ if (!root) {
   throw new Error("Root element not found!");
 }
 
-// const clerkFrontendApi = "https://secure-gecko-2.clerk.accounts.dev";
+const clerkFrontendApi = "https://secure-gecko-2.clerk.accounts.dev";
 // const clerkFrontendApi = "https://resolved-gator-63.clerk.accounts.dev";
-const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+const PUBLISHABLE_KEY = import.meta.env.CLERK_PUBLISHABLE_KEY;
 
 const router = createBrowserRouter(createRoutesFromElements(appRoutes));
 
 createRoot(root).render(
   <StrictMode>
     <ClerkProvider
-      // frontendApi={clerkFrontendApi}
+      frontendApi={clerkFrontendApi}
       publishableKey={PUBLISHABLE_KEY}
     >
       <GlobalSnackbar />
