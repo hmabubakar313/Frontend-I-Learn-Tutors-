@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BACKEND_URL } from "../services/api";
 import PageLayout from "@/app-layout/PageLayout";
-import { AIAvatarDialog } from "./AIAvatarDialog";
+import { AIAvatarOverlay } from "./ai-avatar/AIAvatarOverlay";
+
 
 const CompleteWorkingVideoCall = () => {
   const videoRef = useRef(null);
@@ -47,7 +48,8 @@ const CompleteWorkingVideoCall = () => {
   const [aiInput, setAIInput] = useState("");
   const [aiLoading, setAILoading] = useState(false);
   const [aiSessionId, setAISessionId] = useState(null);
-  const [showAIAvatarDialog, setShowAIAvatarDialog] = useState(false);
+  const [showAIAvatar, setShowAIAvatar] = useState(false);
+
 
   // 📧 Notification System for Video Calls
   const [showNotificationPanel, setShowNotificationPanel] = useState(false);
@@ -1176,7 +1178,7 @@ const CompleteWorkingVideoCall = () => {
               </button>
 
               <button
-                onClick={() => setShowAIAvatarDialog(true)}
+                onClick={() => setShowAIAvatar(true)}
                 disabled={isStarting}
                 style={{
                   padding: "15px 30px",
@@ -1978,9 +1980,11 @@ const CompleteWorkingVideoCall = () => {
       )}
 
       {/* AI Avatar Dialog */}
-      <AIAvatarDialog
-        isOpen={showAIAvatarDialog}
-        onClose={() => setShowAIAvatarDialog(false)}
+
+      {/* AI Avatar Overlay */}
+      <AIAvatarOverlay
+        isOpen={showAIAvatar}
+        onClose={() => setShowAIAvatar(false)}
       />
     </PageLayout>
   );
