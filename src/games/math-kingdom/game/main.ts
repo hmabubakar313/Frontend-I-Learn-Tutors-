@@ -1,10 +1,11 @@
-import { AUTO, DOM, Game } from "phaser";
+import { AUTO, Game } from "phaser";
 import type { IGame, IGameProfile, IGameStage } from "@/games/types";
 import { BootScene } from "./scenes/BootScene";
 import { GameScene } from "./scenes/GameScene";
 import { MapScene } from "./scenes/MapScene";
 import { MenuScene } from "./scenes/MenuScene";
 import { PreloaderScene } from "./scenes/PreloaderScene";
+import UIScene from "./scenes/UIScene";
 
 const config = {
 	type: AUTO,
@@ -16,7 +17,7 @@ const config = {
 		mode: Phaser.Scale.FIT,
 		autoCenter: Phaser.Scale.CENTER_BOTH,
 	},
-	scene: [BootScene, PreloaderScene, MenuScene, MapScene, GameScene],
+	scene: [BootScene, PreloaderScene, MenuScene, MapScene, GameScene, UIScene],
 };
 
 const StartGame = (parent: string, gameData: { profile: IGameProfile; game: IGame; stage: IGameStage }) => {

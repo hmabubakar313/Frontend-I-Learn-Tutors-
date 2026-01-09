@@ -23,9 +23,9 @@ export default class AudioManager extends Phaser.GameObjects.Container {
 		this.setDepth(9999);
 		scene.add.existing(this);
 
-		let sv = localStorage.getItem("GreendaleSoundVolume");
+		let sv = localStorage.getItem("MkSoundVolume");
 		this.sfxVolume = sv ? parseFloat(sv) : 1;
-		let mv = localStorage.getItem("GreendaleMusicVolume");
+		let mv = localStorage.getItem("MkMusicVolume");
 		this.musicVolume = mv ? parseFloat(mv) : 1;
 	}
 
@@ -89,7 +89,7 @@ export default class AudioManager extends Phaser.GameObjects.Container {
 
 	updateSfxVolume(value: number) {
 		this.sfxVolume = value;
-		localStorage.setItem("GreendaleSoundVolume", value.toString());
+		localStorage.setItem("MkSoundVolume", value.toString());
 		this.sfxSounds.forEach((sound) => {
 			sound.setVolume(value);
 		});
@@ -101,7 +101,7 @@ export default class AudioManager extends Phaser.GameObjects.Container {
 
 	updateMusicVolume(value: number) {
 		this.musicVolume = value;
-		localStorage.setItem("GreendaleMusicVolume", value.toString());
+		localStorage.setItem("MkMusicVolume", value.toString());
 		this.musicSounds.forEach((sound) => {
 			sound.setVolume(value);
 		});

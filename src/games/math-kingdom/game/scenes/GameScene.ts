@@ -9,6 +9,8 @@ import {
 	QuestionDifficulty,
 	QuestionType,
 } from "../../../types";
+import UIScene from "./UIScene";
+import AudioManager from "../utils/AudioManager";
 
 const BACKGROUND_TEXTURES = ["division", "multiplication", "subtraction", "addition", "decimals", "geometry", "fraction", "percent"];
 
@@ -34,13 +36,10 @@ export class GameScene extends Scene {
 	private hintText!: Phaser.GameObjects.Text;
 	private nextBtn!: Phaser.GameObjects.Image;
 	private crossBtn!: Phaser.GameObjects.Image;
-
 	private timerEvent!: Phaser.Time.TimerEvent;
-
 	private optionsUI: Phaser.GameObjects.Container[] = [];
 
 	private bgTexture: string = "division";
-
 	private width!: number;
 	private height!: number;
 	private title!: string;
@@ -56,7 +55,6 @@ export class GameScene extends Scene {
 
 	private quizIndex: number = 0;
 	private selectedAnswer?: string;
-	private answerChecking: boolean = false;
 	private letterColors: number[] = [0x000000, 0xffffff];
 	private optionColors: number[] = [0x000000, 0xffffff];
 	private optionBgTextures: string[] = ["optionBg", "optionBgHover", "correctOptionBg", "wrongOptionBg"];
@@ -66,15 +64,21 @@ export class GameScene extends Scene {
 		stage: IGameStage;
 	};
 
+	private textInput?: Phaser.GameObjects.DOMElement;
+	private audioManager!: AudioManager;
+
 	constructor() {
 		super("GameScene");
 	}
 
 	create(data: { category: QuestionCategory }): void {
-		this.cameras.main.fadeIn(300);
-
 		this.width = this.scale.width;
 		this.height = this.scale.height;
+
+		const ui = this.game.scene.getScene("UIScene") as UIScene;
+		this.audioManager = ui.audioManager;
+
+		this.cameras.main.fadeIn(300);
 
 		this.quizIndex = 0;
 		this.xp = 0;
@@ -102,8 +106,6 @@ export class GameScene extends Scene {
 			game: IGame;
 			stage: IGameStage;
 		};
-
-		console.log(this.gameData);
 
 		this.xp = this.gameData.profile.exp;
 
@@ -149,6 +151,7 @@ export class GameScene extends Scene {
 			.setScale(0.3)
 			.setInteractive({ useHandCursor: true });
 		this.backBtn.on("pointerup", () => {
+			this.audioManager.playSfx("click_sound");
 			this.scene.start("MapScene");
 		});
 
@@ -170,8 +173,8 @@ export class GameScene extends Scene {
 			.setOrigin(0, 1)
 			.setScale(0.3)
 			.setInteractive({ useHandCursor: true });
-
 		this.hintBtn.on("pointerup", () => {
+			this.audioManager.playSfx("click_sound");
 			if (!this.paused && this.hintIndex < (this.question?.hints.length || 0)) {
 				this.showHint();
 			}
@@ -184,9 +187,8 @@ export class GameScene extends Scene {
 			.setOrigin(1, 1)
 			.setInteractive({ useHandCursor: true });
 		this.submitBtn.on("pointerup", () => {
+			this.audioManager.playSfx("click_sound");
 			if (!this.submitted && !this.paused && this.selectedAnswer) {
-				this.paused = true;
-				this.submitted = true;
 				this.checkAnswer(this.selectedAnswer);
 			}
 		});
@@ -198,6 +200,7 @@ export class GameScene extends Scene {
 			.setVisible(false)
 			.setInteractive({ useHandCursor: true });
 		this.nextBtn.on("pointerup", () => {
+			this.audioManager.playSfx("click_sound");
 			if (this.submitted) {
 				this.quizIndex += 1;
 				if (this.quizIndex < this.questions.length) {
@@ -214,7 +217,6 @@ export class GameScene extends Scene {
 		this.paused = false;
 		this.hintIndex = 0;
 		this.submitted = false;
-		this.answerChecking = false;
 
 		this.nextBtn.setVisible(false);
 		this.submitBtn.setAlpha(0.9).setVisible(true);
@@ -222,6 +224,7 @@ export class GameScene extends Scene {
 		this.questionText?.destroy();
 		this.optionsUI.forEach((ui) => ui.destroy());
 		this.optionsUI = [];
+		this.textInput = undefined;
 		this.selectedAnswer = undefined;
 
 		this.question = this.questions[index];
@@ -309,17 +312,18 @@ export class GameScene extends Scene {
 				optionBg
 					.setInteractive({ useHandCursor: true })
 					.on("pointerover", () => {
-						if (!this.paused && !this.answerChecking) {
+						if (!this.paused) {
 							optionBg.setTexture(this.optionBgTextures[0]);
 						}
 					})
 					.on("pointerout", () => {
-						if (!this.paused && !this.answerChecking && this.selectedAnswer !== option) {
+						if (!this.paused && this.selectedAnswer !== option) {
 							optionBg.setTexture(this.optionBgTextures[1]);
 						}
 					})
 					.on("pointerup", () => {
-						if (!this.paused && !this.answerChecking) {
+						this.audioManager.playSfx("click_sound");
+						if (!this.paused) {
 							this.optionsUI.forEach((ui) => {
 								const optionBg = ui.getByName("optionBg") as Phaser.GameObjects.Image;
 								optionBg.setTexture(this.optionBgTextures[1]);
@@ -347,24 +351,25 @@ export class GameScene extends Scene {
 		} else if (this.question.type == QuestionType.writing) {
 			const optionUI = this.add.container(this.width / 2, startY + gap / 2);
 			const optionBg = this.add.image(0, 0, this.optionBgTextures[1]).setScale(0.7);
-			const textInput = this.add
+			this.textInput = this.add
 				.dom(0, 0)
 				.createFromHTML(
 					'<input type="text" id="answerInput" name="answerInput" maxlength="10" style="width: 300px; height: 40px; font-size: 24px; padding: 5px; border: none; border-radius: 8px; text-align: center;" placeholder="Type your answer here"/>',
 				);
-			textInput.addListener("input");
-			textInput.on("input", (event: any) => {
+			this.textInput.addListener("input");
+			this.textInput.on("input", (event: any) => {
 				const inputText = event.target.value;
 				this.selectedAnswer = inputText;
 			});
-			optionUI.add([optionBg, textInput]);
+			optionUI.add([optionBg, this.textInput]);
 			this.optionsUI.push(optionUI);
 		}
 	}
 
 	async checkAnswer(selectedAnswer: string) {
 		if (!this.question) return;
-		this.answerChecking = true;
+		this.paused = true;
+		this.submitted = true;
 		const result = await this.checkQuestionAnswer(this.question._id, selectedAnswer.trim().toLowerCase());
 		if (result) {
 			if (this.question.type == QuestionType.choice) {
@@ -416,6 +421,7 @@ export class GameScene extends Scene {
 					this.showResult(false);
 				}
 			}
+		} else {
 		}
 	}
 
@@ -425,46 +431,11 @@ export class GameScene extends Scene {
 			this.resultText.setStyle({
 				color: "#00ff00",
 			});
-
-			this.time.delayedCall(
-				1000,
-				() => {
-					this.nextBtn.setVisible(true);
-					this.submitBtn.setVisible(false);
-				},
-				[],
-				this,
-			);
 		} else {
 			this.resultText.setText("Wrong!");
 			this.resultText.setStyle({
 				color: "#ff0000",
 			});
-
-			this.time.delayedCall(
-				1000,
-				() => {
-					this.paused = false;
-					this.submitted = false;
-					this.answerChecking = false;
-
-					if (this.question?.type == QuestionType.choice) {
-						for (let i = 0; i < this.optionsUI.length; i++) {
-							const optionBg = this.optionsUI[i].getByName("optionBg") as Phaser.GameObjects.Image;
-							const letterBg = this.optionsUI[i].getByName("letterBg") as Phaser.GameObjects.Image;
-							const letterText = this.optionsUI[i].getByName("letterText") as Phaser.GameObjects.Text;
-							const optionText = this.optionsUI[i].getByName("optionText") as Phaser.GameObjects.Text;
-
-							optionBg.setTexture(this.optionBgTextures[1]);
-							letterBg.setTexture("letterBg");
-							letterText.setColor(Phaser.Display.Color.IntegerToColor(this.letterColors[1]).rgba);
-							optionText.setColor(Phaser.Display.Color.IntegerToColor(this.optionColors[0]).rgba);
-						}
-					}
-				},
-				[],
-				this,
-			);
 		}
 
 		this.tweens.add({
@@ -484,6 +455,8 @@ export class GameScene extends Scene {
 						ease: "Sine.easeInOut",
 						onComplete: () => {
 							this.resultText.setAlpha(0).setVisible(false);
+							this.nextBtn.setVisible(true);
+							this.submitBtn.setVisible(false);
 						},
 					});
 				});
@@ -529,9 +502,10 @@ export class GameScene extends Scene {
 	async showHint() {
 		if (!this.question) return;
 		this.paused = true;
-
 		const result = await this.getQuestionHint(this.question._id, this.hintIndex);
 		if (result) {
+			this.textInput?.setVisible(false);
+
 			this.hintIndex += 1;
 
 			this.xp = result.exp;
@@ -556,22 +530,12 @@ export class GameScene extends Scene {
 				.setScale(0.6)
 				.setInteractive({ useHandCursor: true });
 			this.crossBtn.on("pointerup", () => {
-				this.tweens.add({
-					targets: this.crossBtn,
-					duration: 100,
-					onComplete: () => {
-						this.tweens.add({
-							targets: this.crossBtn,
-							duration: 120,
-							onComplete: () => {
-								this.paused = false;
-								this.hintBg.destroy();
-								this.hintText.destroy();
-								this.crossBtn.destroy();
-							},
-						});
-					},
-				});
+				this.audioManager.playSfx("click_sound");
+				this.paused = false;
+				this.hintBg.destroy();
+				this.hintText.destroy();
+				this.crossBtn.destroy();
+				this.textInput?.setVisible(true);
 			});
 		} else {
 			this.paused = false;

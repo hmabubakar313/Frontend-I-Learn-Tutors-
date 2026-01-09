@@ -67,10 +67,6 @@ export class PreloaderScene extends Scene {
 			this.load.image(`${key}_layer`, `images/layers/${value}.png`);
 		}
 
-		// Load audio
-		this.load.audio("click_sound", "audios/sfx/button-click.mp3");
-		this.load.audio("game_music", "audios/music/harvest-symphony.mp3");
-
 		// Load video
 		this.load.video("splash", "videos/splash.mp4");
 
@@ -84,6 +80,7 @@ export class PreloaderScene extends Scene {
 		// Play splash video
 		this.video = this.add.video(this.width / 2, this.height / 2, "splash");
 		this.video.play();
+		this.video.setMute(true);
 		this.video.on("play", () => {
 			this.video.setDisplaySize(this.width, this.height);
 		});
