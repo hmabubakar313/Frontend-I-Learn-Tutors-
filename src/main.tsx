@@ -27,7 +27,8 @@ if (!root) {
 
 const clerkFrontendApi = "https://secure-gecko-2.clerk.accounts.dev";
 // const clerkFrontendApi = "https://resolved-gator-63.clerk.accounts.dev";
-const PUBLISHABLE_KEY = import.meta.env.CLERK_PUBLISHABLE_KEY;
+const PUBLISHABLE_KEY = import.meta.env.CLERK_PUBLISHABLE_KEY ||
+  "pk_test_c2VjdXJlLWdlY2tvLTIuY2xlcmsuYWNjb3VudHMuZGV2JA";
 
 const router = createBrowserRouter(createRoutesFromElements(appRoutes));
 
