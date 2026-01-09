@@ -26,8 +26,8 @@ FROM nginx:alpine
 # Copy built assets from builder
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Copy nginx config template (uses $PORT)
-COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+# Copy nginx config (uses $PORT)
+COPY nginx.conf /etc/nginx/templates/default.conf
 
 # Expose port (informational only)
 EXPOSE 8080
