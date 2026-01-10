@@ -1,9 +1,11 @@
 import {
   BookOpen,
   Calendar,
+  CheckCircle,
   Clock,
   CreditCard,
   Home,
+  Loader2,
   LogOut,
   MessageCircle,
   Settings,
@@ -11,7 +13,9 @@ import {
   TrendingUp,
   Users,
   Video,
+  XCircle,
 } from "lucide-react";
+
 import React, { useEffect, useState } from "react";
 import {
   Link,
@@ -25,7 +29,8 @@ import { useToast } from "../hooks/use-toast";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
+import api from "../services/api";
 
 const TutorDashboard = () => {
   const { user, logout } = useAuth();
@@ -179,11 +184,10 @@ const TutorDashboard = () => {
             <Link
               key={item.id}
               to={item.path}
-              className={`group flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
-                location.pathname === item.path
-                  ? "bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-white shadow-lg border border-blue-500/30"
-                  : "text-slate-300 hover:text-white hover:bg-slate-700/50"
-              }`}
+              className={`group flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${location.pathname === item.path
+                ? "bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-white shadow-lg border border-blue-500/30"
+                : "text-slate-300 hover:text-white hover:bg-slate-700/50"
+                }`}
             >
               <div
                 className={`${location.pathname === item.path ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"}`}
@@ -225,64 +229,235 @@ const TutorDashboard = () => {
 };
 
 // Placeholder components
-const TutorOverview = () => (
-  <div className="p-8">
-    <h1 className="text-3xl font-bold text-gray-900 mb-8">Tutor Dashboard</h1>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex items-center">
-            <Users className="w-8 h-8 text-blue-600" />
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">
-                Total Students
-              </p>
-              <p className="text-2xl font-bold text-gray-900">24</p>
+const TutorOverview = () => {
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchRequests();
+  }, []);
+
+  const fetchRequests = async () => {
+    try {
+      setLoading(true);
+      const response = await api.liveRequests.getAll();
+      // Filter for actual pending requests if the API returns all statuses
+      const pendingRequests = (response.requests || response || []).filter(
+        (req) => req.status === "pending"
+      );
+      setRequests(pendingRequests);
+    } catch (error) {
+      console.error("Error fetching requests:", error);
+      // toast({
+      //   title: "Error",
+      //   description: "Failed to load live requests",
+      //   variant: "destructive",
+      // });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAccept = async (requestId) => {
+    try {
+      await api.liveRequests.update(requestId, {
+        status: "accepted",
+        tutor_id: user.id,
+        tutor_name: user.name,
+      });
+
+      toast({
+        title: "Request Accepted",
+        description: "You have accepted the tutoring request.",
+        className: "bg-green-50 border-green-200 text-green-800",
+      });
+
+      // Refresh requests
+      fetchRequests();
+
+      // Navigate to session or provide link (mockup)
+      // navigate(/session/${requestId});
+    } catch (error) {
+      console.error("Error accepting request:", error);
+      toast({
+        title: "Error",
+        description: "Failed to accept request",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleDecline = async (requestId) => {
+    try {
+      await api.liveRequests.update(requestId, {
+        status: "declined",
+      });
+
+      toast({
+        title: "Request Declined",
+        description: "You have declined the tutoring request.",
+      });
+
+      // Refresh requests
+      fetchRequests();
+    } catch (error) {
+      console.error("Error declining request:", error);
+      toast({
+        title: "Error",
+        description: "Failed to decline request",
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+    <div className="p-8">
+      <h1 className="text-3xl font-bold text-gray-900 mb-8">Tutor Dashboard</h1>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <Users className="w-8 h-8 text-blue-600" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-gray-600">
+                  Total Students
+                </p>
+                <p className="text-2xl font-bold text-gray-900">24</p>
+              </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex items-center">
-            <Video className="w-8 h-8 text-green-600" />
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">
-                Sessions This Week
-              </p>
-              <p className="text-2xl font-bold text-gray-900">12</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <Video className="w-8 h-8 text-green-600" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-gray-600">
+                  Sessions This Week
+                </p>
+                <p className="text-2xl font-bold text-gray-900">12</p>
+              </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex items-center">
-            <Star className="w-8 h-8 text-yellow-600" />
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">
-                Average Rating
-              </p>
-              <p className="text-2xl font-bold text-gray-900">4.9</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <Star className="w-8 h-8 text-yellow-600" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-gray-600">
+                  Average Rating
+                </p>
+                <p className="text-2xl font-bold text-gray-900">4.9</p>
+              </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex items-center">
-            <TrendingUp className="w-8 h-8 text-purple-600" />
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">
-                Monthly Earnings
-              </p>
-              <p className="text-2xl font-bold text-gray-900">£1,250</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <TrendingUp className="w-8 h-8 text-purple-600" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-gray-600">
+                  Monthly Earnings
+                </p>
+                <p className="text-2xl font-bold text-gray-900">£1,250</p>
+              </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Live Requests Section */}
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+          <ZapIcon className="w-6 h-6 text-yellow-500 mr-2" />
+          Live Tutoring Requests
+        </h2>
+        <Card className="border-blue-100 shadow-md">
+          <CardHeader className="bg-blue-50/50">
+            <CardTitle className="text-lg">Pending Requests</CardTitle>
+            <CardDescription>Students waiting for immediate help</CardDescription>
+          </CardHeader>
+          <CardContent className="p-0">
+            {loading ? (
+              <div className="flex justify-center py-8">
+                <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+              </div>
+            ) : requests.length === 0 ? (
+              <div className="text-center py-12 text-gray-500">
+                <p>No pending requests at the moment.</p>
+              </div>
+            ) : (
+              <div className="divide-y divide-gray-100">
+                {requests.map((req) => (
+                  <div key={req.id} className="p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                    <div className="flex-1">
+                      <div className="flex items-center mb-2">
+                        <Badge variant="outline" className="mr-3 bg-blue-50 text-blue-700 border-blue-200">
+                          {req.subject}
+                        </Badge>
+                        <span className="text-sm text-gray-500 flex items-center">
+                          <Clock className="w-3 h-3 mr-1" />
+                          {new Date(req.requested_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </span>
+                      </div>
+                      <p className="text-gray-900 font-medium mb-1">
+                        {req.message || "No specific details provided."}
+                      </p>
+                      <p className="text-sm text-gray-500">
+                        Student ID: {req.user_id?.substring(0, 8)}...
+                      </p>
+                    </div>
+                    <div className="flex items-center space-x-3 ml-4">
+                      <Button
+                        onClick={() => handleDecline(req.id)}
+                        variant="outline"
+                        className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 hover:border-red-300"
+                      >
+                        <XCircle className="w-4 h-4 mr-2" />
+                        Decline
+                      </Button>
+                      <Button
+                        onClick={() => handleAccept(req.id)}
+                        className="bg-green-600 hover:bg-green-700 text-white shadow-sm hover:shadow"
+                      >
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Accept Details
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
-  </div>
+  );
+};
+
+// Helper icon
+const ZapIcon = ({ className }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
 );
 
 const TutorStudents = () => (
