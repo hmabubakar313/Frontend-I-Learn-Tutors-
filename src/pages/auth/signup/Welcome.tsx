@@ -81,7 +81,12 @@ export default function Welcome() {
     end: false,
   });
 
-  if (studentFormPathMatch || tutorFormPath) {
+  const parentFormPath = useMatch({
+    path: `/${signupPath.main}/${signupPath.parent}`,
+    end: false,
+  });
+
+  if (studentFormPathMatch || tutorFormPath || parentFormPath) {
     return <Outlet />;
   }
 
@@ -149,7 +154,6 @@ export default function Welcome() {
               onClick={() => handleSelectRole("parent")}
               selected={userType === "parent" ? "parent" : null}
               disableRipple
-              disabled
             >
               <ParentIcon />
             </StyledSelectRoleButton>

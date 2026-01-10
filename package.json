@@ -43,7 +43,7 @@
     "@radix-ui/react-toast": "^1.1.5",
     "@radix-ui/react-tooltip": "^1.2.7",
     "@stripe/stripe-js": "^7.3.1",
-    "@supabase/supabase-js": "^2.90.0",
+    "@supabase/supabase-js": "^2.90.1",
     "@tanstack/react-query": "^5.90.7",
     "@vitejs/plugin-react": "^5.1.0",
     "agora-rtc-sdk-ng": "^4.20.2",
@@ -57,6 +57,7 @@
     "i18next-http-backend": "^3.0.2",
     "libphonenumber-js": "^1.12.31",
     "lucide-react": "^0.525.0",
+    "phaser": "^3.90.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-draggable": "^4.5.0",
@@ -66,6 +67,7 @@
     "react-i18next": "^16.2.4",
     "react-icons": "^5.5.0",
     "react-markdown": "^10.1.0",
+    "react-otp-input": "^3.1.1",
     "react-phone-input-2": "^2.15.1",
     "react-quill": "^2.0.0",
     "react-router-dom": "^6.8.1",
@@ -73,7 +75,6 @@
     "socket.io-client": "^4.8.1",
     "stylis": "^4.3.6",
     "tailwind-merge": "^1.14.0",
-    "tailwindcss-animate": "^1.0.7",
     "vite-plugin-svgr": "^4.5.0",
     "zod": "^4.1.13"
   },
@@ -91,7 +92,7 @@
     "lefthook": "^2.0.2",
     "postcss": "^8.4.24",
     "tailwindcss": "^3.3.2",
-    "typescript": "^5.9.3",
-    "vite-tsconfig-paths": "^6.0.3"
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.9.3"
   }
 }

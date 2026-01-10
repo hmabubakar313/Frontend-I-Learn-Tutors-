@@ -171,22 +171,3 @@ export const tutorSignupSchema = z
   });
 
 export type TutorSignupFormType = z.infer<typeof tutorSignupSchema>;
-
-// availability: z
-//   .object({
-//     monday: z.array(z.string()).default([]),
-//     tuesday: z.array(z.string()).default([]),
-//     wednesday: z.array(z.string()).default([]),
-//     thursday: z.array(z.string()).default([]),
-//     friday: z.array(z.string()).default([]),
-//     saturday: z.array(z.string()).default([]),
-//   })
-//   .refine(
-//     (data) => {
-//       // Check if at least one day has availability
-//       return Object.values(data).some((day) => day.length > 0);
-//     },
-//     {
-//       message: "form.required_availability",
-//     }
-//   ),

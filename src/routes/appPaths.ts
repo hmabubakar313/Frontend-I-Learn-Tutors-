@@ -14,6 +14,7 @@ export const appPath = {
 
     QUIZZES: "/new/gamification/quizzes",
     GAMES: "/new/gamification/games",
+    GAME_DETAILS: "/new/gamification/games/:key",
 
     FIND_SESSIONS: "/new/live-tutoring/find-sessions",
     BOOK_SESSIONS: "/booking",

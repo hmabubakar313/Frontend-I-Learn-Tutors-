@@ -5,6 +5,7 @@ import {
   InputLabel,
   TextField as MUITextField,
   type TextFieldProps as MUITextFieldProps,
+  type SxProps,
   styled,
 } from "@mui/material";
 import { type ReactNode, useState } from "react";
@@ -18,6 +19,8 @@ export interface TextFieldProps extends Omit<MUITextFieldProps, "error"> {
   label?: ReactNode;
   error?: InputFieldError;
   isRequired?: boolean;
+  BoxSx?: SxProps;
+  showErrorMessage?: boolean;
 }
 
 const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
@@ -59,6 +62,8 @@ export default function TextField({
   name,
   error,
   isRequired,
+  BoxSx,
+  showErrorMessage = true,
   ...props
 }: TextFieldProps) {
   const { t } = useTranslation();
@@ -71,7 +76,7 @@ export default function TextField({
   const multiline = props.multiline || false;
 
   return (
-    <Box sx={{ mb: 1 }}>
+    <Box sx={{ mb: 1, ...BoxSx }}>
       {label && (
         <InputLabel
           htmlFor={name}
@@ -96,7 +101,7 @@ export default function TextField({
         id={name}
         name={name}
         error={invalid}
-        helperText={t(error?.message || "")}
+        helperText={showErrorMessage ? t(error?.message || "") : ""}
         multiline={multiline}
         {...(inputType == "password" && {
           type: showPassword ? "text" : "password",
