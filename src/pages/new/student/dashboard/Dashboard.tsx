@@ -45,8 +45,8 @@ export default function StudentDashboard() {
     averageScore: 0,
     studyStreak: 0,
   });
-  const [recentActivities, setRecentActivities] = useState([]);
-  const [upcomingSessions, setUpcomingSessions] = useState([]);
+  const [recentActivities, setRecentActivities] = useState<any[]>([]);
+  const [upcomingSessions, setUpcomingSessions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Fetch real-time user stats
@@ -591,7 +591,7 @@ export default function StudentDashboard() {
                             <AvatarFallback className="text-xs">
                               {session.tutor
                                 .split(" ")
-                                .map((n) => n[0])
+                                .map((n: any) => n[0])
                                 .join("")}
                             </AvatarFallback>
                           </Avatar>
