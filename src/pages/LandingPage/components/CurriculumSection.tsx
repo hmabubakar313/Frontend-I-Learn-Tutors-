@@ -1,4 +1,4 @@
-import type React from "react";
+import React from "react";
 import MeddleAIIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 import { CurriculumStages } from "../../../../actions/CurriculumStages";
 
@@ -238,6 +238,7 @@ const UKCurriculumSection: React.FC = () => {
           }
           to {
             opacity: 1;
+            transform: translate(-50%, -50%);
           }
         }
 

@@ -6,7 +6,9 @@ FROM node:20-slim AS builder
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+# Ensure devDependencies (vite plugins etc.) are available for the build step
+# npm ci will omit dev deps if NODE_ENV=production; explicitly include dev deps here.
+RUN npm ci --include=dev
 
 COPY . .
 RUN npm run build
