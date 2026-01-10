@@ -10,6 +10,12 @@ COPY package*.json ./
 # npm ci will omit dev deps if NODE_ENV=production; explicitly include dev deps here.
 RUN npm ci --include=dev
 
+# Some build environments (CI or PaaS) set NODE_ENV=production which can
+# prevent devDependencies from being available during image build. To be
+# defensive, explicitly install the Vite plugin we rely on so the build
+# won't fail if devDeps are omitted by the environment.
+RUN npm i --no-save vite-tsconfig-paths@^6.0.3
+
 COPY . .
 RUN npm run build
 
