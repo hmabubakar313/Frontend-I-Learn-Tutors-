@@ -1,7 +1,8 @@
 export const appPath = {
   STUDENT: {
     DASHBOARD: "/dashboard",
-    ASSIGNMENT_HELP: "/assignment-help",
+
+    ASSIGNMENT_HELP: "/learning/assignment-help",
     SUPERPOWER: "/new/learning-hub/superpower",
     INTERACTIVE_LESSONS: "/learn",
     LITTLE_LEARNERS: "/printables",
@@ -13,6 +14,7 @@ export const appPath = {
 
     QUIZZES: "/new/gamification/quizzes",
     GAMES: "/new/gamification/games",
+    GAME_DETAILS: "/new/gamification/games/:key",
 
     FIND_SESSIONS: "/new/live-tutoring/find-sessions",
     BOOK_SESSIONS: "/booking",

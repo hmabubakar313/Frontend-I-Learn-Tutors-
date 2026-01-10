@@ -12,11 +12,20 @@
   },
 
   "subject": {
-    "MATH": "MATHS",
-    "SCIENCE": "SCIENCE",
-    "GEOGRAPHY": "GEOGRAPHY",
-    "BIOLOGY": "BIOLOGY",
-    "CHEMISTRY": "CHEMISTRY"
+    "maths": "Maths",
+    "science": "Science",
+    "english": "English",
+    "history": "History",
+    "geography": "Geography",
+    "computer_science": "Computer Science",
+    "art": "Art",
+    "music": "Music",
+    "general_knowledge": "General Knowledge",
+    "shakespeare_essay": "Shakespeare Essay",
+    "drawing": "Drawing",
+    "general_science": "General Science",
+    "science_labs": "Science Labs",
+    "algebra_problems": "Algebra Problems"
   },
 
   "sidebar": {
@@ -90,6 +99,7 @@
     "chat": "Chat",
     "setting": "Account & Billing",
     "learning_hub": "Learning Hub",
+    "learning_hub.assignment_help": "Assignment Help",
     "study_materials": "Study Materials",
     "gamification": "Gamification",
     "student_tools": "Students Tools",

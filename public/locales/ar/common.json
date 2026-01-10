@@ -12,11 +12,20 @@
   },
 
   "subject": {
-    "MATH": "الرياضيات",
-    "SCIENCE": "العلوم",
-    "GEOGRAPHY": "الجغرافيا",
-    "BIOLOGY": "الأحياء",
-    "CHEMISTRY": "الكيمياء"
+    "maths": "الرياضيات",
+    "science": "العلوم",
+    "english": "الإنجليزية",
+    "history": "التاريخ",
+    "geography": "الجغرافيا",
+    "computer_science": "علوم الحاسوب",
+    "art": "الفن",
+    "music": "الموسيقى",
+    "general_knowledge": "المعرفة العامة",
+    "shakespeare_essay": "مقال شكسبير",
+    "drawing": "الرسم",
+    "general_science": "العلوم العامة",
+    "science_labs": "مختبرات العلوم",
+    "algebra_problems": "مشاكل الجبر"
   },
 
   "sidebar": {
@@ -90,6 +99,7 @@
     "chat": "المحادثة",
     "setting": "الحساب والفواتير",
     "learning_hub": "مركز التعلم",
+    "learning_hub.assignment_help": "مساعدة الواجبات",
     "study_materials": "المواد الدراسية",
     "gamification": "الألعاب التعليمية",
     "student_tools": "أدوات الطلاب",

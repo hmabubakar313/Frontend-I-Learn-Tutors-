@@ -26,7 +26,7 @@ import LiveTutoringRequest from "@/components/LiveTutoringRequest";
 import MessagingSystem from "@/components/MessagingSystem";
 import MySessions from "@/components/MySessions";
 import ErrorBoundary from "@/components/new/Error/ErrorBoundary";
-import ParentDashboard from "@/components/ParentDashboard";
+// import ParentDashboard from "@/components/ParentDashboard";
 import PasswordResetPage from "@/components/PasswordResetPage";
 import PaymentCancelled from "@/components/PaymentCancelled";
 import PaymentSuccess from "@/components/PaymentSuccess";
@@ -119,6 +119,10 @@ const appRoutes = (
         lazy={() => import("@/pages/new/student/games")}
       />
       <Route
+        path={appPath.STUDENT.GAME_DETAILS}
+        lazy={() => import("@/pages/new/student/games/details")}
+      />
+      <Route
         path={appPath.STUDENT.FIND_SESSIONS}
         lazy={() => import("@/pages/new/student/find-sessions")}
       />
@@ -143,16 +147,23 @@ const appRoutes = (
       <Route path="/admin/*" element={<AdminDashboard />} />
     </Route>
 
+    {/* Student routes  */}
     <Route element={<NewProtectedRoute requiredRole="student" />}>
       <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
+      {/* Learning Hub  */}
+      <Route
+        path={appPath.STUDENT.ASSIGNMENT_HELP}
+        lazy={() => import("@/pages/student/assignment-help")}
+      />
+
       <Route
         path={appPath.STUDENT.LITTLE_LEARNERS}
         element={<PrintableWorksheets />}
       />
-      <Route
+      {/* <Route
         path={appPath.STUDENT.ASSIGNMENT_HELP}
         element={<AssignmentHelpCenter />}
-      />
+      /> */}
       <Route
         path={appPath.STUDENT.VISUAL_LEARNING}
         element={<VisualLearningWorksheets />}
@@ -192,7 +203,7 @@ const appRoutes = (
       <Route path="/practice" element={<PracticeExercises />} />
       <Route path="/audio-setup" element={<AudioSetup />} />
       <Route path={appPath.STUDENT.MESSAGES} element={<MessagingSystem />} />
-      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route
         path={appPath.STUDENT.PAYMENT_HISTORY}
         element={
@@ -229,6 +240,10 @@ const appRoutes = (
       lazy={() => import("@/pages/auth/signup")}
     >
       <Route
+        path={signupPath.parent}
+        lazy={() => import("@/pages/auth/signup/parent")}
+      />
+      <Route
         path={signupPath.student}
         lazy={() => import("@/pages/auth/signup/student")}
       />
@@ -252,7 +267,7 @@ const appRoutes = (
       <Route path="/reset-password" element={<QuickPasswordReset />} />
       <Route path="/reset-password/:token" element={<PasswordResetPage />} />
       <Route path="/subscription" element={<SubscriptionTiers />} />
-      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route path="/printable-worksheets" element={<PrintableWorksheets />} />
       <Route
         path="/british-curriculum"
@@ -290,14 +305,14 @@ const appRoutes = (
           </ProtectedRoute>
         }
       />
-      <Route
+      {/* <Route
         path="/parent/*"
         element={
           <ProtectedRoute>
             <ParentDashboard />
           </ProtectedRoute>
         }
-      />
+      /> */}
       <Route path="/video-test" element={<VideoTestQuick />} />
       <Route path="/video-call" element={<RealVideoCall />} />
       <Route path="/UserProfile" element={<UserProfile />} />

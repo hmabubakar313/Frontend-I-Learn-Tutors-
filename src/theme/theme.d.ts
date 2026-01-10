@@ -31,6 +31,21 @@ declare module "@mui/material/styles" {
       accent4: string;
     };
 
+    keystage: {
+      stage1_bg: string;
+      stage1_text: string;
+      stage2_bg: string;
+      stage2_text: string;
+      stage3_bg: string;
+      stage3_text: string;
+      stage4_bg: string;
+      stage4_text: string;
+      aLevels_bg: string;
+      aLevels_text: string;
+      university_bg: string;
+      university_text: string;
+    };
+
     progress_bar: {
       accent1: string;
       accent2: string;
