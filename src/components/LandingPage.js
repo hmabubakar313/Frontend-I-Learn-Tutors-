@@ -24,7 +24,6 @@ import { BACKEND_URL } from "../services/api";
 import CharityDonation from "./CharityDonation";
 import FloatingSocialButton from "./FloatingSocialButton";
 import MainFooter from "./MainFooter";
-import Navbar from "./Navigation/Navbar";
 import SubscriptionPayment from "./SubscriptionPayment";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -36,6 +35,7 @@ import {
   CardTitle,
 } from "./ui/card";
 import { useUser } from "@clerk/clerk-react";
+import Header from "./Navigation/Navbar";
 
 export default function LandingPage() {
   const { isLoading } = useRedirectBasedOnRole();
@@ -1326,7 +1326,7 @@ const LandingPageUI = () => {
   return (
     <div className="min-h-screen">
       {/* Navigation */}
-      <Navbar />
+      <Header />
       <FloatingSocialButton />
 
       {/* Hero Section */}

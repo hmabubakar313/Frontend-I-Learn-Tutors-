@@ -20,7 +20,6 @@ import FindTutors from "@/components/FindTutors";
 import FixedHomeworkUpload from "@/components/FixedHomeworkUpload";
 import InteractiveLessonPlayer from "@/components/InteractiveLessonPlayer";
 import KhanAcademyContent from "@/components/KhanAcademyContent";
-import LandingPage from "@/components/LandingPage";
 import LanguageLearning from "@/components/LanguageLearning";
 import LiveTutoringRequest from "@/components/LiveTutoringRequest";
 import MessagingSystem from "@/components/MessagingSystem";
@@ -50,6 +49,7 @@ import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
 import { signupPath } from "@/pages/auth/signup/path";
+import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
@@ -199,7 +199,7 @@ const appRoutes = (
       <Route path="/practice" element={<PracticeExercises />} />
       <Route path="/audio-setup" element={<AudioSetup />} />
       <Route path={appPath.STUDENT.MESSAGES} element={<MessagingSystem />} />
-      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route
         path={appPath.STUDENT.PAYMENT_HISTORY}
         element={
@@ -259,7 +259,7 @@ const appRoutes = (
       <Route path="/reset-password" element={<QuickPasswordReset />} />
       <Route path="/reset-password/:token" element={<PasswordResetPage />} />
       <Route path="/subscription" element={<SubscriptionTiers />} />
-      <Route path="/donate" element={<CharityDonation />} />
+      <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route path="/printable-worksheets" element={<PrintableWorksheets />} />
       <Route
         path="/british-curriculum"
