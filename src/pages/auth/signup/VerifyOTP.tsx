@@ -1,0 +1,286 @@
+import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
+import {
+  Alert,
+  Box,
+  Container,
+  Dialog,
+  DialogContent,
+  IconButton,
+  styled,
+  Typography,
+} from "@mui/material";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Controller,
+  type FieldValues,
+  type UseFormReturn,
+} from "react-hook-form";
+import { Trans, useTranslation } from "react-i18next";
+import OtpInput from "react-otp-input";
+import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
+import Button from "@/components/new/Button";
+import useSnackbar from "@/hooks/useSnackbar";
+
+const RESEND_SECONDS = 30;
+const OTP_LENGTH = 6;
+
+const OTPInput = styled("input")(({ theme }) => ({
+  width: "50px !important",
+  height: 50,
+  borderRadius: 60,
+  border: `1px solid #E7E7E7`,
+  backgroundColor: "transparent",
+  fontSize: 14,
+  fontWeight: 600,
+  outline: "none",
+
+  "&:hover": {
+    borderColor: theme.palette.primary.main,
+  },
+
+  "&:focus": {
+    borderColor: theme.palette.primary.main,
+  },
+}));
+
+type OtpForm = FieldValues & { otp: string };
+
+export default function VerifyOTP({
+  isOpen = false,
+  signupForm,
+  onClose,
+  onSuccess,
+}: {
+  isOpen: boolean;
+  signupForm: UseFormReturn<OtpForm>;
+  onClose: () => void;
+  onSuccess: () => void;
+}) {
+  const { t, i18n } = useTranslation();
+
+  const { watch, control, setValue } = signupForm;
+
+  const watchedOtp = watch("otp", "");
+  const { showSnackbar } = useSnackbar();
+
+  // Countdown state
+  const [secondsLeft, setSecondsLeft] = useState<number>(RESEND_SECONDS);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Interval ref so we can reliably clear it
+  const intervalRef = useRef<number | null>(null);
+
+  const isResendDisabled = secondsLeft > 0;
+
+  const formattedTime = useMemo(() => {
+    const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+    const ss = String(secondsLeft % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }, [secondsLeft]);
+
+  const startTimer = () => {
+    // Reset to 30 immediately
+    setSecondsLeft(RESEND_SECONDS);
+
+    // Clear any previous interval
+    if (intervalRef.current) {
+      window.clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+
+    // Start new interval
+    intervalRef.current = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          // Stop at 0 and clear interval
+          if (intervalRef.current) {
+            window.clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
+  useEffect(() => {
+    // Start countdown on mount
+    startTimer();
+
+    // Cleanup on unmount
+    return () => {
+      if (intervalRef.current) {
+        window.clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+  }, []);
+
+  function verifyOTP() {
+    if (!watchedOtp || watchedOtp.length < 6) return;
+
+    // Mock API Call to verify OTP
+
+    setIsLoading(true);
+    setTimeout(() => {
+      if (watchedOtp == "123456") {
+        onSuccess();
+      } else {
+        showSnackbar({
+          message: t("parent-signup:verify_otp.invalid_otp_message"),
+          AlertProps: { severity: "error" },
+        });
+      }
+      setIsLoading(false);
+    }, 1000);
+  }
+
+  async function resendOTP() {
+    if (isResendDisabled) return;
+
+    setValue("otp", "");
+
+    // 1) Call your resend API here
+    // await api.resendOtp(...)
+
+    // 2) Restart timer after successful resend
+    startTimer();
+  }
+
+  return (
+    <Dialog
+      open={isOpen}
+      onClose={onClose}
+      sx={{
+        "& .MuiBackdrop-root": {
+          bgcolor: "#F5F5F5",
+        },
+      }}
+      PaperComponent={Container}
+      slotProps={{
+        paper: {
+          sx: {
+            bgcolor: "#fff",
+            boxShadow: "none",
+            minHeight: 810,
+            width: "100%",
+            maxWidth: "810px !important",
+            borderRadius: "20px",
+            minWidth: 320,
+          },
+        },
+      }}
+      maxWidth="lg"
+    >
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          my: "20px",
+        }}
+      >
+        <IconButton
+          sx={(theme) => ({
+            width: 40,
+            height: 40,
+            bgcolor: theme.palette.button.secondary,
+            "&:hover": {
+              bgcolor: theme.palette.button.secondary,
+              opacity: 0.9,
+            },
+          })}
+          onClick={onClose}
+        >
+          <ArrowBackIosNewRoundedIcon
+            sx={{
+              color: "#fff",
+              width: 24,
+              height: 24,
+              rotate: i18n.language === "ar" ? "180deg" : "0deg",
+            }}
+          />
+        </IconButton>
+
+        <Typography fontWeight={600} variant="h5" fontSize={24}>
+          {t("parent-signup:verify_otp.label")}
+        </Typography>
+        <LanguageSwitcher />
+      </Box>
+      <DialogContent sx={{ width: "100%", textAlign: "center" }}>
+        <Controller
+          name="otp"
+          control={control}
+          render={({ field }) => {
+            return (
+              <OtpInput
+                {...field}
+                numInputs={OTP_LENGTH}
+                containerStyle={{
+                  justifyContent: "center",
+                }}
+                renderSeparator={<span style={{ margin: "0 8px" }} />}
+                renderInput={(props) => (
+                  <OTPInput
+                    sx={{
+                      backgroundColor: props.value ? "#F6FFF7" : "transparent",
+                      transition: "background-color 0.3s ease",
+                    }}
+                    {...props}
+                  />
+                )}
+              />
+            );
+          }}
+        />
+
+        <Alert sx={{ justifySelf: "center", my: 3 }} severity="info">
+          <Trans i18nKey="parent-signup:verify_otp.testing_otp_info" />
+        </Alert>
+
+        <Button
+          label={!isLoading && t("parent-signup:button.submit_otp")}
+          variant="contained"
+          sx={{ height: "45px", maxWidth: 390 }}
+          fullWidth
+          onClick={verifyOTP}
+          disabled={!watchedOtp || watchedOtp.length < 6}
+          loading={isLoading}
+        />
+        <Typography variant="body2" fontWeight={500} color="#6C717A" mt={1}>
+          {isResendDisabled ? (
+            <Trans
+              i18nKey="parent-signup:verify_otp.resend_in"
+              values={{ time: formattedTime }}
+              components={[
+                <span key="resend-in-span" style={{ fontWeight: 700 }} />,
+              ]}
+            />
+          ) : (
+            <Trans
+              i18nKey="parent-signup:verify_otp.resend_code"
+              components={[
+                <button
+                  key="resend-otp-button"
+                  type="button"
+                  onClick={resendOTP}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "#287C74",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                    padding: 0,
+                    font: "inherit",
+                    fontWeight: "700",
+                  }}
+                />,
+              ]}
+            />
+          )}
+        </Typography>
+      </DialogContent>
+    </Dialog>
+  );
+}

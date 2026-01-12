@@ -2,20 +2,20 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { type UseFormReturn, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Outlet, useMatch, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import AuthWrapper from "../../AuthWrapper";
 import { shakeAnimation } from "../../shakeAnimation";
+import { signupPath } from "../path";
 import ConfirmationAndAccess from "./ConfirmationAndAccess";
-import NewAccountSetup from "./NewAccountSetup";
 import ParentRoleSelection from "./ParentRoleSelection";
 import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
 import StudentLinkingChoice from "./StudentLinkingChoice";
-import { parentSignupSchema } from "./schema";
+import { type ParentSignupFormType, parentSignupSchema } from "./schema";
 import { stepFields } from "./utils";
 import Verification from "./Verification";
 import VerifyOTP from "./VerifyOTP";
@@ -44,8 +44,6 @@ export default function ParentForm() {
           format: "+.. .... ......",
         },
       },
-      government_id: null,
-      supporting_document: null,
       isOtpVerified: false,
     },
     mode: "onChange",
@@ -55,9 +53,6 @@ export default function ParentForm() {
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
   const theme = useTheme();
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const isCreateFlow = searchParams.get("flow") == "create";
 
   const [step, setStep] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
   const [linkingStep, setLinkingStep] = useState<1 | 2>(1);
@@ -81,7 +76,7 @@ export default function ParentForm() {
         currentStep={linkingStep}
         setCurrentStep={setLinkingStep}
         onNo={() => {
-          setSearchParams({ flow: "create" });
+          navigate(`${signupPath.student}/create`);
         }}
         onNext={() => {
           handleNext();
@@ -173,109 +168,107 @@ export default function ParentForm() {
     setStep((prev) => (prev - 1) as 1 | 2 | 3 | 4 | 5);
   }
 
+  const createStudentPathMatch = useMatch({
+    path: `/${signupPath.main}/${signupPath.parent}/${signupPath.student}/create`,
+    end: true,
+  });
+
+  if (createStudentPathMatch) {
+    return <Outlet />;
+  }
+
   return (
     <>
       <AuthWrapper sx={{ overflow: "hidden", justifyContent: "space-between" }}>
-        {isCreateFlow ? (
-          <NewAccountSetup
-            onBack={() => {
-              setSearchParams({});
-            }}
-          />
-        ) : (
-          <>
+        <Box
+          flex={1}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "30px",
+          }}
+        >
+          <Box>
             <Box
-              flex={1}
               sx={{
                 display: "flex",
-                flexDirection: "column",
-                gap: "30px",
+                alignItems: "center",
+                justifyContent: "space-between",
               }}
             >
-              <Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <IconButton
-                    sx={{
-                      width: 40,
-                      height: 40,
-                      bgcolor: theme.palette.button.secondary,
-                      "&:hover": {
-                        bgcolor: theme.palette.button.secondary,
-                        opacity: 0.9,
-                      },
-                    }}
-                    onClick={handleClose}
-                  >
-                    <ArrowBackIosNewRoundedIcon
-                      sx={{
-                        color: "#fff",
-                        width: 24,
-                        height: 24,
-                        rotate: i18n.language === "ar" ? "180deg" : "0deg",
-                      }}
-                    />
-                  </IconButton>
-
-                  <Typography fontWeight={600} variant="h5" fontSize={24}>
-                    {t("parent-signup:signup.title")}
-                  </Typography>
-                  <LanguageSwitcher />
-                </Box>
-                {step != 0 && <ProgressBar step={step} />}
-              </Box>
-
-              <Slide
-                key={step}
-                direction={getSlideDirection(direction)}
-                timeout={350}
-                in={true}
-                mountOnEnter
-                unmountOnExit
-                style={{ display: "flex" }}
+              <IconButton
+                sx={{
+                  width: 40,
+                  height: 40,
+                  bgcolor: theme.palette.button.secondary,
+                  "&:hover": {
+                    bgcolor: theme.palette.button.secondary,
+                    opacity: 0.9,
+                  },
+                }}
+                onClick={handleClose}
               >
-                <Box
+                <ArrowBackIosNewRoundedIcon
                   sx={{
-                    ...(shake && {
-                      animation: "shake 0.3s",
-                    }),
-                    ...shakeAnimation,
-                    flex: 1,
+                    color: "#fff",
+                    width: 24,
+                    height: 24,
+                    rotate: i18n.language === "ar" ? "180deg" : "0deg",
                   }}
-                >
-                  {steps[step]}
-                </Box>
-              </Slide>
-            </Box>
-            {step != 0 && step != 2 && (
-              <Box sx={{ textAlign: "center", mt: 4 }}>
-                <Button
-                  label={t(
-                    `parent-signup:button.${
-                      step == 4
-                        ? "view_dashboard"
-                        : step > 2
-                          ? "continue_to_verification"
-                          : "next"
-                    }`,
-                  )}
-                  variant="contained"
-                  sx={{ height: "45px", maxWidth: 390 }}
-                  fullWidth
-                  onClick={handleNext}
-                  disabled={!isCurrentStepValid}
                 />
-              </Box>
-            )}
-          </>
+              </IconButton>
+
+              <Typography fontWeight={600} variant="h5" fontSize={24}>
+                {t("parent-signup:signup.title")}
+              </Typography>
+              <LanguageSwitcher />
+            </Box>
+            {step != 0 && <ProgressBar step={step} />}
+          </Box>
+
+          <Slide
+            key={step}
+            direction={getSlideDirection(direction)}
+            timeout={350}
+            in={true}
+            mountOnEnter
+            unmountOnExit
+            style={{ display: "flex" }}
+          >
+            <Box
+              sx={{
+                ...(shake && {
+                  animation: "shake 0.3s",
+                }),
+                ...shakeAnimation,
+                flex: 1,
+              }}
+            >
+              {steps[step]}
+            </Box>
+          </Slide>
+        </Box>
+        {step != 0 && step != 2 && (
+          <Box sx={{ textAlign: "center", mt: 4 }}>
+            <Button
+              label={t(
+                `parent-signup:button.${
+                  step == 4
+                    ? "view_dashboard"
+                    : step > 2
+                      ? "continue_to_verification"
+                      : "next"
+                }`,
+              )}
+              variant="contained"
+              sx={{ height: "45px", maxWidth: 390 }}
+              fullWidth
+              onClick={handleNext}
+              disabled={!isCurrentStepValid}
+            />
+          </Box>
         )}
       </AuthWrapper>
-
       <VerifyOTP
         isOpen={isOtpDialogOpen && !signupForm.getValues("isOtpVerified")}
         onClose={() => setIsOtpDialogOpen(false)}

@@ -242,7 +242,12 @@ const appRoutes = (
       <Route
         path={signupPath.parent}
         lazy={() => import("@/pages/auth/signup/parent")}
-      />
+      >
+        <Route
+          path={`${signupPath.student}/create`}
+          lazy={() => import("@/pages/auth/signup/student")}
+        />
+      </Route>
       <Route
         path={signupPath.student}
         lazy={() => import("@/pages/auth/signup/student")}
