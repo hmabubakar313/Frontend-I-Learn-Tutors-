@@ -84,9 +84,13 @@ export const tutorSignupSchema = z
       .refine((file) => file !== null && file.size > 0, "form.required_cv"),
 
     certificate: z
-      .instanceof(File, { error: "form.required_certificate" })
+      .instanceof(File)
       .optional()
-      .nullable(),
+      .nullable()
+      .refine((file) => file == null || file.size > 0, {
+        message: "form.invalid_certificate",
+      }),
+
     qualification: z
       .object({
         value: z.string().min(1, "form.required_qualification"),
