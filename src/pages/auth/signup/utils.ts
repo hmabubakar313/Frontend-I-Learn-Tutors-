@@ -256,3 +256,8 @@ export const countriesOptions: AutocompleteOption[] = [
   { value: "ZM", label: "Zambia" },
   { value: "ZW", label: "Zimbabwe" },
 ];
+
+export function getSlideDirection(isRTL: boolean, dir: "left" | "right") {
+  if (!isRTL) return dir; // LTR (English)
+  return dir === "left" ? "right" : "left"; // RTL (Arabic)
+}

@@ -1,125 +1,79 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo, useState } from "react";
+import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import type { z } from "zod";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import AuthWrapper from "../../AuthWrapper";
-import { shakeAnimation } from "../../shakeAnimation";
+import { getSlideDirection } from "../utils";
 import AccountSetup from "./AccountSetup";
 import Availability from "./Availability";
 import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
 import { tutorSignupSchema } from "./schema";
 import TeachingAndProfile from "./TeachingAndProfile";
-import { stepFields } from "./utils";
+import { defaultValues, stepFields } from "./utils";
 import Verification from "./Verification";
 
+type TutorSignupFormValues = z.infer<typeof tutorSignupSchema>;
+
 export default function TutorForm() {
-  const signupForm = useForm({
+  const signupForm = useForm<TutorSignupFormValues>({
     resolver: zodResolver(tutorSignupSchema),
-    defaultValues: {
-      username: "",
-      phoneData: {
-        countryData: {},
-        dirtyPhoneNumber: "",
-        rawPhoneNumber: 0,
-      },
-      gender: undefined,
-      email: "",
-      dob: "",
-      address_line1: "",
-      address_line2: "",
-      city: "",
-      postal_code: "",
-      country: undefined,
-      experience_years: "",
-      qualification: undefined,
-      other_certifications: [],
-      age_group: [],
-      teaching_subjects: [],
-      cv: null,
-      bio: "",
-      dbs_issue_date: "",
-      dbs_reason: "",
-      certificate_number: "",
-      certificate: null,
-      profile_picture: null,
-      government_id: null,
-      availability: {
-        monday: [],
-        tuesday: [],
-        wednesday: [],
-        thursday: [],
-        friday: [],
-        saturday: [],
-      },
-      customAvailabilityNote: "",
-      hourly_rate: "",
-      teaching_mode: "",
-      password: "",
-      confirm_password: "",
-      currency: {
-        label: "currency.usd",
-        value: "USD",
-      },
-    },
+    defaultValues: defaultValues,
     mode: "onChange",
   });
 
   const { t, i18n } = useTranslation(["common", "tutor-signup"]);
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
+  const theme = useTheme();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
-  const [shake, setShake] = useState(false);
 
-  const theme = useTheme();
+  const watchedStepValues = useWatch({
+    control: signupForm.control,
+    name: stepFields[step],
+  });
 
   const steps = {
     1: <Profile signupForm={signupForm} />,
     2: <TeachingAndProfile signupForm={signupForm} />,
     3: <Verification signupForm={signupForm} />,
-    4: (
-      <Availability
-        signupForm={signupForm}
-        setCurrentStep={setStep}
-        setShake={setShake}
-      />
-    ),
+    4: <Availability signupForm={signupForm} setCurrentStep={setStep} />,
     5: <AccountSetup signupForm={signupForm} />,
   };
 
-  const isCurrentStepValid = stepFields[step].every(
-    (field) =>
-      !signupForm.formState.errors?.[
-        field as keyof typeof signupForm.formState.errors
-      ] &&
-      (() => {
-        const value = signupForm.getValues(field);
-        if (Array.isArray(value)) return value.length > 0;
-        if (typeof value === "object")
-          return value && Object.keys(value).length > 0;
-        return Boolean(value);
-      })(),
-  );
+  const isCurrentStepValid = useMemo(() => {
+    const fields = stepFields[step];
+
+    return fields.every((field, index) => {
+      const hasError = Boolean(
+        signupForm.getFieldState(field as FieldPath<TutorSignupFormValues>)
+          .error
+      );
+      const value = watchedStepValues?.[index];
+
+      const hasValue = Array.isArray(value)
+        ? value.length > 0
+        : value && typeof value === "object"
+        ? Object.keys(value).length > 0
+        : Boolean(value);
+
+      return !hasError && hasValue;
+    });
+  }, [step, watchedStepValues, signupForm, signupForm.formState.errors]);
 
   function validateCurrentStep() {
     return signupForm.trigger(stepFields[step]);
   }
 
-  function shakeNow() {
-    setShake(true);
-    setTimeout(() => setShake(false), 1000);
-  }
-
   function handleNext() {
-    if (shake) return;
-
     if (step == 5) {
       signupForm.handleSubmit(
         (data) => {
@@ -129,26 +83,19 @@ export default function TutorForm() {
         },
         () => {
           // invalid submit
-          shakeNow();
-        },
+        }
       )();
       return;
     }
 
     validateCurrentStep().then((isValid) => {
       if (!isValid) {
-        shakeNow();
         return;
       }
 
       setDirection("left");
       setStep((prev) => (prev + 1) as 1 | 2 | 3 | 4 | 5);
     });
-  }
-
-  function getSlideDirection(dir: "left" | "right") {
-    if (!isRTL) return dir; // LTR (English)
-    return dir === "left" ? "right" : "left"; // RTL (Arabic)
   }
 
   return (
@@ -185,7 +132,7 @@ export default function TutorForm() {
                 }
 
                 setDirection("right");
-                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
+                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4 | 5);
               }}
             >
               <ArrowBackIosNewRoundedIcon
@@ -208,7 +155,7 @@ export default function TutorForm() {
 
         <Slide
           key={step}
-          direction={getSlideDirection(direction)}
+          direction={getSlideDirection(isRTL, direction)}
           timeout={350}
           in={true}
           mountOnEnter
@@ -217,10 +164,6 @@ export default function TutorForm() {
         >
           <Box
             sx={{
-              ...(shake && {
-                animation: "shake 0.3s",
-              }),
-              ...shakeAnimation,
               flex: 1,
             }}
           >

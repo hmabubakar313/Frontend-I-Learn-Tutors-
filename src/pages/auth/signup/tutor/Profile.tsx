@@ -84,7 +84,11 @@ export default function Profile({
           name="address_line1"
           placeholder={t("tutor-signup:form.address_line1.placeholder")}
           isRequired
-          TextFieldProps={{ fullWidth: true, name: "address_line1" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "address_line1",
+            autoComplete: "off",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
