@@ -46,6 +46,9 @@ export default function TutorForm() {
       dbs_issue_date: "",
       dbs_reason: "",
       certificate_number: "",
+      certificate: null,
+      profile_picture: null,
+      government_id: null,
       availability: {
         monday: [],
         tuesday: [],

@@ -95,4 +95,4 @@ export const studentSignupSchema = z
     path: ["confirm_password"],
   });
 
-export type StudentSignupFormType = z.infer<typeof studentSignupSchema>;
+export type StudentSignupFormType = z.input<typeof studentSignupSchema>;

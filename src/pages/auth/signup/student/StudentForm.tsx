@@ -8,7 +8,6 @@ import { useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import AuthWrapper from "../../AuthWrapper";
-import VerifyOTP from "../VerifyOTP";
 import AccountSetup from "./AccountSetup";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
@@ -43,6 +42,8 @@ export default function StudentForm() {
       },
       accessibility_needs: [],
       learning_preferences: [],
+      government_id: null,
+      profile_picture: null,
       email: "",
       password: "",
       confirm_password: "",
