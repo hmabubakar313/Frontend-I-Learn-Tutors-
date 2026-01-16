@@ -6,19 +6,17 @@ import Button from "@/components/new/Button";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import Switch from "@/components/new/Switch";
+import { currencyOptions } from "./config";
 import type { TutorSignupFormType } from "./schema";
 import TeachingMode from "./TeachingMode";
-import { currencyOptions } from "./utils";
 import WeeklyAvailability from "./WeeklyAvailability";
 
 export default function Availability({
   signupForm,
   setCurrentStep,
-  setShake,
 }: {
   signupForm: UseFormReturn<TutorSignupFormType>;
   setCurrentStep: React.Dispatch<React.SetStateAction<1 | 2 | 3 | 4 | 5>>;
-  setShake: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   const [step, setStep] = useState<1 | 2>(1);
 
@@ -35,18 +33,12 @@ export default function Availability({
       signupForm.trigger(stepFields[step]).then((isValid) => {
         if (isValid) {
           setStep(2);
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 300);
         }
       });
     } else if (step == 2) {
       signupForm.trigger(stepFields[step]).then((isValid) => {
         if (isValid) {
           setCurrentStep(5);
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 300);
         }
       });
     }

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
 import ControlledPhoneTextField from "@/components/new/Form/ControlledPhoneTextField";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
-import { countriesOptions } from "../utils";
+import { countriesOptions } from "../config";
 import type { ParentSignupFormType } from "./schema";
 
 export default function Profile({

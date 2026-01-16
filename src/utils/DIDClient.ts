@@ -1,4 +1,4 @@
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from "@/integrations/supabase/client";
 
 interface DIDClientCallbacks {
   onConnected: () => void;
@@ -30,34 +30,37 @@ export class DIDClient {
 
   async init(videoElement: HTMLVideoElement): Promise<void> {
     this.videoElement = videoElement;
-    
+
     try {
-      console.log('Creating D-ID stream...');
-      
+      console.log("Creating D-ID stream...");
+
       // Create stream
-      const { data: streamData, error: streamError } = await supabase.functions.invoke('did-stream', {
-        body: { 
-          action: 'create-stream',
-          agentId: this.agentId,
-        }
-      });
+      const { data: streamData, error: streamError } =
+        await supabase.functions.invoke("did-stream", {
+          body: {
+            action: "create-stream",
+            agentId: this.agentId,
+          },
+        });
 
       if (streamError || !streamData) {
-        throw new Error(streamError?.message || 'Failed to create stream');
+        throw new Error(streamError?.message || "Failed to create stream");
       }
 
-      console.log('Stream created:', streamData);
+      console.log("Stream created:", streamData);
       this.streamId = streamData.id;
       this.sessionId = streamData.session_id;
 
       // Create peer connection
       this.peerConnection = new RTCPeerConnection({
-        iceServers: streamData.ice_servers || [{ urls: 'stun:stun.l.google.com:19302' }],
+        iceServers: streamData.ice_servers || [
+          { urls: "stun:stun.l.google.com:19302" },
+        ],
       });
 
       // Handle incoming tracks
       this.peerConnection.ontrack = (event) => {
-        console.log('Received track:', event.track.kind);
+        console.log("Received track:", event.track.kind);
         if (event.streams && event.streams[0]) {
           this.callbacks.onStreamReady(event.streams[0]);
           if (this.videoElement) {
@@ -69,59 +72,67 @@ export class DIDClient {
       // Handle ICE candidates
       this.peerConnection.onicecandidate = async (event) => {
         if (event.candidate) {
-          console.log('Sending ICE candidate');
-          await supabase.functions.invoke('did-stream', {
+          console.log("Sending ICE candidate");
+          await supabase.functions.invoke("did-stream", {
             body: {
-              action: 'submit-ice',
+              action: "submit-ice",
               agentId: this.agentId,
               streamId: this.streamId,
               sessionId: this.sessionId,
               candidate: event.candidate.candidate,
               sdpMid: event.candidate.sdpMid,
               sdpMLineIndex: event.candidate.sdpMLineIndex,
-            }
+            },
           });
         } else {
           // End of ICE gathering
-          console.log('ICE gathering complete');
-          await supabase.functions.invoke('did-stream', {
+          console.log("ICE gathering complete");
+          await supabase.functions.invoke("did-stream", {
             body: {
-              action: 'submit-ice',
+              action: "submit-ice",
               agentId: this.agentId,
               streamId: this.streamId,
               sessionId: this.sessionId,
-            }
+            },
           });
         }
       };
 
       // Handle connection state changes
       this.peerConnection.onconnectionstatechange = () => {
-        console.log('Connection state:', this.peerConnection?.connectionState);
-        if (this.peerConnection?.connectionState === 'connected') {
+        console.log("Connection state:", this.peerConnection?.connectionState);
+        if (this.peerConnection?.connectionState === "connected") {
           this.callbacks.onConnected();
-        } else if (this.peerConnection?.connectionState === 'disconnected' || 
-                   this.peerConnection?.connectionState === 'failed') {
+        } else if (
+          this.peerConnection?.connectionState === "disconnected" ||
+          this.peerConnection?.connectionState === "failed"
+        ) {
           this.callbacks.onDisconnected();
         }
       };
 
       this.peerConnection.oniceconnectionstatechange = () => {
-        console.log('ICE connection state:', this.peerConnection?.iceConnectionState);
-        if (this.peerConnection?.iceConnectionState === 'connected' || 
-            this.peerConnection?.iceConnectionState === 'completed') {
+        console.log(
+          "ICE connection state:",
+          this.peerConnection?.iceConnectionState,
+        );
+        if (
+          this.peerConnection?.iceConnectionState === "connected" ||
+          this.peerConnection?.iceConnectionState === "completed"
+        ) {
           this.callbacks.onConnected();
         }
       };
 
       // Set remote description from offer
       // D-ID returns offer as an object with type and sdp, or as a string
-      const offerSdp = typeof streamData.offer === 'string' 
-        ? streamData.offer 
-        : streamData.offer.sdp;
-      
+      const offerSdp =
+        typeof streamData.offer === "string"
+          ? streamData.offer
+          : streamData.offer.sdp;
+
       await this.peerConnection.setRemoteDescription({
-        type: 'offer',
+        type: "offer",
         sdp: offerSdp,
       });
 
@@ -130,46 +141,50 @@ export class DIDClient {
       await this.peerConnection.setLocalDescription(answer);
 
       // Send answer to D-ID
-      console.log('Submitting SDP answer...');
-      const { error: sdpError } = await supabase.functions.invoke('did-stream', {
-        body: {
-          action: 'submit-sdp',
-          agentId: this.agentId,
-          streamId: this.streamId,
-          sessionId: this.sessionId,
-          answer: answer.sdp,
-        }
-      });
+      console.log("Submitting SDP answer...");
+      const { error: sdpError } = await supabase.functions.invoke(
+        "did-stream",
+        {
+          body: {
+            action: "submit-sdp",
+            agentId: this.agentId,
+            streamId: this.streamId,
+            sessionId: this.sessionId,
+            answer: answer.sdp,
+          },
+        },
+      );
 
       if (sdpError) {
-        console.error('SDP submission error:', sdpError);
+        console.error("SDP submission error:", sdpError);
       }
 
       // Note: We don't use D-ID's chat API (requires paid credits)
       // Instead we use our own Lovable AI and the speak endpoint
-      console.log('D-ID stream ready - using speak endpoint with our AI');
-
+      console.log("D-ID stream ready - using speak endpoint with our AI");
     } catch (error) {
-      console.error('D-ID init error:', error);
-      this.callbacks.onError(error instanceof Error ? error : new Error('Failed to initialize'));
+      console.error("D-ID init error:", error);
+      this.callbacks.onError(
+        error instanceof Error ? error : new Error("Failed to initialize"),
+      );
       throw error;
     }
   }
 
   async speak(text: string): Promise<boolean> {
     if (!this.streamId || !this.sessionId) {
-      console.error('Not connected');
+      console.error("Not connected");
       return false;
     }
 
     if (this.speechDisabledReason) {
-      console.warn('Speech disabled:', this.speechDisabledReason);
+      console.warn("Speech disabled:", this.speechDisabledReason);
       return false;
     }
 
     // If already speaking, queue this request
     if (this.isSpeaking || this.isProcessingQueue) {
-      console.log('Already speaking, queueing:', text.substring(0, 30) + '...');
+      console.log("Already speaking, queueing:", text.substring(0, 30) + "...");
       this.speakQueue.push(text);
       return true;
     }
@@ -187,11 +202,11 @@ export class DIDClient {
       this.isSpeaking = true;
       this.callbacks.onSpeakingStart();
 
-      console.log('Speaking:', text.substring(0, 50) + '...');
+      console.log("Speaking:", text.substring(0, 50) + "...");
 
-      const { error } = await supabase.functions.invoke('did-stream', {
+      const { error } = await supabase.functions.invoke("did-stream", {
         body: {
-          action: 'speak',
+          action: "speak",
           agentId: this.agentId,
           streamId: this.streamId,
           sessionId: this.sessionId,
@@ -202,11 +217,16 @@ export class DIDClient {
       if (error) {
         success = false;
         const msg = String((error as any)?.message ?? error);
-        console.error('Speak API error:', msg);
+        console.error("Speak API error:", msg);
 
         // D-ID returns 402 when the account has no credits.
-        if (msg.includes('402') || msg.toLowerCase().includes('insufficient') || msg.toLowerCase().includes('credits')) {
-          this.speechDisabledReason = 'Avatar voice is unavailable (insufficient credits).';
+        if (
+          msg.includes("402") ||
+          msg.toLowerCase().includes("insufficient") ||
+          msg.toLowerCase().includes("credits")
+        ) {
+          this.speechDisabledReason =
+            "Avatar voice is unavailable (insufficient credits).";
         }
       } else {
         // Estimate speaking duration based on text length.
@@ -231,7 +251,7 @@ export class DIDClient {
 
       return success;
     } catch (error) {
-      console.error('Speak error:', error);
+      console.error("Speak error:", error);
       this.isSpeaking = false;
       this.isProcessingQueue = false;
       this.callbacks.onSpeakingEnd();
@@ -241,7 +261,7 @@ export class DIDClient {
 
   async sendMessage(message: string): Promise<void> {
     if (!this.streamId || !this.sessionId || !this.chatId) {
-      console.error('Not connected or no chat session');
+      console.error("Not connected or no chat session");
       return;
     }
 
@@ -249,42 +269,43 @@ export class DIDClient {
       this.isSpeaking = true;
       this.callbacks.onSpeakingStart();
 
-      console.log('Sending message:', message.substring(0, 50) + '...');
-      
-      const { error } = await supabase.functions.invoke('did-stream', {
+      console.log("Sending message:", message.substring(0, 50) + "...");
+
+      const { error } = await supabase.functions.invoke("did-stream", {
         body: {
-          action: 'send-message',
+          action: "send-message",
           agentId: this.agentId,
           streamId: this.streamId,
           sessionId: this.sessionId,
           chatId: this.chatId,
           message,
-        }
+        },
       });
 
       if (error) {
         throw error;
       }
-
     } catch (error) {
-      console.error('Send message error:', error);
+      console.error("Send message error:", error);
       this.isSpeaking = false;
       this.callbacks.onSpeakingEnd();
     }
   }
 
   disconnect(): void {
-    console.log('Disconnecting D-ID...');
-    
+    console.log("Disconnecting D-ID...");
+
     if (this.streamId && this.sessionId) {
-      supabase.functions.invoke('did-stream', {
-        body: {
-          action: 'close-stream',
-          agentId: this.agentId,
-          streamId: this.streamId,
-          sessionId: this.sessionId,
-        }
-      }).catch(console.error);
+      supabase.functions
+        .invoke("did-stream", {
+          body: {
+            action: "close-stream",
+            agentId: this.agentId,
+            streamId: this.streamId,
+            sessionId: this.sessionId,
+          },
+        })
+        .catch(console.error);
     }
 
     if (this.peerConnection) {

@@ -17,6 +17,7 @@ import ParentIcon from "@/assets/icons/avatar/parent.svg?react";
 import Button from "@/components/new/Button";
 import type { UserRole } from "@/types/user";
 import AuthWrapper from "../AuthWrapper";
+
 import { signupPath } from "./path";
 
 export const shakeAnimation = {

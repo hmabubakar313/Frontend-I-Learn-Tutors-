@@ -60,6 +60,7 @@ export const studentSignupSchema = z
           error: "form.invalid_phone_number",
         },
       ),
+    isOtpVerified: z.boolean().optional(),
     accessibility_needs: z
       .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))
       .min(1, "form.required_accessibility_needs"),
@@ -95,4 +96,4 @@ export const studentSignupSchema = z
     path: ["confirm_password"],
   });
 
-export type StudentSignupFormType = z.infer<typeof studentSignupSchema>;
+export type StudentSignupFormType = z.input<typeof studentSignupSchema>;

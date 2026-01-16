@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import MeddleAIIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 import { CurriculumStages } from "../../../../actions/CurriculumStages";
 

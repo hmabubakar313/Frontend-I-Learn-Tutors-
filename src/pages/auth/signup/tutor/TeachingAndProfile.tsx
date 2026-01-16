@@ -7,8 +7,8 @@ import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import ControlledAgeGroup from "./ControlledAgeGroup";
 import ControlledOtherCertification from "./ControlledOtherCertification";
 import ControlledTeachingSubject from "./ControlledTeachingSubject";
+import { qualificationOptions } from "./config";
 import type { TutorSignupFormType } from "./schema";
-import { qualificationOptions } from "./utils";
 
 export default function TeachingAndProfile({
   signupForm,

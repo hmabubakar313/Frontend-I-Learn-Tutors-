@@ -84,13 +84,15 @@ export class HeyGenAvatarClient {
         language: "en",
       });
 
-      console.log("HeyGen avatar session started:", this.sessionData.session_id);
+      console.log(
+        "HeyGen avatar session started:",
+        this.sessionData.session_id,
+      );
       this.callbacks.onConnected?.();
-
     } catch (error) {
       console.error("Error initializing HeyGen:", error);
       this.callbacks.onError?.(
-        error instanceof Error ? error : new Error(String(error))
+        error instanceof Error ? error : new Error(String(error)),
       );
       throw error;
     }
@@ -134,7 +136,7 @@ export class HeyGenAvatarClient {
   // Interrupt current speech
   async interrupt() {
     if (!this.avatar) return;
-    
+
     try {
       await this.avatar.interrupt();
     } catch (error) {

@@ -1,4 +1,4 @@
-import { SimliClient, SimliClientConfig } from "simli-client";
+import { SimliClient, type SimliClientConfig } from "simli-client";
 import { supabase } from "@/integrations/supabase/client";
 
 export type SimliCallbacks = {
@@ -22,7 +22,7 @@ export class SimliAvatarClient {
   async init(
     videoRef: HTMLVideoElement,
     audioRef: HTMLAudioElement,
-    faceId: string = "cace3ef7-a4c4-425d-a8cf-a5358eb0c427"
+    faceId: string = "cace3ef7-a4c4-425d-a8cf-a5358eb0c427",
   ) {
     this.videoRef = videoRef;
     this.audioRef = audioRef;
@@ -80,7 +80,9 @@ export class SimliAvatarClient {
 
       this.simliClient.on("failed", (reason: string) => {
         console.log("Simli connection failed:", reason);
-        this.callbacks.onFailed?.(new Error(reason || "Simli connection failed"));
+        this.callbacks.onFailed?.(
+          new Error(reason || "Simli connection failed"),
+        );
       });
 
       this.simliClient.on("speaking", () => {
@@ -96,12 +98,12 @@ export class SimliAvatarClient {
       // Initialize and start the client
       this.simliClient.Initialize(simliConfig);
       await this.simliClient.start();
-      
+
       console.log("Simli client started successfully");
     } catch (error) {
       console.error("Error initializing Simli:", error);
       this.callbacks.onFailed?.(
-        error instanceof Error ? error : new Error(String(error))
+        error instanceof Error ? error : new Error(String(error)),
       );
       throw error;
     }

@@ -33,6 +33,8 @@ export default function ProgressBar({ step }: { step: number }) {
 
   function calculateProgressValue(step: number, totalSteps: number) {
     if (step == 1) return 12;
+    if (step == 2) return 37;
+    if (step == 3) return 72;
 
     return (step / totalSteps) * 100;
   }

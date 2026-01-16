@@ -9,7 +9,7 @@ export const stepFields: Record<number, (keyof ParentSignupFormType)[]> = {
     "country",
     "phoneData",
   ],
-  2: ["otp"],
+  2: [],
   3: [
     "government_id",
     "supporting_document",

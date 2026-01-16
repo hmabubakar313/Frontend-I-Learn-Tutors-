@@ -13,8 +13,8 @@ import {
   type Path,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { otherCertificationOptions } from "./config";
 import SelectionCheckbox from "./SelectionCheckbox";
-import { otherCertificationOptions } from "./utils";
 
 interface ControlledOtherCertificationProps<T extends FieldValues> {
   control: Control<T>;

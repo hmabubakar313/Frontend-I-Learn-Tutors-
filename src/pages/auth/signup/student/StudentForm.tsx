@@ -7,23 +7,15 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
+import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
+import VerifyOTP from "../VerifyOTP";
 import AccountSetup from "./AccountSetup";
+import { stepFields } from "./config";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
 import StudentVerification from "./StudentVerification";
 import { studentSignupSchema } from "./schema";
-import { stepFields } from "./utils";
-
-export const shakeAnimation = {
-  "@keyframes shake": {
-    "0%": { transform: "translateX(0)" },
-    "25%": { transform: "translateX(-8px)" },
-    "50%": { transform: "translateX(8px)" },
-    "75%": { transform: "translateX(-8px)" },
-    "100%": { transform: "translateX(0)" },
-  },
-};
 
 export default function StudentForm() {
   const signupForm = useForm({
@@ -42,22 +34,24 @@ export default function StudentForm() {
       },
       accessibility_needs: [],
       learning_preferences: [],
+      government_id: null,
+      profile_picture: null,
       email: "",
       password: "",
       confirm_password: "",
       gdpr_and_safeguard: false,
       payment_terms: false,
+      isOtpVerified: false,
     },
     mode: "onChange",
   });
 
   const { t, i18n } = useTranslation(["common", "auth"]);
-  const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
-  const [shake, setShake] = useState(false);
+  const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
 
   const theme = useTheme();
 
@@ -85,13 +79,11 @@ export default function StudentForm() {
     return signupForm.trigger(stepFields[step]);
   }
 
-  function shakeNow() {
-    setShake(true);
-    setTimeout(() => setShake(false), 1000);
-  }
-
   function handleNext() {
-    if (shake) return;
+    if (step == 1 && !signupForm.getValues("isOtpVerified")) {
+      setIsOtpDialogOpen(true);
+      return;
+    }
 
     if (step == 3) {
       signupForm.handleSubmit(
@@ -102,7 +94,6 @@ export default function StudentForm() {
         },
         () => {
           // invalid submit
-          shakeNow();
         },
       )();
       return;
@@ -110,7 +101,6 @@ export default function StudentForm() {
 
     validateCurrentStep().then((isValid) => {
       if (!isValid) {
-        shakeNow();
         return;
       }
 
@@ -120,98 +110,94 @@ export default function StudentForm() {
   }
 
   function getSlideDirection(dir: "left" | "right") {
-    if (!isRTL) return dir; // LTR (English)
+    if (!isRTL(i18n.language)) return dir; // LTR (English)
     return dir === "left" ? "right" : "left"; // RTL (Arabic)
   }
 
   return (
-    <AuthWrapper sx={{ justifyContent: "space-between", overflow: "hidden" }}>
-      <Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <IconButton
-            sx={{
-              width: 40,
-              height: 40,
-              bgcolor: theme.palette.button.secondary,
-              "&:hover": {
-                bgcolor: theme.palette.button.secondary,
-                opacity: 0.9,
-              },
-            }}
-            onClick={() => {
-              if (step == 1) {
-                return navigate("..");
-              }
-
-              setDirection("right");
-              setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
-            }}
-          >
-            <ArrowBackIosNewRoundedIcon
-              sx={{
-                color: "#fff",
-                width: 24,
-                height: 24,
-                rotate: i18n.language === "ar" ? "180deg" : "0deg",
-              }}
-            />
-          </IconButton>
-
-          <Typography fontWeight={600} variant="h5" fontSize={24}>
-            {t("auth:register.title")}
-          </Typography>
-          <LanguageSwitcher />
-        </Box>
-        <ProgressBar step={step} />
-
-        <Slide
-          key={step}
-          direction={getSlideDirection(direction)}
-          timeout={350}
-          in={true}
-          mountOnEnter
-          unmountOnExit
-        >
+    <>
+      <AuthWrapper sx={{ justifyContent: "space-between", overflow: "hidden" }}>
+        <Box>
           <Box
             sx={{
-              ...(shake && {
-                animation: "shake 0.3s",
-              }),
-              ...shakeAnimation,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
             }}
           >
-            {steps[step]}
+            <IconButton
+              sx={{
+                width: 40,
+                height: 40,
+                bgcolor: theme.palette.button.secondary,
+                "&:hover": {
+                  bgcolor: theme.palette.button.secondary,
+                  opacity: 0.9,
+                },
+              }}
+              onClick={() => {
+                if (step == 1) {
+                  return navigate("..");
+                }
+
+                setDirection("right");
+                setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3);
+              }}
+            >
+              <ArrowBackIosNewRoundedIcon
+                sx={{
+                  color: "#fff",
+                  width: 24,
+                  height: 24,
+                  rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                }}
+              />
+            </IconButton>
+
+            <Typography fontWeight={600} variant="h5" fontSize={24}>
+              {t("auth:register.title")}
+            </Typography>
+            <LanguageSwitcher />
           </Box>
-        </Slide>
-      </Box>
+          <ProgressBar step={step} />
 
-      <Box sx={{ textAlign: "center", mt: 4 }}>
-        {/* {step == 3 && (
-          <Typography
-            sx={{ color: "#FF9F01" }}
-            fontSize={16}
-            fontWeight={600}
-            mb={1}
+          <Slide
+            key={step}
+            direction={getSlideDirection(direction)}
+            timeout={350}
+            in={true}
+            mountOnEnter
+            unmountOnExit
           >
-            {t("auth:register.start_trial")}
-          </Typography>
-        )} */}
+            <Box>{steps[step]}</Box>
+          </Slide>
+        </Box>
 
-        <Button
-          label={t(`auth:register.button.${step == 3 ? "submit" : "next"}`)}
-          variant="contained"
-          sx={{ maxWidth: 300 }}
-          fullWidth
-          onClick={handleNext}
-          disabled={!isCurrentStepValid}
-        />
-      </Box>
-    </AuthWrapper>
+        <Box sx={{ textAlign: "center", mt: 4 }}>
+          <Button
+            label={t(`auth:register.button.${step == 3 ? "submit" : "next"}`)}
+            variant="contained"
+            sx={{ maxWidth: 300 }}
+            fullWidth
+            onClick={handleNext}
+            disabled={!isCurrentStepValid}
+          />
+        </Box>
+      </AuthWrapper>
+
+      <VerifyOTP
+        isOpen={isOtpDialogOpen}
+        phoneNumber={signupForm.getValues("phoneData.dirtyPhoneNumber")}
+        onClose={() => {
+          setIsOtpDialogOpen(false);
+        }}
+        onSuccess={() => {
+          signupForm.setValue("isOtpVerified", true);
+          setIsOtpDialogOpen(false);
+          setDirection("left");
+          setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
+        }}
+      />
+    </>
   );
 }

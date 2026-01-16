@@ -5,7 +5,7 @@ import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete
 import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
 import ControlledPhoneTextField from "@/components/new/Form/ControlledPhoneTextField";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
-import { countriesOptions, genderOptions } from "../utils";
+import { countriesOptions, genderOptions } from "../config";
 import type { TutorSignupFormType } from "./schema";
 
 export default function Profile({
@@ -84,7 +84,11 @@ export default function Profile({
           name="address_line1"
           placeholder={t("tutor-signup:form.address_line1.placeholder")}
           isRequired
-          TextFieldProps={{ fullWidth: true, name: "address_line1" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "address_line1",
+            autoComplete: "off",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>

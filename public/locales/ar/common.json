@@ -224,6 +224,14 @@
     "adult": "متعلم بالغ"
   },
 
+  "verify_otp.label": "التحقق من رمز OTP",
+  "verify_otp.resend_code": "لم تستلم الرمز؟ <0>إعادة إرسال الرمز</0>",
+  "verify_otp.resend_in": "إعادة إرسال الرمز خلال <0>{{time}} ثانية</0>",
+  "verify_otp.invalid_otp_message": "رمز OTP غير صالح. حاول مرة أخرى.",
+  "verify_otp.testing_otp_info": "للاختبار، استخدم رمز التحقق: <strong>123456</strong>",
+  "verify_otp.button.submit": "إرسال",
+  "verify_otp.button.try_again": "حاول مرة أخرى",
+
   "gender.male": "ذكر",
   "gender.female": "أنثى",
   "gender.other": "آخر",

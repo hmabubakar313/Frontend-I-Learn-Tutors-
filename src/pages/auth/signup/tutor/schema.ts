@@ -57,6 +57,7 @@ export const tutorSignupSchema = z
           message: "form.invalid_phone_number",
         },
       ),
+    isOtpVerified: z.boolean().optional(),
     address_line1: z.string().min(1, "form.required_address_line1"),
     address_line2: z.string().optional(),
     city: z.string().min(1, "form.required_city"),
@@ -77,18 +78,20 @@ export const tutorSignupSchema = z
         message: "form.experience_years_must_be_positive",
       }),
     bio: z.string().min(60, "form.required_bio").max(1000, "form.bio_too_long"),
+
     cv: z
       .instanceof(File, { error: "form.required_cv" })
-      .refine((file) => file.size > 0, "form.required_cv")
       .nullable()
-      .refine((data) => data !== null, {
-        error: "form.required_cv",
-      }),
+      .refine((file) => file !== null && file.size > 0, "form.required_cv"),
+
     certificate: z
-      .instanceof(File, { error: "form.required_certificate" })
-      .refine((file) => file.size > 0, "form.required_certificate")
+      .instanceof(File)
       .optional()
-      .nullable(),
+      .nullable()
+      .refine((file) => file == null || file.size > 0, {
+        message: "form.invalid_certificate",
+      }),
+
     qualification: z
       .object({
         value: z.string().min(1, "form.required_qualification"),
@@ -109,18 +112,20 @@ export const tutorSignupSchema = z
       .min(1, "form.required_age_group"),
     profile_picture: z
       .instanceof(File, { error: "form.required_profile_picture" })
-      .refine((file) => file.size > 0, "form.required_profile_picture")
       .nullable()
-      .refine((data) => data !== null, {
-        error: "form.required_profile_picture",
-      }),
+      .refine(
+        (file) => file !== null && file.size > 0,
+        "form.required_profile_picture",
+      ),
+
     government_id: z
       .instanceof(File, { error: "form.required_government_id" })
-      .refine((file) => file.size > 0, "form.required_government_id")
       .nullable()
-      .refine((data) => data !== null, {
-        error: "form.required_government_id",
-      }),
+      .refine(
+        (file) => file !== null && file.size > 0,
+        "form.required_government_id",
+      ),
+
     gdpr_and_safeguard: z.boolean().refine((val) => val === true, {
       error: "form.required_gdpr_safeguard",
     }),
@@ -130,13 +135,15 @@ export const tutorSignupSchema = z
     upload_consent: z.boolean().refine((val) => val === true, {
       error: "form.required_upload_consent",
     }),
+
     dbs_check: z
       .instanceof(File, { error: "form.required_dbs_check" })
-      .refine((file) => file.size > 0, "form.required_dbs_check")
       .nullable()
-      .refine((data) => data !== null, {
-        error: "form.required_dbs_check",
-      }),
+      .refine(
+        (file) => file !== null && file.size > 0,
+        "form.required_dbs_check",
+      ),
+
     dbs_issue_date: z.string().min(1, "form.required_dbs_issue_date"),
     certificate_number: z.string().min(1, "form.required_certificate_number"),
     dbs_reason: z.string().min(1, "form.required_dbs_reason"),
