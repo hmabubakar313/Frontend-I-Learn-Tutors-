@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import {
   Alert,
@@ -5,21 +6,18 @@ import {
   Container,
   Dialog,
   DialogContent,
+  FormHelperText,
   IconButton,
   styled,
   Typography,
 } from "@mui/material";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Controller,
-  type FieldValues,
-  type UseFormReturn,
-} from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import OtpInput from "react-otp-input";
+import z from "zod";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
-import useSnackbar from "@/hooks/useSnackbar";
 
 const RESEND_SECONDS = 30;
 const OTP_LENGTH = 6;
@@ -43,29 +41,33 @@ const OTPInput = styled("input")(({ theme }) => ({
   },
 }));
 
-type OtpForm = FieldValues & { otp: string };
-
 export default function VerifyOTP({
   isOpen = false,
-  signupForm,
+  phoneNumber,
   onClose,
   onSuccess,
 }: {
   isOpen: boolean;
-  signupForm: UseFormReturn<OtpForm>;
+  phoneNumber: string;
   onClose: () => void;
   onSuccess: () => void;
 }) {
   const { t, i18n } = useTranslation();
 
-  const { watch, control, setValue } = signupForm;
+  const { watch, control, setValue } = useForm({
+    resolver: zodResolver(
+      z.object({
+        otp: z.string().length(OTP_LENGTH, "Invalid OTP"),
+      }),
+    ),
+  });
 
   const watchedOtp = watch("otp", "");
-  const { showSnackbar } = useSnackbar();
 
   // Countdown state
   const [secondsLeft, setSecondsLeft] = useState<number>(RESEND_SECONDS);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Interval ref so we can reliably clear it
   const intervalRef = useRef<number | null>(null);
@@ -120,6 +122,7 @@ export default function VerifyOTP({
   function verifyOTP() {
     if (!watchedOtp || watchedOtp.length < 6) return;
 
+    setErrorMessage(null);
     // Mock API Call to verify OTP
 
     setIsLoading(true);
@@ -127,10 +130,7 @@ export default function VerifyOTP({
       if (watchedOtp == "123456") {
         onSuccess();
       } else {
-        showSnackbar({
-          message: t("parent-signup:verify_otp.invalid_otp_message"),
-          AlertProps: { severity: "error" },
-        });
+        setErrorMessage(t("verify_otp.invalid_otp_message"));
       }
       setIsLoading(false);
     }, 1000);
@@ -148,10 +148,11 @@ export default function VerifyOTP({
     startTimer();
   }
 
+  if (!phoneNumber) return null;
+
   return (
     <Dialog
       open={isOpen}
-      onClose={onClose}
       sx={{
         "& .MuiBackdrop-root": {
           bgcolor: "#F5F5F5",
@@ -204,7 +205,7 @@ export default function VerifyOTP({
         </IconButton>
 
         <Typography fontWeight={600} variant="h5" fontSize={24}>
-          {t("parent-signup:verify_otp.label")}
+          {t("verify_otp.label")}
         </Typography>
         <LanguageSwitcher />
       </Box>
@@ -235,12 +236,25 @@ export default function VerifyOTP({
           }}
         />
 
+        {errorMessage && (
+          <FormHelperText
+            error
+            sx={{ textAlign: "center", fontWeight: 500, fontSize: 16, mt: 2 }}
+          >
+            {errorMessage}
+          </FormHelperText>
+        )}
+
         <Alert sx={{ justifySelf: "center", my: 3 }} severity="info">
-          <Trans i18nKey="parent-signup:verify_otp.testing_otp_info" />
+          <Trans i18nKey="verify_otp.testing_otp_info" />
         </Alert>
 
         <Button
-          label={!isLoading && t("parent-signup:button.submit_otp")}
+          label={
+            !isLoading && errorMessage
+              ? t("verify_otp.button.try_again")
+              : !isLoading && t("verify_otp.button.submit")
+          }
           variant="contained"
           sx={{ height: "45px", maxWidth: 390 }}
           fullWidth
@@ -251,7 +265,7 @@ export default function VerifyOTP({
         <Typography variant="body2" fontWeight={500} color="#6C717A" mt={1}>
           {isResendDisabled ? (
             <Trans
-              i18nKey="parent-signup:verify_otp.resend_in"
+              i18nKey="verify_otp.resend_in"
               values={{ time: formattedTime }}
               components={[
                 <span key="resend-in-span" style={{ fontWeight: 700 }} />,
@@ -259,7 +273,7 @@ export default function VerifyOTP({
             />
           ) : (
             <Trans
-              i18nKey="parent-signup:verify_otp.resend_code"
+              i18nKey="verify_otp.resend_code"
               components={[
                 <button
                   key="resend-otp-button"

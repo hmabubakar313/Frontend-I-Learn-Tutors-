@@ -28,8 +28,6 @@ const Logo: React.FC = () => (
 
 // Navigation Component
 const Navigation: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
   const navItems: NavItem[] = [
     { label: "Home", href: "/" },
     { label: "My Plans", href: "/subscription" },

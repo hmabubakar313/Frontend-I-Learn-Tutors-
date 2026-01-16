@@ -55,15 +55,15 @@ export default function TutorForm() {
     return fields.every((field, index) => {
       const hasError = Boolean(
         signupForm.getFieldState(field as FieldPath<TutorSignupFormValues>)
-          .error
+          .error,
       );
       const value = watchedStepValues?.[index];
 
       const hasValue = Array.isArray(value)
         ? value.length > 0
         : value && typeof value === "object"
-        ? Object.keys(value).length > 0
-        : Boolean(value);
+          ? Object.keys(value).length > 0
+          : Boolean(value);
 
       return !hasError && hasValue;
     });
@@ -83,7 +83,7 @@ export default function TutorForm() {
         },
         () => {
           // invalid submit
-        }
+        },
       )();
       return;
     }
