@@ -2,62 +2,52 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useState } from "react";
-import { type UseFormReturn, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Outlet, useMatch, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
+import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
-import { shakeAnimation } from "../../shakeAnimation";
 import { signupPath } from "../path";
+import VerifyOTP from "../VerifyOTP";
 import ConfirmationAndAccess from "./ConfirmationAndAccess";
+import { stepFields } from "./config";
 import ParentRoleSelection from "./ParentRoleSelection";
 import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
 import StudentLinkingChoice from "./StudentLinkingChoice";
-import { type ParentSignupFormType, parentSignupSchema } from "./schema";
-import { stepFields } from "./utils";
+import { parentSignupSchema } from "./schema";
 import Verification from "./Verification";
-import VerifyOTP from "./VerifyOTP";
 
 export default function ParentForm() {
   const signupForm = useForm({
     resolver: zodResolver(parentSignupSchema),
     defaultValues: {
-      parent_role: "father",
-      otp: "",
-      username: "Javed Akhtar",
-      email: "test@gmail.com",
-      password: "Hello@123123",
-      confirm_password: "Hello@123123",
-      country: {
-        value: "AI",
-        label: "Anguilla",
-      },
+      parent_role: "",
+      username: "",
+      email: "",
+      password: "",
+      confirm_password: "",
+      country: undefined,
       phoneData: {
-        dirtyPhoneNumber: "447312352212",
-        rawPhoneNumber: 447312352212,
-        countryData: {
-          name: "United Kingdom",
-          dialCode: "44",
-          countryCode: "gb",
-          format: "+.. .... ......",
-        },
+        dirtyPhoneNumber: "",
+        rawPhoneNumber: undefined,
+        countryData: undefined,
       },
+      government_id: null,
       isOtpVerified: false,
     },
     mode: "onChange",
   });
 
   const { t, i18n } = useTranslation(["common", "parent-signup"]);
-  const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
   const theme = useTheme();
 
   const [step, setStep] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
   const [linkingStep, setLinkingStep] = useState<1 | 2>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
-  const [shake, setShake] = useState(false);
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
 
   const steps = {
@@ -104,13 +94,8 @@ export default function ParentForm() {
         })(),
     );
 
-  function shakeNow() {
-    setShake(true);
-    setTimeout(() => setShake(false), 1000);
-  }
-
   function getSlideDirection(dir: "left" | "right") {
-    if (!isRTL) return dir; // LTR (English)
+    if (!isRTL(i18n.language)) return dir; // LTR (English)
     return dir === "left" ? "right" : "left"; // RTL (Arabic)
   }
 
@@ -119,8 +104,6 @@ export default function ParentForm() {
   }
 
   function handleNext() {
-    if (shake) return;
-
     if (step == 1 && !signupForm.getValues("isOtpVerified")) {
       setIsOtpDialogOpen(true);
       return;
@@ -136,7 +119,6 @@ export default function ParentForm() {
       //   },
       //   () => {
       //     // invalid submit
-      //     shakeNow();
       //   }
       // )();
       return;
@@ -144,7 +126,6 @@ export default function ParentForm() {
 
     validateCurrentStep().then((isValid) => {
       if (!isValid) {
-        shakeNow();
         return;
       }
 
@@ -237,10 +218,6 @@ export default function ParentForm() {
           >
             <Box
               sx={{
-                ...(shake && {
-                  animation: "shake 0.3s",
-                }),
-                ...shakeAnimation,
                 flex: 1,
               }}
             >
@@ -270,14 +247,16 @@ export default function ParentForm() {
         )}
       </AuthWrapper>
       <VerifyOTP
-        isOpen={isOtpDialogOpen && !signupForm.getValues("isOtpVerified")}
-        onClose={() => setIsOtpDialogOpen(false)}
-        signupForm={signupForm}
+        isOpen={isOtpDialogOpen}
+        phoneNumber={signupForm.getValues("phoneData.dirtyPhoneNumber")}
+        onClose={() => {
+          setIsOtpDialogOpen(false);
+        }}
         onSuccess={() => {
           signupForm.setValue("isOtpVerified", true);
           setIsOtpDialogOpen(false);
           setDirection("left");
-          setStep(2);
+          setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
         }}
       />
     </>
