@@ -5,10 +5,11 @@ import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete
 import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
 import ControlledPhoneTextField from "@/components/new/Form/ControlledPhoneTextField";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
+import { countriesOptions, genderOptions } from "../config";
 import AccessibilityNeeds from "./AccessibilityNeeds";
+import { keyStageOptions } from "./config";
 import LearningPreferences from "./LearningPreferences";
 import type { StudentSignupFormType } from "./schema";
-import { countriesOptions, genderOptions, keyStageOptions } from "./utils";
 
 export default function StudentProfile({
   signupForm,

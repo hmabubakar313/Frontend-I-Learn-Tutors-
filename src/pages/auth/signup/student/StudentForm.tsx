@@ -11,11 +11,11 @@ import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../VerifyOTP";
 import AccountSetup from "./AccountSetup";
+import { stepFields } from "./config";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
 import StudentVerification from "./StudentVerification";
 import { studentSignupSchema } from "./schema";
-import { stepFields } from "./utils";
 
 export default function StudentForm() {
   const signupForm = useForm({

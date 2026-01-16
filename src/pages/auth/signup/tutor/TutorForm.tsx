@@ -9,7 +9,7 @@ import type { z } from "zod";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import AuthWrapper from "../../AuthWrapper";
-import { getSlideDirection } from "../utils";
+import { getSlideDirection } from "../config";
 import AccountSetup from "./AccountSetup";
 import Availability from "./Availability";
 import Profile from "./Profile";

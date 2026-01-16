@@ -5,7 +5,7 @@ import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete
 import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
 import ControlledPhoneTextField from "@/components/new/Form/ControlledPhoneTextField";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
-import { countriesOptions, genderOptions } from "../utils";
+import { countriesOptions, genderOptions } from "../config";
 import type { TutorSignupFormType } from "./schema";
 
 export default function Profile({
