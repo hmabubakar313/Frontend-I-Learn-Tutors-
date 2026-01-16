@@ -12,8 +12,8 @@ import {
   type Path,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { ageGroupOptions } from "./config";
 import SelectionCheckbox from "./SelectionCheckbox";
-import { ageGroupOptions } from "./utils";
 
 interface ControlledAgeGroupProps<T extends FieldValues> {
   control: Control<T>;

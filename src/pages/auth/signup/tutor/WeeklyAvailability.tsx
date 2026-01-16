@@ -11,9 +11,9 @@ import { useMemo, useState } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
+import { buildWeekWorklyDays } from "./config";
 import { StyledTabs } from "./StyledTab";
 import type { TutorSignupFormType } from "./schema";
-import { buildWeekWorklyDays } from "./utils";
 
 type DayKey =
   | "monday"

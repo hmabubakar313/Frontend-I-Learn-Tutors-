@@ -57,6 +57,7 @@ export const tutorSignupSchema = z
           message: "form.invalid_phone_number",
         },
       ),
+    isOtpVerified: z.boolean().optional(),
     address_line1: z.string().min(1, "form.required_address_line1"),
     address_line2: z.string().optional(),
     city: z.string().min(1, "form.required_city"),

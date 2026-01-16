@@ -47,7 +47,6 @@ export default function StudentForm() {
   });
 
   const { t, i18n } = useTranslation(["common", "auth"]);
-  // const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);

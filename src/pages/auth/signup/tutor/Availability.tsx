@@ -6,9 +6,9 @@ import Button from "@/components/new/Button";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import Switch from "@/components/new/Switch";
+import { currencyOptions } from "./config";
 import type { TutorSignupFormType } from "./schema";
 import TeachingMode from "./TeachingMode";
-import { currencyOptions } from "./utils";
 import WeeklyAvailability from "./WeeklyAvailability";
 
 export default function Availability({
