@@ -1,51 +1,22 @@
-import { type CountryCode, isValidPhoneNumber } from "libphonenumber-js";
 import z from "zod";
+import {
+  requiredCountrySchema,
+  requiredEmailSchema,
+  requiredPhoneDataSchema,
+  requiredUsernameSchema,
+} from "@/components/new/Form/commonSchema";
 import { passwordSchema } from "../../password.schema";
 
 export const parentSignupSchema = z
   .object({
     parent_role: z.string().min(1, "parent-signup.form.parent_role.required"),
 
-    username: z
-      .string()
-      .min(5, "form.username_too_short")
-      .max(30, "form.username_too_long"),
-    email: z.string().email("form.invalid_email").min(1, "form.required_email"),
+    username: requiredUsernameSchema,
+    email: requiredEmailSchema,
     password: passwordSchema,
     confirm_password: z.string(),
-    country: z
-      .object({
-        value: z.string().min(1, "form.required_country"),
-        label: z.string().min(1, "form.required_country"),
-      })
-      .optional()
-      .refine((val) => val !== null && val !== undefined, {
-        message: "form.required_country",
-      }),
-    phoneData: z
-      .object({
-        dirtyPhoneNumber: z.string().min(1, "form.required_phone_number"),
-        rawPhoneNumber: z.number(),
-        countryData: z
-          .object({
-            name: z.string(),
-            dialCode: z.string(),
-            countryCode: z.string(),
-            format: z.string(),
-          })
-          .optional(),
-      })
-      .refine(
-        (data) =>
-          isValidPhoneNumber(
-            data.rawPhoneNumber.toString(),
-            data.countryData?.countryCode?.toUpperCase() as CountryCode,
-          ),
-        {
-          path: ["dirtyPhoneNumber"],
-          message: "form.invalid_phone_number",
-        },
-      ),
+    country: requiredCountrySchema,
+    phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
     government_id: z
       .instanceof(File, { message: "form.required_government_id" })
@@ -57,7 +28,7 @@ export const parentSignupSchema = z
       })
       .refine(
         (file) => file.size > 0,
-        "parent-signup:form.required.supporting_document",
+        "parent-signup:form.required.supporting_document"
       )
       .nullable(),
     confirm_legal_parent_or_guardian: z
