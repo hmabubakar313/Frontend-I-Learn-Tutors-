@@ -26,6 +26,7 @@ export default function AuthWrapper({
           position: "absolute",
           top: 30,
           left: 30,
+          zIndex: 9999,
         }}
         src={LogoILearn}
         alt="I Learn Tutors"
