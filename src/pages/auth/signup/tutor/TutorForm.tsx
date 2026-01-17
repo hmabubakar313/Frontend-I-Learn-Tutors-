@@ -44,10 +44,10 @@ export default function TutorForm() {
   });
 
   const steps = {
-    1: <Profile signupForm={signupForm} />,
+    4: <Profile signupForm={signupForm} />,
     2: <TeachingAndProfile signupForm={signupForm} />,
     3: <Verification signupForm={signupForm} />,
-    4: <Availability signupForm={signupForm} setCurrentStep={setStep} />,
+    1: <Availability signupForm={signupForm} setCurrentStep={setStep} />,
     5: <AccountSetup signupForm={signupForm} />,
   };
 

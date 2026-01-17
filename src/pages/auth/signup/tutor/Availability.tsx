@@ -121,7 +121,7 @@ export default function Availability({
               <Slider
                 size="medium"
                 sx={{
-                  height: 8,
+                  height: "6px !important",
                   "&.MuiSlider-root": {
                     "& .MuiSlider-thumb": {
                       width: 24,
