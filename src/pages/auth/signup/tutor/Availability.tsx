@@ -55,7 +55,7 @@ export default function Availability({
         if (typeof value === "object")
           return value && Object.keys(value).length > 0;
         return Boolean(value);
-      })()
+      })(),
   );
 
   return (

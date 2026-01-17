@@ -57,7 +57,7 @@ export default function TutorForm() {
     return fields.every((field, index) => {
       const hasError = Boolean(
         signupForm.getFieldState(field as FieldPath<TutorSignupFormValues>)
-          .error
+          .error,
       );
       const value = watchedStepValues?.[index];
 
@@ -90,7 +90,7 @@ export default function TutorForm() {
         },
         () => {
           // invalid submit
-        }
+        },
       )();
       return;
     }
