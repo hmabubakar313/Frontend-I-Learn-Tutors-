@@ -12,11 +12,10 @@ import type { InputFieldError } from "./types";
 
 export type AutocompleteOption = { value: string; label: string };
 
-export interface AutocompleteProps
-  extends Omit<
-    MUIAutocompleteProps<AutocompleteOption, false, false, false>,
-    "renderInput" | "options"
-  > {
+export interface AutocompleteProps extends Omit<
+  MUIAutocompleteProps<AutocompleteOption, false, false, false>,
+  "renderInput" | "options"
+> {
   name: string;
   label?: React.ReactNode;
   options: AutocompleteOption[];
@@ -70,7 +69,15 @@ export default function Autocomplete({
             return t(option.label) || "";
           }}
           isOptionEqualToValue={(option, value) => option.value === value.value}
-          popupIcon={<ExpandMoreRoundedIcon />}
+          popupIcon={
+            <ExpandMoreRoundedIcon
+              sx={{
+                color: (theme) => theme.palette.primary.main,
+                width: 24,
+                height: 24,
+              }}
+            />
+          }
           renderInput={(params) => {
             return (
               <TextField
