@@ -28,7 +28,7 @@ export const parentSignupSchema = z
       })
       .refine(
         (file) => file.size > 0,
-        "parent-signup:form.required.supporting_document"
+        "parent-signup:form.required.supporting_document",
       )
       .nullable(),
     confirm_legal_parent_or_guardian: z

@@ -17,7 +17,7 @@ export const studentSignupSchema = z
       })
       .refine(
         (data) => data.value !== "" && data.label !== "",
-        "form.required_keystage"
+        "form.required_keystage",
       ),
     gender: z
       .object({

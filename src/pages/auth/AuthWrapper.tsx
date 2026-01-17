@@ -40,7 +40,7 @@ export default function AuthWrapper({
           minWidth: 320,
           borderRadius: "20px",
           maxWidth: "810px !important",
-          p: "20px",
+          p: "20px !important",
           minHeight: 810,
           display: "flex",
           flexDirection: "column",

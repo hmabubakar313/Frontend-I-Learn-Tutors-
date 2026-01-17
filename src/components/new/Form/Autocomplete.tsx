@@ -12,10 +12,11 @@ import type { InputFieldError } from "./types";
 
 export type AutocompleteOption = { value: string; label: string };
 
-export interface AutocompleteProps extends Omit<
-  MUIAutocompleteProps<AutocompleteOption, false, false, false>,
-  "renderInput" | "options"
-> {
+export interface AutocompleteProps
+  extends Omit<
+    MUIAutocompleteProps<AutocompleteOption, false, false, false>,
+    "renderInput" | "options"
+  > {
   name: string;
   label?: React.ReactNode;
   options: AutocompleteOption[];

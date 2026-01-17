@@ -43,6 +43,7 @@ const StyledSelectRoleButton = styled(MUIButton, {
           ? "#A168BE"
           : "transparent"
   }`,
+  // width: 238,
   height: 237,
   width: "100%",
   flexDirection: "column",
@@ -146,7 +147,7 @@ export default function Welcome() {
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "19px",
+            gap: "24px",
           }}
         >
           <Box sx={{ flex: 1 }}>
