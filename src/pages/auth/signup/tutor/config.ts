@@ -262,161 +262,161 @@ export const buildWeekWorklyDays = (): {
 };
 
 export const currencyOptions: AutocompleteOption[] = [
-  { label: "currency.aed", value: "AED" }, // UAE Dirham
-  { label: "currency.afn", value: "AFN" }, // Afghan Afghani
-  { label: "currency.all", value: "ALL" }, // Albanian Lek
-  { label: "currency.amd", value: "AMD" }, // Armenian Dram
-  { label: "currency.ang", value: "ANG" }, // Netherlands Antillean Guilder
-  { label: "currency.aoa", value: "AOA" }, // Angolan Kwanza
-  { label: "currency. ars", value: "ARS" }, // Argentine Peso
-  { label: "currency.aud", value: "AUD" }, // Australian Dollar
-  { label: "currency.awg", value: "AWG" }, // Aruban Florin
-  { label: "currency.azn", value: "AZN" }, // Azerbaijani Manat
-  { label: "currency.bam", value: "BAM" }, // Bosnia-Herzegovina Convertible Mark
-  { label: "currency.bbd", value: "BBD" }, // Barbadian Dollar
-  { label: "currency.bdt", value: "BDT" }, // Bangladeshi Taka
-  { label: "currency.bgn", value: "BGN" }, // Bulgarian Lev
-  { label: "currency.bhd", value: "BHD" }, // Bahraini Dinar
-  { label: "currency.bif", value: "BIF" }, // Burundian Franc
-  { label: "currency.bmd", value: "BMD" }, // Bermudan Dollar
-  { label: "currency.bnd", value: "BND" }, // Brunei Dollar
-  { label: "currency.bob", value: "BOB" }, // Bolivian Boliviano
-  { label: "currency.brl", value: "BRL" }, // Brazilian Real
-  { label: "currency.bsd", value: "BSD" }, // Bahamian Dollar
-  { label: "currency.btn", value: "BTN" }, // Bhutanese Ngultrum
-  { label: "currency.bwp", value: "BWP" }, // Botswanan Pula
-  { label: "currency.byn", value: "BYN" }, // Belarusian Ruble
-  { label: "currency.bzd", value: "BZD" }, // Belize Dollar
-  { label: "currency.cad", value: "CAD" }, // Canadian Dollar
-  { label: "currency.cdf", value: "CDF" }, // Congolese Franc
-  { label: "currency.chf", value: "CHF" }, // Swiss Franc
-  { label: "currency.clp", value: "CLP" }, // Chilean Peso
-  { label: "currency.cny", value: "CNY" }, // Chinese Yuan
-  { label: "currency.cop", value: "COP" }, // Colombian Peso
-  { label: "currency.crc", value: "CRC" }, // Costa Rican Colón
-  { label: "currency.cup", value: "CUP" }, // Cuban Peso
-  { label: "currency.cve", value: "CVE" }, // Cape Verdean Escudo
-  { label: "currency.czk", value: "CZK" }, // Czech Republic Koruna
-  { label: "currency.djf", value: "DJF" }, // Djiboutian Franc
-  { label: "currency.dkk", value: "DKK" }, // Danish Krone
-  { label: "currency.dop", value: "DOP" }, // Dominican Peso
-  { label: "currency.dzd", value: "DZD" }, // Algerian Dinar
-  { label: "currency.egp", value: "EGP" }, // Egyptian Pound
-  { label: "currency.ern", value: "ERN" }, // Eritrean Nakfa
-  { label: "currency. etb", value: "ETB" }, // Ethiopian Birr
-  { label: "currency. eur", value: "EUR" }, // Euro
-  { label: "currency.fjd", value: "FJD" }, // Fijian Dollar
-  { label: "currency.fkp", value: "FKP" }, // Falkland Islands Pound
-  { label: "currency.gbp", value: "GBP" }, // British Pound Sterling
-  { label: "currency. gel", value: "GEL" }, // Georgian Lari
-  { label: "currency.ghs", value: "GHS" }, // Ghanaian Cedi
-  { label: "currency.gip", value: "GIP" }, // Gibraltar Pound
-  { label: "currency.gmd", value: "GMD" }, // Gambian Dalasi
-  { label: "currency.gnf", value: "GNF" }, // Guinean Franc
-  { label: "currency.gtq", value: "GTQ" }, // Guatemalan Quetzal
-  { label: "currency.gyd", value: "GYD" }, // Guyanaese Dollar
-  { label: "currency.hkd", value: "HKD" }, // Hong Kong Dollar
-  { label: "currency. hnl", value: "HNL" }, // Honduran Lempira
-  { label: "currency.hrk", value: "HRK" }, // Croatian Kuna
-  { label: "currency.htg", value: "HTG" }, // Haitian Gourde
-  { label: "currency.huf", value: "HUF" }, // Hungarian Forint
-  { label: "currency.idr", value: "IDR" }, // Indonesian Rupiah
-  { label: "currency.ils", value: "ILS" }, // Israeli New Sheqel
-  { label: "currency.inr", value: "INR" }, // Indian Rupee
-  { label: "currency.iqd", value: "IQD" }, // Iraqi Dinar
-  { label: "currency.irr", value: "IRR" }, // Iranian Rial
-  { label: "currency. isk", value: "ISK" }, // Icelandic Króna
-  { label: "currency.jmd", value: "JMD" }, // Jamaican Dollar
-  { label: "currency.jod", value: "JOD" }, // Jordanian Dinar
-  { label: "currency. jpy", value: "JPY" }, // Japanese Yen
-  { label: "currency.kes", value: "KES" }, // Kenyan Shilling
-  { label: "currency.kgs", value: "KGS" }, // Kyrgystani Som
-  { label: "currency.khr", value: "KHR" }, // Cambodian Riel
-  { label: "currency. kmf", value: "KMF" }, // Comorian Franc
-  { label: "currency.kpw", value: "KPW" }, // North Korean Won
-  { label: "currency.krw", value: "KRW" }, // South Korean Won
-  { label: "currency.kwd", value: "KWD" }, // Kuwaiti Dinar
-  { label: "currency.kyd", value: "KYD" }, // Cayman Islands Dollar
-  { label: "currency.kzt", value: "KZT" }, // Kazakhstani Tenge
-  { label: "currency.lak", value: "LAK" }, // Laotian Kip
-  { label: "currency.lbp", value: "LBP" }, // Lebanese Pound
-  { label: "currency.lkr", value: "LKR" }, // Sri Lankan Rupee
-  { label: "currency.lrd", value: "LRD" }, // Liberian Dollar
-  { label: "currency.lsl", value: "LSL" }, // Lesotho Loti
-  { label: "currency.lyd", value: "LYD" }, // Libyan Dinar
-  { label: "currency.mad", value: "MAD" }, // Moroccan Dirham
-  { label: "currency.mdl", value: "MDL" }, // Moldovan Leu
-  { label: "currency. mga", value: "MGA" }, // Malagasy Ariary
-  { label: "currency. mkd", value: "MKD" }, // Macedonian Denar
-  { label: "currency.mmk", value: "MMK" }, // Myanma Kyat
-  { label: "currency.mnt", value: "MNT" }, // Mongolian Tugrik
-  { label: "currency.mop", value: "MOP" }, // Macanese Pataca
-  { label: "currency.mru", value: "MRU" }, // Mauritanian Ouguiya
-  { label: "currency.mur", value: "MUR" }, // Mauritian Rupee
-  { label: "currency.mvr", value: "MVR" }, // Maldivian Rufiyaa
-  { label: "currency.mwk", value: "MWK" }, // Malawian Kwacha
-  { label: "currency. mxn", value: "MXN" }, // Mexican Peso
-  { label: "currency. myr", value: "MYR" }, // Malaysian Ringgit
-  { label: "currency.mzn", value: "MZN" }, // Mozambican Metical
-  { label: "currency.nad", value: "NAD" }, // Namibian Dollar
-  { label: "currency.ngn", value: "NGN" }, // Nigerian Naira
-  { label: "currency.nio", value: "NIO" }, // Nicaraguan Córdoba
-  { label: "currency.nok", value: "NOK" }, // Norwegian Krone
-  { label: "currency.npr", value: "NPR" }, // Nepalese Rupee
-  { label: "currency.nzd", value: "NZD" }, // New Zealand Dollar
-  { label: "currency.omr", value: "OMR" }, // Omani Rial
-  { label: "currency.pab", value: "PAB" }, // Panamanian Balboa
-  { label: "currency.pen", value: "PEN" }, // Peruvian Nuevo Sol
-  { label: "currency. pgk", value: "PGK" }, // Papua New Guinean Kina
-  { label: "currency.php", value: "PHP" }, // Philippine Peso
-  { label: "currency.pkr", value: "PKR" }, // Pakistani Rupee
-  { label: "currency.pln", value: "PLN" }, // Polish Zloty
-  { label: "currency.pyg", value: "PYG" }, // Paraguayan Guarani
-  { label: "currency. qar", value: "QAR" }, // Qatari Rial
-  { label: "currency.ron", value: "RON" }, // Romanian Leu
-  { label: "currency.rsd", value: "RSD" }, // Serbian Dinar
-  { label: "currency.rub", value: "RUB" }, // Russian Ruble
-  { label: "currency.rwf", value: "RWF" }, // Rwandan Franc
-  { label: "currency.sar", value: "SAR" }, // Saudi Riyal
-  { label: "currency.sbd", value: "SBD" }, // Solomon Islands Dollar
-  { label: "currency.scr", value: "SCR" }, // Seychellois Rupee
-  { label: "currency.sdg", value: "SDG" }, // Sudanese Pound
-  { label: "currency.sek", value: "SEK" }, // Swedish Krona
-  { label: "currency.sgd", value: "SGD" }, // Singapore Dollar
-  { label: "currency. shp", value: "SHP" }, // Saint Helena Pound
-  { label: "currency.sll", value: "SLL" }, // Sierra Leonean Leone
-  { label: "currency. sos", value: "SOS" }, // Somali Shilling
-  { label: "currency.srd", value: "SRD" }, // Surinamese Dollar
-  { label: "currency.ssp", value: "SSP" }, // South Sudanese Pound
-  { label: "currency.std", value: "STD" }, // São Tomé and Príncipe Dobra
-  { label: "currency.syp", value: "SYP" }, // Syrian Pound
-  { label: "currency.szl", value: "SZL" }, // Swazi Lilangeni
-  { label: "currency.thb", value: "THB" }, // Thai Baht
-  { label: "currency.tjs", value: "TJS" }, // Tajikistani Somoni
-  { label: "currency.tmt", value: "TMT" }, // Turkmenistani Manat
-  { label: "currency.tnd", value: "TND" }, // Tunisian Dinar
-  { label: "currency.top", value: "TOP" }, // Tongan Paʻanga
-  { label: "currency. try", value: "TRY" }, // Turkish Lira
-  { label: "currency.ttd", value: "TTD" }, // Trinidad and Tobago Dollar
-  { label: "currency. twd", value: "TWD" }, // New Taiwan Dollar
-  { label: "currency.tzs", value: "TZS" }, // Tanzanian Shilling
-  { label: "currency.uah", value: "UAH" }, // Ukrainian Hryvnia
-  { label: "currency.ugx", value: "UGX" }, // Ugandan Shilling
-  { label: "currency.usd", value: "USD" }, // United States Dollar
-  { label: "currency.uyu", value: "UYU" }, // Uruguayan Peso
-  { label: "currency.uzs", value: "UZS" }, // Uzbekistan Som
-  { label: "currency. ves", value: "VES" }, // Venezuelan Bolívar
-  { label: "currency.vnd", value: "VND" }, // Vietnamese Dong
-  { label: "currency.vuv", value: "VUV" }, // Vanuatu Vatu
-  { label: "currency.wst", value: "WST" }, // Samoan Tala
-  { label: "currency.xaf", value: "XAF" }, // CFA Franc BEAC
-  { label: "currency.xcd", value: "XCD" }, // East Caribbean Dollar
-  { label: "currency.xof", value: "XOF" }, // CFA Franc BCEAO
-  { label: "currency.xpf", value: "XPF" }, // CFP Franc
-  { label: "currency. yer", value: "YER" }, // Yemeni Rial
-  { label: "currency.zar", value: "ZAR" }, // South African Rand
-  { label: "currency.zmw", value: "ZMW" }, // Zambian Kwacha
-  { label: "currency.zwl", value: "ZWL" }, // Zimbabwean Dollar
+  { label: "AED", value: "AED" }, // UAE Dirham
+  { label: "AFN", value: "AFN" }, // Afghan Afghani
+  { label: "ALL", value: "ALL" }, // Albanian Lek
+  { label: "AMD", value: "AMD" }, // Armenian Dram
+  { label: "ANG", value: "ANG" }, // Netherlands Antillean Guilder
+  { label: "AOA", value: "AOA" }, // Angolan Kwanza
+  { label: "ARS", value: "ARS" }, // Argentine Peso
+  { label: "AUD", value: "AUD" }, // Australian Dollar
+  { label: "AWG", value: "AWG" }, // Aruban Florin
+  { label: "AZN", value: "AZN" }, // Azerbaijani Manat
+  { label: "BAM", value: "BAM" }, // Bosnia-Herzegovina Convertible Mark
+  { label: "BBD", value: "BBD" }, // Barbadian Dollar
+  { label: "BDT", value: "BDT" }, // Bangladeshi Taka
+  { label: "BGN", value: "BGN" }, // Bulgarian Lev
+  { label: "BHD", value: "BHD" }, // Bahraini Dinar
+  { label: "BIF", value: "BIF" }, // Burundian Franc
+  { label: "BMD", value: "BMD" }, // Bermudan Dollar
+  { label: "BND", value: "BND" }, // Brunei Dollar
+  { label: "BOB", value: "BOB" }, // Bolivian Boliviano
+  { label: "BRL", value: "BRL" }, // Brazilian Real
+  { label: "BSD", value: "BSD" }, // Bahamian Dollar
+  { label: "BTN", value: "BTN" }, // Bhutanese Ngultrum
+  { label: "BWP", value: "BWP" }, // Botswanan Pula
+  { label: "BYN", value: "BYN" }, // Belarusian Ruble
+  { label: "BZD", value: "BZD" }, // Belize Dollar
+  { label: "CAD", value: "CAD" }, // Canadian Dollar
+  { label: "CDF", value: "CDF" }, // Congolese Franc
+  { label: "CHF", value: "CHF" }, // Swiss Franc
+  { label: "CLP", value: "CLP" }, // Chilean Peso
+  { label: "CNY", value: "CNY" }, // Chinese Yuan
+  { label: "COP", value: "COP" }, // Colombian Peso
+  { label: "CRC", value: "CRC" }, // Costa Rican Colón
+  { label: "CUP", value: "CUP" }, // Cuban Peso
+  { label: "CVE", value: "CVE" }, // Cape Verdean Escudo
+  { label: "CZK", value: "CZK" }, // Czech Republic Koruna
+  { label: "DJF", value: "DJF" }, // Djiboutian Franc
+  { label: "DKK", value: "DKK" }, // Danish Krone
+  { label: "DOP", value: "DOP" }, // Dominican Peso
+  { label: "DZD", value: "DZD" }, // Algerian Dinar
+  { label: "EGP", value: "EGP" }, // Egyptian Pound
+  { label: "ERN", value: "ERN" }, // Eritrean Nakfa
+  { label: "ETB", value: "ETB" }, // Ethiopian Birr
+  { label: "EUR", value: "EUR" }, // Euro
+  { label: "FJD", value: "FJD" }, // Fijian Dollar
+  { label: "FKP", value: "FKP" }, // Falkland Islands Pound
+  { label: "GBP", value: "GBP" }, // British Pound Sterling
+  { label: "GEL", value: "GEL" }, // Georgian Lari
+  { label: "GHS", value: "GHS" }, // Ghanaian Cedi
+  { label: "GIP", value: "GIP" }, // Gibraltar Pound
+  { label: "GMD", value: "GMD" }, // Gambian Dalasi
+  { label: "GNF", value: "GNF" }, // Guinean Franc
+  { label: "GTQ", value: "GTQ" }, // Guatemalan Quetzal
+  { label: "GYD", value: "GYD" }, // Guyanaese Dollar
+  { label: "HKD", value: "HKD" }, // Hong Kong Dollar
+  { label: "HNL", value: "HNL" }, // Honduran Lempira
+  { label: "HRK", value: "HRK" }, // Croatian Kuna
+  { label: "HTG", value: "HTG" }, // Haitian Gourde
+  { label: "HUF", value: "HUF" }, // Hungarian Forint
+  { label: "IDR", value: "IDR" }, // Indonesian Rupiah
+  { label: "ILS", value: "ILS" }, // Israeli New Sheqel
+  { label: "INR", value: "INR" }, // Indian Rupee
+  { label: "IQD", value: "IQD" }, // Iraqi Dinar
+  { label: "IRR", value: "IRR" }, // Iranian Rial
+  { label: "ISK", value: "ISK" }, // Icelandic Króna
+  { label: "JMD", value: "JMD" }, // Jamaican Dollar
+  { label: "JOD", value: "JOD" }, // Jordanian Dinar
+  { label: "JPY", value: "JPY" }, // Japanese Yen
+  { label: "KES", value: "KES" }, // Kenyan Shilling
+  { label: "KGS", value: "KGS" }, // Kyrgystani Som
+  { label: "KHR", value: "KHR" }, // Cambodian Riel
+  { label: "KMF", value: "KMF" }, // Comorian Franc
+  { label: "KPW", value: "KPW" }, // North Korean Won
+  { label: "KRW", value: "KRW" }, // South Korean Won
+  { label: "KWD", value: "KWD" }, // Kuwaiti Dinar
+  { label: "KYD", value: "KYD" }, // Cayman Islands Dollar
+  { label: "KZT", value: "KZT" }, // Kazakhstani Tenge
+  { label: "LAK", value: "LAK" }, // Laotian Kip
+  { label: "LBP", value: "LBP" }, // Lebanese Pound
+  { label: "LKR", value: "LKR" }, // Sri Lankan Rupee
+  { label: "LRD", value: "LRD" }, // Liberian Dollar
+  { label: "LSL", value: "LSL" }, // Lesotho Loti
+  { label: "LYD", value: "LYD" }, // Libyan Dinar
+  { label: "MAD", value: "MAD" }, // Moroccan Dirham
+  { label: "MDL", value: "MDL" }, // Moldovan Leu
+  { label: "MGA", value: "MGA" }, // Malagasy Ariary
+  { label: "MKD", value: "MKD" }, // Macedonian Denar
+  { label: "MMK", value: "MMK" }, // Myanma Kyat
+  { label: "MNT", value: "MNT" }, // Mongolian Tugrik
+  { label: "MOP", value: "MOP" }, // Macanese Pataca
+  { label: "MRU", value: "MRU" }, // Mauritanian Ouguiya
+  { label: "MUR", value: "MUR" }, // Mauritian Rupee
+  { label: "MVR", value: "MVR" }, // Maldivian Rufiyaa
+  { label: "MWK", value: "MWK" }, // Malawian Kwacha
+  { label: "MXN", value: "MXN" }, // Mexican Peso
+  { label: "MYR", value: "MYR" }, // Malaysian Ringgit
+  { label: "MZN", value: "MZN" }, // Mozambican Metical
+  { label: "NAD", value: "NAD" }, // Namibian Dollar
+  { label: "NGN", value: "NGN" }, // Nigerian Naira
+  { label: "NIO", value: "NIO" }, // Nicaraguan Córdoba
+  { label: "NOK", value: "NOK" }, // Norwegian Krone
+  { label: "NPR", value: "NPR" }, // Nepalese Rupee
+  { label: "NZD", value: "NZD" }, // New Zealand Dollar
+  { label: "OMR", value: "OMR" }, // Omani Rial
+  { label: "PAB", value: "PAB" }, // Panamanian Balboa
+  { label: "PEN", value: "PEN" }, // Peruvian Nuevo Sol
+  { label: "PGK", value: "PGK" }, // Papua New Guinean Kina
+  { label: "PHP", value: "PHP" }, // Philippine Peso
+  { label: "PKR", value: "PKR" }, // Pakistani Rupee
+  { label: "PLN", value: "PLN" }, // Polish Zloty
+  { label: "PYG", value: "PYG" }, // Paraguayan Guarani
+  { label: "QAR", value: "QAR" }, // Qatari Rial
+  { label: "RON", value: "RON" }, // Romanian Leu
+  { label: "RSD", value: "RSD" }, // Serbian Dinar
+  { label: "RUB", value: "RUB" }, // Russian Ruble
+  { label: "RWF", value: "RWF" }, // Rwandan Franc
+  { label: "SAR", value: "SAR" }, // Saudi Riyal
+  { label: "SBD", value: "SBD" }, // Solomon Islands Dollar
+  { label: "SCR", value: "SCR" }, // Seychellois Rupee
+  { label: "SDG", value: "SDG" }, // Sudanese Pound
+  { label: "SEK", value: "SEK" }, // Swedish Krona
+  { label: "SGD", value: "SGD" }, // Singapore Dollar
+  { label: "SHP", value: "SHP" }, // Saint Helena Pound
+  { label: "SLL", value: "SLL" }, // Sierra Leonean Leone
+  { label: "SOS", value: "SOS" }, // Somali Shilling
+  { label: "SRD", value: "SRD" }, // Surinamese Dollar
+  { label: "SSP", value: "SSP" }, // South Sudanese Pound
+  { label: "STD", value: "STD" }, // São Tomé and Príncipe Dobra
+  { label: "SYP", value: "SYP" }, // Syrian Pound
+  { label: "SZL", value: "SZL" }, // Swazi Lilangeni
+  { label: "THB", value: "THB" }, // Thai Baht
+  { label: "TJS", value: "TJS" }, // Tajikistani Somoni
+  { label: "TMT", value: "TMT" }, // Turkmenistani Manat
+  { label: "TND", value: "TND" }, // Tunisian Dinar
+  { label: "TOP", value: "TOP" }, // Tongan Paʻanga
+  { label: "TRY", value: "TRY" }, // Turkish Lira
+  { label: "TTD", value: "TTD" }, // Trinidad and Tobago Dollar
+  { label: "TWD", value: "TWD" }, // New Taiwan Dollar
+  { label: "TZS", value: "TZS" }, // Tanzanian Shilling
+  { label: "UAH", value: "UAH" }, // Ukrainian Hryvnia
+  { label: "UGX", value: "UGX" }, // Ugandan Shilling
+  { label: "USD", value: "USD" }, // United States Dollar
+  { label: "UYU", value: "UYU" }, // Uruguayan Peso
+  { label: "UZS", value: "UZS" }, // Uzbekistan Som
+  { label: "VES", value: "VES" }, // Venezuelan Bolívar
+  { label: "VND", value: "VND" }, // Vietnamese Dong
+  { label: "VUV", value: "VUV" }, // Vanuatu Vatu
+  { label: "WST", value: "WST" }, // Samoan Tala
+  { label: "XAF", value: "XAF" }, // CFA Franc BEAC
+  { label: "XCD", value: "XCD" }, // East Caribbean Dollar
+  { label: "XOF", value: "XOF" }, // CFA Franc BCEAO
+  { label: "XPF", value: "XPF" }, // CFP Franc
+  { label: "YER", value: "YER" }, // Yemeni Rial
+  { label: "ZAR", value: "ZAR" }, // South African Rand
+  { label: "ZMW", value: "ZMW" }, // Zambian Kwacha
+  { label: "ZWL", value: "ZWL" }, // Zimbabwean Dollar
 ];
 
 export const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
@@ -500,7 +500,7 @@ export const defaultValues: TutorSignupFormType = {
   password: "",
   confirm_password: "",
   currency: {
-    label: "currency.usd",
+    label: "USD",
     value: "USD",
   },
 };

@@ -55,7 +55,7 @@ export default function Availability({
         if (typeof value === "object")
           return value && Object.keys(value).length > 0;
         return Boolean(value);
-      })(),
+      })()
   );
 
   return (
@@ -97,13 +97,19 @@ export default function Availability({
                   }}
                 />
               </Box>
-
-              <ControlledAutocomplete
-                control={control}
-                name="currency"
-                label={"."}
-                options={currencyOptions}
-              />
+              <Box sx={{ width: 120 }}>
+                <ControlledAutocomplete
+                  control={control}
+                  name="currency"
+                  label={<br />}
+                  options={currencyOptions}
+                  AutocompleteProps={{
+                    clearIcon: null,
+                    name: "currency",
+                    options: currencyOptions,
+                  }}
+                />
+              </Box>
             </Box>
             <TeachingMode form={signupForm} />
             <Box mt={1}>

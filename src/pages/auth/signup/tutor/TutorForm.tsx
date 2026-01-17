@@ -44,10 +44,10 @@ export default function TutorForm() {
   });
 
   const steps = {
-    4: <Profile signupForm={signupForm} />,
+    1: <Profile signupForm={signupForm} />,
     2: <TeachingAndProfile signupForm={signupForm} />,
     3: <Verification signupForm={signupForm} />,
-    1: <Availability signupForm={signupForm} setCurrentStep={setStep} />,
+    4: <Availability signupForm={signupForm} setCurrentStep={setStep} />,
     5: <AccountSetup signupForm={signupForm} />,
   };
 
@@ -57,7 +57,7 @@ export default function TutorForm() {
     return fields.every((field, index) => {
       const hasError = Boolean(
         signupForm.getFieldState(field as FieldPath<TutorSignupFormValues>)
-          .error,
+          .error
       );
       const value = watchedStepValues?.[index];
 
@@ -90,7 +90,7 @@ export default function TutorForm() {
         },
         () => {
           // invalid submit
-        },
+        }
       )();
       return;
     }
