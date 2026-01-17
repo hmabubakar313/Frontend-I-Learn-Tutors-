@@ -12,7 +12,7 @@ import type { InputFieldError } from "./types";
 import "dayjs/locale/en";
 import "dayjs/locale/ar";
 import "dayjs/locale/de";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 export interface DatePickerProps extends MUIDatePickerProps {
   name: string;
   label?: React.ReactNode;
@@ -43,7 +43,7 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
       "& .MuiPickersInputBase-root": {
         height: "50px !important",
         borderRadius: 60,
-        paddingRight: "20px",
+        paddingRight: "24px",
         paddingLeft: "20px",
       },
     },
@@ -59,6 +59,7 @@ export default function DatePicker({
 }: DatePickerProps) {
   const invalid = Boolean(error);
   const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   // Dynamically set dayjs locale
   useEffect(() => {
@@ -103,17 +104,23 @@ export default function DatePicker({
           slots={{
             openPickerIcon: CalenderIcon,
           }}
+          open={open}
+          onOpen={() => setOpen(true)}
+          onClose={() => setOpen(false)}
           error={invalid}
           slotProps={{
             textField: {
               fullWidth: true,
               error: invalid,
               helperText: t(error?.message || ""),
+              onClick: () => setOpen(true),
+              onKeyDown: (e) => {
+                if (e.key === "Enter") setOpen(true);
+              },
               inputProps: {
                 dir: direction,
                 style: {
-                  textAlign: "right",
-                  // textAlign: direction === "rtl" ? "right" : "left",
+                  textAlign: direction === "rtl" ? "right" : "left",
                 },
               },
             },

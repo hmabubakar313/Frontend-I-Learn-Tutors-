@@ -96,8 +96,7 @@ export default function Autocomplete({
               paddingLeft: "12px !important",
 
               "& .MuiAutocomplete-endAdornment": {
-                // display: "none",
-                right: "14px",
+                right: "20px",
               },
             },
           }}
