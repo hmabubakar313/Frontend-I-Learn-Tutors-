@@ -1,6 +1,7 @@
-import { Box, Checkbox, FormControlLabel, Typography } from "@mui/material";
+import { Box, FormControlLabel, Typography } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import Checkbox from "@/components/new/Form/Checkbox";
 import ControlledDropzone from "@/components/new/Form/ControlledDropzone";
 import type { ParentSignupFormType } from "./schema";
 
