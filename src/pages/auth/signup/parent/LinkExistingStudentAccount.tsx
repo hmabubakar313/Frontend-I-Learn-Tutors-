@@ -16,7 +16,7 @@ const StyledStatusChip = styled(Box)<{
   padding: "10px",
   fontSize: 14,
   fontWeight: 500,
-  textTransform: "capitalize",
+  textTransform: "none",
   minWidth: 175,
   color:
     status === "pending"
