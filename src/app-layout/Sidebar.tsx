@@ -1,6 +1,6 @@
 import { useUser } from "@clerk/clerk-react";
 import { ExpandMoreRounded } from "@mui/icons-material";
-import { Box, Collapse, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Button, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
@@ -53,7 +53,6 @@ export default function Sidebar() {
               index={index}
               key={index}
               onTabClick={(path) => {
-                // setValue(index);
                 if (path) {
                   navigate(path);
                 }
@@ -161,7 +160,6 @@ function SidebarListItem({
           </Box>
         }
         sx={{
-          gap: 1,
           borderRadius: 8,
           minHeight: 44,
           mb: "0.4em",
@@ -181,11 +179,15 @@ function SidebarListItem({
         {...a11yProps(index)}
       />
       {item.children && (
-        <Collapse in={!isCollapsed} timeout="auto" unmountOnExit>
+        <Collapse
+          in={!isCollapsed}
+          timeout="auto"
+          unmountOnExit
+          sx={{ px: "16px" }}
+        >
           <Box
             sx={{
-              width: "80%",
-              mx: "auto",
+              width: "100%",
               position: "relative",
               "&::before": {
                 content: '""',
@@ -197,28 +199,22 @@ function SidebarListItem({
                 background:
                   "linear-gradient(to bottom, rgba(40, 124, 116, 0.1) 0%, rgba(40, 124, 116, 0.6) 50%, rgba(40, 124, 116, 0.1) 100%)",
                 borderRadius: "2px",
-                height: "90%",
+                height: "85%",
               },
             }}
           >
-            {item.children.map((childItem, index) => (
+            {item.children.map((childItem) => (
               <Box
                 key={`${item.label}_${childItem.label}`}
                 sx={{
-                  "& button": {
-                    width: "120%",
-                  },
-                  "& p": {
-                    fontSize: 14,
-                    fontWeight: 400,
-                  },
+                  pl: "7px",
                 }}
               >
-                <SidebarListItem
+                <SidebarChildrenItem
                   item={childItem}
-                  isChildren
-                  index={index}
-                  onTabClick={onTabClick}
+                  onTabClick={() => {
+                    onTabClick(childItem.path);
+                  }}
                 />
               </Box>
             ))}
@@ -226,5 +222,49 @@ function SidebarListItem({
         </Collapse>
       )}
     </Box>
+  );
+}
+
+function SidebarChildrenItem({
+  item,
+  onTabClick,
+}: {
+  item: SidebarItemConfig;
+  onTabClick?: () => void;
+}) {
+  const { t } = useTranslation();
+
+  const pathMatch = useMatch({ path: item.path || "", end: item.path === "/" });
+  const selected = item.path !== undefined && pathMatch !== null;
+
+  return (
+    <Button
+      sx={{
+        borderRadius: 8,
+        minHeight: 37,
+        mb: "0.4em",
+        width: "100%",
+        opacity: 1,
+        textTransform: "none",
+        justifyContent: "flex-start",
+        height: "37px",
+        px: "10px",
+        fontSize: 14,
+        fontWeight: 400,
+
+        // Sidebar active Styling
+        ...(selected && {
+          bgcolor: "#287C74",
+          color: "#FFFFFF",
+
+          "& svg path": {
+            stroke: "#fff",
+          },
+        }),
+      }}
+      onClick={onTabClick}
+    >
+      {t(item.label)}
+    </Button>
   );
 }
