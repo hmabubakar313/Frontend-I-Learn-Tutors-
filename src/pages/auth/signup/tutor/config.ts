@@ -496,7 +496,6 @@ export const defaultValues: TutorSignupFormType = {
   payment_terms: false,
   upload_consent: false,
   hourly_rate: "",
-  teaching_mode: "",
   password: "",
   confirm_password: "",
   currency: {

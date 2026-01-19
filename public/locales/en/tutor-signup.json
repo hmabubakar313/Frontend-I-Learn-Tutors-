@@ -93,10 +93,7 @@
 
     "hourly_rate.label": "Hourly Rate",
     "hourly_rate.placeholder": "50",
-    "teaching_mode.label": "Teaching Mode",
-    "teaching_mode.online.label": "Online",
-    "teaching_mode.in_person.label": "In-Person",
-    "teaching_mode.both.label": "Both",
+
     "teaching_radius.label": "Teaching Radius",
     "teaching_radius.km.label": "km",
     "first_free_class.label": "Offer First Class Free",

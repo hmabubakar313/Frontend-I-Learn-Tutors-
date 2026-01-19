@@ -8,7 +8,6 @@ import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import Switch from "@/components/new/Switch";
 import { currencyOptions } from "./config";
 import type { TutorSignupFormType } from "./schema";
-import TeachingMode from "./TeachingMode";
 import WeeklyAvailability from "./WeeklyAvailability";
 
 export default function Availability({
@@ -25,7 +24,7 @@ export default function Availability({
 
   const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
     1: ["availability"],
-    2: ["hourly_rate", "currency", "teaching_mode"],
+    2: ["hourly_rate", "currency"],
   };
 
   function handleNext() {
@@ -111,7 +110,7 @@ export default function Availability({
                 />
               </Box>
             </Box>
-            <TeachingMode form={signupForm} />
+            {/* <TeachingMode form={signupForm} /> */}
             <Box mt={1}>
               <InputLabel
                 sx={{

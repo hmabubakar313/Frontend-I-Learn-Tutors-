@@ -139,7 +139,6 @@ export const tutorSignupSchema = z
       .refine((val) => val !== null && val !== undefined, {
         message: "form.required_currency",
       }),
-    teaching_mode: z.string().min(1, "form.required_teaching_mode"),
     password: passwordSchema,
     confirm_password: z.string(),
   })

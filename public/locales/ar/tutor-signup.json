@@ -92,10 +92,6 @@
 
     "hourly_rate.label": "السعر بالساعة",
     "hourly_rate.placeholder": "50",
-    "teaching_mode.label": "نمط التدريس",
-    "teaching_mode.online.label": "عبر الإنترنت",
-    "teaching_mode.in_person.label": "شخصياً",
-    "teaching_mode.both.label": "كلاهما",
     "teaching_radius. label": "نطاق التدريس",
     "teaching_radius.km.label": "كم",
     "first_free_class.label": "تقديم الحصة الأولى مجاناً",
