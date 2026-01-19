@@ -201,6 +201,7 @@ function PolicyDailog(props: PolicyDailogProps) {
             boxShadow: "none",
             width: "100%",
             maxWidth: "810px !important",
+            minHeight: 810,
             borderRadius: "20px",
             p: 0,
             minWidth: 320,
@@ -262,17 +263,25 @@ function PolicyDailog(props: PolicyDailogProps) {
           flexDirection: "column",
         }}
       >
-        <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
+        <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", p: 2 }}>
           {sections.map((policy) => (
-            <Box key={`payment-${policy.title}`} p={2}>
+            <Box key={`payment-${policy.title}`} mb={0.5}>
               <Typography fontSize={14} fontWeight={700}>
                 <Trans i18nKey={policy.title} />
               </Typography>
 
-              <Typography fontSize={14} fontWeight={500} color="#6C717A">
-                <Trans i18nKey={policy.description} />
-              </Typography>
-              <br />
+              {policy.description && (
+                <Typography
+                  fontSize={14}
+                  fontWeight={500}
+                  color="#6C717A"
+                  mb={2}
+                >
+                  <Trans i18nKey={policy.description} />
+                </Typography>
+              )}
+
+              {/* <br /> */}
               <ul
                 style={{
                   fontSize: "14px",
