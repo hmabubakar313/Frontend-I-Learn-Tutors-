@@ -21,8 +21,11 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
   return (
     <Card
       sx={{
+        minWidth: 192,
         maxWidth: 192,
+
         height: 59,
+
         width: "100%",
         borderRadius: "100px",
         boxShadow: "none",

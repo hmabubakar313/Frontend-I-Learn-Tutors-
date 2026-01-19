@@ -66,7 +66,10 @@ export default function Verification({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }} fontSize={12}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              fontSize={12}
+            >
               {t(
                 "parent-signup:verify_parent_guardian.confirm_legal_parent_or_guardian.label",
               )}
