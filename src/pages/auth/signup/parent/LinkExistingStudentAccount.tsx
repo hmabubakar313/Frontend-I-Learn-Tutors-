@@ -122,7 +122,7 @@ export default function LinkExistingStudentAccount() {
             <Button
               variant="contained"
               label={!isLoading && t("parent-signup:button.send")}
-              sx={{ height: 50 }}
+              sx={{ height: 50, width: 136 }}
               type="submit"
               loading={isLoading}
             />
