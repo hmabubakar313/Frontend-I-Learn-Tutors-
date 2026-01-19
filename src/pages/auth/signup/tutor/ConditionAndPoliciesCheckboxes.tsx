@@ -180,7 +180,6 @@ function PolicyDailog(props: PolicyDailogProps) {
     : [];
   return (
     <Dialog
-      onClose={onClose}
       open={open}
       sx={{
         "& .MuiBackdrop-root": {
@@ -250,13 +249,16 @@ function PolicyDailog(props: PolicyDailogProps) {
           border: "1px solid #E7E7E7",
           borderRadius: "20px",
           p: 0,
+          overflow: "hidden",
+          flex: 1,
+          minHeight: 0, // critical in flex layouts for scroll to work
           display: "flex",
           flexDirection: "column",
         }}
       >
-        <Box sx={{ flex: 1, p: 2 }}>
+        <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
           {sections.map((policy) => (
-            <Box key={`payment-${policy.title}`}>
+            <Box key={`payment-${policy.title}`} p={2}>
               <Typography fontSize={14} fontWeight={700}>
                 <Trans i18nKey={policy.title} />
               </Typography>

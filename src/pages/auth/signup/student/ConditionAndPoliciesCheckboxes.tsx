@@ -187,7 +187,6 @@ function PolicyDailog(props: PolicyDailogProps) {
     : [];
   return (
     <Dialog
-      onClose={onClose}
       open={open}
       sx={{
         "& .MuiBackdrop-root": {
@@ -256,34 +255,42 @@ function PolicyDailog(props: PolicyDailogProps) {
           border: "1px solid #E7E7E7",
           borderRadius: "20px",
           p: 0,
+          overflow: "hidden",
+          flex: 1,
+          minHeight: 0, // critical in flex layouts for scroll to work
+          display: "flex",
+          flexDirection: "column",
         }}
       >
-        {sections.map((policy) => (
-          <Box key={`payment-${policy.title}`} p={2}>
-            <Typography fontSize={14} fontWeight={700}>
-              <Trans i18nKey={policy.title} />
-            </Typography>
+        <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
+          {sections.map((policy) => (
+            <Box key={`payment-${policy.title}`} p={2}>
+              <Typography fontSize={14} fontWeight={700}>
+                <Trans i18nKey={policy.title} />
+              </Typography>
 
-            <Typography fontSize={14} fontWeight={500} color="#6C717A">
-              <Trans i18nKey={policy.description} />
-            </Typography>
-            <br />
-            <ul
-              style={{
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#6C717A",
-                listStyle: "disc",
-                listStylePosition: "inside",
-                paddingLeft: "10px",
-              }}
-            >
-              {policy.list.map((item) => (
-                <li key={`what_we_offer-${item}`}>{item}</li>
-              ))}
-            </ul>
-          </Box>
-        ))}
+              <Typography fontSize={14} fontWeight={500} color="#6C717A">
+                <Trans i18nKey={policy.description} />
+              </Typography>
+              <br />
+              <ul
+                style={{
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#6C717A",
+                  listStyle: "disc",
+                  listStylePosition: "inside",
+                  paddingLeft: "10px",
+                }}
+              >
+                {policy.list.map((item) => (
+                  <li key={`what_we_offer-${item}`}>{item}</li>
+                ))}
+              </ul>
+            </Box>
+          ))}
+        </Box>
+
         <Box
           pl={2}
           sx={{
