@@ -12,19 +12,19 @@ export interface SubjectConfig {
 }
 
 const subjectIcons: Partial<Record<SubjectType, SubjectConfig>> = {
-  CHEMISTRY: {
+  chemistry: {
     bgColor: "accent3",
     icon: <ChemistryIcon />,
   },
-  BIOLOGY: {
+  biology: {
     bgColor: "accent2",
     icon: <BiologyIcon />,
   },
-  MATH: {
+  maths: {
     bgColor: "accent3",
     icon: <MathIcon />,
   },
-  GEOGRAPHY: {
+  geography: {
     bgColor: "accent2",
     icon: <GeographyIcon />,
   },

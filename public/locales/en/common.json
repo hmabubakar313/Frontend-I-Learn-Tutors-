@@ -25,7 +25,10 @@
     "drawing": "Drawing",
     "general_science": "General Science",
     "science_labs": "Science Labs",
-    "algebra_problems": "Algebra Problems"
+    "algebra_problems": "Algebra Problems",
+    "physics": "Physics",
+    "chemistry": "Chemistry",
+    "biology": "Biology"
   },
 
   "sidebar": {

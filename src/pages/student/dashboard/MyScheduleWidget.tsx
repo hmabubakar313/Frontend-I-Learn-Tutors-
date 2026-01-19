@@ -17,7 +17,7 @@ export default function MyScheduleWidget() {
 
   return (
     <Box mt={6}>
-      <Typography variant="h6" fontWeight={600}>
+      <Typography variant="h6" fontWeight={600} fontSize={20}>
         {t("dashboard:my_schedule")}
       </Typography>
 

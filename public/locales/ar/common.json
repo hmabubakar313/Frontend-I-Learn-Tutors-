@@ -25,7 +25,10 @@
     "drawing": "الرسم",
     "general_science": "العلوم العامة",
     "science_labs": "مختبرات العلوم",
-    "algebra_problems": "مشاكل الجبر"
+    "algebra_problems": "مشاكل الجبر",
+    "physics": "الفيزياء",
+    "chemistry": "الكيمياء",
+    "biology": "علم الأحياء"
   },
 
   "sidebar": {
