@@ -1,4 +1,4 @@
-import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
+import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
 import { Box, IconButton, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
@@ -54,11 +54,11 @@ export default function StudentLinkingChoice({
               setCurrentStep(2);
             }}
           >
-            <ArrowForwardIosRoundedIcon
+            <KeyboardArrowRightRoundedIcon
               sx={{
                 width: 24,
                 height: 24,
-
+                color: "#287C74",
                 rotate: i18n.language === "ar" ? "180deg" : "0deg",
               }}
             />
@@ -79,10 +79,12 @@ export default function StudentLinkingChoice({
             {t("parent-signup:no_children_account")}
           </Typography>
           <IconButton onClick={onNo}>
-            <ArrowForwardIosRoundedIcon
+            <KeyboardArrowRightRoundedIcon
               sx={{
                 width: 24,
                 height: 24,
+                fontSize: 24,
+                color: "#287C74",
                 rotate: i18n.language === "ar" ? "180deg" : "0deg",
               }}
             />
