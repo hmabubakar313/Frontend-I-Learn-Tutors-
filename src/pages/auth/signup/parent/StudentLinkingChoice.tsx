@@ -1,10 +1,5 @@
 import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
-import {
-  Box,
-  IconButton,
-  Button as MUIButton,
-  Typography,
-} from "@mui/material";
+import { Box, Button as MUIButton, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
 import LinkExistingStudentAccount from "./LinkExistingStudentAccount";
