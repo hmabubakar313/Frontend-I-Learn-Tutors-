@@ -27,7 +27,7 @@ async function fetchStudentSubjectProgress(): Promise<SubjectProgressData[]> {
   return [
     {
       id: 1,
-      subject: "MATH",
+      subject: "maths",
       title: "mathematics_algebra",
       completed: 37,
       total: 40,
@@ -41,7 +41,7 @@ async function fetchStudentSubjectProgress(): Promise<SubjectProgressData[]> {
     },
     {
       id: 2,
-      subject: "PHYSICS",
+      subject: "physics",
       title: "science_physics",
       completed: 25,
       total: 40,

@@ -1,14 +1,15 @@
-import { type CountryCode, isValidPhoneNumber } from "libphonenumber-js";
 import z from "zod";
+import {
+  requiredCountrySchema,
+  requiredEmailSchema,
+  requiredPhoneDataSchema,
+  requiredUsernameSchema,
+} from "@/components/new/Form/commonSchema";
 import { passwordSchema } from "../../password.schema";
 
 export const studentSignupSchema = z
   .object({
-    username: z
-      .string()
-      .min(3, "form.username_too_short")
-      .max(30, "form.username_too_long"),
-    dob: z.string().min(1, "form.required_dob"),
+    username: requiredUsernameSchema,
     stage: z
       .object({
         value: z.string().min(1, "form.required_keystage"),
@@ -27,39 +28,8 @@ export const studentSignupSchema = z
       .refine((val) => val !== undefined, {
         error: "form.required_gender",
       }),
-    country: z
-      .object({
-        value: z.string().min(1, "form.required_country"),
-        label: z.string().min(1, "form.required_country"),
-      })
-      .optional()
-      .refine((val) => val !== null && val !== undefined, {
-        error: "form.required_country",
-      }),
-    phoneData: z
-      .object({
-        dirtyPhoneNumber: z.string().min(1, "form.required_phone_number"),
-        rawPhoneNumber: z.number(),
-        countryData: z
-          .object({
-            name: z.string(),
-            dialCode: z.string(),
-            countryCode: z.string(),
-            format: z.string(),
-          })
-          .optional(),
-      })
-      .refine(
-        (data) =>
-          isValidPhoneNumber(data.rawPhoneNumber.toString(), {
-            defaultCountry:
-              data.countryData?.countryCode.toUpperCase() as CountryCode,
-          }),
-        {
-          path: ["dirtyPhoneNumber"],
-          error: "form.invalid_phone_number",
-        },
-      ),
+    country: requiredCountrySchema,
+    phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
     accessibility_needs: z
       .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))
@@ -81,7 +51,7 @@ export const studentSignupSchema = z
       .refine((data) => data !== null, {
         error: "form.required_profile_picture",
       }),
-    email: z.email("form.invalid_email").min(1, "form.required_email"),
+    email: requiredEmailSchema,
     password: passwordSchema,
     confirm_password: z.string(),
     gdpr_and_safeguard: z.boolean().refine((val) => val === true, {

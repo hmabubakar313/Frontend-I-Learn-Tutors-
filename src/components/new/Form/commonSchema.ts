@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const requiredUsernameSchema = z
   .string()
-  .min(5, "form.username_too_short")
+  .min(1, "form.required_full_name")
   .max(30, "form.username_too_long");
 
 export const requiredEmailSchema = z
@@ -31,7 +31,7 @@ export const requiredPhoneDataSchema = z
       }),
     {
       path: ["dirtyPhoneNumber"],
-      message: "form.invalid_phone_number",
+      error: "form.invalid_phone_number",
     },
   );
 
@@ -42,5 +42,5 @@ export const requiredCountrySchema = z
   })
   .optional()
   .refine((val) => val !== null && val !== undefined, {
-    message: "form.required_country",
+    error: "form.required_country",
   });

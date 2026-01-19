@@ -33,7 +33,7 @@ export default function AppBar({ title }: AppBarProps) {
       alignItems="center"
       justifyContent="space-between"
       sx={{
-        m: 3,
+        m: "30px",
         px: 4,
         py: 2,
         borderRadius: 20,

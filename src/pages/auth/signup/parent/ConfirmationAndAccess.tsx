@@ -29,7 +29,7 @@ export default function ConfirmationAndAccess() {
       <Alert
         icon={false}
         severity="success"
-        sx={{ mt: 2, borderRadius: "20px", p: "20px", bgcolor: "#D3F9D8" }}
+        sx={{ mt: 2, borderRadius: "20px", p: "20px", bgcolor: "#FEEFE1" }}
       >
         <Typography
           fontWeight={600}

@@ -1,7 +1,6 @@
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import {
   Box,
-  type CheckboxProps,
   Container,
   Dialog,
   DialogActions,
@@ -10,54 +9,14 @@ import {
   FormControlLabel,
   FormGroup,
   IconButton,
-  Checkbox as MUICheckbox,
-  styled,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
+import Checkbox from "@/components/new/Form/Checkbox";
 import type { StudentSignupFormType } from "./schema";
-
-const BpIcon = styled("span")({
-  borderRadius: "6px",
-  width: 20,
-  height: 20,
-  backgroundColor: "#fff",
-  border: "1px solid #A1A1AA",
-
-  "input:hover ~ &": {
-    backgroundColor: "#A1A1AA",
-  },
-});
-
-const StyledCheckbox = styled(BpIcon)({
-  backgroundColor: "#A1A1AA",
-
-  "&::before": {
-    display: "block",
-    width: 18,
-    height: 18,
-    backgroundImage:
-      "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolyline points='3 8 6 11 13 4' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E\")",
-    content: '""',
-  },
-});
-
-function Checkbox(props: CheckboxProps) {
-  return (
-    <MUICheckbox
-      sx={{ "&:hover": { bgcolor: "transparent" } }}
-      disableRipple
-      color="default"
-      checkedIcon={<StyledCheckbox />}
-      icon={<BpIcon />}
-      slotProps={{ input: { "aria-label": "Checkbox demo" } }}
-      {...props}
-    />
-  );
-}
 
 interface PolicyDailogProps {
   open: boolean;
@@ -134,7 +93,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              variant="body2"
+            >
               <Trans
                 i18nKey="auth:register.policies.gdpr_and_safeguard.checkbox.label"
                 components={[
@@ -169,7 +131,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              variant="body2"
+            >
               <Trans
                 i18nKey="auth:register.policies.payment_terms.checkbox.label"
                 components={[
@@ -228,7 +193,6 @@ function PolicyDailog(props: PolicyDailogProps) {
     : [];
   return (
     <Dialog
-      onClose={onClose}
       open={open}
       sx={{
         "& .MuiBackdrop-root": {
@@ -243,6 +207,7 @@ function PolicyDailog(props: PolicyDailogProps) {
             boxShadow: "none",
             width: "100%",
             maxWidth: "810px !important",
+            minHeight: 810,
             borderRadius: "20px",
             p: 0,
             minWidth: 320,
@@ -297,34 +262,50 @@ function PolicyDailog(props: PolicyDailogProps) {
           border: "1px solid #E7E7E7",
           borderRadius: "20px",
           p: 0,
+          overflow: "hidden",
+          flex: 1,
+          minHeight: 0, // critical in flex layouts for scroll to work
+          display: "flex",
+          flexDirection: "column",
         }}
       >
-        {sections.map((policy) => (
-          <Box key={`payment-${policy.title}`} p={2}>
-            <Typography fontSize={14} fontWeight={700}>
-              <Trans i18nKey={policy.title} />
-            </Typography>
+        <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", p: 2 }}>
+          {sections.map((policy) => (
+            <Box key={`payment-${policy.title}`} mb={0.5}>
+              <Typography fontSize={14} fontWeight={700}>
+                <Trans i18nKey={policy.title} />
+              </Typography>
 
-            <Typography fontSize={14} fontWeight={500} color="#6C717A">
-              <Trans i18nKey={policy.description} />
-            </Typography>
-            <br />
-            <ul
-              style={{
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#6C717A",
-                listStyle: "disc",
-                listStylePosition: "inside",
-                paddingLeft: "10px",
-              }}
-            >
-              {policy.list.map((item) => (
-                <li key={`what_we_offer-${item}`}>{item}</li>
-              ))}
-            </ul>
-          </Box>
-        ))}
+              {policy.description && (
+                <Typography
+                  fontSize={14}
+                  fontWeight={500}
+                  color="#6C717A"
+                  mb={2}
+                >
+                  <Trans i18nKey={policy.description} />
+                </Typography>
+              )}
+
+              {/* <br /> */}
+              <ul
+                style={{
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#6C717A",
+                  listStyle: "disc",
+                  listStylePosition: "inside",
+                  paddingLeft: "10px",
+                }}
+              >
+                {policy.list.map((item) => (
+                  <li key={`what_we_offer-${item}`}>{item}</li>
+                ))}
+              </ul>
+            </Box>
+          ))}
+        </Box>
+
         <Box
           pl={2}
           sx={{

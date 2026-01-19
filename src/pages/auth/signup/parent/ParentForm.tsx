@@ -29,7 +29,10 @@ export default function ParentForm() {
       email: "",
       password: "",
       confirm_password: "",
-      country: undefined,
+      country: {
+        value: "GB",
+        label: "United Kingdom",
+      },
       phoneData: {
         dirtyPhoneNumber: "",
         rawPhoneNumber: undefined,

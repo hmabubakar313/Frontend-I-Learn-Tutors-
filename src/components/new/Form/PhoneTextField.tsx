@@ -60,12 +60,28 @@ const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
           borderRadius: "60px 0px 0px 60px",
           backgroundColor: "transparent",
 
+          "& .arrow": {
+            display: "none",
+          },
+
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: 12,
+            height: 7,
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23287C74' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "contain",
+            ...(isRTL ? { left: 32 } : { right: -4 }),
+          },
+
           ...(isRTL && {
             "& .flag": {
               left: 10,
-              "& .arrow": {
-                left: 22,
-              },
             },
           }),
         },

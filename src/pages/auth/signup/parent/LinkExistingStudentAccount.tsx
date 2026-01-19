@@ -16,7 +16,7 @@ const StyledStatusChip = styled(Box)<{
   padding: "10px",
   fontSize: 14,
   fontWeight: 500,
-  textTransform: "capitalize",
+  textTransform: "none",
   minWidth: 175,
   color:
     status === "pending"
@@ -122,7 +122,7 @@ export default function LinkExistingStudentAccount() {
             <Button
               variant="contained"
               label={!isLoading && t("parent-signup:button.send")}
-              sx={{ height: 50 }}
+              sx={{ height: 50, width: 136 }}
               type="submit"
               loading={isLoading}
             />

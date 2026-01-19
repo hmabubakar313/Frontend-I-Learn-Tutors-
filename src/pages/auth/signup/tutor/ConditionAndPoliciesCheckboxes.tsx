@@ -1,7 +1,6 @@
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import {
   Box,
-  type CheckboxProps,
   Container,
   Dialog,
   DialogActions,
@@ -10,54 +9,14 @@ import {
   FormControlLabel,
   FormGroup,
   IconButton,
-  Checkbox as MUICheckbox,
-  styled,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
+import Checkbox from "@/components/new/Form/Checkbox";
 import type { TutorSignupFormType } from "./schema";
-
-const BpIcon = styled("span")({
-  borderRadius: "6px",
-  width: 20,
-  height: 20,
-  backgroundColor: "#fff",
-  border: "1px solid #A1A1AA",
-
-  "input:hover ~ &": {
-    backgroundColor: "#A1A1AA",
-  },
-});
-
-const StyledCheckbox = styled(BpIcon)({
-  backgroundColor: "#A1A1AA",
-
-  "&::before": {
-    display: "block",
-    width: 18,
-    height: 18,
-    backgroundImage:
-      "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolyline points='3 8 6 11 13 4' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E\")",
-    content: '""',
-  },
-});
-
-function Checkbox(props: CheckboxProps) {
-  return (
-    <MUICheckbox
-      sx={{ "&:hover": { bgcolor: "transparent" } }}
-      disableRipple
-      color="default"
-      checkedIcon={<StyledCheckbox />}
-      icon={<BpIcon />}
-      slotProps={{ input: { "aria-label": "Checkbox demo" } }}
-      {...props}
-    />
-  );
-}
 
 interface PolicyDailogProps {
   open: boolean;
@@ -111,7 +70,10 @@ export default function ConditionAndPoliciesCheckboxes({
           />
         }
         label={
-          <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+          <Typography
+            sx={{ color: "#6C717A", fontWeight: 500 }}
+            variant="body2"
+          >
             <Trans i18nKey="tutor-signup:policies.upload_consent.checkbox.label" />
           </Typography>
         }
@@ -128,7 +90,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              fontSize={12}
+            >
               <Trans
                 i18nKey="tutor-signup:policies.gdpr_and_safeguard.checkbox.label"
                 components={[
@@ -163,7 +128,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              fontSize={12}
+            >
               <Trans
                 i18nKey="tutor-signup:policies.payment_terms.checkbox.label"
                 components={[
@@ -172,14 +140,14 @@ export default function ConditionAndPoliciesCheckboxes({
                     type="button"
                     onClick={() => openDialog("payment_terms")}
                     style={{
-                      background: "none",
+                      background: "",
                       border: "none",
                       color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,
                       font: "inherit",
-                      fontWeight: "700",
+                      fontWeight: 700,
                     }}
                   />,
                 ]}
@@ -221,7 +189,6 @@ function PolicyDailog(props: PolicyDailogProps) {
     : [];
   return (
     <Dialog
-      onClose={onClose}
       open={open}
       sx={{
         "& .MuiBackdrop-root": {
@@ -237,6 +204,7 @@ function PolicyDailog(props: PolicyDailogProps) {
             minHeight: 810,
             maxWidth: "810px !important",
             width: "100%",
+
             borderRadius: "20px",
             p: 0,
             minWidth: 320,
@@ -291,11 +259,14 @@ function PolicyDailog(props: PolicyDailogProps) {
           border: "1px solid #E7E7E7",
           borderRadius: "20px",
           p: 0,
+          overflow: "hidden",
+          flex: 1,
+          minHeight: 0, // critical in flex layouts for scroll to work
           display: "flex",
           flexDirection: "column",
         }}
       >
-        <Box sx={{ flex: 1, p: 2 }}>
+        <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", p: 2 }}>
           {sections.map((policy) => (
             <Box key={`payment-${policy.title}`}>
               <Typography fontSize={14} fontWeight={700}>
@@ -349,7 +320,8 @@ function PolicyDailog(props: PolicyDailogProps) {
             }
             label={
               <Typography
-                sx={{ color: "#6C717A", fontWeight: 500, fontSize: "12px" }}
+                sx={{ color: "#6C717A", fontWeight: 500 }}
+                variant="body2"
               >
                 <Trans
                   i18nKey={`tutor-signup:policies.${policyName}.checkbox.label`}

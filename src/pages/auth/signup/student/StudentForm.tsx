@@ -22,7 +22,6 @@ export default function StudentForm() {
     resolver: zodResolver(studentSignupSchema),
     defaultValues: {
       username: "",
-      dob: "",
       stage: {
         value: "",
         label: "",
@@ -177,7 +176,7 @@ export default function StudentForm() {
           <Button
             label={t(`auth:register.button.${step == 3 ? "submit" : "next"}`)}
             variant="contained"
-            sx={{ maxWidth: 300 }}
+            sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
             disabled={!isCurrentStepValid}

@@ -1,6 +1,7 @@
-import { Box, Checkbox, FormControlLabel, Typography } from "@mui/material";
+import { Box, FormControlLabel, Typography } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import Checkbox from "@/components/new/Form/Checkbox";
 import ControlledDropzone from "@/components/new/Form/ControlledDropzone";
 import type { ParentSignupFormType } from "./schema";
 
@@ -65,7 +66,10 @@ export default function Verification({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              fontSize={12}
+            >
               {t(
                 "parent-signup:verify_parent_guardian.confirm_legal_parent_or_guardian.label",
               )}

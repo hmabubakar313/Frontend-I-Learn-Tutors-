@@ -97,13 +97,19 @@ export default function Availability({
                   }}
                 />
               </Box>
-
-              <ControlledAutocomplete
-                control={control}
-                name="currency"
-                label={"."}
-                options={currencyOptions}
-              />
+              <Box sx={{ width: 120 }}>
+                <ControlledAutocomplete
+                  control={control}
+                  name="currency"
+                  label={<br />}
+                  options={currencyOptions}
+                  AutocompleteProps={{
+                    clearIcon: null,
+                    name: "currency",
+                    options: currencyOptions,
+                  }}
+                />
+              </Box>
             </Box>
             <TeachingMode form={signupForm} />
             <Box mt={1}>
@@ -121,7 +127,7 @@ export default function Availability({
               <Slider
                 size="medium"
                 sx={{
-                  height: 8,
+                  height: "6px !important",
                   "&.MuiSlider-root": {
                     "& .MuiSlider-thumb": {
                       width: 24,

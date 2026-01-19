@@ -67,8 +67,10 @@ export default function WeekDayCards() {
             flexShrink: 0,
           }}
         >
-          <Typography variant="h6">{item.day}</Typography>
-          <Typography fontWeight={600} variant="h6">
+          <Typography variant="h6" fontSize={16} fontWeight={400}>
+            {item.day}
+          </Typography>
+          <Typography fontWeight={600} variant="h6" fontSize={20}>
             {item.completedModules}
           </Typography>
         </Card>

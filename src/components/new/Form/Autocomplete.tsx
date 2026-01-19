@@ -70,7 +70,15 @@ export default function Autocomplete({
             return t(option.label) || "";
           }}
           isOptionEqualToValue={(option, value) => option.value === value.value}
-          popupIcon={<ExpandMoreRoundedIcon />}
+          popupIcon={
+            <ExpandMoreRoundedIcon
+              sx={{
+                color: (theme) => theme.palette.primary.main,
+                width: 24,
+                height: 24,
+              }}
+            />
+          }
           renderInput={(params) => {
             return (
               <TextField
@@ -88,8 +96,7 @@ export default function Autocomplete({
               paddingLeft: "12px !important",
 
               "& .MuiAutocomplete-endAdornment": {
-                // display: "none",
-                right: "14px",
+                right: "20px",
               },
             },
           }}

@@ -64,8 +64,11 @@ export default function WeeklyAvailability({
   const defaultSlots = useMemo(() => makeSlots(7, 23, 60), []);
   const workingDays = useMemo(buildWeekWorklyDays, []);
 
-  // State to track the selected day tab
-  const [selectedDayIndex, setSelectedDayIndex] = useState(0);
+  const [selectedDayIndex, setSelectedDayIndex] = useState(() => {
+    const todayIndex = workingDays.findIndex((d) => d.isToday);
+    return todayIndex >= 0 ? todayIndex : 0;
+  });
+
   const selectedDay = workingDays[selectedDayIndex];
 
   const { control, watch, setValue, handleSubmit } = signupForm;

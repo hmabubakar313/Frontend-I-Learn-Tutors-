@@ -9,13 +9,12 @@ import MathImage from "@/assets/images/math.svg";
 import PhysicsImage from "@/assets/images/physics.svg";
 
 export type SubjectType =
-  | "MATH"
-  | "PHYSICS"
-  | "CHEMISTRY"
-  | "BIOLOGY"
-  | "HISTORY"
-  | "GEOGRAPHY";
-
+  | "maths"
+  | "physics"
+  | "chemistry"
+  | "biology"
+  | "history"
+  | "geography";
 export interface SubjectConfig {
   subjectImage: string;
   textColor: keyof Theme["palette"]["progress_bar"];
@@ -27,28 +26,28 @@ export interface ScheduleSubjectConfig {
 }
 
 export const subjectConfig: Record<SubjectType, SubjectConfig> = {
-  MATH: {
+  maths: {
     subjectImage: MathImage,
     textColor: "accent3",
   },
-  PHYSICS: {
+  physics: {
     subjectImage: PhysicsImage,
     textColor: "accent2",
   },
-  BIOLOGY: {
+  biology: {
     subjectImage: PhysicsImage,
     textColor: "accent1",
   },
-  CHEMISTRY: {
+  chemistry: {
     subjectImage: PhysicsImage,
     textColor: "accent1",
   },
 
-  HISTORY: {
+  history: {
     subjectImage: PhysicsImage,
     textColor: "accent1",
   },
-  GEOGRAPHY: {
+  geography: {
     subjectImage: PhysicsImage,
     textColor: "accent1",
   },
@@ -57,19 +56,19 @@ export const subjectConfig: Record<SubjectType, SubjectConfig> = {
 export const scheduleSubjectConfig: Partial<
   Record<SubjectType, ScheduleSubjectConfig>
 > = {
-  MATH: {
+  maths: {
     icon: MathIcon,
     bgColor: "accent2",
   },
-  CHEMISTRY: {
+  chemistry: {
     icon: ChemistryIcon,
     bgColor: "accent4",
   },
-  BIOLOGY: {
+  biology: {
     icon: BiologyIcon,
     bgColor: "accent3",
   },
-  GEOGRAPHY: {
+  geography: {
     icon: GeographyIcon,
     bgColor: "accent1",
   },
