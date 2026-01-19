@@ -199,7 +199,7 @@ function SidebarListItem({
                 background:
                   "linear-gradient(to bottom, rgba(40, 124, 116, 0.1) 0%, rgba(40, 124, 116, 0.6) 50%, rgba(40, 124, 116, 0.1) 100%)",
                 borderRadius: "2px",
-                height: "85%",
+                height: "90%",
               },
             }}
           >
