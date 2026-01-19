@@ -41,13 +41,15 @@ export default function ControlledDropzone<T extends FieldValues>({
 
         return (
           <>
-            <Dropzone
-              label={label}
-              {...DropzoneProps}
-              onDropAccepted={onDropAccepted}
-              error={hasError}
-              isRequired={isRequired}
-            />
+            {!field.value && (
+              <Dropzone
+                label={label}
+                {...DropzoneProps}
+                onDropAccepted={onDropAccepted}
+                error={hasError}
+                isRequired={isRequired}
+              />
+            )}
 
             {Array.isArray(field.value) && field.value.length > 0 ? (
               field.value.map((file: File, index: number) => (
