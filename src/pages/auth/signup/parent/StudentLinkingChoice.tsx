@@ -1,5 +1,10 @@
 import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
-import { Box, IconButton, Typography } from "@mui/material";
+import {
+  Box,
+  IconButton,
+  Button as MUIButton,
+  Typography,
+} from "@mui/material";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
 import LinkExistingStudentAccount from "./LinkExistingStudentAccount";
@@ -33,7 +38,7 @@ export default function StudentLinkingChoice({
           {t("parent-signup:children_register.label")}
         </Typography>
 
-        <Box
+        <MUIButton
           sx={{
             display: "flex",
             justifyContent: "space-between",
@@ -42,29 +47,36 @@ export default function StudentLinkingChoice({
             p: "20px",
             border: "1px solid #E7E7E7",
             borderRadius: "20px",
+            height: "64px",
+            color: "#131313",
             mb: "10px",
             mt: "20px",
+            textTransform: "none",
+          }}
+          fullWidth
+          onClick={() => {
+            setCurrentStep(2);
           }}
         >
-          <Typography fontSize={16} fontWeight={600}>
+          <Typography fontSize={16} fontWeight={600} sx={{}}>
             {t("parent-signup:already_has_children_account")}
           </Typography>
-          <IconButton
+          {/* <IconButton
             onClick={() => {
               setCurrentStep(2);
             }}
-          >
-            <KeyboardArrowRightRoundedIcon
-              sx={{
-                width: 24,
-                height: 24,
-                color: "#287C74",
-                rotate: i18n.language === "ar" ? "180deg" : "0deg",
-              }}
-            />
-          </IconButton>
-        </Box>
-        <Box
+          > */}
+          <KeyboardArrowRightRoundedIcon
+            sx={{
+              width: 24,
+              height: 24,
+              color: "#287C74",
+              rotate: i18n.language === "ar" ? "180deg" : "0deg",
+            }}
+          />
+          {/* </IconButton> */}
+        </MUIButton>
+        <MUIButton
           sx={{
             display: "flex",
             justifyContent: "space-between",
@@ -73,23 +85,28 @@ export default function StudentLinkingChoice({
             p: "20px",
             border: "1px solid #E7E7E7",
             borderRadius: "20px",
+            height: "64px",
+            color: "#131313",
+            textTransform: "none",
           }}
+          fullWidth
+          onClick={onNo}
         >
           <Typography fontSize={16} fontWeight={600}>
             {t("parent-signup:no_children_account")}
           </Typography>
-          <IconButton onClick={onNo}>
-            <KeyboardArrowRightRoundedIcon
-              sx={{
-                width: 24,
-                height: 24,
-                fontSize: 24,
-                color: "#287C74",
-                rotate: i18n.language === "ar" ? "180deg" : "0deg",
-              }}
-            />
-          </IconButton>
-        </Box>
+          {/* <IconButton onClick={onNo}> */}
+          <KeyboardArrowRightRoundedIcon
+            sx={{
+              width: 24,
+              height: 24,
+              fontSize: 24,
+              color: "#287C74",
+              rotate: i18n.language === "ar" ? "180deg" : "0deg",
+            }}
+          />
+          {/* </IconButton> */}
+        </MUIButton>
       </>
     ),
     2: <LinkExistingStudentAccount />,
