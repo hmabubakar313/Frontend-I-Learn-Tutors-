@@ -70,7 +70,10 @@ export default function ConditionAndPoliciesCheckboxes({
           />
         }
         label={
-          <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+          <Typography
+            sx={{ color: "#6C717A", fontWeight: 500 }}
+            variant="body2"
+          >
             <Trans i18nKey="tutor-signup:policies.upload_consent.checkbox.label" />
           </Typography>
         }
@@ -87,7 +90,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              fontSize={12}
+            >
               <Trans
                 i18nKey="tutor-signup:policies.gdpr_and_safeguard.checkbox.label"
                 components={[
@@ -122,7 +128,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              fontSize={12}
+            >
               <Trans
                 i18nKey="tutor-signup:policies.payment_terms.checkbox.label"
                 components={[
@@ -131,14 +140,14 @@ export default function ConditionAndPoliciesCheckboxes({
                     type="button"
                     onClick={() => openDialog("payment_terms")}
                     style={{
-                      background: "none",
+                      background: "",
                       border: "none",
                       color: "#287C74",
                       textDecoration: "underline",
                       cursor: "pointer",
                       padding: 0,
                       font: "inherit",
-                      fontWeight: "700",
+                      fontWeight: 700,
                     }}
                   />,
                 ]}
@@ -311,7 +320,8 @@ function PolicyDailog(props: PolicyDailogProps) {
             }
             label={
               <Typography
-                sx={{ color: "#6C717A", fontWeight: 500, fontSize: "12px" }}
+                sx={{ color: "#6C717A", fontWeight: 500 }}
+                variant="body2"
               >
                 <Trans
                   i18nKey={`tutor-signup:policies.${policyName}.checkbox.label`}

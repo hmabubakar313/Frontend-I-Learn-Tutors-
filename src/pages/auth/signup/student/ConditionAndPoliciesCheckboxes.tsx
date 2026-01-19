@@ -93,7 +93,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              variant="body2"
+            >
               <Trans
                 i18nKey="auth:register.policies.gdpr_and_safeguard.checkbox.label"
                 components={[
@@ -128,7 +131,10 @@ export default function ConditionAndPoliciesCheckboxes({
             />
           }
           label={
-            <Typography sx={{ color: "#6C717A", fontWeight: 500 }}>
+            <Typography
+              sx={{ color: "#6C717A", fontWeight: 500 }}
+              variant="body2"
+            >
               <Trans
                 i18nKey="auth:register.policies.payment_terms.checkbox.label"
                 components={[
