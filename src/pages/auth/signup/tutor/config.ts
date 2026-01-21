@@ -449,6 +449,7 @@ export const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
     "certificate_number",
     "gdpr_and_safeguard",
     "payment_terms",
+    "upload_consent",
   ],
   4: ["hourly_rate", "currency"],
   5: ["email", "username", "password", "confirm_password"],

@@ -87,6 +87,8 @@ export default function ParentForm() {
   };
 
   const isCurrentStepValid = useMemo(() => {
+    if (step == 0) return;
+
     const fields = stepFields[step];
 
     return fields.every((field, index) => {
