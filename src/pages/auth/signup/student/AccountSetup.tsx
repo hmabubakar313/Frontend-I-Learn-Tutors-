@@ -21,7 +21,11 @@ export default function AccountSetup({
           label={t("auth:register.form.email")}
           isRequired
           placeholder={t("auth:register.form.email.placeholder")}
-          TextFieldProps={{ fullWidth: true, name: "email" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "email",
+            inputMode: "email",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>

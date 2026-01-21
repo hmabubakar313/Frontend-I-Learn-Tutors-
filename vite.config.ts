@@ -6,7 +6,7 @@ import vitePluginSvgr from "vite-plugin-svgr";
 // (or production-focused npm installs) may omit devDependencies, which would
 // cause a hard crash when importing the package. Require it at runtime and
 // only register the plugin when available so the build is resilient.
-let tsconfigPaths: any = undefined;
+let tsconfigPaths: any;
 try {
   // require() here so the module load only fails at runtime where we can handle it
   // and not at module-evaluation time which would abort the whole config load.
@@ -40,11 +40,12 @@ export default defineConfig({
         });
       },
     },
-  // register vite-tsconfig-paths only when present
-  ...(tsconfigPaths ? [tsconfigPaths()] : []),
+    // register vite-tsconfig-paths only when present
+    ...(tsconfigPaths ? [tsconfigPaths()] : []),
   ],
   server: {
     port: 3000,
+    host: true,
   },
   resolve: {
     alias: {
