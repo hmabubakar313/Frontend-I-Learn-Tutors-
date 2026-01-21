@@ -215,35 +215,33 @@ function PolicyDialogBox(props: PolicyDailogProps) {
           </Box>
         ))}
       </Box>
-      <Box>
-        <FormControlLabel
-          control={
-            <Checkbox
-              checked={checked}
-              onChange={(e) => onChecked(e.target.checked)}
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={checked}
+            onChange={(e) => onChecked(e.target.checked)}
+          />
+        }
+        label={
+          <Typography
+            sx={{ color: "#6C717A", fontWeight: 500, fontSize: "12px" }}
+          >
+            <Trans
+              i18nKey={`auth:register.policies.${policyName}.checkbox.label`}
+              components={[
+                <span
+                  key="gdpr-policy-link"
+                  style={{
+                    textDecoration: "underline",
+                    fontWeight: 700,
+                    color: "#287C74",
+                  }}
+                />,
+              ]}
             />
-          }
-          label={
-            <Typography
-              sx={{ color: "#6C717A", fontWeight: 500, fontSize: "12px" }}
-            >
-              <Trans
-                i18nKey={`auth:register.policies.${policyName}.checkbox.label`}
-                components={[
-                  <span
-                    key="gdpr-policy-link"
-                    style={{
-                      textDecoration: "underline",
-                      fontWeight: 700,
-                      color: "#287C74",
-                    }}
-                  />,
-                ]}
-              />
-            </Typography>
-          }
-        />
-      </Box>
+          </Typography>
+        }
+      />
     </PolicyDialog>
   );
 }
