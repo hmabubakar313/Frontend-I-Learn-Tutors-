@@ -91,11 +91,6 @@
     "custom_availability_note.label": "Custom Availability (Optional)",
     "custom_availability_note.placeholder": "Write",
 
-    "hourly_rate.label": "Hourly Rate",
-    "hourly_rate.placeholder": "50",
-
-    "teaching_radius.label": "Teaching Radius",
-    "teaching_radius.km.label": "km",
     "first_free_class.label": "Offer First Class Free",
     "first_free_class.description": "Attract more students with a trial class.",
 
