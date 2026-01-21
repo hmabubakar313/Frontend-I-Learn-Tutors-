@@ -234,6 +234,8 @@
   "verify_otp.button.submit": "إرسال",
   "verify_otp.button.try_again": "حاول مرة أخرى",
 
+  "button.confirm": "تأكيد",
+
   "gender.male": "ذكر",
   "gender.female": "أنثى",
   "gender.other": "آخر"
