@@ -33,11 +33,7 @@ export default function ParentForm() {
         value: "GB",
         label: "United Kingdom",
       },
-      phoneData: {
-        dirtyPhoneNumber: "",
-        rawPhoneNumber: undefined,
-        countryData: undefined,
-      },
+      phoneData: undefined,
       government_id: null,
       isOtpVerified: false,
     },
@@ -91,11 +87,12 @@ export default function ParentForm() {
 
     const fields = stepFields[step];
 
-    return fields.every((field, index) => {
+    const baseValid = fields.every((field, index) => {
       const hasError = Boolean(
         signupForm.getFieldState(field as FieldPath<ParentSignupFormType>)
           .error,
       );
+
       const value = watchStepValues?.[index];
 
       const hasValue = Array.isArray(value)
@@ -106,6 +103,19 @@ export default function ParentForm() {
 
       return !hasError && hasValue;
     });
+
+    if (step == 1) {
+      const password = watchStepValues?.[2];
+      const confirm = watchStepValues?.[3];
+
+      // Require both values + equality
+      const passwordsMatch =
+        Boolean(password) && Boolean(confirm) && password === confirm;
+
+      return baseValid && passwordsMatch;
+    }
+
+    return baseValid;
   }, [step, watchStepValues, signupForm, signupForm.formState.errors]);
 
   function getSlideDirection(dir: "left" | "right") {

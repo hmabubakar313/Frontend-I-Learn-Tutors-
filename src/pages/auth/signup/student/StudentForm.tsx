@@ -26,11 +26,7 @@ export default function StudentForm() {
         value: "",
         label: "",
       },
-      phoneData: {
-        countryData: {},
-        dirtyPhoneNumber: "",
-        rawPhoneNumber: 0,
-      },
+      phoneData: undefined,
       accessibility_needs: [],
       learning_preferences: [],
       government_id: null,
@@ -73,6 +69,7 @@ export default function StudentForm() {
         signupForm.getFieldState(field as FieldPath<StudentSignupFormType>)
           .error,
       );
+
       const value = watchStepValues?.[index];
 
       const hasValue = Array.isArray(value)
