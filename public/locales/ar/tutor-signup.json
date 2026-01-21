@@ -92,8 +92,6 @@
 
     "hourly_rate.label": "السعر بالساعة",
     "hourly_rate.placeholder": "50",
-    "teaching_radius. label": "نطاق التدريس",
-    "teaching_radius.km.label": "كم",
     "first_free_class.label": "تقديم الحصة الأولى مجاناً",
     "first_free_class.description": "اجذب المزيد من الطلاب بحصة تجريبية.",
 
