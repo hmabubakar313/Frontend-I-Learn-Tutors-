@@ -56,7 +56,10 @@ export default function TeachingAndProfile({
           label={t("tutor-signup:form.upload.cv.label")}
           isRequired
           DropzoneProps={{
-            accept: { "application/pdf": [".pdf"] },
+            accept: {
+              "application/pdf": [".pdf"],
+              "application/msword": [".doc", ".docx"],
+            },
           }}
           onDropAccepted={(accepted) => {
             setValue("cv", accepted[0]);

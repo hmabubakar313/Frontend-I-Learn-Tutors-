@@ -1,6 +1,7 @@
 import { Button, IconButton, Paper } from "@mui/material";
 import DeleteIcon from "@/assets/icons/delete.svg?react";
 import useImageFullScreenVisualizer from "@/components/new/FullScreenImageVisualizer";
+import { filePreviewIcon } from "@/utils/new";
 
 export default function FilePreview({
   onClear,
@@ -20,6 +21,7 @@ export default function FilePreview({
         sx={{
           width: "100%",
           minHeight: "206px",
+          maxHeight: "206px",
           boxShadow: "none",
           border: "1px solid #eee",
           borderRadius: "20px",
@@ -44,14 +46,20 @@ export default function FilePreview({
             },
           }}
           onClick={() => {
-            if (!isImage) return;
+            if (!isImage) return null;
             const imageUrl = URL.createObjectURL(imageFile);
             setImageUrl(imageUrl);
           }}
           disableRipple
         >
           <img
-            src={isImage ? URL.createObjectURL(imageFile) : ""}
+            src={
+              isImage
+                ? URL.createObjectURL(imageFile)
+                : filePreviewIcon(
+                    imageFile.type as "unknown" | "pdf" | "xml" | "docs",
+                  )
+            }
             alt="Preview"
             style={{
               maxWidth: "100%",
