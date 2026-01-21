@@ -38,7 +38,7 @@ export default function TutorForm() {
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
 
-  const watchedStepValues = useWatch({
+  const watchStepValues = useWatch({
     control: signupForm.control,
     name: stepFields[step],
   });
@@ -59,7 +59,7 @@ export default function TutorForm() {
         signupForm.getFieldState(field as FieldPath<TutorSignupFormValues>)
           .error,
       );
-      const value = watchedStepValues?.[index];
+      const value = watchStepValues?.[index];
 
       const hasValue = Array.isArray(value)
         ? value.length > 0
@@ -69,7 +69,7 @@ export default function TutorForm() {
 
       return !hasError && hasValue;
     });
-  }, [step, watchedStepValues, signupForm, signupForm.formState.errors]);
+  }, [step, watchStepValues, signupForm, signupForm.formState.errors]);
 
   function validateCurrentStep() {
     return signupForm.trigger(stepFields[step]);

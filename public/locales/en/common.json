@@ -234,6 +234,8 @@
   "verify_otp.button.submit": "Submit",
   "verify_otp.button.try_again": "Try Again",
 
+  "button.confirm": "Confirm",
+
   "gender.male": "Male",
   "gender.female": "Female",
   "gender.other": "Other"

@@ -14,7 +14,7 @@ export const parentSignupSchema = z
     username: requiredUsernameSchema,
     email: requiredEmailSchema,
     password: passwordSchema,
-    confirm_password: z.string(),
+    confirm_password: z.string().min(1, "form.confirm_password.required"),
     country: requiredCountrySchema,
     phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
@@ -37,9 +37,16 @@ export const parentSignupSchema = z
         message: "parent-signup:form.required.confirm_legal_parent_or_guardian",
       }),
   })
-  .refine((data) => data.password === data.confirm_password, {
-    message: "form.passwords_do_not_match",
-    path: ["confirm_password"],
+  .superRefine((data, ctx) => {
+    // Gate mismatch until user has typed something in confirm field
+    // (so you don't show mismatch error prematurely)
+    if (data.confirm_password && data.password !== data.confirm_password) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "form.passwords_do_not_match",
+        path: ["confirm_password"],
+      });
+    }
   });
 
 export type ParentSignupFormType = z.infer<typeof parentSignupSchema>;

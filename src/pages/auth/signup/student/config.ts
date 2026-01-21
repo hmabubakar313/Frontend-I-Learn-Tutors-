@@ -1,3 +1,4 @@
+import type { FieldPath } from "react-hook-form";
 import type { AutocompleteOption } from "@/components/new/Form/Autocomplete";
 import type { StudentSignupFormType } from "./schema";
 
@@ -11,14 +12,14 @@ export const keyStageOptions: AutocompleteOption[] = [
   { value: "adult", label: "key_stages.adult" },
 ];
 
-export const stepFields: Record<number, (keyof StudentSignupFormType)[]> = {
+export const stepFields: Record<number, FieldPath<StudentSignupFormType>[]> = {
   1: [
     "username",
     "dob",
     "gender",
     "country",
     "stage",
-    "phoneData",
+    "phoneData.dirtyPhoneNumber",
     "accessibility_needs",
     "learning_preferences",
   ],

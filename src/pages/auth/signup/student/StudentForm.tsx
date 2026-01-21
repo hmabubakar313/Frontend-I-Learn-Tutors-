@@ -1,8 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo, useState } from "react";
+import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
@@ -15,7 +15,7 @@ import { stepFields } from "./config";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
 import StudentVerification from "./StudentVerification";
-import { studentSignupSchema } from "./schema";
+import { type StudentSignupFormType, studentSignupSchema } from "./schema";
 
 export default function StudentForm() {
   const signupForm = useForm({
@@ -26,11 +26,7 @@ export default function StudentForm() {
         value: "",
         label: "",
       },
-      phoneData: {
-        countryData: {},
-        dirtyPhoneNumber: "",
-        rawPhoneNumber: 0,
-      },
+      phoneData: undefined,
       accessibility_needs: [],
       learning_preferences: [],
       government_id: null,
@@ -52,6 +48,11 @@ export default function StudentForm() {
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
 
+  const watchStepValues = useWatch({
+    control: signupForm.control,
+    name: stepFields[step],
+  });
+
   const theme = useTheme();
 
   const steps = {
@@ -60,19 +61,26 @@ export default function StudentForm() {
     3: <AccountSetup signupForm={signupForm} />,
   };
 
-  const isCurrentStepValid = stepFields[step].every(
-    (field) =>
-      !signupForm.formState.errors?.[
-        field as keyof typeof signupForm.formState.errors
-      ] &&
-      (() => {
-        const value = signupForm.getValues(field);
-        if (Array.isArray(value)) return value.length > 0;
-        if (typeof value === "object")
-          return value && Object.keys(value).length > 0;
-        return Boolean(value);
-      })(),
-  );
+  const isCurrentStepValid = useMemo(() => {
+    const fields = stepFields[step];
+
+    return fields.every((field, index) => {
+      const hasError = Boolean(
+        signupForm.getFieldState(field as FieldPath<StudentSignupFormType>)
+          .error,
+      );
+
+      const value = watchStepValues?.[index];
+
+      const hasValue = Array.isArray(value)
+        ? value.length > 0
+        : value && typeof value === "object"
+          ? Object.keys(value).length > 0
+          : Boolean(value);
+
+      return !hasError && hasValue;
+    });
+  }, [step, watchStepValues, signupForm, signupForm.formState.errors]);
 
   function validateCurrentStep() {
     return signupForm.trigger(stepFields[step]);

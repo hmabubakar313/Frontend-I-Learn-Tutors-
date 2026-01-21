@@ -110,57 +110,7 @@ export default function Availability({
                 />
               </Box>
             </Box>
-            {/* <TeachingMode form={signupForm} /> */}
-            <Box mt={1}>
-              <InputLabel
-                sx={{
-                  mb: 1,
-                  color: "#000",
-                  fontWeight: 500,
-                  textWrap: "wrap",
-                  fontSize: 16,
-                }}
-              >
-                {t("tutor-signup:form.teaching_radius.label")}
-              </InputLabel>
-              <Slider
-                size="medium"
-                sx={{
-                  height: "6px !important",
-                  "&.MuiSlider-root": {
-                    "& .MuiSlider-thumb": {
-                      width: 24,
-                      height: 24,
-                    },
-                  },
-                }}
-                defaultValue={50}
-                aria-label="Default"
-              />
 
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 0.5,
-                }}
-              >
-                <Typography
-                  variant="body2"
-                  fontWeight={500}
-                  sx={{ color: "#111111" }}
-                >
-                  5 {t("tutor-signup:form.teaching_radius.km.label")}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  fontWeight={500}
-                  sx={{ color: "#111111" }}
-                >
-                  35 {t("tutor-signup:form.teaching_radius.km.label")}
-                </Typography>
-              </Box>
-            </Box>
             <Card
               sx={{
                 bgcolor: "#E6FDFB",

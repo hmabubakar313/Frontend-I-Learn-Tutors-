@@ -1,8 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo, useState } from "react";
+import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Outlet, useMatch, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
@@ -17,7 +17,7 @@ import ParentRoleSelection from "./ParentRoleSelection";
 import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
 import StudentLinkingChoice from "./StudentLinkingChoice";
-import { parentSignupSchema } from "./schema";
+import { type ParentSignupFormType, parentSignupSchema } from "./schema";
 import Verification from "./Verification";
 
 export default function ParentForm() {
@@ -33,11 +33,7 @@ export default function ParentForm() {
         value: "GB",
         label: "United Kingdom",
       },
-      phoneData: {
-        dirtyPhoneNumber: "",
-        rawPhoneNumber: undefined,
-        countryData: undefined,
-      },
+      phoneData: undefined,
       government_id: null,
       isOtpVerified: false,
     },
@@ -52,6 +48,11 @@ export default function ParentForm() {
   const [linkingStep, setLinkingStep] = useState<1 | 2>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
+
+  const watchStepValues = useWatch({
+    control: signupForm.control,
+    name: stepFields[step],
+  });
 
   const steps = {
     0: (
@@ -81,21 +82,41 @@ export default function ParentForm() {
     5: <div>Parent Step 5</div>,
   };
 
-  const isCurrentStepValid =
-    step > 0 &&
-    stepFields[step].every(
-      (field) =>
-        !signupForm.formState.errors?.[
-          field as keyof typeof signupForm.formState.errors
-        ] &&
-        (() => {
-          const value = signupForm.getValues(field);
-          if (Array.isArray(value)) return value.length > 0;
-          if (typeof value === "object")
-            return value && Object.keys(value).length > 0;
-          return Boolean(value);
-        })(),
-    );
+  const isCurrentStepValid = useMemo(() => {
+    if (step == 0) return;
+
+    const fields = stepFields[step];
+
+    const baseValid = fields.every((field, index) => {
+      const hasError = Boolean(
+        signupForm.getFieldState(field as FieldPath<ParentSignupFormType>)
+          .error,
+      );
+
+      const value = watchStepValues?.[index];
+
+      const hasValue = Array.isArray(value)
+        ? value.length > 0
+        : value && typeof value === "object"
+          ? Object.keys(value).length > 0
+          : Boolean(value);
+
+      return !hasError && hasValue;
+    });
+
+    if (step == 1) {
+      const password = watchStepValues?.[2];
+      const confirm = watchStepValues?.[3];
+
+      // Require both values + equality
+      const passwordsMatch =
+        Boolean(password) && Boolean(confirm) && password === confirm;
+
+      return baseValid && passwordsMatch;
+    }
+
+    return baseValid;
+  }, [step, watchStepValues, signupForm, signupForm.formState.errors]);
 
   function getSlideDirection(dir: "left" | "right") {
     if (!isRTL(i18n.language)) return dir; // LTR (English)

@@ -1,13 +1,14 @@
+import type { FieldPath } from "react-hook-form";
 import type { ParentSignupFormType } from "./schema";
 
-export const stepFields: Record<number, (keyof ParentSignupFormType)[]> = {
+export const stepFields: Record<number, FieldPath<ParentSignupFormType>[]> = {
   1: [
     "username",
     "email",
     "password",
     "confirm_password",
     "country",
-    "phoneData",
+    "phoneData.dirtyPhoneNumber",
   ],
   2: [],
   3: [

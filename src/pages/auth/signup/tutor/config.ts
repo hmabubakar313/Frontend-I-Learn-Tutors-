@@ -1,3 +1,4 @@
+import type { FieldPath } from "react-hook-form";
 import type { AutocompleteOption } from "@/components/new/Form/Autocomplete";
 import type { TutorSignupFormType } from "./schema";
 
@@ -419,13 +420,13 @@ export const currencyOptions: AutocompleteOption[] = [
   { label: "ZWL", value: "ZWL" }, // Zimbabwean Dollar
 ];
 
-export const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
+export const stepFields: Record<number, FieldPath<TutorSignupFormType>[]> = {
   1: [
     "username",
     "email",
     "dob",
     "gender",
-    "phoneData",
+    "phoneData.dirtyPhoneNumber",
     "address_line1",
     "city",
     "postal_code",
@@ -449,6 +450,7 @@ export const stepFields: Record<number, (keyof TutorSignupFormType)[]> = {
     "certificate_number",
     "gdpr_and_safeguard",
     "payment_terms",
+    "upload_consent",
   ],
   4: ["hourly_rate", "currency"],
   5: ["email", "username", "password", "confirm_password"],
