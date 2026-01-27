@@ -1,5 +1,5 @@
 import { AxiosError } from "axios";
-import type { ActionFunction } from "react-router-dom";
+import type { ActionFunctionArgs } from "react-router-dom";
 import ILearnApi from "@/api/ILearnApi";
 
 type Base64FilePayload = {
@@ -12,7 +12,10 @@ async function fileToBase64(file: File): Promise<Base64FilePayload> {
     const reader = new FileReader();
     reader.onload = () => {
       const base64 = (reader.result as string).split(",")[1] ?? "";
-      resolve({ filename: file.name, content_base64: base64 });
+      resolve({
+        filename: file.name,
+        content_base64: base64,
+      });
     };
     reader.onerror = () =>
       reject(reader.error ?? new Error("File read failed"));
@@ -20,100 +23,86 @@ async function fileToBase64(file: File): Promise<Base64FilePayload> {
   });
 }
 
-export const action: ActionFunction = async ({ request }) => {
-  if (request.method !== "POST") {
-    throw new Response("Method Not Allowed", { status: 405 });
-  }
-
+export async function action({ request }: ActionFunctionArgs) {
   try {
-    const fd = await request.formData();
+    const formData = await request.formData();
+    const parsed: Record<string, unknown> = {};
 
-    // Build raw object (duplicate keys => arrays)
-    const raw: Record<string, unknown> = {};
-    for (const [k, v] of fd.entries()) {
-      if (k in raw) {
-        const prev = raw[k];
-        raw[k] = Array.isArray(prev) ? [...prev, v] : [prev, v];
-      } else {
-        raw[k] = v;
+    for (const [key, value] of formData.entries()) {
+      // ✅ Files → base64
+      if (value instanceof File) {
+        parsed[key] = value.size > 0 ? await fileToBase64(value) : null;
+        continue;
+      }
+
+      if (typeof value === "string") {
+        // ✅ Try JSON (arrays / objects)
+        try {
+          parsed[key] = JSON.parse(value) as unknown;
+          continue;
+        } catch {}
+
+        // ✅ Booleans
+        if (value === "true") {
+          parsed[key] = true;
+          continue;
+        }
+        if (value === "false") {
+          parsed[key] = false;
+          continue;
+        }
+
+        // ✅ String fallback
+        parsed[key] = String(value);
       }
     }
 
-    const isRealFile = (v: unknown): v is File =>
-      v instanceof File && v.name !== "" && v.size > 0;
+    const payload = {
+      username: parsed.username,
+      email: parsed.email,
+      dob: parsed.dob,
+      gender: parsed.gender,
+      phoneData: parsed.phoneData,
+      isOtpVerified: parsed.isOtpVerified,
 
-    const tryParseJson = (v: unknown): unknown => {
-      if (typeof v !== "string") return v;
-      const s = v.trim();
-      const looksJson =
-        (s.startsWith("{") && s.endsWith("}")) ||
-        (s.startsWith("[") && s.endsWith("]"));
-      if (!looksJson) return v;
+      address_line1: parsed.address_line1,
+      address_line2: parsed.address_line2,
+      city: parsed.city,
+      postal_code: String(parsed.postal_code),
+      country: parsed.country,
 
-      try {
-        return JSON.parse(v);
-      } catch {
-        return v;
-      }
+      experience_years: String(parsed.experience_years),
+      bio: parsed.bio,
+
+      cv: parsed.cv,
+      certificate: parsed.certificate,
+
+      qualification: parsed.qualification,
+      other_certifications: parsed.other_certifications,
+      teaching_subjects: parsed.teaching_subjects,
+      age_group: parsed.age_group,
+
+      profile_picture: parsed.profile_picture,
+      government_id: parsed.government_id,
+
+      gdpr_and_safeguard: parsed.gdpr_and_safeguard,
+      payment_terms: parsed.payment_terms,
+      upload_consent: parsed.upload_consent,
+
+      dbs_check: parsed.dbs_check,
+      dbs_issue_date: parsed.dbs_issue_date,
+      certificate_number: parsed.certificate_number,
+      dbs_reason: parsed.dbs_reason,
+
+      availability: parsed.availability,
+      customAvailabilityNote: parsed.customAvailabilityNote,
+
+      hourly_rate: String(parsed.hourly_rate),
+      currency: parsed.currency,
+
+      password: parsed.password,
+      confirm_password: parsed.confirm_password,
     };
-
-    // Transform
-    const payload: Record<string, unknown> = {};
-
-    for (const [key, value] of Object.entries(raw)) {
-      // File
-      if (isRealFile(value)) {
-        payload[key] = await fileToBase64(value);
-        continue;
-      }
-
-      // Array (files or strings/json)
-      if (Array.isArray(value)) {
-        payload[key] = await Promise.all(
-          value.map(async (v) => {
-            if (isRealFile(v)) return fileToBase64(v);
-            const parsed = tryParseJson(v);
-            if (
-              parsed &&
-              typeof parsed === "object" &&
-              !Array.isArray(parsed) &&
-              "value" in parsed
-            ) {
-              return (parsed as { value: unknown }).value;
-            }
-            return parsed;
-          }),
-        );
-        continue;
-      }
-
-      // String/object
-      const parsed = tryParseJson(value);
-
-      // if it’s select-like {value,label}, send only value
-      if (
-        parsed &&
-        typeof parsed === "object" &&
-        !Array.isArray(parsed) &&
-        "value" in parsed
-      ) {
-        payload[key] = (parsed as { value: unknown }).value;
-        continue;
-      }
-
-      payload[key] = parsed;
-    }
-
-    // Normalize primitives (top-level only)
-    for (const [k, v] of Object.entries(payload)) {
-      if (typeof v !== "string") continue;
-      if (v === "true") payload[k] = true;
-      else if (v === "false") payload[k] = false;
-      else if (v === "null") payload[k] = null;
-      else if (/^-?\d+(\.\d+)?$/.test(v)) payload[k] = Number(v);
-    }
-
-    console.log("Tutor Signup Payload:", payload);
 
     await ILearnApi.post("tutor/register", payload);
 
@@ -124,4 +113,4 @@ export const action: ActionFunction = async ({ request }) => {
     }
     return { error: true, message: String(error) };
   }
-};
+}

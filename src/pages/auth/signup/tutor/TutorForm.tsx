@@ -2,14 +2,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useMemo, useState } from "react";
-import {
-  type FieldPath,
-  type FieldValues,
-  useForm,
-  useWatch,
-} from "react-hook-form";
+import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useActionData, useNavigate, useSubmit } from "react-router-dom";
+import {
+  useActionData,
+  useNavigate,
+  useNavigation,
+  useSubmit,
+} from "react-router-dom";
 import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
@@ -43,6 +43,7 @@ export default function TutorForm() {
   const { showSnackbar } = useSnackbar();
   const submit = useSubmit();
   const actionData = useActionData() as ActionDataOptions;
+  const navigation = useNavigation();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
@@ -117,52 +118,29 @@ export default function TutorForm() {
     }
 
     if (step == 5) {
-      signupForm.handleSubmit((data: FieldValues) => {
-        const fd = new FormData();
+      signupForm.handleSubmit((data) => {
+        const formData = new FormData();
 
-        for (const [key, value] of Object.entries(data)) {
-          if (value === undefined) continue;
-          if (value === null) {
-            fd.append(key, "");
-            continue;
-          }
+        Object.entries(data).forEach(([key, value]) => {
+          if (value === undefined || value === null) return;
 
-          // ✅ Files
+          // ✅ File
           if (value instanceof File) {
-            fd.append(key, value);
-            continue;
+            formData.append(key, value);
+            return;
           }
 
-          // ✅ Arrays: append each item (Files or strings)
-          if (Array.isArray(value)) {
-            for (const item of value) {
-              if (item instanceof File) fd.append(key, item);
-              else
-                fd.append(
-                  key,
-                  typeof item === "string" ? item : JSON.stringify(item),
-                );
-            }
-            continue;
-          }
-
-          // ✅ Objects (gender/country/currency/qualification/availability etc.)
-          // Send JSON string; action will parse it
-          if (typeof value === "object") {
-            fd.append(key, JSON.stringify(value));
-            continue;
+          // ✅ Arrays & Objects → JSON
+          if (Array.isArray(value) || typeof value === "object") {
+            formData.append(key, JSON.stringify(value));
+            return;
           }
 
           // ✅ Primitives
-          fd.append(key, String(value));
-        }
-
-        submit(fd, {
-          method: "POST",
-          encType: "multipart/form-data",
+          formData.append(key, String(value));
         });
 
-        submit(data, {
+        submit(formData, {
           method: "POST",
           encType: "multipart/form-data",
         });
@@ -270,8 +248,16 @@ export default function TutorForm() {
               sx={{ height: "45px", maxWidth: 390 }}
               fullWidth
               onClick={handleNext}
-              disabled={!isCurrentStepValid}
-              isLoading={isOTPLoading}
+              {...((!isOTPLoading ||
+                (navigation.state != "loading" &&
+                  navigation.state != "submitting")) && {
+                disabled: !isCurrentStepValid,
+              })}
+              isLoading={
+                isOTPLoading ||
+                navigation.state == "loading" ||
+                navigation.state == "submitting"
+              }
             />
           </Box>
         )}
