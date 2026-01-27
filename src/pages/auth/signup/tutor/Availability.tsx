@@ -1,4 +1,4 @@
-import { Box, Card, InputLabel, Slider, Typography } from "@mui/material";
+import { Box, Card, Typography } from "@mui/material";
 import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";

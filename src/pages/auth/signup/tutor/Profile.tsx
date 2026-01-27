@@ -13,7 +13,7 @@ export default function Profile({
 }: {
   signupForm: UseFormReturn<TutorSignupFormType>;
 }) {
-  const { control } = signupForm;
+  const { control, getValues } = signupForm;
 
   const { t } = useTranslation();
 
@@ -40,6 +40,7 @@ export default function Profile({
             fullWidth: true,
             name: "email",
             inputMode: "email",
+            disabled: getValues("isOtpVerified"),
           }}
         />
       </Grid>

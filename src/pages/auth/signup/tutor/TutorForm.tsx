@@ -2,12 +2,21 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useMemo, useState } from "react";
-import { type FieldPath, useForm, useWatch } from "react-hook-form";
+import {
+  type FieldPath,
+  type FieldValues,
+  useForm,
+  useWatch,
+} from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import type { z } from "zod";
+import { useActionData, useNavigate, useSubmit } from "react-router-dom";
+import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
+import type { ActionDataOptions } from "@/hooks/useActionSnackbar";
+import useActionSnacbar from "@/hooks/useActionSnackbar";
+import useSnackbar from "@/hooks/useSnackbar";
+import type { OTPDTO } from "@/types/user";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import { getSlideDirection } from "../config";
@@ -17,14 +26,12 @@ import Availability from "./Availability";
 import { defaultValues, stepFields } from "./config";
 import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
-import { tutorSignupSchema } from "./schema";
+import { type TutorSignupFormType, tutorSignupSchema } from "./schema";
 import TeachingAndProfile from "./TeachingAndProfile";
 import Verification from "./Verification";
 
-type TutorSignupFormValues = z.infer<typeof tutorSignupSchema>;
-
 export default function TutorForm() {
-  const signupForm = useForm<TutorSignupFormValues>({
+  const signupForm = useForm<TutorSignupFormType>({
     resolver: zodResolver(tutorSignupSchema),
     defaultValues: defaultValues,
     mode: "onChange",
@@ -33,10 +40,14 @@ export default function TutorForm() {
   const { t, i18n } = useTranslation(["common", "tutor-signup"]);
   const navigate = useNavigate();
   const theme = useTheme();
+  const { showSnackbar } = useSnackbar();
+  const submit = useSubmit();
+  const actionData = useActionData() as ActionDataOptions;
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
+  const [isOTPLoading, setIsOTPLoading] = useState(false);
 
   const watchStepValues = useWatch({
     control: signupForm.control,
@@ -56,8 +67,7 @@ export default function TutorForm() {
 
     return fields.every((field, index) => {
       const hasError = Boolean(
-        signupForm.getFieldState(field as FieldPath<TutorSignupFormValues>)
-          .error,
+        signupForm.getFieldState(field as FieldPath<TutorSignupFormType>).error,
       );
       const value = watchStepValues?.[index];
 
@@ -75,23 +85,88 @@ export default function TutorForm() {
     return signupForm.trigger(stepFields[step]);
   }
 
-  function handleNext() {
+  async function handleNext() {
     if (step == 1 && !signupForm.getValues("isOtpVerified")) {
-      setIsOtpDialogOpen(true);
+      try {
+        setIsOTPLoading(true);
+        const response: OTPDTO = await ILearnApi.post("auth/send-otp", {
+          user_email: signupForm.getValues("email"),
+        });
+
+        if (!response.success) {
+          throw new Error(response.message);
+        }
+        setIsOtpDialogOpen(true);
+      } catch (error: unknown) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : typeof error === "string"
+              ? error
+              : "Failed to send OTP.";
+
+        showSnackbar({
+          message,
+          AlertProps: { severity: "error" },
+        });
+      } finally {
+        setIsOTPLoading(false);
+      }
+
       return;
     }
 
     if (step == 5) {
-      signupForm.handleSubmit(
-        (data) => {
-          console.log("data", data);
-          alert("Form completed ready to be submitted!");
-          // submit to API here
-        },
-        () => {
-          // invalid submit
-        },
-      )();
+      signupForm.handleSubmit((data: FieldValues) => {
+        const fd = new FormData();
+
+        for (const [key, value] of Object.entries(data)) {
+          if (value === undefined) continue;
+          if (value === null) {
+            fd.append(key, "");
+            continue;
+          }
+
+          // ✅ Files
+          if (value instanceof File) {
+            fd.append(key, value);
+            continue;
+          }
+
+          // ✅ Arrays: append each item (Files or strings)
+          if (Array.isArray(value)) {
+            for (const item of value) {
+              if (item instanceof File) fd.append(key, item);
+              else
+                fd.append(
+                  key,
+                  typeof item === "string" ? item : JSON.stringify(item),
+                );
+            }
+            continue;
+          }
+
+          // ✅ Objects (gender/country/currency/qualification/availability etc.)
+          // Send JSON string; action will parse it
+          if (typeof value === "object") {
+            fd.append(key, JSON.stringify(value));
+            continue;
+          }
+
+          // ✅ Primitives
+          fd.append(key, String(value));
+        }
+
+        submit(fd, {
+          method: "POST",
+          encType: "multipart/form-data",
+        });
+
+        submit(data, {
+          method: "POST",
+          encType: "multipart/form-data",
+        });
+      })();
       return;
     }
 
@@ -104,6 +179,13 @@ export default function TutorForm() {
       setStep((prev) => (prev + 1) as 1 | 2 | 3 | 4 | 5);
     });
   }
+
+  useActionSnacbar({
+    actionData,
+    onSuccess: () => {
+      navigate("/auth/login");
+    },
+  });
 
   return (
     <>
@@ -189,6 +271,7 @@ export default function TutorForm() {
               fullWidth
               onClick={handleNext}
               disabled={!isCurrentStepValid}
+              isLoading={isOTPLoading}
             />
           </Box>
         )}
@@ -196,7 +279,7 @@ export default function TutorForm() {
 
       <VerifyOTP
         isOpen={isOtpDialogOpen}
-        phoneNumber={signupForm.getValues("phoneData.dirtyPhoneNumber")}
+        email={signupForm.getValues("email")}
         onClose={() => {
           setIsOtpDialogOpen(false);
         }}

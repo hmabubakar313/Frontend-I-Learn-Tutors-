@@ -1,0 +1,38 @@
+import { useEffect } from "react";
+import { parseErrorMessage } from "@/utils/new/errors";
+// import { parseErrorMessage } from "@/utils/parseErrorMessage";
+import useSnackbar from "./useSnackbar";
+
+export interface ActionDataOptions {
+  error: boolean | null;
+  message: string;
+}
+
+interface UseActionSnackbarProps {
+  actionData?: ActionDataOptions;
+  onSuccess?: () => void;
+}
+
+export default function useActionSnacbar({
+  actionData,
+  onSuccess,
+}: UseActionSnackbarProps) {
+  const { showSnackbar } = useSnackbar();
+
+  useEffect(() => {
+    if (actionData) {
+      if (actionData.error) {
+        showSnackbar({
+          message: parseErrorMessage(actionData.message),
+          AlertProps: { severity: "error" },
+        });
+      } else {
+        showSnackbar({
+          message: parseErrorMessage(actionData.message),
+          AlertProps: { severity: "success" },
+        });
+        if (onSuccess) onSuccess();
+      }
+    }
+  }, [actionData, showSnackbar, onSuccess]);
+}
