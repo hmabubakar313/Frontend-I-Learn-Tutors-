@@ -165,6 +165,13 @@ export default function TutorForm() {
     },
   });
 
+  const isActionInProgress =
+    isOTPLoading ||
+    navigation.state == "loading" ||
+    navigation.state == "submitting";
+
+  const isButonDisabled = isActionInProgress || !isCurrentStepValid;
+
   return (
     <>
       <AuthWrapper sx={{ overflow: "hidden" }}>
@@ -248,16 +255,8 @@ export default function TutorForm() {
               sx={{ height: "45px", maxWidth: 390 }}
               fullWidth
               onClick={handleNext}
-              {...((!isOTPLoading ||
-                (navigation.state != "loading" &&
-                  navigation.state != "submitting")) && {
-                disabled: !isCurrentStepValid,
-              })}
-              isLoading={
-                isOTPLoading ||
-                navigation.state == "loading" ||
-                navigation.state == "submitting"
-              }
+              disabled={isButonDisabled}
+              isLoading={isActionInProgress}
             />
           </Box>
         )}

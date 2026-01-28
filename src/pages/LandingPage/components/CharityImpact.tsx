@@ -1,7 +1,10 @@
 import type React from "react";
-import BookIcon from "../../../assets/icons/book.svg?react";
-import DoubleTickIcon from "../../../assets/icons/double-tick.svg?react";
-import HandFullIcon from "../../../assets/icons/hand-full.svg?react";
+
+// import BookIcon from "../../../assets/icons/book.svg?react";
+// import DoubleTickIcon from "../../../assets/icons/double-tick.svg?react";
+// import HandFullIcon from "../../../assets/icons/hand-full.svg?react";
+
+import { useNavigate } from "react-router-dom";
 import {
   CommunityImpactIcon,
   EducationForAllIcon,
@@ -9,6 +12,8 @@ import {
 } from "../LandingPageIcons";
 
 const CharityImpact: React.FC = () => {
+  const navigate = useNavigate();
+
   const handleDonation = async () => {
     try {
       const response = await fetch(
@@ -124,7 +129,7 @@ const CharityImpact: React.FC = () => {
                 ❤️ Donate £25 - Transform a Life
               </button>
               <button
-                onClick={() => (window.location.href = "/donate")}
+                onClick={() => navigate("/donate")}
                 className="border-2 border-red-500 text-red-600 hover:bg-red-50 py-4 px-8 rounded-full font-semibold text-lg transition-all duration-300 transform hover:scale-105"
               >
                 🌍 View All Charity Causes

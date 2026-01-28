@@ -256,6 +256,7 @@ export default function VerifyOTP({
                 containerStyle={{
                   justifyContent: "center",
                 }}
+                inputType="tel"
                 renderSeparator={<span style={{ margin: "0 8px" }} />}
                 renderInput={(props) => (
                   <OTPInput

@@ -10,17 +10,31 @@ interface ButtonProps extends MUIButtonProps {
 }
 
 export default function Button({ variant, label, ...props }: ButtonProps) {
+  const isDisabled = Boolean(props.disabled || props.isLoading);
+
   return variant == "contained" ? (
-    <StyledContainedButton disabled={props.isLoading} {...props}>
-      {props.isLoading ? <CircularProgress size="small" /> : label}
+    <StyledContainedButton disabled={isDisabled} {...props}>
+      {props.isLoading ? (
+        <CircularProgress color="inherit" size="2rem" />
+      ) : (
+        label
+      )}
     </StyledContainedButton>
   ) : variant == "outlined" ? (
-    <StyledOutlinedButton disabled={props.isLoading} {...props}>
-      {props.isLoading ? <CircularProgress size="small" /> : label}
+    <StyledOutlinedButton disabled={isDisabled} {...props}>
+      {props.isLoading ? (
+        <CircularProgress color="inherit" size="2rem" />
+      ) : (
+        label
+      )}
     </StyledOutlinedButton>
   ) : (
-    <MUIButton disabled={props.isLoading} {...props}>
-      {props.isLoading ? <CircularProgress size="small" /> : label}
+    <MUIButton disabled={isDisabled} {...props}>
+      {props.isLoading ? (
+        <CircularProgress color="inherit" size="2rem" />
+      ) : (
+        label
+      )}
     </MUIButton>
   );
 }
