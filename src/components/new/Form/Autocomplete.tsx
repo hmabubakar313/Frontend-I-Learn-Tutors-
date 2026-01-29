@@ -88,6 +88,12 @@ export default function Autocomplete({
                 placeholder={placeholder}
                 error={error}
                 helperText={t(error?.message || "")}
+                slotProps={{
+                  htmlInput: {
+                    ...params.inputProps,
+                    autoComplete: "new-password",
+                  },
+                }}
               />
             );
           }}

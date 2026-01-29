@@ -16,8 +16,10 @@ import { Controller, useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import OtpInput from "react-otp-input";
 import z from "zod";
+import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
+import type { OTPDTO } from "@/types/user";
 
 const RESEND_SECONDS = 30;
 const OTP_LENGTH = 6;
@@ -25,6 +27,11 @@ const OTP_LENGTH = 6;
 const OTPInput = styled("input")(({ theme }) => ({
   width: "50px !important",
   height: 50,
+  [theme.breakpoints.down("sm")]: {
+    width: "34px !important",
+    height: 34,
+  },
+
   borderRadius: 60,
   border: `1px solid #E7E7E7`,
   backgroundColor: "transparent",
@@ -43,12 +50,12 @@ const OTPInput = styled("input")(({ theme }) => ({
 
 export default function VerifyOTP({
   isOpen = false,
-  phoneNumber,
+  email,
   onClose,
   onSuccess,
 }: {
   isOpen: boolean;
-  phoneNumber: string;
+  email: string;
   onClose: () => void;
   onSuccess: () => void;
 }) {
@@ -107,10 +114,19 @@ export default function VerifyOTP({
   };
 
   useEffect(() => {
-    // Start countdown on mount
-    startTimer();
+    if (isOpen) {
+      startTimer();
+      return;
+    }
 
-    // Cleanup on unmount
+    if (intervalRef.current) {
+      window.clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    setSecondsLeft(RESEND_SECONDS);
+  }, [isOpen]);
+
+  useEffect(() => {
     return () => {
       if (intervalRef.current) {
         window.clearInterval(intervalRef.current);
@@ -119,21 +135,30 @@ export default function VerifyOTP({
     };
   }, []);
 
-  function verifyOTP() {
-    if (!watchedOtp || watchedOtp.length < 6) return;
+  async function verifyOTP() {
+    if (!watchedOtp || watchedOtp.length < 6 || !email) return;
 
     setErrorMessage(null);
-    // Mock API Call to verify OTP
-
     setIsLoading(true);
-    setTimeout(() => {
-      if (watchedOtp == "123456") {
-        onSuccess();
-      } else {
-        setErrorMessage(t("verify_otp.invalid_otp_message"));
+
+    try {
+      const response: OTPDTO = await ILearnApi.post("auth/verify-otp", {
+        user_email: email,
+        otp: watchedOtp,
+      });
+
+      if (!response.success) {
+        throw new Error("Invalid OTP");
       }
+
+      onSuccess();
+    } catch {
+      setErrorMessage(t("verify_otp.invalid_otp_message"));
       setIsLoading(false);
-    }, 1000);
+      return;
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   async function resendOTP() {
@@ -141,14 +166,25 @@ export default function VerifyOTP({
 
     setValue("otp", "");
 
-    // 1) Call your resend API here
-    // await api.resendOtp(...)
+    try {
+      const response: OTPDTO = await ILearnApi.post("auth/resend-otp", {
+        user_email: email,
+      });
 
-    // 2) Restart timer after successful resend
-    startTimer();
+      if (!response.success) {
+        throw new Error("Failed to resend OTP");
+      }
+    } catch {
+      setErrorMessage(t("verify_otp.invalid_otp_message"));
+      setIsLoading(false);
+      return;
+    } finally {
+      setIsLoading(false);
+      startTimer();
+    }
   }
 
-  if (!phoneNumber) return null;
+  if (!email) return null;
 
   return (
     <Dialog
@@ -164,7 +200,7 @@ export default function VerifyOTP({
           sx: {
             bgcolor: "#fff",
             boxShadow: "none",
-            minHeight: 810,
+            height: 810,
             width: "100%",
             maxWidth: "810px !important",
             borderRadius: "20px",
@@ -172,7 +208,6 @@ export default function VerifyOTP({
           },
         },
       }}
-      maxWidth="lg"
     >
       <Box
         sx={{
@@ -221,6 +256,7 @@ export default function VerifyOTP({
                 containerStyle={{
                   justifyContent: "center",
                 }}
+                inputType="tel"
                 renderSeparator={<span style={{ margin: "0 8px" }} />}
                 renderInput={(props) => (
                   <OTPInput
@@ -246,7 +282,7 @@ export default function VerifyOTP({
         )}
 
         <Alert sx={{ justifySelf: "center", my: 3 }} severity="info">
-          <Trans i18nKey="verify_otp.testing_otp_info" />
+          <Trans i18nKey="verify_otp.info_message" />
         </Alert>
 
         <Button

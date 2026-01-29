@@ -8,7 +8,7 @@ import axios, {
 const ILearnApi = axios.create({
   baseURL:
     import.meta.env.BACKEND_URL ||
-    "https://backend-development-2f3f.up.railway.app/api",
+    "https://backend-development-2f3f.up.railway.app/api/",
 });
 
 ILearnApi.interceptors.request.use(

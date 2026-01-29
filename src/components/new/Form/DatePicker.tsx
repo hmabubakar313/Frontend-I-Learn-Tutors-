@@ -45,6 +45,10 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
         borderRadius: 60,
         paddingRight: "24px",
         paddingLeft: "20px",
+
+        "& .MuiPickersSectionList-root": {
+          justifyContent: "left",
+        },
       },
     },
   }),
@@ -116,12 +120,6 @@ export default function DatePicker({
               onClick: () => setOpen(true),
               onKeyDown: (e) => {
                 if (e.key === "Enter") setOpen(true);
-              },
-              inputProps: {
-                dir: direction,
-                style: {
-                  textAlign: direction === "rtl" ? "right" : "left",
-                },
               },
             },
             desktopPaper: {

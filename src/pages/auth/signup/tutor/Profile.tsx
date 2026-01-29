@@ -12,8 +12,10 @@ export default function Profile({
   signupForm,
 }: {
   signupForm: UseFormReturn<TutorSignupFormType>;
+  step: number;
+  setStep?: React.Dispatch<React.SetStateAction<number>>;
 }) {
-  const { control } = signupForm;
+  const { control, getValues } = signupForm;
 
   const { t } = useTranslation();
 
@@ -40,6 +42,7 @@ export default function Profile({
             fullWidth: true,
             name: "email",
             inputMode: "email",
+            disabled: getValues("isOtpVerified"),
           }}
         />
       </Grid>

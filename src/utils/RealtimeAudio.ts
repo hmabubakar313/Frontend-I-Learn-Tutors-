@@ -91,7 +91,9 @@ export class AudioRecorder {
     this.processor?.disconnect();
     this.outputGain?.disconnect();
 
-    this.stream?.getTracks().forEach((track) => track.stop());
+    this.stream?.getTracks().forEach((track) => {
+      track.stop();
+    });
     this.audioContext?.close();
 
     this.source = null;

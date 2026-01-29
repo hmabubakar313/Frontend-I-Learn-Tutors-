@@ -7,6 +7,24 @@
   "button.next": "Next",
   "button.submit": "Create Free Account",
 
+  "week_days": {
+    "monday": "Monday",
+    "short_monday": "Mon",
+    "tuesday": "Tuesday",
+    "short_tuesday": "Tue",
+    "wednesday": "Wednesday",
+    "short_wednesday": "Wed",
+    "thursday": "Thursday",
+    "short_thursday": "Thu",
+    "friday": "Friday",
+    "short_friday": "Fri",
+    "saturday": "Saturday",
+    "short_saturday": "Sat",
+    "sunday": "Sunday",
+    "short_sunday": "Sun",
+    "today": "Today"
+  },
+
   "form": {
     "full_name.label": "Full Name",
     "full_name.placeholder": "Enter your full name",
@@ -106,7 +124,9 @@
       "mphil": "MPhil",
       "phd": "Doctorate / PhD",
       "certification": "Professional Certification"
-    }
+    },
+
+    "success.message": "Tutor Registered Successfully"
   },
   "policies": {
     "payment_terms": {

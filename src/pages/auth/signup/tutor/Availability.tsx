@@ -1,5 +1,4 @@
-import { Box, Card, InputLabel, Slider, Typography } from "@mui/material";
-import { useState } from "react";
+import { Box, Card, Typography } from "@mui/material";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
@@ -12,13 +11,15 @@ import WeeklyAvailability from "./WeeklyAvailability";
 
 export default function Availability({
   signupForm,
-  setCurrentStep,
+  onNext,
+  step = 1,
+  setStep,
 }: {
   signupForm: UseFormReturn<TutorSignupFormType>;
-  setCurrentStep: React.Dispatch<React.SetStateAction<1 | 2 | 3 | 4 | 5>>;
+  step: 1 | 2;
+  setStep: React.Dispatch<React.SetStateAction<1 | 2>>;
+  onNext: () => void;
 }) {
-  const [step, setStep] = useState<1 | 2>(1);
-
   const { t } = useTranslation();
   const { control } = signupForm;
 
@@ -37,7 +38,7 @@ export default function Availability({
     } else if (step == 2) {
       signupForm.trigger(stepFields[step]).then((isValid) => {
         if (isValid) {
-          setCurrentStep(5);
+          onNext?.();
         }
       });
     }

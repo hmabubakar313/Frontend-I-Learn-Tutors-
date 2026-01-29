@@ -230,7 +230,7 @@
   "verify_otp.resend_code": "Didn’t receive the code? <0>Resend Code</0>",
   "verify_otp.resend_in": "Resend code in <0>{{time}} sec</0>",
   "verify_otp.invalid_otp_message": "The Code you entered is incorrect. Please Try again",
-  "verify_otp.testing_otp_info": "For Testing, use OTP: <strong>123456</strong>",
+  "verify_otp.info_message": "Enter the 6-digit code sent to your email.",
   "verify_otp.button.submit": "Submit",
   "verify_otp.button.try_again": "Try Again",
 
