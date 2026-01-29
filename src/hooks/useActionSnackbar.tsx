@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { parseErrorMessage } from "@/utils/new/errors";
 // import { parseErrorMessage } from "@/utils/parseErrorMessage";
 import useSnackbar from "./useSnackbar";
@@ -18,21 +19,27 @@ export default function useActionSnacbar({
   onSuccess,
 }: UseActionSnackbarProps) {
   const { showSnackbar } = useSnackbar();
+  const { t } = useTranslation();
+
+  const hasHandledRef = useRef(false);
 
   useEffect(() => {
-    if (actionData) {
-      if (actionData.error) {
-        showSnackbar({
-          message: parseErrorMessage(actionData.message),
-          AlertProps: { severity: "error" },
-        });
-      } else {
-        showSnackbar({
-          message: parseErrorMessage(actionData.message),
-          AlertProps: { severity: "success" },
-        });
-        if (onSuccess) onSuccess();
-      }
+    if (!actionData) return;
+    if (hasHandledRef.current) return;
+
+    hasHandledRef.current = true;
+
+    if (actionData.error) {
+      showSnackbar({
+        message: parseErrorMessage(t(actionData.message)),
+        AlertProps: { severity: "error" },
+      });
+    } else {
+      showSnackbar({
+        message: parseErrorMessage(actionData.message),
+        AlertProps: { severity: "success" },
+      });
+      onSuccess?.();
     }
   }, [actionData, showSnackbar, onSuccess]);
 }

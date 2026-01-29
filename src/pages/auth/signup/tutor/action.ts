@@ -106,7 +106,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
     await ILearnApi.post("tutor/register", payload);
 
-    return { error: null, message: "Business Updated Successfully" };
+    return { error: null, message: "tutor-signup:form.success.message" };
   } catch (error) {
     if (error instanceof AxiosError) {
       return { error: true, message: error.response?.data };

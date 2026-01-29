@@ -46,6 +46,7 @@ export default function TutorForm() {
   const navigation = useNavigation();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [availabilityStep, setAvailabilityStep] = useState<1 | 2>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
   const [isOTPLoading, setIsOTPLoading] = useState(false);
@@ -56,10 +57,20 @@ export default function TutorForm() {
   });
 
   const steps = {
-    1: <Profile signupForm={signupForm} />,
+    1: <Profile signupForm={signupForm} step={step} />,
     2: <TeachingAndProfile signupForm={signupForm} />,
     3: <Verification signupForm={signupForm} />,
-    4: <Availability signupForm={signupForm} setCurrentStep={setStep} />,
+    4: (
+      <Availability
+        signupForm={signupForm}
+        step={availabilityStep}
+        setStep={setAvailabilityStep}
+        onNext={() => {
+          setDirection("left");
+          setStep(5);
+        }}
+      />
+    ),
     5: <AccountSetup signupForm={signupForm} />,
   };
 
@@ -158,6 +169,20 @@ export default function TutorForm() {
     });
   }
 
+  function handleBack() {
+    if (step == 1) {
+      return navigate("..");
+    }
+
+    if (step == 4 && availabilityStep == 2) {
+      setAvailabilityStep(1);
+      return;
+    }
+
+    setDirection("right");
+    setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4 | 5);
+  }
+
   useActionSnacbar({
     actionData,
     onSuccess: () => {
@@ -201,14 +226,7 @@ export default function TutorForm() {
                     opacity: 0.9,
                   },
                 }}
-                onClick={() => {
-                  if (step == 1) {
-                    return navigate("..");
-                  }
-
-                  setDirection("right");
-                  setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4 | 5);
-                }}
+                onClick={handleBack}
               >
                 <ArrowBackIosNewRoundedIcon
                   sx={{

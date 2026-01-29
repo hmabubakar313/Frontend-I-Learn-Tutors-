@@ -12,6 +12,8 @@ export default function Profile({
   signupForm,
 }: {
   signupForm: UseFormReturn<TutorSignupFormType>;
+  step: number;
+  setStep?: React.Dispatch<React.SetStateAction<number>>;
 }) {
   const { control, getValues } = signupForm;
 

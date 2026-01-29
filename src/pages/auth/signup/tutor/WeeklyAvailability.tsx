@@ -23,11 +23,6 @@ type DayKey =
   | "friday"
   | "saturday";
 
-type FormValues = {
-  availability: Record<DayKey, string[]>;
-  note?: string;
-};
-
 // Helper function to convert 24h format to 12h AM/PM format
 const formatTo12Hour = (time24: string): string => {
   const [hours, minutes] = time24.split(":").map(Number);
@@ -71,7 +66,7 @@ export default function WeeklyAvailability({
 
   const selectedDay = workingDays[selectedDayIndex];
 
-  const { control, watch, setValue, handleSubmit } = signupForm;
+  const { control, watch, setValue } = signupForm;
 
   const selectedByDay = watch("availability");
 
@@ -82,11 +77,6 @@ export default function WeeklyAvailability({
       : [...current, slot];
     setValue(`availability.${day}`, next, { shouldDirty: true });
     signupForm.trigger("availability");
-  };
-
-  const onSubmit = (data: FormValues) => {
-    console.log("Form submit payload:", data);
-    // availability: { monday: ['09:00', '16:00'], ... }
   };
 
   const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -101,7 +91,7 @@ export default function WeeklyAvailability({
         mt: 1,
       }}
     >
-      <Box component="form" onSubmit={handleSubmit(onSubmit)}>
+      <Box>
         <Stack spacing={3}>
           <Typography variant="h6" fontWeight={500} fontSize={16}>
             {t("tutor-signup:form.weekly_availability.label")}
@@ -132,7 +122,10 @@ export default function WeeklyAvailability({
                             selectedDayIndex === index ? "#FFFFFF" : "#000000",
                         }}
                       >
-                        {day.isToday ? day.label : day.label.slice(0, 3)}
+                        {/* {day.isToday ? day.label : day.label.slice(0, 3)} */}
+                        {day.isToday
+                          ? t(`tutor-signup:week_days.${day.key}`)
+                          : t(`tutor-signup:week_days.short_${day.key}`)}
                       </Typography>
                       {day.isToday && (
                         <Typography
@@ -148,7 +141,7 @@ export default function WeeklyAvailability({
                                 : "#000000",
                           }}
                         >
-                          Today
+                          {t("tutor-signup:week_days.today")}
                         </Typography>
                       )}
                     </Stack>

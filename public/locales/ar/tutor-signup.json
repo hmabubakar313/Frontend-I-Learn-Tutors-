@@ -6,6 +6,25 @@
   "step_5.label": "إعداد الحساب",
   "button.next": "التالي",
   "button.submit": "إنشاء حساب مجاني",
+
+  "week_days": {
+    "monday": "الاثنين",
+    "short_monday": "اثن",
+    "tuesday": "الثلاثاء",
+    "short_tuesday": "ثلا",
+    "wednesday": "الأربعاء",
+    "short_wednesday": "أرب",
+    "thursday": "الخميس",
+    "short_thursday": "خم",
+    "friday": "الجمعة",
+    "short_friday": "جم",
+    "saturday": "السبت",
+    "short_saturday": "سبت",
+    "sunday": "الأحد",
+    "short_sunday": "أحد",
+    "today": "اليوم"
+  },
+
   "form": {
     "full_name.label": "الاسم الكامل",
     "full_name.placeholder": "أدخل اسمك الكامل",
@@ -104,7 +123,9 @@
       "mphil": "ماجستير الفلسفة",
       "phd": "الدكتوراه",
       "certification": "شهادة مهنية"
-    }
+    },
+
+    "success.message": "تم تسجيل المعلم بنجاح"
   },
   "policies": {
     "payment_terms": {
