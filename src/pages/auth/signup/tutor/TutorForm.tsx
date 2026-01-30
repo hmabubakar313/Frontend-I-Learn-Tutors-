@@ -5,7 +5,9 @@ import { useMemo, useState } from "react";
 import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
+  Outlet,
   useActionData,
+  useMatch,
   useNavigate,
   useNavigation,
   useSubmit,
@@ -20,6 +22,7 @@ import type { OTPDTO } from "@/types/user";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import { getSlideDirection } from "../config";
+import { signupPath } from "../path";
 import VerifyOTP from "../VerifyOTP";
 import AccountSetup from "./AccountSetup";
 import Availability from "./Availability";
@@ -186,7 +189,15 @@ export default function TutorForm() {
   useActionSnacbar({
     actionData,
     onSuccess: () => {
-      navigate("/auth/login");
+      navigate("success", {
+        state: {
+          type: "tutor-register-success",
+          user: {
+            username: signupForm.getValues("username"),
+            email: signupForm.getValues("email"),
+          },
+        },
+      });
     },
   });
 
@@ -197,86 +208,98 @@ export default function TutorForm() {
 
   const isButonDisabled = isActionInProgress || !isCurrentStepValid;
 
+  const tutorSuccessPath = useMatch({
+    path: `/${signupPath.main}/${signupPath.tutor}/${signupPath.tutor_success}`,
+  });
+
   return (
     <>
       <AuthWrapper sx={{ overflow: "hidden" }}>
-        <Box
-          flex={1}
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "30px",
-          }}
-        >
-          <Box>
+        {tutorSuccessPath ? (
+          <Outlet />
+        ) : (
+          <>
             <Box
+              flex={1}
               sx={{
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
+                flexDirection: "column",
+                gap: "30px",
               }}
             >
-              <IconButton
-                sx={{
-                  width: 40,
-                  height: 40,
-                  bgcolor: theme.palette.button.secondary,
-                  "&:hover": {
-                    bgcolor: theme.palette.button.secondary,
-                    opacity: 0.9,
-                  },
-                }}
-                onClick={handleBack}
-              >
-                <ArrowBackIosNewRoundedIcon
+              <Box>
+                <Box
                   sx={{
-                    color: "#fff",
-                    width: 24,
-                    height: 24,
-                    rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
                   }}
+                >
+                  <IconButton
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      bgcolor: theme.palette.button.secondary,
+                      "&:hover": {
+                        bgcolor: theme.palette.button.secondary,
+                        opacity: 0.9,
+                      },
+                    }}
+                    onClick={handleBack}
+                  >
+                    <ArrowBackIosNewRoundedIcon
+                      sx={{
+                        color: "#fff",
+                        width: 24,
+                        height: 24,
+                        rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                      }}
+                    />
+                  </IconButton>
+
+                  <Typography fontWeight={600} variant="h5" fontSize={24}>
+                    {t("auth:register.title")}
+                  </Typography>
+                  <LanguageSwitcher />
+                </Box>
+                <ProgressBar step={step} />
+              </Box>
+
+              <Slide
+                key={step}
+                direction={getSlideDirection(isRTL(i18n.language), direction)}
+                timeout={350}
+                in={true}
+                mountOnEnter
+                unmountOnExit
+                style={{ display: "flex" }}
+              >
+                <Box
+                  sx={{
+                    flex: 1,
+                  }}
+                >
+                  {steps[step]}
+                </Box>
+              </Slide>
+            </Box>
+
+            {step != 4 && (
+              <Box sx={{ textAlign: "center", mt: 4 }}>
+                <Button
+                  label={t(
+                    `tutor-signup:button.${step == 5 ? "submit" : "next"}`,
+                  )}
+                  variant="contained"
+                  sx={{ height: "45px", maxWidth: 390 }}
+                  fullWidth
+                  onClick={handleNext}
+                  disabled={isButonDisabled}
+                  isLoading={isActionInProgress}
                 />
-              </IconButton>
-
-              <Typography fontWeight={600} variant="h5" fontSize={24}>
-                {t("auth:register.title")}
-              </Typography>
-              <LanguageSwitcher />
-            </Box>
-            <ProgressBar step={step} />
-          </Box>
-
-          <Slide
-            key={step}
-            direction={getSlideDirection(isRTL(i18n.language), direction)}
-            timeout={350}
-            in={true}
-            mountOnEnter
-            unmountOnExit
-            style={{ display: "flex" }}
-          >
-            <Box
-              sx={{
-                flex: 1,
-              }}
-            >
-              {steps[step]}
-            </Box>
-          </Slide>
-        </Box>
-
-        {step != 4 && (
-          <Box sx={{ textAlign: "center", mt: 4 }}>
-            <Button
-              label={t(`tutor-signup:button.${step == 5 ? "submit" : "next"}`)}
-              variant="contained"
-              sx={{ height: "45px", maxWidth: 390 }}
-              fullWidth
-              onClick={handleNext}
-              disabled={isButonDisabled}
-              isLoading={isActionInProgress}
-            />
-          </Box>
+              </Box>
+            )}
+          </>
         )}
       </AuthWrapper>
 

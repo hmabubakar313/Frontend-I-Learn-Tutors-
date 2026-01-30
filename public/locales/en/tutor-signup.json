@@ -128,6 +128,7 @@
 
     "success.message": "Tutor Registered Successfully"
   },
+
   "policies": {
     "payment_terms": {
       "checkbox.label": "<0>Payment terms</0> and confirm card authorization.",
@@ -230,5 +231,28 @@
       "checkbox.label": "I confirm that all uploaded documents are authentic."
     },
     "button.confirm": "Confirm"
+  },
+
+  "success": {
+    "title": "Registration Complete!",
+    "message": "Welcome to I Learn Tutors, {{username}}!",
+    "subtitle": "Your profile will be reviewed with in 24-48 hours",
+    "pending_status": "⏳ Verification Pending",
+    "confirmation_sent.title": "Confirmation Email Sent",
+    "confirmation_email_note": "at <strong>{{email}}</strong>. Please check your Inbox or spam folder",
+
+    "what_happens_next.title": "What Happens to Next",
+    "what_happens_next.point_1": "Document Review: Our Team will review your documents and qualifications",
+    "what_happens_next.point_2": "Credential Verification: We will verify your credentials and experiments",
+    "what_happens_next.point_3": "Document Review: Our Team will review your documents and qualifications",
+
+    "while_waiting.title": "While You Wait",
+    "while_waiting.point_1": "Check your email for the confirmation message",
+    "while_waiting.point_2": "Review our tutor guidelines and best practices ",
+    "while_waiting.point_3": "Prepare your teaching materials and schedule",
+
+    "visit_help_center": "Visit Help Center",
+    "button.about_i_learn_tutors": "About I Learn Tutors",
+    "button.go_to_dashboard": "View Dashboard"
   }
 }
