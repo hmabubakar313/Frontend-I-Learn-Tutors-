@@ -1,0 +1,11 @@
+{
+    "reading_title": "القراءة",
+    "topics": {
+        "history": "التاريخ",
+        "learn": "تعلم",
+        "science": "العلوم",
+        "maths": "الرياضيات"
+    },
+    "read_online": "اقرأ عبر الإنترنت",
+    "practice": "يمارس"
+}

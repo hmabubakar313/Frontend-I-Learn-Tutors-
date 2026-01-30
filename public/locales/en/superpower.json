@@ -1,0 +1,38 @@
+{
+    "page_title": "Superpower",
+    "placeholder": "Type something...",
+  "recent_chats": [
+   {"chat": "How to get fit without doing any fitness?", "time": "2 min ago"},
+    {"chat": "Hacking FBI Server with raspberry pi", "time": "..."},
+    {"chat": "Compsci SICP Tutorial course", "time": "2m ago"},
+    {"chat": "Proxy failure troubleshooting", "time": "2m ago"},
+    {"chat": "Wake me up when september ends", "time": "2m ago"},
+    {"chat": "Best Oasis songs top 100 of all time", "time": "2m ago"},
+    {"chat": "Fix SSL/TLS Error", "time": "2m ago"}
+  ],
+  "dummy_chat": [
+    {
+      "message": "Do Androids Dream of Electric Sheep? is a 1968 dystopian science fiction novel by American writer Philip K. Dick...",
+      "list": [
+        "Androids and Humans: The novel explores the uneasy coexistence of humans and androids...",
+        "Empathy and Identity: To distinguish androids from humans, the Voigt-Kampff Test measures emotional responses...",
+        "Status Symbols: Owning real animals is a status symbol due to mass extinctions..."
+      ],
+      "time": "12:25",
+      "isSeen": true
+    },
+    {
+      "message": "I have a question about my homework.",
+      "link": "https://www.externallink.com",
+      "link_title": "Enternal Link Title",
+      "link_description": "Enternal Link description",
+      "time": "01:25",
+      "isSeen": true
+    },
+    {
+      "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+      "time": "2:25",
+      "isSeen": false
+    }
+  ]
+}

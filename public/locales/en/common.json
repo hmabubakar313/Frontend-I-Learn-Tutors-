@@ -238,5 +238,22 @@
 
   "gender.male": "Male",
   "gender.female": "Female",
-  "gender.other": "Other"
+  "gender.other": "Other",
+
+  "study_material_tabs": {
+    "all": "All",
+    "english": "English",
+    "history": "History",
+    "math": "Math",
+    "science": "Science"
+  },
+
+  "study_material_key_stages": {
+    "stage_1": "Key Stage 1",
+    "stage_2": "Key Stage 2",
+    "stage_3": "Key Stage 3",
+    "stage_4": "Key Stage 4",
+    "a_levels": "A-Levels",
+    "university": "University"
+  }
 }

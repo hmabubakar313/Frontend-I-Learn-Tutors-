@@ -1,0 +1,14 @@
+{
+    "language_worksheet_title" : "Language Worksheets",
+    "language_worksheet_data":{
+        "french": "French",
+        "spanish": "Spanish",
+        "english": "English",
+        "arabic": "Arabic"
+    },
+    "language_workseet_button": {
+        "download": "Download",
+        "practice": "Practice"
+    }
+    
+}
