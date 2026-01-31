@@ -229,5 +229,28 @@
       "checkbox.label": "أؤكد أن جميع المستندات المحملة أصلية."
     },
     "button.confirm": "تأكيد"
+  },
+
+  "success": {
+    "title": "اكتمل التسجيل!",
+    "message": "مرحبًا بك في I Learn Tutors، {{username}}!",
+    "subtitle": "سيتم مراجعة ملفك الشخصي خلال 24–48 ساعة",
+    "pending_status": "⏳ التحقق قيد الانتظار",
+    "confirmation_sent.title": "تم إرسال رسالة التأكيد",
+    "confirmation_email_note": "إلى <strong>{{email}}</strong>. يرجى التحقق من صندوق الوارد أو مجلد الرسائل غير المرغوب فيها",
+
+    "what_happens_next.title": "ماذا سيحدث بعد ذلك",
+    "what_happens_next.point_1": "مراجعة المستندات: سيقوم فريقنا بمراجعة مستنداتك ومؤهلاتك",
+    "what_happens_next.point_2": "التحقق من البيانات: سنقوم بالتحقق من مؤهلاتك وخبراتك",
+    "what_happens_next.point_3": "مراجعة المستندات: سيقوم فريقنا بمراجعة مستنداتك ومؤهلاتك",
+
+    "while_waiting.title": "أثناء الانتظار",
+    "while_waiting.point_1": "تحقق من بريدك الإلكتروني بحثًا عن رسالة التأكيد",
+    "while_waiting.point_2": "اطّلع على إرشادات المدرسين وأفضل الممارسات",
+    "while_waiting.point_3": "قم بإعداد موادك التعليمية وجدولك الزمني",
+
+    "visit_help_center": "زيارة مركز المساعدة",
+    "button.about_i_learn_tutors": "حول I Learn Tutors",
+    "button.go_to_dashboard": "عرض لوحة التحكم"
   }
 }

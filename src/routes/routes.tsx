@@ -49,6 +49,7 @@ import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import RegistrationForm from "@/components/WaitingList/components/RegistrationForm";
 import { signupPath } from "@/pages/auth/signup/path";
+import TutorRegisterSuccess from "@/pages/auth/signup/tutor/RegistrationSuccess";
 import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
@@ -234,6 +235,7 @@ const appRoutes = (
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
     </Route>
 
+    {/* Signup Routes  */}
     <Route
       path={signupPath.main}
       id={signupPath.ROUTE_ID}
@@ -255,7 +257,12 @@ const appRoutes = (
       <Route
         path={signupPath.tutor}
         lazy={() => import("@/pages/auth/signup/tutor")}
-      />
+      >
+        <Route
+          path={signupPath.tutor_success}
+          element={<TutorRegisterSuccess />}
+        />
+      </Route>
     </Route>
 
     {/* Old Routes  */}

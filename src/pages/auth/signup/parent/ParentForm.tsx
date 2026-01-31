@@ -272,7 +272,7 @@ export default function ParentForm() {
       </AuthWrapper>
       <VerifyOTP
         isOpen={isOtpDialogOpen}
-        phoneNumber={signupForm.getValues("phoneData.dirtyPhoneNumber")}
+        email={signupForm.getValues("email")}
         onClose={() => {
           setIsOtpDialogOpen(false);
         }}
