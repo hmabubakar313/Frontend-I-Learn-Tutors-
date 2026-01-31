@@ -1,6 +1,6 @@
 import { Alert, Box, Typography, useTheme } from "@mui/material";
 import { Trans, useTranslation } from "react-i18next";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import DoubleTickIcon from "@/assets/icons/double-tick.svg?react";
 import LinkIcon from "@/assets/icons/link.svg?react";
 import MailIcon from "@/assets/icons/mail.svg?react";
@@ -18,17 +18,15 @@ export default function RegistrationSuccess() {
   const location = useLocation();
   const state = location.state as SuccessState | null;
   const theme = useTheme();
+  const navigate = useNavigate();
 
   const { t } = useTranslation(["tutor-signup"]);
 
-  // ❌ Refresh or direct access
-  // if (!state || state.type !== "tutor-register-success") {
-  //   return <Navigate to="/register/tutor" replace />;
-  // }
+  if (!state || state.type !== "tutor-register-success") {
+    return <Navigate to="/register/tutor" replace />;
+  }
 
-  // const { user } = state;
-
-  console.log("user", state);
+  const { user } = state;
 
   return (
     <Box>
@@ -66,7 +64,7 @@ export default function RegistrationSuccess() {
         textAlign="center"
       >
         {t("tutor-signup:success.message", {
-          username: "Javed Akhtar",
+          username: user.username,
         })}
       </Typography>
 
@@ -111,7 +109,7 @@ export default function RegistrationSuccess() {
         >
           <Trans
             i18nKey="tutor-signup:success.confirmation_email_note"
-            values={{ email: "jave@ass.com" }}
+            values={{ email: user.email }}
           />
         </Typography>
       </Alert>
@@ -275,6 +273,11 @@ export default function RegistrationSuccess() {
           label={t("tutor-signup:success.button.go_to_dashboard")}
           variant="contained"
           sx={{ height: "45px", width: 260 }}
+          onClick={() =>
+            navigate("..", {
+              replace: true,
+            })
+          }
         />
       </Box>
     </Box>
