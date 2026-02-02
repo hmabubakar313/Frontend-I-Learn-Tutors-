@@ -235,7 +235,7 @@ const appRoutes = (
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
     </Route>
 
-    {/* Signup Routes  */}
+    {/* Auth Routes  */}
     <Route
       path={signupPath.main}
       id={signupPath.ROUTE_ID}
@@ -264,6 +264,11 @@ const appRoutes = (
         />
       </Route>
     </Route>
+    <Route lazy={() => import("@/pages/auth/login")} path={appPath.LOGIN} />
+    <Route
+      lazy={() => import("@/pages/auth/forgot-password")}
+      path={appPath.FORGOT_PASSWORD}
+    />
 
     {/* Old Routes  */}
     <Route path="/auth/:userType" element={<AuthPage />} />

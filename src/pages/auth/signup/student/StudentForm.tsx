@@ -9,7 +9,7 @@ import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
-import VerifyOTP from "../VerifyOTP";
+import VerifyOTP from "../../VerifyOTP";
 import AccountSetup from "./AccountSetup";
 import { stepFields } from "./config";
 import ProgressBar from "./ProgressBar";
