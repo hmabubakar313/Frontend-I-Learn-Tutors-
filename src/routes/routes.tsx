@@ -2,16 +2,13 @@ import { Route } from "react-router-dom";
 import App from "@/App";
 import AdDashboard from "@/components/AdDashboard";
 import AdminDashboard from "@/components/Admin/AdminDashboard";
-import AITutorInterface from "@/components/AITutorInterface";
 import AudioSetup from "@/components/AudioSetup";
 import CalendarBooking from "@/components/CalendarBooking";
 import CharityDonation from "@/components/CharityDonation";
 import CompleteWorkingVideoCall from "@/components/CompleteWorkingVideoCall";
 import CookiePolicy from "@/components/CookiePolicy";
 import EnhancedQuizSystem from "@/components/EnhancedQuizSystem";
-import FindTutors from "@/components/FindTutors";
 import FixedHomeworkUpload from "@/components/FixedHomeworkUpload";
-import InteractiveLessonPlayer from "@/components/InteractiveLessonPlayer";
 import KhanAcademyContent from "@/components/KhanAcademyContent";
 import LanguageLearning from "@/components/LanguageLearning";
 import LiveTutoringRequest from "@/components/LiveTutoringRequest";
@@ -27,7 +24,6 @@ import StudyMaterialsNew from "@/components/StudyMaterialsNew";
 import { SubscriptionTiers } from "@/components/SubscriptionTiers";
 import TermsOfService from "@/components/TermsOfService";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import VideoTestQuick from "@/components/VideoTestQuick";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import { signupPath } from "@/pages/auth/signup/path";
 import TutorRegisterSuccess from "@/pages/auth/signup/tutor/RegistrationSuccess";
@@ -82,9 +78,28 @@ const appRoutes = (
 
     {/* Student Routes */}
     <Route element={<ProtectedRoute requiredRole="student" />}>
+      <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
+      <Route
+        path={appPath.STUDENT.ASSIGNMENT_HELP}
+        lazy={() => import("@/pages/student/assignment-help")}
+      />
+      <Route
+        path={appPath.STUDENT.LITTLE_LEARNERS}
+        element={<PrintableWorksheets />}
+      />
+
+      <Route
+        path={appPath.STUDENT.VISUAL_LEARNING}
+        element={<VisualLearningWorksheets />}
+      />
+      <Route
+        path={appPath.STUDENT.INTERACTIVE_LESSONS}
+        element={<KhanAcademyContent />}
+      />
+
       <Route
         path={appPath.STUDENT.SUPERPOWER}
-        lazy={() => import("@/pages/new/student/superpower")}
+        lazy={() => import("@/pages/student/superpower")}
       />
 
       <Route
@@ -108,59 +123,14 @@ const appRoutes = (
         path={appPath.STUDENT.FIND_SESSIONS}
         lazy={() => import("@/pages/student/find-sessions")}
       />
-
-      <Route
-        path={appPath.STUDENT.ACCESSIBILITY}
-        lazy={() => import("@/pages/student/accessibility-setup")}
-      />
-
-      <Route
-        path={appPath.STUDENT.LEADERBOARD}
-        lazy={() => import("@/pages/student/leaderboard")}
-      />
-      <Route
-        path={appPath.STUDENT.SUPPORT_EDUCATION}
-        lazy={() => import("@/pages/student/support-education")}
-      />
-    </Route>
-
-    {/* Old Admin Layout with new Layout  */}
-    <Route element={<ProtectedRoute requiredRole="admin" />}>
-      <Route path="/admin/*" element={<AdminDashboard />} />
-    </Route>
-
-    {/* Student routes  */}
-    <Route element={<ProtectedRoute requiredRole="student" />}>
-      <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
-      {/* Learning Hub  */}
-      <Route
-        path={appPath.STUDENT.ASSIGNMENT_HELP}
-        lazy={() => import("@/pages/student/assignment-help")}
-      />
-
-      <Route
-        path={appPath.STUDENT.LITTLE_LEARNERS}
-        element={<PrintableWorksheets />}
-      />
-
-      <Route
-        path={appPath.STUDENT.VISUAL_LEARNING}
-        element={<VisualLearningWorksheets />}
-      />
-      <Route
-        path={appPath.STUDENT.INTERACTIVE_LESSONS}
-        element={<KhanAcademyContent />}
-      />
-      <Route
-        path="/lessons/:subjectId/:topicId"
-        element={<InteractiveLessonPlayer />}
-      />
       <Route
         path={appPath.STUDENT.VIDEO_CALL}
         element={<CompleteWorkingVideoCall />}
       />
-      <Route path="/video-test" element={<VideoTestQuick />} />
-      <Route path="/ai-tutor" element={<AITutorInterface />} />
+      <Route
+        path={appPath.STUDENT.ACCESSIBILITY}
+        lazy={() => import("@/pages/student/accessibility-setup")}
+      />
       <Route
         path={appPath.STUDENT.BOOK_SESSIONS}
         element={<CalendarBooking />}
@@ -170,7 +140,15 @@ const appRoutes = (
         element={<LiveTutoringRequest />}
       />
       <Route path={appPath.STUDENT.MY_SESSIONS} element={<MySessions />} />
-      <Route path="/find-tutors" element={<FindTutors />} />
+
+      <Route
+        path={appPath.STUDENT.LEADERBOARD}
+        lazy={() => import("@/pages/student/leaderboard")}
+      />
+      <Route
+        path={appPath.STUDENT.SUPPORT_EDUCATION}
+        lazy={() => import("@/pages/student/support-education")}
+      />
       <Route
         path={appPath.STUDENT.STUDY_MATERIALS}
         element={<StudyMaterialsNew />}
@@ -211,6 +189,11 @@ const appRoutes = (
         element={<FixedHomeworkUpload />}
       />
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
+    </Route>
+
+    {/* Old Admin Layout with new Layout  */}
+    <Route element={<ProtectedRoute requiredRole="admin" />}>
+      <Route path="/admin/*" element={<AdminDashboard />} />
     </Route>
 
     {/* Auth Routes  */}
