@@ -35,12 +35,12 @@ import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
-import NewProtectedRoute from "./ProtectedRoutes";
+import ProtectedRoute from "./ProtectedRoutes";
 
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
     {/* All Tutor Routes */}
-    <Route element={<NewProtectedRoute requiredRole="tutor" />}>
+    <Route element={<ProtectedRoute requiredRole="tutor" />}>
       <Route
         path={appPath.TUTOR.DASHBOARD}
         lazy={() => import("@/pages/new/tutor/dashboard")}
@@ -80,8 +80,8 @@ const appRoutes = (
       />
     </Route>
 
-    {/* All Student Routes */}
-    <Route element={<NewProtectedRoute requiredRole="student" />}>
+    {/* Student Routes */}
+    <Route element={<ProtectedRoute requiredRole="student" />}>
       <Route
         path={appPath.STUDENT.SUPERPOWER}
         lazy={() => import("@/pages/new/student/superpower")}
@@ -89,12 +89,12 @@ const appRoutes = (
 
       <Route
         path={appPath.STUDENT.WORKSHEETS}
-        lazy={() => import("@/pages/new/student/worksheets")}
+        lazy={() => import("@/pages/student/worksheets")}
       />
 
       <Route
         path={appPath.STUDENT.QUIZZES}
-        lazy={() => import("@/pages/new/student/quizzes")}
+        lazy={() => import("@/pages/student/quizzes")}
       />
       <Route
         path={appPath.STUDENT.GAMES}
@@ -106,31 +106,31 @@ const appRoutes = (
       />
       <Route
         path={appPath.STUDENT.FIND_SESSIONS}
-        lazy={() => import("@/pages/new/student/find-sessions")}
+        lazy={() => import("@/pages/student/find-sessions")}
       />
 
       <Route
         path={appPath.STUDENT.ACCESSIBILITY}
-        lazy={() => import("@/pages/new/student/accessibility-setup")}
+        lazy={() => import("@/pages/student/accessibility-setup")}
       />
 
       <Route
         path={appPath.STUDENT.LEADERBOARD}
-        lazy={() => import("@/pages/new/student/leaderboard")}
+        lazy={() => import("@/pages/student/leaderboard")}
       />
       <Route
         path={appPath.STUDENT.SUPPORT_EDUCATION}
-        lazy={() => import("@/pages/new/student/support-education")}
+        lazy={() => import("@/pages/student/support-education")}
       />
     </Route>
 
     {/* Old Admin Layout with new Layout  */}
-    <Route element={<NewProtectedRoute requiredRole="admin" />}>
+    <Route element={<ProtectedRoute requiredRole="admin" />}>
       <Route path="/admin/*" element={<AdminDashboard />} />
     </Route>
 
     {/* Student routes  */}
-    <Route element={<NewProtectedRoute requiredRole="student" />}>
+    <Route element={<ProtectedRoute requiredRole="student" />}>
       <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
       {/* Learning Hub  */}
       <Route
