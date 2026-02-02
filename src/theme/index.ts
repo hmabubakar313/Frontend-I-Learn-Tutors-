@@ -10,6 +10,10 @@ export function appTheme(language: string = "en") {
         main: "#287C74",
       },
 
+      text: {
+        primary: "#111111",
+      },
+
       progress: {
         assignment: "#287C74",
         course: "#FF9F01",

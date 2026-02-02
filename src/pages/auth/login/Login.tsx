@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
@@ -38,6 +38,7 @@ const Login = () => {
 
   const { t } = useTranslation();
   const submit = useSubmit();
+  const theme = useTheme();
   const actionData = useActionData() as ActionDataOptions;
   const navigation = useNavigation();
 
@@ -77,7 +78,7 @@ const Login = () => {
           <Typography
             fontSize={24}
             fontWeight={600}
-            mb={2.5}
+            mb="20px"
             textAlign="center"
           >
             {t("sign_in.sign_in_label")}
@@ -138,21 +139,23 @@ const Login = () => {
             isLoading={navigation.state === "submitting"}
           />
           <Box
-            sx={(theme) => ({
+            sx={{
               display: "flex",
               alignItems: "center",
               gap: "5px",
-              color: theme.palette.primary.main,
-            })}
+              // color: theme.palette.primary.main,
+            }}
           >
-            <Typography
-              sx={{ color: "#000000", fontWeight: 700, fontSize: "12px" }}
-            >
+            <Typography sx={{ fontWeight: 700, fontSize: "12px" }}>
               {t("sign_in.no_account_label")}
             </Typography>
             <Link
               to="/register"
-              style={{ color: "#287C74", fontWeight: 700, fontSize: "12px" }}
+              style={{
+                color: theme.palette.primary.main,
+                fontWeight: 700,
+                fontSize: "12px",
+              }}
             >
               {t("sign_in.sign_up_label")}
             </Link>
