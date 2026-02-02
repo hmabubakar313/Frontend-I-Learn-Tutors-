@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
   Link,
-  type SubmitOptions,
   useActionData,
   useNavigation,
   useSubmit,
@@ -21,7 +20,7 @@ import { appPath } from "@/routes/appPaths";
 import AuthWrapper from "../AuthWrapper";
 import { passwordSchema } from "../password.schema";
 
-const Login = () => {
+export default function Login() {
   const { control, handleSubmit } = useForm({
     resolver: zodResolver(
       z.object({
@@ -43,11 +42,10 @@ const Login = () => {
   const navigation = useNavigation();
 
   const onSubmit = (data: { email: string }) => {
-    const submitOptions: SubmitOptions = {
+    submit(data, {
       method: "POST",
       encType: "application/json",
-    };
-    submit(data, submitOptions);
+    });
   };
 
   useActionSnacbar({ actionData });
@@ -143,7 +141,6 @@ const Login = () => {
               display: "flex",
               alignItems: "center",
               gap: "5px",
-              // color: theme.palette.primary.main,
             }}
           >
             <Typography sx={{ fontWeight: 700, fontSize: "12px" }}>
@@ -164,6 +161,4 @@ const Login = () => {
       </Box>
     </AuthWrapper>
   );
-};
-
-export default Login;
+}

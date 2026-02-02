@@ -1,22 +1,34 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import {
+  Link,
+  useActionData,
+  useNavigate,
+  useNavigation,
+  useSubmit,
+} from "react-router-dom";
 import z from "zod";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import { requiredEmailSchema } from "@/components/new/Form/commonSchema";
+import useActionSnacbar, {
+  type ActionDataOptions,
+} from "@/hooks/useActionSnackbar";
+import { useFormSubmitOnEnter } from "@/hooks/useFormSubmitOnEnter";
+import { appPath } from "@/routes/appPaths";
 import AuthWrapper from "../AuthWrapper";
 import VerifyOTP from "../VerifyOTP";
 
-const ForgotPassword = () => {
+// import VerifyOTP from "../VerifyOTP";
+
+export default function ForgotPassword() {
   const { t, i18n } = useTranslation();
-  const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
-  const navigate = useNavigate();
-  const forgotPasswordForm = useForm({
+
+  const { control, handleSubmit, getValues } = useForm({
     resolver: zodResolver(
       z.object({
         email: requiredEmailSchema,
@@ -27,6 +39,33 @@ const ForgotPassword = () => {
     },
     mode: "onChange",
   });
+  const submit = useSubmit();
+  const actionData = useActionData() as ActionDataOptions;
+  const navigation = useNavigation();
+
+  const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const onSubmit = (data: { email: string }) => {
+    submit(data, {
+      method: "POST",
+      encType: "application/json",
+    });
+  };
+
+  useActionSnacbar({
+    actionData,
+    onSuccess: () => {
+      setIsOtpDialogOpen(true);
+    },
+  });
+
+  useFormSubmitOnEnter({
+    handleSubmit,
+    onSubmit,
+    isLoading: navigation.state === "submitting",
+  });
+
   return (
     <>
       <AuthWrapper
@@ -39,7 +78,7 @@ const ForgotPassword = () => {
       >
         <Link
           to={""}
-          onClick={() => navigate(-1)}
+          onClick={() => navigate(appPath.LOGIN)}
           style={{
             position: "absolute",
             top: 20,
@@ -61,40 +100,35 @@ const ForgotPassword = () => {
           />
         </Link>
         <Box
-          maxWidth={390}
-          flex={1}
           sx={{
+            maxWidth: 390,
+            width: "100%",
+            flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "space-between",
           }}
         >
-          <Grid
-            container
-            spacing={1.25}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Typography fontSize={24} fontWeight={600} mb={2.5}>
+          <Box flex={1}>
+            <Typography
+              fontSize={24}
+              fontWeight={600}
+              mb="20px"
+              textAlign="center"
+            >
               {t("forgot_password.forgot_password_label")}
             </Typography>
-            <Grid size={12}>
-              <ControlledTextField
-                label={t("auth.email_field_label")}
-                name="email"
-                placeholder={t("auth.email_field_placeholder")}
-                control={forgotPasswordForm.control}
-                TextFieldProps={{
-                  fullWidth: true,
-                  name: "email",
-                }}
-              />
-            </Grid>
-          </Grid>
+            <ControlledTextField
+              label={t("auth.email_field_label")}
+              name="email"
+              placeholder={t("auth.email_field_placeholder")}
+              control={control}
+              TextFieldProps={{
+                fullWidth: true,
+                name: "email",
+              }}
+            />
+          </Box>
+
           <Box
             px={1}
             sx={{
@@ -110,27 +144,24 @@ const ForgotPassword = () => {
               label={t("forgot_password.send_btn_label")}
               variant="contained"
               type="button"
-              onClick={() => setIsOtpDialogOpen(true)}
+              isLoading={navigation.state === "submitting"}
+              onClick={handleSubmit(onSubmit)}
               fullWidth
+              sx={{ maxWidth: 375, height: 45 }}
             />
           </Box>
         </Box>
       </AuthWrapper>
       <VerifyOTP
         isOpen={isOtpDialogOpen}
-        phoneNumber={forgotPasswordForm.getValues("email")}
+        email={getValues("email")}
         onClose={() => {
           setIsOtpDialogOpen(false);
         }}
         onSuccess={() => {
-          // forgotPasswordForm.setValue("isOtpVerified", true);
           setIsOtpDialogOpen(false);
-          // setDirection("left");
-          // setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
         }}
       />
     </>
   );
-};
-
-export default ForgotPassword;
+}

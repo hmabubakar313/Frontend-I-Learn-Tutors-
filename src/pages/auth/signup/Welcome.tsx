@@ -119,11 +119,7 @@ export default function Welcome() {
             },
           }}
           onClick={() => {
-            if (window.history.length > 1) {
-              navigate(-1);
-            } else {
-              navigate("/");
-            }
+            navigate("/");
           }}
         >
           <ArrowBackIosNewRoundedIcon
