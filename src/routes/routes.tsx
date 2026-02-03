@@ -102,11 +102,6 @@ const appRoutes = (
     {/* For Student role routes  */}
     <Route element={<NewProtectedRoute requiredRole="student" />}>
       <Route
-        path={appPath.STUDENT.SUPERPOWER}
-        lazy={() => import("@/pages/new/student/superpower")}
-      />
-
-      <Route
         path={appPath.STUDENT.WORKSHEETS}
         lazy={() => import("@/pages/new/student/worksheets")}
       />
@@ -151,7 +146,7 @@ const appRoutes = (
     {/* Student routes  */}
     <Route element={<NewProtectedRoute requiredRole="student" />}>
       <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
-      {/* Learning Hub  */}
+
       <Route
         path={appPath.STUDENT.ASSIGNMENT_HELP}
         lazy={() => import("@/pages/student/assignment-help")}
@@ -159,12 +154,47 @@ const appRoutes = (
 
       <Route
         path={appPath.STUDENT.LITTLE_LEARNERS}
-        element={<PrintableWorksheets />}
+        lazy={() => import("@/pages/student/little-learners")}
       />
+
+      <Route
+        path={appPath.STUDENT.WORKSHEETS}
+        lazy={() => import("@/pages/student/worksheets")}
+      />
+
+      <Route
+        path={appPath.STUDENT.SUPERPOWER}
+        lazy={() => import("@/pages/student/superpower")}
+      />
+
       {/* <Route
         path={appPath.STUDENT.ASSIGNMENT_HELP}
         element={<AssignmentHelpCenter />}
       /> */}
+      <Route
+        path={appPath.STUDENT.VISUAL_LEARNING}
+        lazy={() => import("@/pages/student/visual-learning")}
+      />
+
+      <Route
+        path={appPath.STUDENT.LANGUAGE_WORKSHEETS}
+        lazy={() => import("@/pages/student/language-worksheets")}
+      />
+
+      <Route
+        path={appPath.STUDENT.PRACITCE_EXERCISES}
+        lazy={() => import("@/pages/student/practice-exercise")}
+      />
+
+      <Route
+        path={appPath.STUDENT.READING}
+        lazy={() => import("@/pages/student/reading")}
+      />
+
+      <Route
+        path={appPath.STUDENT.INTERACTIVE_LESSONS}
+        lazy={() => import("@/pages/student/interactive-lesson")}
+      />
       <Route
         path={appPath.STUDENT.VISUAL_LEARNING}
         element={<VisualLearningWorksheets />}

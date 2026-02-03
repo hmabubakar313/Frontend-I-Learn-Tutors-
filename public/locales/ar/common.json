@@ -238,5 +238,22 @@
 
   "gender.male": "ذكر",
   "gender.female": "أنثى",
-  "gender.other": "آخر"
+  "gender.other": "آخر",
+
+  "study_material_tabs": {
+    "all": "الكل",
+    "english": "الإنجليزية",
+    "history": "التاريخ",
+    "math": "الرياضيات",
+    "science": "العلوم"
+  },
+
+  "study_material_key_stages": {
+    "stage_1": "المرحلة الأساسية 1",
+    "stage_2": "المرحلة الأساسية 2",
+    "stage_3": "المرحلة الأساسية 3",
+    "stage_4": "المرحلة الأساسية 4",
+    "a_levels": "المستويات المتقدمة",
+    "university": " الجامعة"
+  }
 }

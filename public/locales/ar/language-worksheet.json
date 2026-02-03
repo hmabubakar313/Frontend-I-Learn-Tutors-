@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "ورقة عمل اللغة",
+    "language_worksheet_data":{
+        "french": "الفرنسية",
+        "spanish": "الإسبانية",
+        "english": "الإنجليزية",
+        "arabic": "العربية"
+    },
+    "language_workseet_button": {
+        "download": "تحميل",
+        "practice": "تمارين"
+    }
+}

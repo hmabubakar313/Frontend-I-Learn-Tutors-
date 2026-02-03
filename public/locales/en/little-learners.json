@@ -1,0 +1,23 @@
+{
+  "little_learners_title": "Little Learners",
+    "tabs.all" : "All",
+    "tabs.English" : "English",
+    "tabs.History" : "History",
+    "tabs.Maths" : "Maths",
+    "tabs.Science" : "Science",
+    "key_stages": {
+        "stage_1": "Key Stage 1",
+        "stage_2": "Key Stage 2",
+        "stage_3": "Key Stage 3",
+        "stage_4": "Key Stage 4",
+        "a_levels": "A-Levels",
+        "university": "University"
+  },
+   "topics":{
+    "A_to_Z_Alphabets": "A to Z Alphabets",
+    "Number_Tracing": "Number Tracing",
+    "Shape_Matching": "Shape Matching",
+    "Puzzles_for_Kids": "Puzzles for Kids"
+  },
+  "age" : "Age"
+}
