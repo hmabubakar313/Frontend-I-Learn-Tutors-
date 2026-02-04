@@ -240,6 +240,23 @@
   "gender.female": "Female",
   "gender.other": "Other",
 
+  "auth": {
+    "email_field_label": "Email",
+    "email_field_placeholder": "Johndoe@gmail.com",
+    "password_field_label": "Password",
+    "password_field_placeholder": "******"
+  },
+  "sign_in": {
+    "sign_in_label": "Sign In",
+    "forgot_password_label": "Forgot Password ?",
+    "sign_in_btn_label": "Sign In",
+    "no_account_label": "Don't have an account? ",
+    "sign_up_label": "Sign Up"
+  },
+  "forgot_password": {
+    "forgot_password_label": "Forgot Password",
+    "send_btn_label": "Send"
+  },
   "study_material_tabs": {
     "all": "All",
     "english": "English",

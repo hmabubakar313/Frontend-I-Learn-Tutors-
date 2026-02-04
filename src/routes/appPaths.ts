@@ -53,6 +53,8 @@
 // };
 
 export const appPath = {
+  LOGIN: "/login",
+  FORGOT_PASSWORD: "/forgot-password",
   STUDENT: {
     DASHBOARD: "/dashboard",
 
