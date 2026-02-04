@@ -23,7 +23,7 @@ import { useRedirectBasedOnRole } from "../hooks/useRedirectBasedOnRole";
 import { BACKEND_URL } from "../services/api";
 import CharityDonation from "./CharityDonation";
 import FloatingSocialButton from "./FloatingSocialButton";
-import MainFooter from "./MainFooter";
+import MainFooter from "../pages/LandingPage/components/MainFooter";
 import SubscriptionPayment from "./SubscriptionPayment";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";

@@ -5,22 +5,21 @@ import {
   AffordableLearningIcon,
   ContinousSupportIcon,
   ProvenOutcomesIcon,
-  QualifiedTeachersIcon,
 } from "../LandingPageIcons";
 
 const AboutSection: React.FC = () => {
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#FFF8F6]">
+    <section className="px-4 sm:px-6 lg:px-8 bg-[#FFF8F6]">
       <div className="mx-auto">
         {/* Main Grid Layout */}
         <div className="md:flex items-center">
           {/* Left Side - Logo Tree */}
-          <div className="flex w-[100%] justify-center lg:justify-start">
-            <div className="relative">
+          <div className="flex w-full justify-center lg:justify-start mb-8 md:mb-0">
+            <div className="relative flex justify-center w-full md:w-auto">
               <img
                 src="/ilearn-tutors-logo.png"
                 alt="I Learn Tutors"
-                className="w-full max-w-md h-auto object-contain drop-shadow-2xl"
+                className="w-1/3 md:w-full md:max-w-md h-auto object-contain drop-shadow-2xl"
                 onError={(e) => {
                   // Fallback to creating a simple representation
                   e.currentTarget.style.display = "none";

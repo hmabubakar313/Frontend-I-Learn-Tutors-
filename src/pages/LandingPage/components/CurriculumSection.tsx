@@ -21,7 +21,7 @@ const UKCurriculumSection: React.FC = () => {
 
           {/* Yellow Brain Character */}
           <div
-            className="curr-animate-bounce-gentle curr-animate-slide"
+            className="curr-animate-bounce-gentle curr-animate-slide self-center"
             style={{ animationDelay: "600ms" }}
           >
             <MeddleAIIcon
@@ -34,19 +34,19 @@ const UKCurriculumSection: React.FC = () => {
         </div>
 
         {/* Mobile View - Grid Layout */}
-        <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 z-10">
+        <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16 z-10">
           {CurriculumStages.map((stage) => (
             <div
               key={stage.id}
-              className={`${stage.bgColor} rounded-full p-6 ${stage.borderColor} transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 curr-animate-fade-in-up group relative overflow-hidden`}
+              className={`${stage.bgColor} rounded-2xl p-6 ${stage.borderColor} transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 curr-animate-fade-in group relative overflow-hidden`}
               style={{ animationDelay: `${stage.delay}ms` }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
               <div className="relative z-10">
                 <div className="flex items-center justify-center mb-4">
-                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-3xl">{stage.icon}</span>
+                  <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <span className="text-4xl">{stage.icon}</span>
                   </div>
                 </div>
 
@@ -54,12 +54,12 @@ const UKCurriculumSection: React.FC = () => {
                   {stage.title}
                 </h3>
 
-                <p className="text-gray-700 text-center mb-3 text-sm font-medium">
+                <p className="text-gray-700 text-center mb-4 text-sm font-medium leading-relaxed">
                   {stage.subtitle}
                 </p>
 
                 <div className="flex justify-center">
-                  <span className="inline-block bg-orange-100 text-orange-700 px-3 py-1.5 rounded-full text-xs font-semibold border-2 border-orange-200">
+                  <span className="inline-block bg-white/80 backdrop-blur-sm text-gray-900 px-4 py-2 rounded-full text-sm font-bold border-2 border-white/60 shadow-sm">
                     {stage.ageRange}
                   </span>
                 </div>
@@ -71,13 +71,14 @@ const UKCurriculumSection: React.FC = () => {
         {/* Desktop View - Circular Layout */}
         <div
           className="hidden lg:block relative"
-          style={{ minHeight: "800px" }}
+          style={{ minHeight: "850px", paddingTop: "50px", paddingBottom: "50px" }}
         >
           {/* Central Connection Hub */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-full flex items-center justify-center shadow-2xl z-30 animate-pulse-slow">
-            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center">
+          <div className="absolute left-1/2 top-1/2 w-28 h-28 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-full flex items-center justify-center shadow-2xl z-30 curr-animate-pulse-slow"
+            style={{ transform: 'translate(-50%, -50%)' }}>
+            <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center">
               <svg
-                className="w-10 h-10 text-orange-500"
+                className="w-12 h-12 text-orange-500"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -86,120 +87,143 @@ const UKCurriculumSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Connection Lines - SVG */}
+          {/* Connection Lines - SVG with proper coordinates */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none"
-            style={{ zIndex: 0 }}
+            style={{ zIndex: 1 }}
           >
+            {/* Top Left */}
             <line
               x1="50%"
               y1="50%"
-              x2="25%"
-              y2="15%"
-              stroke="#d1d5db"
-              strokeWidth="2"
-              strokeDasharray="8,4"
+              x2="18%"
+              y2="20%"
+              stroke="#9ca3af"
+              strokeWidth="3"
+              strokeDasharray="10,8"
               className="curr-animate-dash"
             />
+            {/* Top Right */}
             <line
               x1="50%"
               y1="50%"
-              x2="75%"
-              y2="15%"
-              stroke="#d1d5db"
-              strokeWidth="2"
-              strokeDasharray="8,4"
+              x2="82%"
+              y2="20%"
+              stroke="#9ca3af"
+              strokeWidth="3"
+              strokeDasharray="10,8"
               className="curr-animate-dash"
+              style={{ animationDelay: "0.2s" }}
             />
+            {/* Middle Left */}
             <line
               x1="50%"
               y1="50%"
-              x2="25%"
-              y2="85%"
-              stroke="#d1d5db"
-              strokeWidth="2"
-              strokeDasharray="8,4"
-              className="curr-animate-dash"
-            />
-            <line
-              x1="50%"
-              y1="50%"
-              x2="75%"
-              y2="85%"
-              stroke="#d1d5db"
-              strokeWidth="2"
-              strokeDasharray="8,4"
-              className="curr-animate-dash"
-            />
-            <line
-              x1="50%"
-              y1="50%"
-              x2="8%"
+              x2="5%"
               y2="50%"
-              stroke="#d1d5db"
-              strokeWidth="2"
-              strokeDasharray="8,4"
+              stroke="#9ca3af"
+              strokeWidth="3"
+              strokeDasharray="10,8"
               className="curr-animate-dash"
+              style={{ animationDelay: "0.4s" }}
             />
+            {/* Middle Right */}
             <line
               x1="50%"
               y1="50%"
-              x2="92%"
+              x2="95%"
               y2="50%"
-              stroke="#d1d5db"
-              strokeWidth="2"
-              strokeDasharray="8,4"
+              stroke="#9ca3af"
+              strokeWidth="3"
+              strokeDasharray="10,8"
               className="curr-animate-dash"
+              style={{ animationDelay: "0.6s" }}
+            />
+            {/* Bottom Left */}
+            <line
+              x1="50%"
+              y1="50%"
+              x2="18%"
+              y2="80%"
+              stroke="#9ca3af"
+              strokeWidth="3"
+              strokeDasharray="10,8"
+              className="curr-animate-dash"
+              style={{ animationDelay: "0.8s" }}
+            />
+            {/* Bottom Right */}
+            <line
+              x1="50%"
+              y1="50%"
+              x2="82%"
+              y2="80%"
+              stroke="#9ca3af"
+              strokeWidth="3"
+              strokeDasharray="10,8"
+              className="curr-animate-dash"
+              style={{ animationDelay: "1s" }}
             />
           </svg>
 
           {/* Positioned Cards */}
-          {CurriculumStages.map((stage) => (
-            <div
-              key={stage.id}
-              className={`absolute ${stage.bgColor} rounded-full p-6 ${stage.borderColor} transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:z-40 curr-animate-fade-in-up group overflow-hidden shadow-xl`}
-              style={{
-                ...stage.position,
-                width: "280px",
-                transform: `translate(-50%, -50%)`,
-                animationDelay: `${stage.delay}ms`,
-              }}
-            >
-              {/* Hover Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          {CurriculumStages.map((stage, index) => {
+            const positions = [
+              { left: '18%', top: '20%' }, // Top Left
+              { left: '82%', top: '20%' }, // Top Right
+              { left: '5%', top: '50%' },  // Middle Left
+              { left: '95%', top: '50%' }, // Middle Right
+              { left: '18%', top: '80%' }, // Bottom Left
+              { left: '82%', top: '80%' }, // Bottom Right
+            ];
+            
+            return (
+              <div
+                key={stage.id}
+                className={`absolute ${stage.bgColor} rounded-3xl p-6 ${stage.borderColor} transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:z-40 curr-animate-scale-in group overflow-hidden shadow-xl`}
+                style={{
+                  ...positions[index],
+                  width: "300px",
+                  transform: `translate(-50%, -50%)`,
+                  animationDelay: `${stage.delay}ms`,
+                  zIndex: 10,
+                }}
+              >
+                {/* Hover Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-              {/* Content */}
-              <div className="relative z-10">
-                {/* Icon */}
-                <div className="flex items-center justify-center mb-4">
-                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-3xl">{stage.icon}</span>
+                {/* Content */}
+                <div className="relative z-10">
+                  {/* Icon */}
+                  <div className="flex items-center justify-center mb-4">
+                    <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <span className="text-4xl">{stage.icon}</span>
+                    </div>
                   </div>
+
+                  {/* Title */}
+                  <h3 className="text-xl font-bold text-gray-900 mb-2 text-center">
+                    {stage.title}
+                  </h3>
+
+                  {/* Subtitle */}
+                  <p className="text-gray-700 text-center mb-4 text-sm font-medium leading-relaxed">
+                    {stage.subtitle}
+                  </p>
+
+                  {/* Age Badge */}
+                  <div className="flex justify-center">
+                    <span className="inline-block bg-white/80 backdrop-blur-sm text-gray-900 px-4 py-2 rounded-full text-sm font-bold border-2 border-white/60 shadow-sm">
+                      {stage.ageRange}
+                    </span>
+                  </div>
+
+                  {/* Decorative Dots */}
+                  <div className="absolute top-3 right-3 w-2 h-2 bg-current opacity-30 rounded-full"></div>
+                  <div className="absolute bottom-3 left-3 w-2 h-2 bg-current opacity-30 rounded-full"></div>
                 </div>
-
-                {/* Title */}
-                <h3 className="text-xl font-bold text-gray-900 mb-2 text-center">
-                  {stage.title}
-                </h3>
-
-                {/* Subtitle */}
-                <p className="text-gray-700 text-center mb-3 text-sm font-medium">
-                  {stage.subtitle}
-                </p>
-
-                {/* Age Badge */}
-                <div className="flex justify-center">
-                  <span className="inline-block bg-orange-100 text-orange-700 px-3 py-1.5 rounded-full text-xs font-semibold border-2 border-orange-200">
-                    {stage.ageRange}
-                  </span>
-                </div>
-
-                {/* Decorative Dots */}
-                <div className="absolute top-3 right-3 w-2 h-2 bg-current opacity-30 rounded-full"></div>
-                <div className="absolute bottom-3 left-3 w-2 h-2 bg-current opacity-30 rounded-full"></div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Bottom Call to Action */}
@@ -231,23 +255,23 @@ const UKCurriculumSection: React.FC = () => {
       </div>
 
       <style>{`
-        @keyframes curr-fadeInUp {
-          from {
-            opacity: 0;
-            transform: translate(-50%, -30%);
-          }
-          to {
-            opacity: 1;
-            transform: translate(-50%, -50%);
-          }
-        }
-
         @keyframes curr-fadeIn {
           from {
             opacity: 0;
           }
           to {
             opacity: 1;
+          }
+        }
+        
+        @keyframes curr-scaleIn {
+          from {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+          }
+          to {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
           }
         }
 
@@ -265,21 +289,21 @@ const UKCurriculumSection: React.FC = () => {
             transform: translate(-50%, -50%) scale(1);
           }
           50% {
-            transform: translate(-50%, -50%) scale(1.08);
+            transform: translate(-50%, -50%) scale(1.1);
           }
         }
 
         @keyframes curr-dash {
           0% {
-            stroke-dashoffset: 12;
+            stroke-dashoffset: 18;
           }
           100% {
             stroke-dashoffset: 0;
           }
         }
 
-        .curr-animate-fade-in-up {
-          animation: curr-fadeInUp 1s ease-out forwards;
+        .curr-animate-scale-in {
+          animation: curr-scaleIn 0.8s ease-out forwards;
           opacity: 0;
         }
 
@@ -297,7 +321,7 @@ const UKCurriculumSection: React.FC = () => {
         }
 
         .curr-animate-dash {
-          animation: curr-dash 2s linear infinite;
+          animation: curr-dash 3s linear infinite;
         }
       `}</style>
     </section>

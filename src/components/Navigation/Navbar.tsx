@@ -67,37 +67,73 @@ const MobileMenu: React.FC = () => {
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
+      {/* Backdrop */}
       {isOpen && (
-        <div className="absolute top-20 left-0 right-0 bg-white border-b border-gray-200 shadow-lg z-50">
-          <div className="max-w-7xl mx-auto px-4 py-4">
+        <div
+          className="fixed inset-0 bg-black/50 z-40 transition-opacity"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <div
+        className={`fixed top-0 left-0 h-full w-80 max-w-[80vw] bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0 z-50" : "-translate-x-[calc(100%+10px)] -z-10 invisible"
+        }`}
+      >
+        <div className="flex flex-col h-full">
+          {/* Header */}
+          <div className="flex items-center justify-between p-4 border-b border-gray-200">
+            <div className="flex items-center gap-2">
+              <img
+                src="/ilearn-tutors-logo.png"
+                alt="I Learn Tutors"
+                className="h-10 w-auto object-contain"
+              />
+            </div>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2 text-gray-700 hover:text-teal-600"
+            >
+              <X size={24} />
+            </button>
+          </div>
+
+          {/* Menu Content */}
+          <div className="flex-1 bg-white p-4">
             <div className="space-y-1">
               <a
                 href="/"
                 className="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"
+                onClick={() => setIsOpen(false)}
               >
                 Home
               </a>
               <a
                 href="/subscription"
                 className="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"
+                onClick={() => setIsOpen(false)}
               >
                 📈 My Plans
               </a>
               <a
                 href="/donate"
                 className="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"
+                onClick={() => setIsOpen(false)}
               >
                 ❤️ Donate Now
               </a>
               <a
                 href="/assignment-help"
                 className="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"
+                onClick={() => setIsOpen(false)}
               >
                 📝 Assignments
               </a>
               <a
                 href="/printable-worksheets"
                 className="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"
+                onClick={() => setIsOpen(false)}
               >
                 📄 Worksheets
               </a>
@@ -110,18 +146,21 @@ const MobileMenu: React.FC = () => {
                 <a
                   href="/signup/student"
                   className="block px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-lg"
+                  onClick={() => setIsOpen(false)}
                 >
                   👨‍🎓 Student
                 </a>
                 <a
                   href="/signup/parent"
                   className="block px-4 py-2 text-green-600 hover:bg-green-50 rounded-lg"
+                  onClick={() => setIsOpen(false)}
                 >
                   👨‍👩‍👧‍👦 Parent
                 </a>
                 <a
                   href="/signup/tutor"
                   className="block px-4 py-2 text-purple-600 hover:bg-purple-50 rounded-lg"
+                  onClick={() => setIsOpen(false)}
                 >
                   👨‍🏫 Tutor
                 </a>
@@ -129,7 +168,7 @@ const MobileMenu: React.FC = () => {
             </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };
