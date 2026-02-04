@@ -23,7 +23,6 @@ import JotFormQuiz from "@/components/Quiz/page";
 import StudyMaterialsNew from "@/components/StudyMaterialsNew";
 import { SubscriptionTiers } from "@/components/SubscriptionTiers";
 import TermsOfService from "@/components/TermsOfService";
-import { SidebarProvider } from "@/components/ui/sidebar";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import { signupPath } from "@/pages/auth/signup/path";
 import TutorRegisterSuccess from "@/pages/auth/signup/tutor/RegistrationSuccess";
@@ -233,19 +232,17 @@ const appRoutes = (
 
     {/* Old Routes  */}
     <Route path="/" element={<LandingPage />} />
-    <Route element={<SidebarProvider />}>
-      <Route path="/subscription" element={<SubscriptionTiers />} />
+    <Route path="/subscription" element={<SubscriptionTiers />} />
 
-      <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />
-      <Route path="/privacy" element={<PrivacyPolicy />} />
-      <Route path="/terms" element={<TermsOfService />} />
-      <Route path="/cookies" element={<CookiePolicy />} />
-      {/* <Route path="/waiting-list" element={<WaitingList />} /> */}
-      <Route path="/quiz" element={<JotFormQuiz />} />
-      <Route path="/ad-dashboard" element={<AdDashboard />} />
+    <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />
+    <Route path="/privacy" element={<PrivacyPolicy />} />
+    <Route path="/terms" element={<TermsOfService />} />
+    <Route path="/cookies" element={<CookiePolicy />} />
+    {/* <Route path="/waiting-list" element={<WaitingList />} /> */}
+    <Route path="/quiz" element={<JotFormQuiz />} />
+    <Route path="/ad-dashboard" element={<AdDashboard />} />
 
-      <Route path="/UserProfile" element={<UserProfile />} />
-    </Route>
+    <Route path="/UserProfile" element={<UserProfile />} />
 
     <Route path="*" element={<NotFound />} />
   </Route>
