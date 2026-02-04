@@ -23,8 +23,6 @@ import { appPath } from "@/routes/appPaths";
 import AuthWrapper from "../AuthWrapper";
 import VerifyOTP from "../VerifyOTP";
 
-// import VerifyOTP from "../VerifyOTP";
-
 export default function ForgotPassword() {
   const { t, i18n } = useTranslation();
 
@@ -82,7 +80,7 @@ export default function ForgotPassword() {
           style={{
             position: "absolute",
             top: 20,
-            left: 20,
+            ...(i18n.language === "ar" ? { right: 20 } : { left: 20 }),
             backgroundColor: "#FF9F01",
             width: "40px",
             height: "40px",
