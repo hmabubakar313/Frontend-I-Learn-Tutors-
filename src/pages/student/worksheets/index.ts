@@ -1,3 +1,3 @@
-import Worksheets from "./Worksheets";
+import Worksheet from "./Worksheet";
 
-export { Worksheets as Component };
+export { Worksheet as Component };
