@@ -142,27 +142,27 @@ const CharityDonation = () => {
           </div>
 
           {/* Call to Action */}
-          <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 sm:p-12 shadow-2xl">
+          <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-4 sm:p-8 md:p-12 shadow-2xl">
             <div className="max-w-4xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8">
                 <Button
                   onClick={() => setShowDonationModal(true)}
                   size="lg"
-                  className="group bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-bold text-lg py-8 shadow-xl hover:shadow-2xl transition-all duration-300"
+                  className="group bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-bold text-sm sm:text-base md:text-lg py-4 sm:py-6 md:py-8 shadow-xl hover:shadow-2xl transition-all duration-300 w-full"
                 >
-                  <Heart className="w-6 h-6 mr-2" />
-                  Donate Now - Support a Student
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  <Heart className="w-5 h-5 sm:w-6 sm:h-6 mr-2 flex-shrink-0" />
+                  <span className="text-center flex-1">Donate Now - Support a Student</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform flex-shrink-0" />
                 </Button>
 
                 <Button
                   onClick={() => setShowSubscriptionModal(true)}
                   size="lg"
-                  className="group bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-lg py-8 shadow-xl hover:shadow-2xl transition-all duration-300"
+                  className="group bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-sm sm:text-base md:text-lg py-4 sm:py-6 md:py-8 shadow-xl hover:shadow-2xl transition-all duration-300 w-full"
                 >
-                  <Globe className="w-6 h-6 mr-2" />
-                  Subscribe Now - Premium Access
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  <Globe className="w-5 h-5 sm:w-6 sm:h-6 mr-2 flex-shrink-0" />
+                  <span className="text-center flex-1">Subscribe Now - Premium Access</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform flex-shrink-0" />
                 </Button>
               </div>
 
