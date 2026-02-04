@@ -1,5 +1,5 @@
 import { Users, Heart, Globe, TrendingUp, ArrowRight } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import CharityDonationForm from "./CharityDonationForm";
 import SubscriptionPayment from "@/components/SubscriptionPayment";
 import { Button } from "@/components/ui/button";
@@ -29,8 +29,8 @@ const CharityDonation = () => {
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Support students who can't afford tutoring. Currently assisting
-                education in Morocco (Fez), with plans to expand to Gaza, Africa,
-                and other regions. Your donation helps our Live Tutors
+                education in Morocco (Fez), with plans to expand to Gaza,
+                Africa, and other regions. Your donation helps our Live Tutors
                 change lives and develop the next generation of Leaders and
                 Entrepreneurs.
               </p>
@@ -49,7 +49,9 @@ const CharityDonation = () => {
               </div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-3xl">🇲🇦</span>
-                <h3 className="text-xl font-bold text-blue-600">Morocco (Fez)</h3>
+                <h3 className="text-xl font-bold text-blue-600">
+                  Morocco (Fez)
+                </h3>
               </div>
               <p className="text-gray-600 leading-relaxed">
                 Currently providing educational support and tutoring - Real
@@ -67,7 +69,9 @@ const CharityDonation = () => {
               </div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-3xl">🌍</span>
-                <h3 className="text-xl font-bold text-green-600">Gaza & Africa</h3>
+                <h3 className="text-xl font-bold text-green-600">
+                  Gaza & Africa
+                </h3>
               </div>
               <p className="text-gray-600 leading-relaxed">
                 Expanding to support education in challenging regions
@@ -84,7 +88,9 @@ const CharityDonation = () => {
               </div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-3xl">🚀</span>
-                <h3 className="text-xl font-bold text-purple-600">Future Leaders</h3>
+                <h3 className="text-xl font-bold text-purple-600">
+                  Future Leaders
+                </h3>
               </div>
               <p className="text-gray-600 leading-relaxed">
                 Building tomorrow's entrepreneurs and changemakers
@@ -148,7 +154,7 @@ const CharityDonation = () => {
                   Donate Now - Support a Student
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                
+
                 <Button
                   onClick={() => setShowSubscriptionModal(true)}
                   size="lg"
@@ -159,11 +165,12 @@ const CharityDonation = () => {
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </div>
-              
+
               <div className="text-center space-y-3 border-t border-gray-700 pt-6">
                 <p className="text-white text-lg font-semibold">
-                  <span className="text-red-400">150+</span> students currently supported • 
-                  <span className="text-green-400"> 100%</span> goes to education
+                  <span className="text-red-400">150+</span> students currently
+                  supported •<span className="text-green-400"> 100%</span> goes
+                  to education
                 </p>
                 <p className="text-gray-300 flex items-center justify-center gap-2">
                   <Globe className="w-5 h-5" />
@@ -176,7 +183,10 @@ const CharityDonation = () => {
       </section>
 
       {/* Charity Donation Modal */}
-      <Dialog open={showDonationModal} onClose={() => setShowDonationModal(false)}>
+      <Dialog
+        open={showDonationModal}
+        onClose={() => setShowDonationModal(false)}
+      >
         <DialogContent className="max-w-full max-h-[90vh] overflow-y-auto p-0">
           <CharityDonationForm
             isOpen={showDonationModal}
@@ -186,7 +196,10 @@ const CharityDonation = () => {
       </Dialog>
 
       {/* Subscription Payment Modal */}
-      <Dialog open={showSubscriptionModal} onClose={() => setShowSubscriptionModal(false)}>
+      <Dialog
+        open={showSubscriptionModal}
+        onClose={() => setShowSubscriptionModal(false)}
+      >
         <DialogContent className="max-w-full max-h-[90vh] overflow-y-auto">
           <SubscriptionPayment
             isOpen={showSubscriptionModal}

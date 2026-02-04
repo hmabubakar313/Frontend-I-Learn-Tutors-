@@ -1,9 +1,4 @@
 import type React from "react";
-
-// import BookIcon from "../../../assets/icons/book.svg?react";
-// import DoubleTickIcon from "../../../assets/icons/double-tick.svg?react";
-// import HandFullIcon from "../../../assets/icons/hand-full.svg?react";
-
 import { useNavigate } from "react-router-dom";
 import {
   CommunityImpactIcon,

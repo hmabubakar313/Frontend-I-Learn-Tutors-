@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 import { Gift, Heart, Shield, Users, X } from "lucide-react";
 import { useState } from "react";
 import { BACKEND_URL } from "@/services/api";
