@@ -3,12 +3,7 @@ import React, { useState } from "react";
 import CharityDonationForm from "./CharityDonationForm";
 import SubscriptionPayment from "@/components/SubscriptionPayment";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@mui/material";
 
 const CharityDonation = () => {
   const [showDonationModal, setShowDonationModal] = useState(false);
@@ -181,7 +176,7 @@ const CharityDonation = () => {
       </section>
 
       {/* Charity Donation Modal */}
-      <Dialog open={showDonationModal} onOpenChange={setShowDonationModal}>
+      <Dialog open={showDonationModal} onClose={() => setShowDonationModal(false)}>
         <DialogContent className="max-w-full max-h-[90vh] overflow-y-auto p-0">
           <CharityDonationForm
             isOpen={showDonationModal}
@@ -191,7 +186,7 @@ const CharityDonation = () => {
       </Dialog>
 
       {/* Subscription Payment Modal */}
-      <Dialog open={showSubscriptionModal} onOpenChange={setShowSubscriptionModal}>
+      <Dialog open={showSubscriptionModal} onClose={() => setShowSubscriptionModal(false)}>
         <DialogContent className="max-w-full max-h-[90vh] overflow-y-auto">
           <SubscriptionPayment
             isOpen={showSubscriptionModal}
