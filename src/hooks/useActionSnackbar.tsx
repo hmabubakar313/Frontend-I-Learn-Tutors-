@@ -12,11 +12,13 @@ export interface ActionDataOptions {
 interface UseActionSnackbarProps {
   actionData?: ActionDataOptions;
   onSuccess?: () => void;
+  showNotificationOnSuccess?: boolean;
 }
 
 export default function useActionSnacbar({
   actionData,
   onSuccess,
+  showNotificationOnSuccess = true,
 }: UseActionSnackbarProps) {
   const { showSnackbar } = useSnackbar();
   const { t } = useTranslation();
@@ -35,11 +37,13 @@ export default function useActionSnacbar({
         AlertProps: { severity: "error" },
       });
     } else {
-      showSnackbar({
-        message: parseErrorMessage(actionData.message),
-        AlertProps: { severity: "success" },
-      });
+      if (showNotificationOnSuccess) {
+        showSnackbar({
+          message: parseErrorMessage(t(actionData.message)),
+          AlertProps: { severity: "success" },
+        });
+      }
       onSuccess?.();
     }
-  }, [actionData, showSnackbar, onSuccess]);
+  }, [actionData, showSnackbar, onSuccess, showNotificationOnSuccess, t]);
 }

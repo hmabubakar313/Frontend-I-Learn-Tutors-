@@ -53,7 +53,8 @@
 // };
 
 export const appPath = {
-  LOGIN: "/login",
+  LOGIN: "login",
+  PENDING_VERIFICATION: "pending-verification",
   FORGOT_PASSWORD: "/forgot-password",
   RESET_PASSWORD: "/reset-password",
   STUDENT: {
