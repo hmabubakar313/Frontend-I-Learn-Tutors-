@@ -78,7 +78,7 @@ export default function PendingVerification() {
       >
         <Typography
           variant="body2"
-          sx={{ color: "#6C717A" }}
+          sx={{ color: "#FF9F01" }}
           fontSize={16}
           fontWeight={600}
         >
