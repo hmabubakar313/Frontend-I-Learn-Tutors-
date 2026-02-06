@@ -1,5 +1,6 @@
 import z from "zod";
 import {
+  dobSchema,
   requiredCountrySchema,
   requiredEmailSchema,
   requiredPhoneDataSchema,
@@ -25,7 +26,7 @@ export const tutorSignupSchema = z
     username: requiredUsernameSchema,
     email: requiredEmailSchema,
 
-    dob: z.string().min(1, "form.required_dob"),
+    dob: dobSchema,
     gender: z
       .object({
         label: z.string().min(1, "form.required_gender"),

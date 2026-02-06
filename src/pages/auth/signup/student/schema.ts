@@ -1,5 +1,6 @@
 import z from "zod";
 import {
+  dobSchema,
   requiredCountrySchema,
   requiredEmailSchema,
   requiredPhoneDataSchema,
@@ -28,7 +29,7 @@ export const studentSignupSchema = z
       .refine((val) => val !== undefined, {
         error: "form.required_gender",
       }),
-    dob: z.string().min(1, "form.required_dob"),
+    dob: dobSchema,
     country: requiredCountrySchema,
     phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
