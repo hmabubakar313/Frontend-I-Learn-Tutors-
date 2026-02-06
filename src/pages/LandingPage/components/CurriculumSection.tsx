@@ -71,11 +71,17 @@ const UKCurriculumSection: React.FC = () => {
         {/* Desktop View - Circular Layout */}
         <div
           className="hidden lg:block relative"
-          style={{ minHeight: "850px", paddingTop: "50px", paddingBottom: "50px" }}
+          style={{
+            minHeight: "850px",
+            paddingTop: "50px",
+            paddingBottom: "50px",
+          }}
         >
           {/* Central Connection Hub */}
-          <div className="absolute left-1/2 top-1/2 w-28 h-28 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-full flex items-center justify-center shadow-2xl z-30 curr-animate-pulse-slow"
-            style={{ transform: 'translate(-50%, -50%)' }}>
+          <div
+            className="absolute left-1/2 top-1/2 w-28 h-28 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-full flex items-center justify-center shadow-2xl z-30 curr-animate-pulse-slow"
+            style={{ transform: "translate(-50%, -50%)" }}
+          >
             <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center">
               <svg
                 className="w-12 h-12 text-orange-500"
@@ -168,14 +174,14 @@ const UKCurriculumSection: React.FC = () => {
           {/* Positioned Cards */}
           {CurriculumStages.map((stage, index) => {
             const positions = [
-              { left: '18%', top: '20%' }, // Top Left
-              { left: '82%', top: '20%' }, // Top Right
-              { left: '5%', top: '50%' },  // Middle Left
-              { left: '95%', top: '50%' }, // Middle Right
-              { left: '18%', top: '80%' }, // Bottom Left
-              { left: '82%', top: '80%' }, // Bottom Right
+              { left: "18%", top: "20%" }, // Top Left
+              { left: "82%", top: "20%" }, // Top Right
+              { left: "5%", top: "50%" }, // Middle Left
+              { left: "95%", top: "50%" }, // Middle Right
+              { left: "18%", top: "80%" }, // Bottom Left
+              { left: "82%", top: "80%" }, // Bottom Right
             ];
-            
+
             return (
               <div
                 key={stage.id}

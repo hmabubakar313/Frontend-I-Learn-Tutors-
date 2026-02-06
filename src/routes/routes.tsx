@@ -24,6 +24,7 @@ import StudyMaterialsNew from "@/components/StudyMaterialsNew";
 import { SubscriptionTiers } from "@/components/SubscriptionTiers";
 import TermsOfService from "@/components/TermsOfService";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
+import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
 import TutorRegisterSuccess from "@/pages/auth/signup/tutor/RegistrationSuccess";
 import LandingPage from "@/pages/LandingPage";
@@ -224,10 +225,19 @@ const appRoutes = (
         />
       </Route>
     </Route>
-    <Route lazy={() => import("@/pages/auth/login")} path={appPath.LOGIN} />
+    <Route path={appPath.LOGIN} lazy={() => import("@/pages/auth/login")}>
+      <Route
+        path={appPath.PENDING_VERIFICATION}
+        element={<PendingVerification />}
+      />
+    </Route>
     <Route
-      lazy={() => import("@/pages/auth/forgot-password")}
       path={appPath.FORGOT_PASSWORD}
+      lazy={() => import("@/pages/auth/forgot-password")}
+    />
+    <Route
+      lazy={() => import("@/pages/auth/reset-password")}
+      path={appPath.RESET_PASSWORD}
     />
 
     {/* Old Routes  */}

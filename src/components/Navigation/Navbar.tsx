@@ -78,7 +78,9 @@ const MobileMenu: React.FC = () => {
       {/* Sidebar */}
       <div
         className={`fixed top-0 left-0 h-full w-80 max-w-[80vw] bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0 z-50" : "-translate-x-[calc(100%+10px)] -z-10 invisible"
+          isOpen
+            ? "translate-x-0 z-50"
+            : "-translate-x-[calc(100%+10px)] -z-10 invisible"
         }`}
       >
         <div className="flex flex-col h-full">

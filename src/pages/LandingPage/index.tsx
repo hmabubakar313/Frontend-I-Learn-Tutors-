@@ -1,15 +1,15 @@
 import FloatingSocialButton from "@/components/FloatingSocialButton";
-import MainFooter from "@/pages/LandingPage/components/MainFooter";
 import Header from "@/components/Navigation/Navbar";
 import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
+import MainFooter from "@/pages/LandingPage/components/MainFooter";
 import AboutSection from "./components/AboutSection";
+import CharityDonation from "./components/CharityDonation/CharityDonation";
 import CharityImpact from "./components/CharityImpact";
 import ChildServices from "./components/ChildServices";
+import CTASection from "./components/CTASection";
 import UKCurriculumSection from "./components/CurriculumSection";
 import Hero from "./components/Hero";
 import PracticeSection from "./components/PracticeSection";
-import CharityDonation from "./components/CharityDonation/CharityDonation";
-import CTASection from "./components/CTASection";
 
 export default function LandingPage() {
   const { isLoading } = useRedirectBasedOnRole();

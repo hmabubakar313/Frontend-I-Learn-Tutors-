@@ -1,12 +1,15 @@
 import { Gift, Heart, Shield, Users, X } from "lucide-react";
 import { useState } from "react";
-import { BACKEND_URL } from "@/services/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BACKEND_URL } from "@/services/api";
 
-const CharityDonationForm = ({ isOpen = true, onClose } : {
-    isOpen?: boolean;
-    onClose?: () => void;
+const CharityDonationForm = ({
+  isOpen = true,
+  onClose,
+}: {
+  isOpen?: boolean;
+  onClose?: () => void;
 }) => {
   const [selectedAmount, setSelectedAmount] = useState(25);
   const [customAmount, setCustomAmount] = useState("");

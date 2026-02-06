@@ -12,11 +12,15 @@ export interface ActionDataOptions {
 interface UseActionSnackbarProps {
   actionData?: ActionDataOptions;
   onSuccess?: () => void;
+  showNotificationOnSuccess?: boolean;
+  showNotificationOnError?: boolean;
 }
 
-export default function useActionSnacbar({
+export default function useActionSnackbar({
   actionData,
   onSuccess,
+  showNotificationOnSuccess = true,
+  showNotificationOnError = true,
 }: UseActionSnackbarProps) {
   const { showSnackbar } = useSnackbar();
   const { t } = useTranslation();
@@ -25,21 +29,30 @@ export default function useActionSnacbar({
 
   useEffect(() => {
     if (!actionData) return;
-    if (hasHandledRef.current) return;
-
-    hasHandledRef.current = true;
 
     if (actionData.error) {
+      if (!showNotificationOnError || hasHandledRef.current) return;
       showSnackbar({
         message: parseErrorMessage(t(actionData.message)),
         AlertProps: { severity: "error" },
       });
     } else {
+      onSuccess?.();
+
+      if (!showNotificationOnSuccess || hasHandledRef.current) return;
       showSnackbar({
-        message: parseErrorMessage(actionData.message),
+        message: parseErrorMessage(t(actionData.message)),
         AlertProps: { severity: "success" },
       });
-      onSuccess?.();
     }
-  }, [actionData, showSnackbar, onSuccess]);
+
+    hasHandledRef.current = true;
+  }, [
+    actionData,
+    showSnackbar,
+    onSuccess,
+    showNotificationOnSuccess,
+    showNotificationOnError,
+    t,
+  ]);
 }

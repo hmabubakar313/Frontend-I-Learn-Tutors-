@@ -184,6 +184,12 @@ export default function VerifyOTP({
     }
   }
 
+  function handleClose() {
+    setErrorMessage(null);
+    setValue("otp", "");
+    onClose();
+  }
+
   if (!email) return null;
 
   return (
@@ -227,7 +233,7 @@ export default function VerifyOTP({
               opacity: 0.9,
             },
           })}
-          onClick={onClose}
+          onClick={handleClose}
         >
           <ArrowBackIosNewRoundedIcon
             sx={{

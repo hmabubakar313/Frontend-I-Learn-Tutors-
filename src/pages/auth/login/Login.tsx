@@ -4,7 +4,10 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
   Link,
+  Outlet,
   useActionData,
+  useMatch,
+  useNavigate,
   useNavigation,
   useSubmit,
 } from "react-router-dom";
@@ -12,13 +15,12 @@ import z from "zod";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import { requiredEmailSchema } from "@/components/new/Form/commonSchema";
-import useActionSnacbar, {
-  type ActionDataOptions,
-} from "@/hooks/useActionSnackbar";
+import useActionSnacbar from "@/hooks/useActionSnackbar";
 import { useFormSubmitOnEnter } from "@/hooks/useFormSubmitOnEnter";
 import { appPath } from "@/routes/appPaths";
 import AuthWrapper from "../AuthWrapper";
 import { passwordSchema } from "../password.schema";
+import type { ActionReturn } from "./action";
 
 export default function Login() {
   const { control, handleSubmit } = useForm({
@@ -38,8 +40,9 @@ export default function Login() {
   const { t } = useTranslation();
   const submit = useSubmit();
   const theme = useTheme();
-  const actionData = useActionData() as ActionDataOptions;
+  const actionData = useActionData() as ActionReturn;
   const navigation = useNavigation();
+  const navigate = useNavigate();
 
   const onSubmit = (data: { email: string }) => {
     submit(data, {
@@ -48,12 +51,30 @@ export default function Login() {
     });
   };
 
-  useActionSnacbar({ actionData });
+  useActionSnacbar({
+    actionData,
+    onSuccess: () => {
+      navigate(appPath.PENDING_VERIFICATION, {
+        state: {
+          type: "tutor-register-success",
+          user: {
+            username: actionData.user.name,
+          },
+        },
+        replace: true,
+      });
+    },
+    showNotificationOnSuccess: false,
+  });
 
   useFormSubmitOnEnter({
     handleSubmit,
     onSubmit,
     isLoading: navigation.state === "submitting",
+  });
+
+  const verificationPendingPath = useMatch({
+    path: `${appPath.LOGIN}/${appPath.PENDING_VERIFICATION}`,
   });
 
   return (
@@ -63,102 +84,106 @@ export default function Login() {
         justifyContent: "space-between",
       }}
     >
-      <Box
-        sx={{
-          maxWidth: 390,
-          width: "100%",
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        <Box flex={1}>
-          <Typography
-            fontSize={24}
-            fontWeight={600}
-            mb="20px"
-            textAlign="center"
-          >
-            {t("sign_in.sign_in_label")}
-          </Typography>
-
-          <ControlledTextField
-            label={t("auth.email_field_label")}
-            name="email"
-            placeholder={t("auth.email_field_placeholder")}
-            control={control}
-            TextFieldProps={{
-              fullWidth: true,
-              name: "email",
-            }}
-          />
-          <ControlledTextField
-            label={t("auth.password_field_label")}
-            name="password"
-            placeholder={t("auth.password_field_placeholder")}
-            control={control}
-            TextFieldProps={{
-              fullWidth: true,
-              name: "password",
-              type: "password",
-            }}
-          />
-          <Typography
-            mt={1.25}
-            fontWeight={700}
-            fontSize={12}
-            color="primary"
-            sx={{
-              textDecoration: "underline",
-              cursor: "pointer",
-              textAlign: "right",
-            }}
-          >
-            <Link to={appPath.FORGOT_PASSWORD}>
-              {t("sign_in.forgot_password_label")}
-            </Link>
-          </Typography>
-        </Box>
+      {verificationPendingPath ? (
+        <Outlet />
+      ) : (
         <Box
           sx={{
+            maxWidth: 390,
             width: "100%",
+            flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            gap: "10px",
           }}
         >
-          <Button
-            label={t("sign_in.sign_in_btn_label")}
-            variant="contained"
-            fullWidth
-            onClick={handleSubmit(onSubmit)}
-            sx={{ maxWidth: 375, height: 45 }}
-            isLoading={navigation.state === "submitting"}
-          />
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "5px",
-            }}
-          >
-            <Typography sx={{ fontWeight: 700, fontSize: "12px" }}>
-              {t("sign_in.no_account_label")}
+          <Box flex={1}>
+            <Typography
+              fontSize={24}
+              fontWeight={600}
+              mb="20px"
+              textAlign="center"
+            >
+              {t("sign_in.sign_in_label")}
             </Typography>
-            <Link
-              to="/register"
-              style={{
-                color: theme.palette.primary.main,
-                fontWeight: 700,
-                fontSize: "12px",
+
+            <ControlledTextField
+              label={t("auth.email_field_label")}
+              name="email"
+              placeholder={t("auth.email_field_placeholder")}
+              control={control}
+              TextFieldProps={{
+                fullWidth: true,
+                name: "email",
+              }}
+            />
+            <ControlledTextField
+              label={t("auth.password_field_label")}
+              name="password"
+              placeholder={t("auth.password_field_placeholder")}
+              control={control}
+              TextFieldProps={{
+                fullWidth: true,
+                name: "password",
+                type: "password",
+              }}
+            />
+            <Typography
+              mt={1.25}
+              fontWeight={700}
+              fontSize={12}
+              color="primary"
+              sx={{
+                textDecoration: "underline",
+                cursor: "pointer",
+                textAlign: "right",
               }}
             >
-              {t("sign_in.sign_up_label")}
-            </Link>
+              <Link to={appPath.FORGOT_PASSWORD}>
+                {t("sign_in.forgot_password_label")}
+              </Link>
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <Button
+              label={t("sign_in.sign_in_btn_label")}
+              variant="contained"
+              fullWidth
+              onClick={handleSubmit(onSubmit)}
+              sx={{ maxWidth: 375, height: 45 }}
+              isLoading={navigation.state === "submitting"}
+            />
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+              }}
+            >
+              <Typography sx={{ fontWeight: 700, fontSize: "12px" }}>
+                {t("sign_in.no_account_label")}
+              </Typography>
+              <Link
+                to="/register"
+                style={{
+                  color: theme.palette.primary.main,
+                  fontWeight: 700,
+                  fontSize: "12px",
+                }}
+              >
+                {t("sign_in.sign_up_label")}
+              </Link>
+            </Box>
           </Box>
         </Box>
-      </Box>
+      )}
     </AuthWrapper>
   );
 }

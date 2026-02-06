@@ -57,13 +57,13 @@ const Hero: React.FC = () => {
 
         {/* Hero Image */}
       </div>
-        <div className="relative hero-animate-float">
-          <img
-            src="/hero-avatars.jpg"
-            alt="Hero Illustration"
-            className="w-full"
-          />
-        </div>
+      <div className="relative hero-animate-float">
+        <img
+          src="/hero-avatars.jpg"
+          alt="Hero Illustration"
+          className="w-full"
+        />
+      </div>
 
       <style>{`
         @keyframes hero-fadeIn {

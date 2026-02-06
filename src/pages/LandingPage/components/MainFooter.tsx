@@ -1,6 +1,15 @@
 import { Upload } from "lucide-react";
 import { useState } from "react";
-import { gdprPolicy, hardshipFunds, platformInfo, refundPolicy, safeguardingPolicy, supportInfo, termsConditions } from "../contents";
+import {
+  gdprPolicy,
+  hardshipFunds,
+  platformInfo,
+  refundPolicy,
+  safeguardingPolicy,
+  supportInfo,
+  termsConditions,
+} from "../contents";
+
 const MainFooter = () => {
   const [showModal, setShowModal] = useState(false);
   const [modalContent, setModalContent] = useState({ title: "", content: "" });
@@ -273,7 +282,14 @@ const MainFooter = () => {
                 England & Wales
               </p>
               <p className="mt-1">
-                I Learn Tutors®Besiny’s World of Adventures® Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny’s World of Adventures® all associated characters are created and owned by the founder.Unauthorised use, reproduction, distribution, or imitation is strictly prohibited. © I Learn Tutors® | © Besiny’s World of Adventures®All rights reserved.
+                I Learn Tutors®Besiny’s World of Adventures® Full ownership and
+                rights notice: All content, characters, names, logos, videos,
+                animations, songs, learning materials, and digital assets are
+                the exclusive property of I Learn Tutors® and Besiny’s World of
+                Adventures® all associated characters are created and owned by
+                the founder.Unauthorised use, reproduction, distribution, or
+                imitation is strictly prohibited. © I Learn Tutors® | © Besiny’s
+                World of Adventures®All rights reserved.
               </p>
             </div>
           </div>
