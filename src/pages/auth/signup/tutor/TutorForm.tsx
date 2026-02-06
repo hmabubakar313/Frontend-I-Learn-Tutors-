@@ -197,6 +197,7 @@ export default function TutorForm() {
             email: signupForm.getValues("email"),
           },
         },
+        replace: true,
       });
     },
   });
