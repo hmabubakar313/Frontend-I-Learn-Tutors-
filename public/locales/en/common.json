@@ -109,7 +109,8 @@
     "leaderboard": "Leaderboard",
     "reading": "Reading",
     "tutor_updates": "Tutor Updates",
-    "progress_reports": "Progress Reports"
+    "progress_reports": "Progress Reports",
+    "set_password": "Set Password"
   },
 
   "ai_chatbot": {
@@ -206,6 +207,30 @@
     "password_strength.weak": "Weak",
     "password_strength.medium": "Medium",
     "password_strength.strong": "Strong"
+  },
+
+  "common": {
+    "form_label.full_name": "Full Name",
+    "form_label.date_of_birth": "Date of Birth",
+    "form_label.keystage": "Keystage",
+    "form_label.school_name": "School Name",
+    "form_label.accessibility_needs": "Accessibility Needs",
+    "form_label.learning_preferences": "Learning Preferences",
+    "form_label.government_id": "Government ID",
+    "form_label.profile_picture": "Profile Picture",
+    "form_label.email": "Email",
+    "form_label.username": "Username",
+    "form_label.password": "Password",
+    "form_label.confirm_password": "Confirm Password",
+    "form_label.new_password": "New Password",
+    "button.next": "Next",
+    "button.previous": "Previous",
+    "button.submit": "Submit",
+    "button.cancel": "Cancel",
+    "button.save": "Save",
+    "button.continue": "Continue",
+    "button.confirm": "Confirm",
+    "button.save_changes": "Save Changes"
   },
 
   "upload_errors": {

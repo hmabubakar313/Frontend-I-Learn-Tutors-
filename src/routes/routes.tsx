@@ -229,6 +229,10 @@ const appRoutes = (
       lazy={() => import("@/pages/auth/forgot-password")}
       path={appPath.FORGOT_PASSWORD}
     />
+    <Route
+      lazy={() => import("@/pages/auth/reset-password")}
+      path={appPath.RESET_PASSWORD}
+    />
 
     {/* Old Routes  */}
     <Route path="/" element={<LandingPage />} />

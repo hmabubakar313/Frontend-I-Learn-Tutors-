@@ -10,15 +10,15 @@ const CTASection: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <div className="relative bg-gradient-to-br from-yellow-400 via-amber-400 to-orange-400 rounded-3xl shadow-2xl overflow-hidden p-8 sm:p-12 lg:p-16 mx-4">
           <div className="relative z-10 text-center">
-            
             <h2 className="text-2xl sm:text-3xl lg:text-3xl font-black mb-6 text-gray-800 drop-shadow-lg">
               Ready to Transform Your Child's Learning? 🚀
             </h2>
-            
+
             <p className="text-xl mb-10 text-white/95 font-semibold max-w-3xl mx-auto leading-relaxed">
-              Join thousands of parents and students benefiting from expert tutoring, structured lessons, and global support.
+              Join thousands of parents and students benefiting from expert
+              tutoring, structured lessons, and global support.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
               <Button
                 size="lg"
@@ -30,7 +30,7 @@ const CTASection: React.FC = () => {
                 <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-2 transition-transform" />
               </Button>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 text-black/90">
               <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-3 rounded-xl">
                 <Shield className="w-5 h-5" />

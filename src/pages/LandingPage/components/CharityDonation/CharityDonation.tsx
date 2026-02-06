@@ -1,9 +1,9 @@
-import { Users, Heart, Globe, TrendingUp, ArrowRight } from "lucide-react";
+import { Dialog, DialogContent } from "@mui/material";
+import { ArrowRight, Globe, Heart, TrendingUp, Users } from "lucide-react";
 import { useState } from "react";
-import CharityDonationForm from "./CharityDonationForm";
 import SubscriptionPayment from "@/components/SubscriptionPayment";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent } from "@mui/material";
+import CharityDonationForm from "./CharityDonationForm";
 
 const CharityDonation = () => {
   const [showDonationModal, setShowDonationModal] = useState(false);
@@ -151,7 +151,9 @@ const CharityDonation = () => {
                   className="group bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-bold text-sm sm:text-base md:text-lg py-4 sm:py-6 md:py-8 shadow-xl hover:shadow-2xl transition-all duration-300 w-full"
                 >
                   <Heart className="w-5 h-5 sm:w-6 sm:h-6 mr-2 flex-shrink-0" />
-                  <span className="text-center flex-1">Donate Now - Support a Student</span>
+                  <span className="text-center flex-1">
+                    Donate Now - Support a Student
+                  </span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform flex-shrink-0" />
                 </Button>
 
@@ -161,7 +163,9 @@ const CharityDonation = () => {
                   className="group bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-sm sm:text-base md:text-lg py-4 sm:py-6 md:py-8 shadow-xl hover:shadow-2xl transition-all duration-300 w-full"
                 >
                   <Globe className="w-5 h-5 sm:w-6 sm:h-6 mr-2 flex-shrink-0" />
-                  <span className="text-center flex-1">Subscribe Now - Premium Access</span>
+                  <span className="text-center flex-1">
+                    Subscribe Now - Premium Access
+                  </span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform flex-shrink-0" />
                 </Button>
               </div>
