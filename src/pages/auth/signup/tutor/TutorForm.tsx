@@ -108,7 +108,13 @@ export default function TutorForm() {
           user_email: signupForm.getValues("email"),
         });
 
-        if (!response.success) {
+        if (
+          !response.success &&
+          (response?.message.includes("OTP already sent") ||
+            response?.message.includes(
+              "Please wait before requesting another OTP",
+            ))
+        ) {
           throw new Error(response.message);
         }
         setIsOtpDialogOpen(true);
@@ -200,6 +206,7 @@ export default function TutorForm() {
         replace: true,
       });
     },
+    showNotificationOnSuccess: false,
   });
 
   const isActionInProgress =

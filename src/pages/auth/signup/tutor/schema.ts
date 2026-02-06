@@ -1,6 +1,6 @@
 import z from "zod";
 import {
-  dobSchema,
+  required18PlusDobSchema,
   requiredCountrySchema,
   requiredEmailSchema,
   requiredPhoneDataSchema,
@@ -26,7 +26,7 @@ export const tutorSignupSchema = z
     username: requiredUsernameSchema,
     email: requiredEmailSchema,
 
-    dob: dobSchema,
+    dob: required18PlusDobSchema,
     gender: z
       .object({
         label: z.string().min(1, "form.required_gender"),
@@ -116,7 +116,12 @@ export const tutorSignupSchema = z
         "form.required_dbs_check",
       ),
 
-    dbs_issue_date: z.string().min(1, "form.required_dbs_issue_date"),
+    dbs_issue_date: z
+      .string()
+      .nullable()
+      .refine((val) => val !== null && val.trim().length > 0, {
+        message: "form.required_dbs_issue_date",
+      }),
     certificate_number: z.string().min(1, "form.required_certificate_number"),
     dbs_reason: z.string().min(1, "form.required_dbs_reason"),
     availability: availabilitySchema,

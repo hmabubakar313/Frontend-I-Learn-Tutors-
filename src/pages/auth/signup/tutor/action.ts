@@ -91,7 +91,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
       dbs_check: parsed.dbs_check,
       dbs_issue_date: parsed.dbs_issue_date,
-      certificate_number: parsed.certificate_number,
+      certificate_number: String(parsed.certificate_number),
       dbs_reason: parsed.dbs_reason,
 
       availability: parsed.availability,
@@ -109,7 +109,7 @@ export async function action({ request }: ActionFunctionArgs) {
     return { error: null, message: "tutor-signup:form.success.message" };
   } catch (error) {
     if (error instanceof AxiosError) {
-      return { error: true, message: error.response?.data };
+      return { error: true, message: error.response };
     }
     return { error: true, message: String(error) };
   }
