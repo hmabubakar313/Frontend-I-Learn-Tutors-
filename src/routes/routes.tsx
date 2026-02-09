@@ -26,7 +26,6 @@ import TermsOfService from "@/components/TermsOfService";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
-import TutorRegisterSuccess from "@/pages/auth/signup/tutor/RegistrationSuccess";
 import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
@@ -218,12 +217,7 @@ const appRoutes = (
       <Route
         path={signupPath.tutor}
         lazy={() => import("@/pages/auth/signup/tutor")}
-      >
-        <Route
-          path={signupPath.tutor_success}
-          element={<TutorRegisterSuccess />}
-        />
-      </Route>
+      />
     </Route>
     <Route path={appPath.LOGIN} lazy={() => import("@/pages/auth/login")}>
       <Route

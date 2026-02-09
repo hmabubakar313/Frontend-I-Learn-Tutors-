@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigation } from "react-router-dom";
 import { parseErrorMessage } from "@/utils/new/errors";
 // import { parseErrorMessage } from "@/utils/parseErrorMessage";
 import useSnackbar from "./useSnackbar";
@@ -24,14 +25,15 @@ export default function useActionSnackbar({
 }: UseActionSnackbarProps) {
   const { showSnackbar } = useSnackbar();
   const { t } = useTranslation();
-
-  const hasHandledRef = useRef(false);
+  const navigation = useNavigation();
 
   useEffect(() => {
+    if (navigation.state != "idle") return;
     if (!actionData) return;
 
     if (actionData.error) {
-      if (!showNotificationOnError || hasHandledRef.current) return;
+      if (!showNotificationOnError) return;
+
       showSnackbar({
         message: parseErrorMessage(t(actionData.message)),
         AlertProps: { severity: "error" },
@@ -39,14 +41,12 @@ export default function useActionSnackbar({
     } else {
       onSuccess?.();
 
-      if (!showNotificationOnSuccess || hasHandledRef.current) return;
+      if (!showNotificationOnSuccess) return;
       showSnackbar({
         message: parseErrorMessage(t(actionData.message)),
         AlertProps: { severity: "success" },
       });
     }
-
-    hasHandledRef.current = true;
   }, [
     actionData,
     showSnackbar,
@@ -54,5 +54,6 @@ export default function useActionSnackbar({
     showNotificationOnSuccess,
     showNotificationOnError,
     t,
+    navigation.state,
   ]);
 }

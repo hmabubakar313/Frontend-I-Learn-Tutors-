@@ -129,6 +129,13 @@
     "success.message": "Tutor Registered Successfully"
   },
 
+  "form_errors": {
+    "validation_error": "Please fill in all required fields correctly.",
+    "email_exists": "This email is already registered. Please use a different email.",
+    "file_size_exceeded": "Uploaded file exceeds the 10MB size limit. Please upload a smaller file.",
+    "server_error": "An error occurred while processing your registration. Please try again later."
+  },
+
   "policies": {
     "payment_terms": {
       "checkbox.label": "<0>Payment terms</0> and confirm card authorization.",

@@ -4,31 +4,24 @@ import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useMemo, useState } from "react";
 import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import {
-  Outlet,
-  useActionData,
-  useMatch,
-  useNavigate,
-  useNavigation,
-  useSubmit,
-} from "react-router-dom";
+import { useFetcher, useNavigate } from "react-router-dom";
 import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
-import type { ActionDataOptions } from "@/hooks/useActionSnackbar";
-import useActionSnacbar from "@/hooks/useActionSnackbar";
+import useFetcherDataError from "@/hooks/useFetcherDataError";
+import useFetcherDataSnackbar from "@/hooks/useFetcherDataSnackbar";
 import useSnackbar from "@/hooks/useSnackbar";
 import type { OTPDTO } from "@/types/user";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../../VerifyOTP";
 import { getSlideDirection } from "../config";
-import { signupPath } from "../path";
 import AccountSetup from "./AccountSetup";
 import Availability from "./Availability";
 import { defaultValues, stepFields } from "./config";
 import Profile from "./Profile";
 import ProgressBar from "./ProgressBar";
+import RegistrationSuccessModal from "./RegistrationSuccessModal";
 import { type TutorSignupFormType, tutorSignupSchema } from "./schema";
 import TeachingAndProfile from "./TeachingAndProfile";
 import Verification from "./Verification";
@@ -44,15 +37,16 @@ export default function TutorForm() {
   const navigate = useNavigate();
   const theme = useTheme();
   const { showSnackbar } = useSnackbar();
-  const submit = useSubmit();
-  const actionData = useActionData() as ActionDataOptions;
-  const navigation = useNavigation();
+
+  const fetcher = useFetcher();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [availabilityStep, setAvailabilityStep] = useState<1 | 2>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
   const [isOTPLoading, setIsOTPLoading] = useState(false);
+  const [isRegisteredSuccessModal, setIsRegisteredSuccessModal] =
+    useState(false);
 
   const watchStepValues = useWatch({
     control: signupForm.control,
@@ -110,10 +104,7 @@ export default function TutorForm() {
 
         if (
           !response.success &&
-          (response?.message.includes("OTP already sent") ||
-            response?.message.includes(
-              "Please wait before requesting another OTP",
-            ))
+          response?.message.includes("Maximum OTP sends reached for today")
         ) {
           throw new Error(response.message);
         }
@@ -156,13 +147,12 @@ export default function TutorForm() {
             return;
           }
 
-          // ✅ Primitives
           formData.append(key, String(value));
         });
-
-        submit(formData, {
+        fetcher.submit(formData, {
           method: "POST",
           encType: "multipart/form-data",
+          action: ".",
         });
       })();
       return;
@@ -192,122 +182,111 @@ export default function TutorForm() {
     setStep((prev) => Math.max(prev - 1, 1) as 1 | 2 | 3 | 4 | 5);
   }
 
-  useActionSnacbar({
-    actionData,
+  useFetcherDataError({
+    fetcher: fetcher,
+    translationNamespace: "tutor-signup",
+  });
+
+  useFetcherDataSnackbar({
+    fetcher: fetcher,
     onSuccess: () => {
-      navigate("success", {
-        state: {
-          type: "tutor-register-success",
-          user: {
-            username: signupForm.getValues("username"),
-            email: signupForm.getValues("email"),
-          },
-        },
-        replace: true,
-      });
+      sessionStorage.setItem(
+        "tutorSignupSuccess",
+        JSON.stringify({
+          username: signupForm.getValues("username"),
+          email: signupForm.getValues("email"),
+        }),
+      );
+
+      setIsRegisteredSuccessModal(true);
     },
     showNotificationOnSuccess: false,
   });
 
-  const isActionInProgress =
-    isOTPLoading ||
-    navigation.state == "loading" ||
-    navigation.state == "submitting";
+  const isActionInProgress = isOTPLoading || fetcher.state == "submitting";
 
   const isButonDisabled = isActionInProgress || !isCurrentStepValid;
-
-  const tutorSuccessPath = useMatch({
-    path: `/${signupPath.main}/${signupPath.tutor}/${signupPath.tutor_success}`,
-  });
 
   return (
     <>
       <AuthWrapper sx={{ overflow: "hidden" }}>
-        {tutorSuccessPath ? (
-          <Outlet />
-        ) : (
-          <>
+        <Box
+          flex={1}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "30px",
+          }}
+        >
+          <Box>
             <Box
-              flex={1}
               sx={{
                 display: "flex",
-                flexDirection: "column",
-                gap: "30px",
+                alignItems: "center",
+                justifyContent: "space-between",
               }}
             >
-              <Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <IconButton
-                    sx={{
-                      width: 40,
-                      height: 40,
-                      bgcolor: theme.palette.button.secondary,
-                      "&:hover": {
-                        bgcolor: theme.palette.button.secondary,
-                        opacity: 0.9,
-                      },
-                    }}
-                    onClick={handleBack}
-                  >
-                    <ArrowBackIosNewRoundedIcon
-                      sx={{
-                        color: "#fff",
-                        width: 24,
-                        height: 24,
-                        rotate: i18n.language === "ar" ? "180deg" : "0deg",
-                      }}
-                    />
-                  </IconButton>
-
-                  <Typography fontWeight={600} variant="h5" fontSize={24}>
-                    {t("auth:register.title")}
-                  </Typography>
-                  <LanguageSwitcher />
-                </Box>
-                <ProgressBar step={step} />
-              </Box>
-
-              <Slide
-                key={step}
-                direction={getSlideDirection(isRTL(i18n.language), direction)}
-                timeout={350}
-                in={true}
-                mountOnEnter
-                unmountOnExit
-                style={{ display: "flex" }}
+              <IconButton
+                sx={{
+                  width: 40,
+                  height: 40,
+                  bgcolor: theme.palette.button.secondary,
+                  "&:hover": {
+                    bgcolor: theme.palette.button.secondary,
+                    opacity: 0.9,
+                  },
+                }}
+                onClick={handleBack}
               >
-                <Box
+                <ArrowBackIosNewRoundedIcon
                   sx={{
-                    flex: 1,
+                    color: "#fff",
+                    width: 24,
+                    height: 24,
+                    rotate: i18n.language === "ar" ? "180deg" : "0deg",
                   }}
-                >
-                  {steps[step]}
-                </Box>
-              </Slide>
-            </Box>
-
-            {step != 4 && (
-              <Box sx={{ textAlign: "center", mt: 4 }}>
-                <Button
-                  label={t(
-                    `tutor-signup:button.${step == 5 ? "submit" : "next"}`,
-                  )}
-                  variant="contained"
-                  sx={{ height: "45px", maxWidth: 390 }}
-                  fullWidth
-                  onClick={handleNext}
-                  disabled={isButonDisabled}
-                  isLoading={isActionInProgress}
                 />
-              </Box>
-            )}
-          </>
+              </IconButton>
+
+              <Typography fontWeight={600} variant="h5" fontSize={24}>
+                {t("auth:register.title")}
+              </Typography>
+              <LanguageSwitcher />
+            </Box>
+            <ProgressBar step={step} />
+          </Box>
+
+          <Slide
+            key={step}
+            direction={getSlideDirection(isRTL(i18n.language), direction)}
+            timeout={350}
+            in={true}
+            mountOnEnter
+            unmountOnExit
+            style={{ display: "flex" }}
+          >
+            <Box
+              sx={{
+                flex: 1,
+              }}
+            >
+              {steps[step]}
+            </Box>
+          </Slide>
+        </Box>
+
+        {step != 4 && (
+          <Box sx={{ textAlign: "center", mt: 4 }}>
+            <Button
+              label={t(`tutor-signup:button.${step == 5 ? "submit" : "next"}`)}
+              variant="contained"
+              sx={{ height: "45px", maxWidth: 390 }}
+              fullWidth
+              onClick={handleNext}
+              disabled={isButonDisabled}
+              isLoading={isActionInProgress}
+            />
+          </Box>
         )}
       </AuthWrapper>
 
@@ -323,6 +302,11 @@ export default function TutorForm() {
           setDirection("left");
           setStep((prev) => (prev + 1) as 1 | 2 | 3 | 4 | 5);
         }}
+      />
+      <RegistrationSuccessModal
+        isOpen={isRegisteredSuccessModal}
+        email={signupForm.getValues("email")}
+        username={signupForm.getValues("username")}
       />
     </>
   );

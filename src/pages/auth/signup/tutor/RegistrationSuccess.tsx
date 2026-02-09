@@ -1,6 +1,7 @@
 import { Alert, Box, Typography, useTheme } from "@mui/material";
+import { useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import DoubleTickIcon from "@/assets/icons/double-tick.svg?react";
 import LinkIcon from "@/assets/icons/link.svg?react";
 import MailIcon from "@/assets/icons/mail.svg?react";
@@ -8,25 +9,45 @@ import Button from "@/components/new/Button";
 import { StyledVerificationStatusChip } from "@/styled/global";
 
 type SuccessState = {
-  type: "tutor-register-success";
-  user: {
-    username: string;
-    email: string;
-  };
+  username: string;
+  email: string;
 };
+
+const STORAGE_KEY = "tutorSignupSuccess";
+
 export default function RegistrationSuccess() {
-  const location = useLocation();
-  const state = location.state as SuccessState | null;
   const theme = useTheme();
   const navigate = useNavigate();
 
   const { t } = useTranslation(["tutor-signup"]);
+  // ✅ Read once (safe)
+  const initialState = useMemo<SuccessState | null>(() => {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
 
-  if (!state || state.type !== "tutor-register-success") {
-    return <Navigate to="/register/tutor" replace />;
+    try {
+      return JSON.parse(raw) as SuccessState;
+    } catch {
+      return null;
+    }
+  }, []);
+  const [state] = useState(initialState);
+
+  console.log("initialState", initialState);
+
+  // ✅ Clear immediately after mount (handles refresh)
+  useEffect(() => {
+    if (initialState) {
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  }, [initialState]);
+
+  // 🚫 Block refresh / direct access
+  if (!state || !state.email || !state.username) {
+    return <Navigate to="/register" replace />;
   }
 
-  const { user } = state;
+  const { username, email } = state;
 
   return (
     <Box>
@@ -64,7 +85,7 @@ export default function RegistrationSuccess() {
         textAlign="center"
       >
         {t("tutor-signup:success.message", {
-          username: user.username,
+          username,
         })}
       </Typography>
 
@@ -109,7 +130,7 @@ export default function RegistrationSuccess() {
         >
           <Trans
             i18nKey="tutor-signup:success.confirmation_email_note"
-            values={{ email: user.email }}
+            values={{ email }}
           />
         </Typography>
       </Alert>
