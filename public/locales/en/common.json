@@ -210,7 +210,14 @@
     "password_strength.strong": "Strong",
 
     "errors": {
-      "invalid_credentials": "Invalid email or password"
+      "invalid_credentials": "Invalid email or password",
+      "invalid_token": "Invalid or expired reset link",
+      "something_went_wrong": "Something went wrong. Please try again"
+    },
+
+    "responses": {
+      "forgot_password_success": "If this email exists, a password reset link has been sent",
+      "password_reset_success": "Password reset successfully"
     }
   },
 
