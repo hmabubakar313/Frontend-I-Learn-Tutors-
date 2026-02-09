@@ -207,7 +207,11 @@
     "password_special_char": "Password must contain at least 1 special character",
     "password_strength.weak": "Weak",
     "password_strength.medium": "Medium",
-    "password_strength.strong": "Strong"
+    "password_strength.strong": "Strong",
+
+    "errors": {
+      "invalid_credentials": "Invalid email or password"
+    }
   },
 
   "common": {

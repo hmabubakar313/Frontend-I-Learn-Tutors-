@@ -7,14 +7,6 @@ export interface ActionReturn extends ActionDataOptions {
   user: UserDTO;
 }
 
-interface LoginErrorReturn {
-  detail: {
-    error: string;
-    message: string;
-    success: boolean;
-  };
-}
-
 const action = async ({ request }: ActionFunctionArgs) => {
   try {
     const data = await request.json();
@@ -26,11 +18,10 @@ const action = async ({ request }: ActionFunctionArgs) => {
       message: "Login successful",
       user: response.user,
     };
-  } catch (error: unknown) {
-    const err = error as LoginErrorReturn;
+  } catch {
     return {
       error: true,
-      message: err?.detail || "An error occurred during login",
+      message: "form.errors.invalid_credentials",
     };
   }
 };

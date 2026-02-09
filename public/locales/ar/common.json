@@ -207,7 +207,10 @@
     "password_special_char": "يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل",
     "password_strength.weak": "ضعيفة",
     "password_strength.medium": "متوسطة",
-    "password_strength.strong": "قوية"
+    "password_strength.strong": "قوية",
+    "errors": {
+      "invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+    }
   },
 
   "common": {

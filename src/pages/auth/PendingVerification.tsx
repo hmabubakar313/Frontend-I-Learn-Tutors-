@@ -21,6 +21,8 @@ export default function PendingVerification() {
 
   const { t } = useTranslation(["tutor-signup"]);
 
+  console.log("asdasdasdasdasd");
+
   if (!state || state.type !== "tutor-register-success") {
     return <Navigate to="/login" replace />;
   }
