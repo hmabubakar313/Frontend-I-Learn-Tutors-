@@ -1,10 +1,19 @@
-import { AxiosError } from "axios";
+import type { AxiosError } from "axios";
 import type { ActionFunctionArgs } from "react-router-dom";
 import ILearnApi from "@/api/ILearnApi";
+import { parseApiError } from "../parseApiError";
 
 type Base64FilePayload = {
   filename: string;
   content_base64: string;
+};
+
+type TutorErrorDTO = AxiosError & {
+  detail: {
+    success: boolean;
+    error: string;
+    message: string;
+  };
 };
 
 async function fileToBase64(file: File): Promise<Base64FilePayload> {
@@ -106,11 +115,17 @@ export async function action({ request }: ActionFunctionArgs) {
 
     await ILearnApi.post("tutor/register", payload);
 
-    return { error: null, message: "tutor-signup:form.success.message" };
-  } catch (error) {
-    if (error instanceof AxiosError) {
-      return { error: true, message: error.response };
-    }
-    return { error: true, message: String(error) };
+    return {
+      error: false,
+      message: "tutor-signup:tutor_registration_success",
+    };
+  } catch (error: unknown) {
+    const apiError = error as TutorErrorDTO;
+    const backendMessage = apiError.detail?.error || apiError.detail?.message;
+
+    return {
+      error: true,
+      message: `tutor-signup:form_errors.${parseApiError(backendMessage).code}`,
+    };
   }
 }

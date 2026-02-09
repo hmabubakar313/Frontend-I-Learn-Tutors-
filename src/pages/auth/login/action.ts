@@ -18,10 +18,10 @@ const action = async ({ request }: ActionFunctionArgs) => {
       message: "Login successful",
       user: response.user,
     };
-  } catch (error) {
+  } catch {
     return {
       error: true,
-      message: (error as Error).message || "Login failed",
+      message: "form.errors.invalid_credentials",
     };
   }
 };

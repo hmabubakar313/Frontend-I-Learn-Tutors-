@@ -2,7 +2,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, Typography } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useActionData, useNavigation, useSubmit } from "react-router-dom";
+import {
+  Navigate,
+  useActionData,
+  useNavigate,
+  useNavigation,
+  useSearchParams,
+  useSubmit,
+} from "react-router-dom";
 import z from "zod";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
@@ -33,6 +40,8 @@ export default function ResetPassword() {
   const submit = useSubmit();
   const actionData = useActionData() as ActionDataOptions;
   const navigation = useNavigation();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const { control, handleSubmit } = useForm({
     resolver: zodResolver(resetPasswordSchema),
@@ -43,6 +52,11 @@ export default function ResetPassword() {
     mode: "onChange",
   });
 
+  const email = searchParams.get("email");
+  const token = searchParams.get("token");
+
+  const isEmailValid = z.email().safeParse(email);
+
   const onSubmit = (data: { password: string; confirm_password: string }) => {
     submit(data, {
       method: "POST",
@@ -52,6 +66,11 @@ export default function ResetPassword() {
 
   useActionSnacbar({
     actionData,
+    onSuccess: () => {
+      navigate("/login", {
+        replace: true,
+      });
+    },
   });
 
   useFormSubmitOnEnter({
@@ -59,6 +78,10 @@ export default function ResetPassword() {
     onSubmit,
     isLoading: navigation.state === "submitting",
   });
+
+  if (!token || !email || !isEmailValid.success) {
+    return <Navigate to="/login" replace />;
+  }
 
   return (
     <AuthWrapper>

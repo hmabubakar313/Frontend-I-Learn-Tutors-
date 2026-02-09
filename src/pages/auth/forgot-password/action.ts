@@ -9,12 +9,12 @@ const action = async ({ request }: ActionFunctionArgs) => {
 
     return {
       error: false,
-      message: "Password reset email sent successfully",
+      message: "form.responses.forgot_password_success",
     };
-  } catch (error) {
+  } catch {
     return {
       error: true,
-      message: (error as Error).message || "Something went wrong",
+      message: "form.errors.invalid_credentials",
     };
   }
 };

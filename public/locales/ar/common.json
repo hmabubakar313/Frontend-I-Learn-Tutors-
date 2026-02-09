@@ -207,7 +207,18 @@
     "password_special_char": "يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل",
     "password_strength.weak": "ضعيفة",
     "password_strength.medium": "متوسطة",
-    "password_strength.strong": "قوية"
+    "password_strength.strong": "قوية",
+
+    "errors": {
+      "invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+      "invalid_token": "رابط إعادة التعيين غير صالح أو منتهي الصلاحية",
+      "something_went_wrong": "حدث خطأ ما. حاول مرة أخرى"
+    },
+
+    "responses": {
+      "forgot_password_success": "إذا كان هذا البريد الإلكتروني موجودًا، فقد تم إرسال رابط إعادة تعيين كلمة المرور",
+      "password_reset_success": "تم إعادة تعيين كلمة المرور بنجاح"
+    }
   },
 
   "common": {

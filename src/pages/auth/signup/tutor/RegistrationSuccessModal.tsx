@@ -1,35 +1,59 @@
-import { Alert, Box, Typography, useTheme } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Container,
+  Dialog,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import { Trans, useTranslation } from "react-i18next";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import DoubleTickIcon from "@/assets/icons/double-tick.svg?react";
 import LinkIcon from "@/assets/icons/link.svg?react";
 import MailIcon from "@/assets/icons/mail.svg?react";
 import Button from "@/components/new/Button";
 import { StyledVerificationStatusChip } from "@/styled/global";
 
-type SuccessState = {
-  type: "tutor-register-success";
-  user: {
-    username: string;
-    email: string;
-  };
-};
-export default function RegistrationSuccess() {
-  const location = useLocation();
-  const state = location.state as SuccessState | null;
+interface RegistrationSuccessModalProps {
+  isOpen: boolean;
+  email: string;
+  username: string;
+}
+
+export default function RegistrationSuccessModal({
+  isOpen,
+  email,
+  username,
+}: RegistrationSuccessModalProps) {
   const theme = useTheme();
+  const { t } = useTranslation(["tutor-signup"]);
   const navigate = useNavigate();
 
-  const { t } = useTranslation(["tutor-signup"]);
-
-  if (!state || state.type !== "tutor-register-success") {
-    return <Navigate to="/register/tutor" replace />;
-  }
-
-  const { user } = state;
-
   return (
-    <Box>
+    <Dialog
+      open={isOpen}
+      sx={{
+        "& .MuiBackdrop-root": {
+          bgcolor: "#F5F5F5",
+        },
+      }}
+      PaperComponent={Container}
+      slotProps={{
+        paper: {
+          sx: {
+            bgcolor: "#fff",
+            boxShadow: "none",
+            height: 810,
+            width: "100%",
+            maxWidth: "810px !important",
+            borderRadius: "20px",
+            minWidth: 320,
+
+            padding: "20px !important",
+          },
+        },
+      }}
+    >
       <Box
         sx={{
           width: 60,
@@ -64,14 +88,14 @@ export default function RegistrationSuccess() {
         textAlign="center"
       >
         {t("tutor-signup:success.message", {
-          username: user.username,
+          username,
         })}
       </Typography>
 
       <StyledVerificationStatusChip
         status="pending"
         variant="body2"
-        sx={{ fontSize: 12, justifySelf: "center", mt: "20px" }}
+        sx={{ fontSize: 12, mx: "auto", mt: "20px" }}
       >
         {t("tutor-signup:success.pending_status")}
       </StyledVerificationStatusChip>
@@ -109,7 +133,7 @@ export default function RegistrationSuccess() {
         >
           <Trans
             i18nKey="tutor-signup:success.confirmation_email_note"
-            values={{ email: user.email }}
+            values={{ email }}
           />
         </Typography>
       </Alert>
@@ -274,12 +298,12 @@ export default function RegistrationSuccess() {
           variant="contained"
           sx={{ height: "45px", width: 260 }}
           onClick={() =>
-            navigate("..", {
+            navigate("/dashboard", {
               replace: true,
             })
           }
         />
       </Box>
-    </Box>
+    </Dialog>
   );
 }
