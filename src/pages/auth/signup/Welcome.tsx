@@ -216,6 +216,7 @@ export default function Welcome() {
             sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
+            disabled={!userType}
           />
         </Box>
       </Box>
