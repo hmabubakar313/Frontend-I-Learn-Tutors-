@@ -67,21 +67,21 @@ export async function action({ request }: ActionFunctionArgs) {
     }
 
     const payload = {
-      username: parsed.username,
-      email: parsed.email,
-      dob: parsed.dob,
+      username: String(parsed.username),
+      email: String(parsed.email),
+      dob: String(parsed.dob),
       gender: parsed.gender,
       phoneData: parsed.phoneData,
-      isOtpVerified: parsed.isOtpVerified,
+      isOtpVerified: Boolean(parsed.isOtpVerified),
 
-      address_line1: parsed.address_line1,
-      address_line2: parsed.address_line2,
-      city: parsed.city,
+      address_line1: String(parsed.address_line1),
+      address_line2: String(parsed.address_line2),
+      city: String(parsed.city),
       postal_code: String(parsed.postal_code),
       country: parsed.country,
 
       experience_years: String(parsed.experience_years),
-      bio: parsed.bio,
+      bio: String(parsed.bio),
 
       cv: parsed.cv,
       certificate: parsed.certificate,
@@ -104,13 +104,13 @@ export async function action({ request }: ActionFunctionArgs) {
       dbs_reason: parsed.dbs_reason,
 
       availability: parsed.availability,
-      customAvailabilityNote: parsed.customAvailabilityNote,
+      customAvailabilityNote: String(parsed.customAvailabilityNote),
 
       hourly_rate: String(parsed.hourly_rate),
       currency: parsed.currency,
 
-      password: parsed.password,
-      confirm_password: parsed.confirm_password,
+      password: String(parsed.password),
+      confirm_password: String(parsed.confirm_password),
     };
 
     await ILearnApi.post("tutor/register", payload);

@@ -140,7 +140,7 @@ export default function PhoneTextField({
         country="gb"
         prefix="+"
         enableSearch
-        inputProps={{ id: name }}
+        inputProps={{ id: name, placeholder: "+44 7123 456789" }}
         {...props}
       />
       {error?.message ? (

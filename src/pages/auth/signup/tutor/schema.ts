@@ -38,10 +38,10 @@ export const tutorSignupSchema = z
       }),
     phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
-    address_line1: z.string().min(1, "form.required_address_line1"),
-    address_line2: z.string().optional(),
-    city: z.string().min(1, "form.required_city"),
-    postal_code: z.string().min(1, "form.required_postal_code"),
+    address_line1: z.string().trim().min(1, "form.required_address_line1"),
+    address_line2: z.string().trim().optional(),
+    city: z.string().trim().min(1, "form.required_city"),
+    postal_code: z.string().trim().min(1, "form.required_postal_code"),
     country: requiredCountrySchema,
     experience_years: z
       .string()
@@ -49,7 +49,11 @@ export const tutorSignupSchema = z
       .refine((val) => Number(val) >= 0, {
         message: "form.experience_years_must_be_positive",
       }),
-    bio: z.string().min(60, "form.required_bio").max(1000, "form.bio_too_long"),
+    bio: z
+      .string()
+      .trim()
+      .min(60, "form.required_bio")
+      .max(1000, "form.bio_too_long"),
 
     cv: z
       .instanceof(File, { error: "form.required_cv" })
@@ -122,8 +126,11 @@ export const tutorSignupSchema = z
       .refine((val) => val !== null && val.trim().length > 0, {
         message: "form.required_dbs_issue_date",
       }),
-    certificate_number: z.string().min(1, "form.required_certificate_number"),
-    dbs_reason: z.string().min(1, "form.required_dbs_reason"),
+    certificate_number: z
+      .string()
+      .trim()
+      .min(1, "form.required_certificate_number"),
+    dbs_reason: z.string().trim().min(1, "form.required_dbs_reason"),
     availability: availabilitySchema,
 
     customAvailabilityNote: z
