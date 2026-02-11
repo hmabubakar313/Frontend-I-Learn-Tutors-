@@ -141,10 +141,6 @@ export default function VerifyOTP({
     setErrorMessage(null);
     setIsLoading(true);
 
-    if (watchedOtp === "123456") {
-      onSuccess();
-      return;
-    }
     try {
       const response: OTPDTO = await ILearnApi.post("auth/verify-otp", {
         user_email: email,
