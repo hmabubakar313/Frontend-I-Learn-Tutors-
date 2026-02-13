@@ -98,6 +98,21 @@ export default function TutorForm() {
     if (step == 1 && !signupForm.getValues("isOtpVerified")) {
       try {
         setIsOTPLoading(true);
+
+        const checkUserExist: {
+          success: boolean;
+          exists: boolean;
+          email: string;
+          user_type: string;
+          message: string;
+        } = await ILearnApi.get(
+          `auth/check-user-exists?email=${signupForm.getValues("email")}`,
+        );
+
+        if (checkUserExist.exists) {
+          throw new Error(t("tutor-signup:form_errors.email_exists"));
+        }
+
         const response: OTPDTO = await ILearnApi.post("auth/send-otp", {
           user_email: signupForm.getValues("email"),
         });
