@@ -1,4 +1,11 @@
-import { Box, Button, Drawer } from "@mui/material";
+import { useUser } from "@clerk/clerk-react";
+import {
+  Avatar,
+  Box,
+  Button,
+  SwipeableDrawer,
+  Typography,
+} from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
@@ -6,16 +13,19 @@ import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
 import { useAuth } from "@/contexts/AuthContext";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import Sidebar from "./Sidebar";
+import { getDisplayName, getInitials, getRoleLabel } from "./utils";
 
 export const DRAWER_WIDTH_OPEN = 260;
 
 export default function AppDrawer() {
   const isDesktopScreen = useIsDesktopScreen();
-  const { isDrawerOpen, closeDrawer } = useDrawer();
+  const { isDrawerOpen, closeDrawer, openDrawer } = useDrawer();
   const { logout } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user, isLoaded } = useUser();
 
   const handleLogout = () => {
     const confirm = window.confirm("Are you sure?");
@@ -27,7 +37,7 @@ export default function AppDrawer() {
   };
 
   return (
-    <Drawer
+    <SwipeableDrawer
       sx={{
         zIndex: (theme) => theme.zIndex.drawer,
       }}
@@ -37,8 +47,8 @@ export default function AppDrawer() {
         paper: {
           sx: (theme) => ({
             py: 2,
-            borderTopRightRadius: "30px",
-            borderBottomRightRadius: "30px",
+            borderTopRightRadius: isDesktopScreen ? "30px" : 0,
+            borderBottomRightRadius: isDesktopScreen ? "30px" : 0,
             border: "none",
 
             [theme.breakpoints.up("md")]: {
@@ -56,36 +66,51 @@ export default function AppDrawer() {
         },
       }}
       open={isDrawerOpen}
+      onOpen={openDrawer}
       onClose={closeDrawer}
     >
       <Box
         sx={{
-          width: "100%",
+          mx: 2,
+          borderBottom: "2px solid #E5E5EF",
+          justifyContent: "center",
+          alignItems: "center",
           display: "flex",
-          justifyContent: "start",
+          flexDirection: "column",
+          py: "20px",
         }}
       >
         <Box
+          component="img"
           sx={{
-            width: "100%",
-            textAlign: "center",
-            display: "flex",
+            width: 68,
+          }}
+          src={LogoILearn}
+          alt="I Learn Tutors"
+          title="I Learn Tutors"
+        />
+        <Box
+          sx={{
+            display: { xs: "flex", md: "none" },
+            flexDirection: "column",
             justifyContent: "center",
+            gap: "1px",
             alignItems: "center",
-            py: "20px",
-            borderBottom: "2px solid #E5E5EF",
-            mx: 2,
+            mt: "20px",
           }}
         >
-          <Box
-            component="img"
-            sx={{
-              width: 68,
-            }}
-            src={LogoILearn}
-            alt="I Learn Tutors"
-            title="I Learn Tutors"
-          />
+          <Avatar
+            sx={{ width: 48, height: 48, border: "2px solid #287C74" }}
+            src={user?.imageUrl}
+          >
+            {getInitials(user)}
+          </Avatar>
+          <Typography fontWeight={500} fontSize={18} sx={{ mt: "10px" }}>
+            {isLoaded ? `${getDisplayName(user)}` : "Hello"}
+          </Typography>
+          <Typography variant="body1" fontSize={14} sx={{ color: "#4C4C4C" }}>
+            {t(getRoleLabel(user))}
+          </Typography>
         </Box>
       </Box>
 
@@ -93,7 +118,14 @@ export default function AppDrawer() {
         <Sidebar />
       </Box>
 
-      <Box sx={{ px: 2 }}>
+      <Box
+        sx={{
+          px: 2,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <Button
           disableRipple
           color="error"
@@ -103,7 +135,10 @@ export default function AppDrawer() {
           <LogoutIcon />
           {t("layout.logout.label")}
         </Button>
+        <Box sx={{ display: isDesktopScreen ? "none" : "block" }}>
+          <LanguageSwitcher />
+        </Box>
       </Box>
-    </Drawer>
+    </SwipeableDrawer>
   );
 }
