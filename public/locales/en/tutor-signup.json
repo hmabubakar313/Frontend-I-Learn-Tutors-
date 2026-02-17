@@ -133,7 +133,8 @@
     "validation_error": "Please fill in all required fields correctly.",
     "email_exists": "This email is already registered. Please use a different email.",
     "file_size_exceeded": "Uploaded file exceeds the 10MB size limit. Please upload a smaller file.",
-    "server_error": "An error occurred while processing your registration. Please try again later."
+    "server_error": "An error occurred while processing your registration. Please try again later.",
+    "minimum_5_characters": "String should have at least 5 characters"
   },
 
   "policies": {

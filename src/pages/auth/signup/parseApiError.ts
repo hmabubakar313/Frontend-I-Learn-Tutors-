@@ -2,6 +2,7 @@ export type ApiErrorCode =
   | "validation_error"
   | "email_exists"
   | "file_size_exceeded"
+  | "minimum_5_characters"
   | "server_error";
 
 const possibleErrorKeyMapping: Record<ApiErrorCode, string> = {
@@ -9,6 +10,7 @@ const possibleErrorKeyMapping: Record<ApiErrorCode, string> = {
   email_exists: "form_errors.email_exists",
   file_size_exceeded: "form_errors.file_size_exceeded",
   server_error: "form_errors.server_error",
+  minimum_5_characters: "form_errors.minimum_5_characters",
 };
 
 export function parseApiError(backendMessage?: string): {
@@ -42,6 +44,16 @@ export function parseApiError(backendMessage?: string): {
     return {
       code: "file_size_exceeded",
       messageKey: possibleErrorKeyMapping.file_size_exceeded,
+    };
+  }
+
+  if (
+    message.includes("at least 5 characters") ||
+    message.includes("minimum 5 characters")
+  ) {
+    return {
+      code: "minimum_5_characters",
+      messageKey: possibleErrorKeyMapping.minimum_5_characters,
     };
   }
 

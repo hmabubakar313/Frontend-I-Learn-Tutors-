@@ -38,7 +38,11 @@ export const tutorSignupSchema = z
       }),
     phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
-    address_line1: z.string().trim().min(1, "form.required_address_line1"),
+    address_line1: z
+      .string()
+      .trim()
+      .min(1, "form.required_address_line1")
+      .min(5, "form.minimum_5_characters"),
     address_line2: z.string().trim().optional(),
     city: z.string().trim().min(1, "form.required_city"),
     postal_code: z.string().trim().min(1, "form.required_postal_code"),
@@ -129,8 +133,13 @@ export const tutorSignupSchema = z
     certificate_number: z
       .string()
       .trim()
-      .min(1, "form.required_certificate_number"),
-    dbs_reason: z.string().trim().min(1, "form.required_dbs_reason"),
+      .min(1, "form.required_certificate_number")
+      .min(5, "form.minimum_5_characters"),
+    dbs_reason: z
+      .string()
+      .trim()
+      .min(1, "form.required_dbs_reason")
+      .min(10, "form.minimum_10_characters"),
     availability: availabilitySchema,
 
     customAvailabilityNote: z

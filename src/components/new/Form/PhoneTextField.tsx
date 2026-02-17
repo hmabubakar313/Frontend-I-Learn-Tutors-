@@ -138,9 +138,10 @@ export default function PhoneTextField({
       <StyledPhoneInput
         error={invalid}
         country="gb"
-        prefix="+"
+        // prefix="+"
         enableSearch
-        inputProps={{ id: name, placeholder: "+44 7123 456789" }}
+        // countryCodeEditable={false}
+        // inputProps={{ id: name, placeholder: "+44 7123 456789" }}
         {...props}
       />
       {error?.message ? (
