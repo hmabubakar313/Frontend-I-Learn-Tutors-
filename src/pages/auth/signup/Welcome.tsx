@@ -15,9 +15,9 @@ import StudentIcon from "@/assets/icons/avatar/ai-bot.svg?react";
 import TutorIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
 import ParentIcon from "@/assets/icons/avatar/parent.svg?react";
 import Button from "@/components/new/Button";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import type { UserRole } from "@/types/user";
 import AuthWrapper from "../AuthWrapper";
-
 import { signupPath } from "./path";
 
 export const shakeAnimation = {
@@ -32,7 +32,7 @@ export const shakeAnimation = {
 
 const StyledSelectRoleButton = styled(MUIButton, {
   shouldForwardProp: (prop) => prop !== "selected",
-})<{ selected: UserRole | null }>(({ selected }) => ({
+})<{ selected: UserRole | null }>(({ theme, selected }) => ({
   borderRadius: "20px",
   border: `2px solid ${
     selected === "parent"
@@ -43,8 +43,13 @@ const StyledSelectRoleButton = styled(MUIButton, {
           ? "#A168BE"
           : "transparent"
   }`,
-  // width: 238,
   height: 237,
+  [theme.breakpoints.down("sm")]: {
+    maxWidth: 171,
+    height: 170,
+    mx: "auto",
+    textAlign: "center",
+  },
   width: "100%",
   flexDirection: "column",
   gap: 10,
@@ -59,6 +64,7 @@ export default function Welcome() {
   const [shake, setShake] = useState(false);
   const [userType, setUserType] = useState<UserRole | null>(null);
   const navigate = useNavigate();
+  const isMobileScreen = useIsMobileScreen();
 
   function handleSelectRole(role: UserRole) {
     setUserType(role);
@@ -110,8 +116,8 @@ export default function Welcome() {
       >
         <IconButton
           sx={{
-            width: 40,
-            height: 40,
+            width: isMobileScreen ? 32 : 40,
+            height: isMobileScreen ? 32 : 40,
             bgcolor: theme.palette.button.secondary,
             "&:hover": {
               bgcolor: theme.palette.button.secondary,
@@ -147,7 +153,7 @@ export default function Welcome() {
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "24px",
+            gap: isMobileScreen ? "10px" : "24px",
           }}
         >
           <Box sx={{ flex: 1 }}>
@@ -157,7 +163,10 @@ export default function Welcome() {
               selected={userType === "parent" ? "parent" : null}
               disableRipple
             >
-              <ParentIcon />
+              <ParentIcon
+                width={isMobileScreen ? 140 : 225}
+                height={isMobileScreen ? 100 : 83}
+              />
             </StyledSelectRoleButton>
             <Typography
               fontSize={16}
@@ -177,7 +186,10 @@ export default function Welcome() {
               selected={userType === "tutor" ? "tutor" : null}
               disableRipple
             >
-              <TutorIcon width={167} height={167} />
+              <TutorIcon
+                width={isMobileScreen ? 121 : 167}
+                height={isMobileScreen ? 121 : 167}
+              />
             </StyledSelectRoleButton>
             <Typography
               fontSize={16}
@@ -189,14 +201,17 @@ export default function Welcome() {
               {t("auth:register.role.tutor.label")}
             </Typography>
           </Box>
-          <Box sx={{ flex: 1 }}>
+          <Box sx={{ flex: 1, textAlign: "center" }}>
             <StyledSelectRoleButton
               sx={{ bgcolor: theme.palette.semantic.accent3 }}
               onClick={() => handleSelectRole("student")}
               selected={userType === "student" ? "student" : null}
               disableRipple
             >
-              <StudentIcon width={167} height={167} />
+              <StudentIcon
+                width={isMobileScreen ? 121 : 167}
+                height={isMobileScreen ? 121 : 167}
+              />
             </StyledSelectRoleButton>
             <Typography
               fontSize={16}
