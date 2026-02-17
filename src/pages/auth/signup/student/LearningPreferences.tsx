@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import EarIcon from "@/assets/icons/ear.svg?react";
 import EyeIcon from "@/assets/icons/eye.svg?react";
 import HandIcon from "@/assets/icons/hand-full.svg?react";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import type { StudentSignupFormType } from "./schema";
 import type { LearningPreferenceType } from "./types";
 
@@ -53,6 +54,7 @@ export default function LearningPreferences({
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();
+  const isMobileScreen = useIsMobileScreen();
 
   const watchActive = watch("learning_preferences");
 
@@ -82,13 +84,16 @@ export default function LearningPreferences({
         {t("auth:register.form.learning_preferences")}{" "}
         <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
-      <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+      <Box sx={{ display: "flex", gap: "11px", flexWrap: "wrap" }}>
         {learningOptions.map((option) => (
-          <Box key={option.label}>
+          <Box
+            key={option.label}
+            {...(isMobileScreen && { sx: { flex: "1" } })}
+          >
             <Button
               sx={{
-                width: 86,
-                height: 86,
+                width: isMobileScreen ? "100%" : 86,
+                height: isMobileScreen ? 111 : 86,
                 borderRadius: "15px",
                 bgcolor: option.bgColor,
                 ...(watchActive.includes(option.value) && {
