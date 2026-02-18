@@ -11,12 +11,13 @@ import MotherIcon from "@/assets/icons/avatar/a-level.svg?react";
 import FatherIcon from "@/assets/icons/avatar/braintree-ai.svg?react";
 import GuardianIcon from "@/assets/icons/avatar/stage-2.svg?react";
 import Button from "@/components/new/Button";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import type { ParentSignupFormType } from "./schema";
 import type { ParentType } from "./type";
 
 const StyledSelectRoleButton = styled(MUIButton, {
   shouldForwardProp: (prop) => prop !== "selected",
-})<{ selected: ParentType | null }>(({ selected }) => ({
+})<{ selected: ParentType | null }>(({ selected, theme }) => ({
   borderRadius: "20px",
   border: `2px solid ${
     selected == "father"
@@ -29,6 +30,10 @@ const StyledSelectRoleButton = styled(MUIButton, {
   }`,
   height: 237,
   width: "100%",
+  [theme.breakpoints.down("sm")]: {
+    height: 110,
+    maxWidth: 112,
+  },
   flexDirection: "column",
   gap: 10,
   bgcolor: "#fff",
@@ -44,6 +49,7 @@ export default function ParentRoleSelection({
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const isMobileScreen = useIsMobileScreen();
 
   const parentType = signupForm.watch("parent_role") as ParentType;
 
@@ -66,9 +72,9 @@ export default function ParentRoleSelection({
       <Box
         sx={{
           display: "flex",
-          flexWrap: "wrap",
+          flexWrap: isMobileScreen ? "nowrap" : "wrap",
           alignItems: "center",
-          gap: "19px",
+          gap: isMobileScreen ? "9px" : "19px",
         }}
       >
         <Box sx={{ flex: 1 }}>

@@ -177,6 +177,8 @@
     "invalid_phone_number": "Invalid phone number",
     "required_policies": "You must accept the policies to proceed",
     "required_address_line1": "Address Line 1 is required",
+    "minimum_5_characters": "String should have at least 5 characters",
+    "minimum_10_characters": "String should have at least 10 characters",
     "required_city": "City is required",
     "required_postal_code": "Postal Code is required",
     "required_experience_years": "Select years of teaching experience",

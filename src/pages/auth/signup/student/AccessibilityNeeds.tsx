@@ -12,6 +12,7 @@ import AbcdIcon from "@/assets/icons/abcd.svg?react";
 import BookIcon from "@/assets/icons/book.svg?react";
 import HandIcon from "@/assets/icons/hand.svg?react";
 import PuzzleIcon from "@/assets/icons/puzzle.svg?react";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import type { StudentSignupFormType } from "./schema";
 import type { AccessibilityNeedType } from "./types";
 
@@ -61,6 +62,7 @@ export default function AccessibilityNeeds({
 }) {
   const { watch, setValue, getFieldState, formState, trigger } = form;
   const { t } = useTranslation();
+  const isMobileScreen = useIsMobileScreen();
 
   const watchActive = watch("accessibility_needs");
 
@@ -89,13 +91,16 @@ export default function AccessibilityNeeds({
         {t("auth:register.form.accessibility_needs")}{" "}
         <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
-      <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+      <Box sx={{ display: "flex", gap: "11px", flexWrap: "wrap" }}>
         {accessibilityOptions.map((option) => (
-          <Box key={option.label}>
+          <Box
+            key={option.label}
+            {...(isMobileScreen && { sx: { flex: "1" } })}
+          >
             <Button
               sx={{
-                width: 86,
-                height: 86,
+                width: isMobileScreen ? "100%" : 86,
+                height: isMobileScreen ? 80 : 86,
                 borderRadius: "15px",
                 bgcolor: option.bgColor,
                 ...(watchActive.includes(option.value) && {

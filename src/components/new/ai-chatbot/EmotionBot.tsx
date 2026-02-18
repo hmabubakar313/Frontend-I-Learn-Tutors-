@@ -1,11 +1,12 @@
 import { Backdrop, Box, IconButton } from "@mui/material";
 import { useState } from "react";
 import MaddleAIIcon from "@/assets/icons/avatar/maddle-ai.svg?react";
-
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import AIChatbot from "./AIChatbot";
 
 export default function EmotionBot() {
   const [isChatBotOpen, setIsChatBotOpen] = useState(false);
+  const isMobileScreen = useIsMobileScreen();
 
   return (
     <>
@@ -14,8 +15,8 @@ export default function EmotionBot() {
         aria-label="open ai assistant"
         sx={{
           bgcolor: "#EBE3A4",
-          width: 48,
-          height: 48,
+          width: isMobileScreen ? 42 : 48,
+          height: isMobileScreen ? 42 : 48,
           p: 0,
           "&:hover": {
             bgcolor: "#EBE3A4",
@@ -40,10 +41,10 @@ export default function EmotionBot() {
             },
             [theme.breakpoints.down("md")]: {
               position: "fixed",
-              left: 0,
-              top: 0,
-              bottom: 0,
-              right: 0,
+              top: "160px",
+              left: "20px",
+              bottom: "20px",
+              right: "20px",
             },
           })}
         >
