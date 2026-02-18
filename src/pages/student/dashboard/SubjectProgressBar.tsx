@@ -76,8 +76,7 @@ export default function SubjectProgressBar({
     <Box
       sx={{
         width: 100,
-        // minWidth: 110,
-        height: 320,
+        height: { xs: 223, md: 320 },
         position: "relative",
         backgroundImage:
           "repeating-linear-gradient(145deg, #E6E2E2 0, #E6E2E2 2px, transparent 2px, transparent 8px)",
@@ -86,8 +85,8 @@ export default function SubjectProgressBar({
     >
       <Box
         sx={{
-          width: 58,
-          height: 58,
+          width: { xs: 44, md: 58 },
+          height: { xs: 44, md: 58 },
           bgcolor: "#000",
           borderRadius: "50%",
           position: "absolute",
@@ -117,8 +116,8 @@ export default function SubjectProgressBar({
       {percentage > 10 && (
         <Box
           sx={{
-            width: "25px",
-            height: "25px",
+            width: { xs: "18px", md: "25px" },
+            height: { xs: "18px", md: "25px" },
             backgroundColor: "#C9C6E5",
             borderRadius: "50%",
             position: "absolute",

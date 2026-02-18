@@ -66,14 +66,14 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
       sx={{
         display: "flex",
         alignItems: "center",
-        borderRadius: "30px",
-        height: 95,
+        borderRadius: { xs: "25px", md: "30px" },
+        height: { xs: 78, md: 95 },
         background:
           bgColor ||
           theme.palette.semantic[meta.bgColor] ||
           theme.palette.background.paper,
         borderLeft: `6px solid ${progressColor || theme.palette.progress_bar[meta.progressColor] || theme.palette.primary.main}`,
-        p: 2.5,
+        p: { xs: 1.5, md: 2.5 },
         mb: 2,
         boxShadow: "0 1px 6px rgba(120, 120, 120, 0.07)",
         "& svg path": {
@@ -91,10 +91,14 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
         {IconComponent}
 
         <Box>
-          <Typography fontWeight={500} fontSize={16}>
+          <Typography fontWeight={500} fontSize={{ xs: 12, md: 16 }}>
             {title}
           </Typography>
-          <Typography fontWeight={500} fontSize={16} sx={{ color: "#767676" }}>
+          <Typography
+            fontWeight={500}
+            fontSize={{ xs: 12, md: 16 }}
+            sx={{ color: "#767676" }}
+          >
             {subTitle}
           </Typography>
         </Box>

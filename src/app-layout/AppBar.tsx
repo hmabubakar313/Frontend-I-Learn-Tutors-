@@ -35,9 +35,9 @@ export default function AppBar({ title }: AppBarProps) {
       alignItems="center"
       justifyContent="space-between"
       sx={{
-        m: "30px",
-        px: 4,
-        py: 2,
+        m: { xs: "20px", md: "30px" },
+        px: { xs: "20px", md: "30px" },
+        py: { xs: 1, md: 2 },
         borderRadius: 20,
         height: 80,
         bgcolor: "#fff",

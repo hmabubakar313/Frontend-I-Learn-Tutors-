@@ -28,7 +28,12 @@ export default function AssignmentAndQuizzesWidget() {
 
   return (
     <Box mt={4}>
-      <Typography variant="h6" fontSize={20} fontWeight={600} mb={2}>
+      <Typography
+        variant="h6"
+        fontSize={{ xs: 16, md: 20 }}
+        fontWeight={600}
+        mb={2}
+      >
         {t("dashboard:assignments_and_quizzes")}
       </Typography>
       {Array.isArray(data) &&

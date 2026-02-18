@@ -3,6 +3,7 @@ import MUICircularProgress, {
   type CircularProgressProps,
   circularProgressClasses,
 } from "@mui/material/CircularProgress";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import { type ProgressType, progressConfig } from "./config";
 
 interface MUICircularProgressProps extends CircularProgressProps {
@@ -25,6 +26,7 @@ export default function CircularProgress({
   ...props
 }: MUICircularProgressProps) {
   const theme = useTheme();
+  const isMobileScreen = useIsMobileScreen();
 
   const config = progressConfig[type];
 
@@ -48,7 +50,7 @@ export default function CircularProgress({
         {...props}
         enableTrackSlot
         variant="determinate"
-        size={size}
+        size={isMobileScreen ? 52 : size}
         thickness={thickness}
         value={value}
         sx={{
@@ -74,7 +76,12 @@ export default function CircularProgress({
       >
         {iconOverride
           ? iconOverride
-          : IconComponent && <IconComponent width={32} height={32} />}
+          : IconComponent && (
+              <IconComponent
+                width={isMobileScreen ? 22 : 32}
+                height={isMobileScreen ? 22 : 32}
+              />
+            )}
       </Box>
     </Box>
   );
