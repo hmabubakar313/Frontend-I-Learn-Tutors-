@@ -1,8 +1,10 @@
 import { useUser } from "@clerk/clerk-react";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import {
   Avatar,
   Box,
   Button,
+  IconButton,
   SwipeableDrawer,
   Typography,
 } from "@mui/material";
@@ -50,6 +52,8 @@ export default function AppDrawer() {
             borderTopRightRadius: isDesktopScreen ? "30px" : 0,
             borderBottomRightRadius: isDesktopScreen ? "30px" : 0,
             border: "none",
+            position: "relative",
+            height: "100dvh",
 
             [theme.breakpoints.up("md")]: {
               width: DRAWER_WIDTH_OPEN,
@@ -69,6 +73,19 @@ export default function AppDrawer() {
       onOpen={openDrawer}
       onClose={closeDrawer}
     >
+      <IconButton
+        sx={{
+          position: "absolute",
+          top: "20px",
+          right: "20px",
+          width: 20,
+          height: 20,
+          display: { xs: "block", md: "none" },
+        }}
+        onClick={closeDrawer}
+      >
+        <CloseRoundedIcon sx={{ color: "#DC060A" }} />
+      </IconButton>
       <Box
         sx={{
           mx: 2,

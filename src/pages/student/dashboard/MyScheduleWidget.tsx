@@ -17,7 +17,7 @@ export default function MyScheduleWidget() {
 
   return (
     <Box mt={6}>
-      <Typography variant="h6" fontWeight={600} fontSize={20}>
+      <Typography variant="h6" fontWeight={600} fontSize={{ xs: 16, md: 20 }}>
         {t("dashboard:my_schedule")}
       </Typography>
 
@@ -48,7 +48,10 @@ function ScheduleUI({ data }: ScheduleTableProps) {
             alignItems: "flex-start",
           }}
         >
-          <Typography fontSize={16} sx={{ width: 50, flexShrink: 0 }}>
+          <Typography
+            fontSize={{ xs: 12, md: 16 }}
+            sx={{ width: 50, flexShrink: 0 }}
+          >
             {hour}:00
           </Typography>
           <Box sx={{ flex: 1, minWidth: 0 }}>

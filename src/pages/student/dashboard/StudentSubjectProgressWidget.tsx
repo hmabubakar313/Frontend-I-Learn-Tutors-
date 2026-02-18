@@ -29,15 +29,23 @@ export default function StudentSubjectProgressWidget() {
             title={t(`dashboard:${item.title}`)}
             progress={item.percentage}
             key={item.id}
-            sx={{ mt: item.id === 1 ? 0 : -5 }}
+            sx={{ mt: item.id === 1 ? 0 : { xs: "-20px", md: "-30px" } }}
           >
-            <Typography variant="body1" fontSize={16}>
+            <Typography variant="body1" fontSize={{ xs: 10, md: 16 }}>
               {item.completed}/{item.total} {t("dashboard:lectures_completed")}
             </Typography>
             <AvatarGroup max={4} sx={{ width: "fit-content", mt: 2 }}>
               {Array.isArray(item.avatars) &&
                 item.avatars.map((avatar) => (
-                  <Avatar key={avatar} alt="I learn" src={avatar} />
+                  <Avatar
+                    key={avatar}
+                    alt="I learn"
+                    src={avatar}
+                    sx={{
+                      width: { xs: 26, md: 40 },
+                      height: { xs: 26, md: 40 },
+                    }}
+                  />
                 ))}
             </AvatarGroup>
           </SubjectCard>

@@ -9,8 +9,11 @@ import {
 import { useTranslation } from "react-i18next";
 import DoubleTickIcon from "@/assets/icons/double-tick.svg?react";
 
-const BorderLinearProgress = styled(LinearProgress)(() => ({
+const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
   height: 10,
+  [theme.breakpoints.down("sm")]: {
+    height: 7,
+  },
   borderRadius: 5,
   [`&.${linearProgressClasses.colorPrimary}`]: {
     backgroundColor: "#fff",
@@ -28,17 +31,17 @@ export default function TodayCompletedCard() {
     <Card
       sx={{
         bgcolor: "#27B5A717",
-        px: 4,
+        px: { xs: "20px", md: "30px" },
         py: 2,
         boxShadow: "none",
         borderRadius: "45px",
         mt: 3,
-        height: 176,
+        height: { xs: 130, md: 176 },
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <DoubleTickIcon />
-        <Typography fontWeight={600} fontSize={20}>
+        <Typography fontWeight={600} fontSize={{ xs: 16, md: 20 }}>
           {t("dashboard:completed_modules_today")}
         </Typography>
       </Box>
@@ -47,7 +50,7 @@ export default function TodayCompletedCard() {
         <Typography
           variant="h4"
           fontWeight={600}
-          fontSize={32}
+          fontSize={{ xs: 26, md: 32 }}
           color="#287C74"
           mb={1}
         >
