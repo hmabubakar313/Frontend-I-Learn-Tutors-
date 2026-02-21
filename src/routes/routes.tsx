@@ -26,7 +26,8 @@ import TermsOfService from "@/components/TermsOfService";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
-import LandingPage from "@/pages/LandingPage";
+// import LandingPage from "@/pages/LandingPage";
+import LandingPage from "@/pages/landing/Landing";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
@@ -235,6 +236,7 @@ const appRoutes = (
     />
 
     {/* Old Routes  */}
+    {/* <Route path="/" element={<LandingPage />} /> */}
     <Route path="/" element={<LandingPage />} />
     <Route path="/subscription" element={<SubscriptionTiers />} />
 

@@ -1,0 +1,17 @@
+{
+  "nav-items": {
+    "home": "Home",
+    "my-plans": "My Plans",
+    "donate": "Donate",
+    "assignments": "Assignments",
+    "worksheets": "Worksheets"
+  },
+  "button.free_trial": "Free Trial",
+  "button.sign_in": "Sign In",
+  "button.apply_as_tutor": "Apply as Tutor",
+  "hero": {
+    "subtitle": "UK Curriculum Specialists • Ages 5-16",
+    "title": "Transform Learning Achieve <span>Excellence</span>",
+    "description": "Join thousands of students achieving their academic goals with personalised tutoring and intelligent learning support."
+  }
+}
