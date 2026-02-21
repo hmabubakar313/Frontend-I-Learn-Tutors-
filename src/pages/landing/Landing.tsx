@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
 import Header from "./Header";
 import Hero from "./Hero";
+import MissionHighlights from "./MissionHighlights";
 
 export default function Landing() {
   const { isLoading } = useRedirectBasedOnRole();
@@ -18,6 +19,7 @@ export default function Landing() {
     >
       <Header />
       <Hero />
+      <MissionHighlights />
       {Array.from({ length: 8 }).map((_, idx) => (
         <PlaceholderContent key={idx} />
       ))}

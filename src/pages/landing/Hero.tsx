@@ -55,10 +55,10 @@ export default function Hero() {
             fontWeight={800}
             sx={{
               color: "#0D1216",
-              mt: i18n.language == "ar" ? "40px" : 0,
+              mt: i18n.dir() === "rtl" ? "40px" : 0,
             }}
             lineHeight={
-              i18n.language === "ar"
+              i18n.dir() === "rtl"
                 ? { xs: "40px", md: "100px" }
                 : { xs: "40px", md: "64px" }
             }
