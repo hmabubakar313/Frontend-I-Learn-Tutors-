@@ -75,7 +75,7 @@ export default function Header() {
         zIndex: 1100,
       }}
     >
-      <Container maxWidth="xl">
+      <Container maxWidth="2xl">
         <AppBar
           position="static"
           elevation={0}

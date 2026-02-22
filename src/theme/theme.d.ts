@@ -6,6 +6,10 @@ import type {
 } from "@mui/material/styles";
 
 declare module "@mui/material/styles" {
+  interface BreakpointOverrides {
+    "2xl": true;
+  }
+
   interface PaletteOptions extends PaletteOptionsMUI {
     button: {
       primary: string;
@@ -29,6 +33,7 @@ declare module "@mui/material/styles" {
       accent2: string;
       accent3: string;
       accent4: string;
+      accent5: string;
     };
 
     keystage: {

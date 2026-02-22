@@ -1,8 +1,13 @@
 import { Box } from "@mui/material";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
+import About from "./About";
 import Header from "./Header";
 import Hero from "./Hero";
 import MissionHighlights from "./MissionHighlights";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Landing() {
   const { isLoading } = useRedirectBasedOnRole();
@@ -20,6 +25,7 @@ export default function Landing() {
       <Header />
       <Hero />
       <MissionHighlights />
+      <About />
       {Array.from({ length: 8 }).map((_, idx) => (
         <PlaceholderContent key={idx} />
       ))}

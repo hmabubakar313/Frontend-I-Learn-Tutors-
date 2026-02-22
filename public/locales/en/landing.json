@@ -16,6 +16,27 @@
   },
   "mission-highlights": {
     "title": "Supporting Vulnerable Students Worldwide",
-    "description": "At I Learn Tutor, we believe every child deserves quality education — regardless of their background. Our programs connect passionate tutors with students who need academic support the most."
+    "description": "At I Learn Tutor, we believe every child deserves quality education — regardless of their background. Our programs connect passionate tutors with students who need academic support the most.",
+    "education_for_all.title": "Education for All",
+    "education_for_all.description": "Bridging gaps through online learning access, ensuring no student is left behind regardless of location or circumstance.",
+    "community_impact.title": "Community Impact",
+    "community_impact.description": "Partnering with NGOs to empower underprivileged learners and create lasting educational opportunities.",
+    "transparency.title": "Transparency",
+    "transparency.description": "100% of sponsorships go directly to learning resources, with full accountability and regular updates."
+  },
+  "about": {
+    "title": "About I Learn Tutor",
+    "description": "I Learn Tutor was founded with a mission to redefine learning for students across the world. Through our interactive online platform, UK-certified tutors provide personalized lessons, measurable progress tracking, and continuous academic support.",
+    "qualified-tutors.title": "Qualified <br /> Tutors",
+    "qualified-tutors.subtitle": "UK-certified educators",
+
+    "affordable-learning.title": "Affordable <br /> Learning",
+    "affordable-learning.subtitle": "Accessible pricing for all",
+
+    "proven-outcomes.title": "Proven <br /> Outcomes",
+    "proven-outcomes.subtitle": "Measurable student success",
+
+    "continuous-support.title": "Continuous <br /> Support",
+    "continuous-support.subtitle": "Always here to help"
   }
 }

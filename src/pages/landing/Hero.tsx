@@ -40,7 +40,7 @@ export default function Hero() {
       <Box sx={{ flex: 1 }}>
         <Container
           sx={{ zIndex: 2, pt: "40px", textAlign: "center", maxWidth: "900px" }}
-          maxWidth="lg"
+          maxWidth="2xl"
         >
           <Typography
             fontSize={{ xs: 14, md: 16 }}
