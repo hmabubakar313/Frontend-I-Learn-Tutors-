@@ -38,5 +38,27 @@
 
     "continuous-support.title": "دعم مستمر",
     "continuous-support.subtitle": "دائمًا هنا للمساعدة"
+  },
+  "learning-journey": {
+    "title": "كل ما يحتاجه طفلك للتفوق",
+    "subtitle": "أدوات ودعم شامل لضمان النجاح الأكاديمي في كل خطوة من رحلة التعلم.",
+
+    "expert-tutors.title": "معلمون خبراء 1:1",
+    "expert-tutors.description": "دروس مخصصة مصممة لتلبية احتياجات كل متعلم وسرعته الفريدة.",
+
+    "achievement-tracking.title": "تتبع الإنجازات",
+    "achievement-tracking.description": "عرض التقدم في الوقت الفعلي مع تحليلات وتقارير مفصلة.",
+
+    "video-sessions.title": "جلسات الفيديو",
+    "video-sessions.description": "دروس تفاعلية لفهم أفضل ومشاركة أكبر.",
+
+    "flexible-scheduling.title": "جدولة مرنة",
+    "flexible-scheduling.description": "تعلم وفقًا لسرعتك ووقتك، مما يتيح دمج التعليم في حياتك.",
+
+    "practice-resources.title": "موارد التدريب",
+    "practice-resources.description": "أوراق عمل غير محدودة ومواد تدريبية للمرحلة الأساسية.",
+
+    "assessment-tools.title": "أدوات التقييم",
+    "assessment-tools.description": "اختبارات منتظمة لتقييم نمو التعلم والفهم."
   }
 }

@@ -5,6 +5,7 @@ import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
 import About from "./About";
 import Header from "./Header";
 import Hero from "./Hero";
+import LearningJourney from "./LearningJourney";
 import MissionHighlights from "./MissionHighlights";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +27,7 @@ export default function Landing() {
       <Hero />
       <MissionHighlights />
       <About />
+      <LearningJourney />
       {Array.from({ length: 8 }).map((_, idx) => (
         <PlaceholderContent key={idx} />
       ))}

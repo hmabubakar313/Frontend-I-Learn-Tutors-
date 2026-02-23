@@ -80,7 +80,7 @@ export default function About() {
         ref={logoRef}
         sx={{
           position: "relative",
-          width: { xs: "80%", md: "50%", lg: "45%" },
+          width: { xs: "100%", md: "50%", lg: "45%" },
           maxWidth: "724px",
           pr: "20px",
         }}
@@ -120,16 +120,13 @@ export default function About() {
           <Typography
             fontSize={{ xs: 24, md: 44 }}
             textAlign={{ xs: "center", md: "left" }}
-            fontWeight={700}
-            sx={{ color: "#0D1216" }}
           >
             {t("landing:about.title")}
           </Typography>
           <Typography
             fontSize={{ xs: 18, md: 24 }}
             textAlign={{ xs: "center", md: "left" }}
-            fontWeight={600}
-            sx={{ color: "#767676" }}
+            light
           >
             {t("landing:about.description")}
           </Typography>

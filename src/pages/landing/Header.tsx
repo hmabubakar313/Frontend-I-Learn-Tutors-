@@ -11,7 +11,7 @@ import { navItems } from "./config";
 import MobileMenuIconButton from "./MobileMenuIconButton";
 
 export default function Header() {
-  const { t } = useTranslation(["landing"]);
+  const { t, i18n } = useTranslation(["landing"]);
   const headerRef = useRef<HTMLDivElement>(null);
   const theme = useTheme();
   const navigate = useNavigate();
@@ -116,7 +116,10 @@ export default function Header() {
                     color: theme.palette.primary.main,
                     fontSize: 20,
                     fontWeight: 700,
-                    fontFamily: "Nunito, sans-serif",
+                    fontFamily:
+                      i18n.language == "ar"
+                        ? "'Noto Sans Arabic', sans-serif"
+                        : "Nunito, sans-serif",
                     whiteSpace: "nowrap",
                   }}
                 >

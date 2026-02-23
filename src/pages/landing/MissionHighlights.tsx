@@ -8,7 +8,7 @@ import TiltCard from "./TiltCard";
 import Typography from "./Typography";
 
 export default function MissionHighlights() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const theme = useTheme();
   const cardsRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,22 +50,18 @@ export default function MissionHighlights() {
     <Box sx={{ bgcolor: "#fff", py: 4 }} ref={containerRef}>
       <Container maxWidth="xl">
         <Typography
-          fontWeight={700}
           fontSize={{ xs: 24, md: 44 }}
           textAlign={{ xs: "center", md: "left" }}
-          sx={{ color: "#0D1216" }}
         >
           {t("landing:mission-highlights.title")}
         </Typography>
 
         <Typography
-          fontWeight={600}
           fontSize={{ xs: 18, md: 24 }}
           textAlign={{ xs: "center", md: "left" }}
+          light
           sx={{
-            color: "#767676",
             maxWidth: "1000px",
-            mt: i18n.dir() === "rtl" ? 4 : 0,
           }}
         >
           {t("landing:mission-highlights.description")}
@@ -101,11 +97,7 @@ export default function MissionHighlights() {
               >
                 {t(`landing:mission-highlights.${item.title}`)}
               </Typography>
-              <Typography
-                fontSize={{ xs: 18, md: 22 }}
-                fontWeight={600}
-                sx={{ color: "#767676" }}
-              >
+              <Typography fontSize={{ xs: 18, md: 22 }} light>
                 {t(`landing:mission-highlights.${item.description}`)}
               </Typography>
             </TiltCard>

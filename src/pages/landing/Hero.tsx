@@ -9,7 +9,7 @@ import Button from "@/components/new/Button";
 import Typography from "./Typography";
 
 export default function Hero() {
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const heroRef = useRef<HTMLDivElement>(null);
@@ -44,7 +44,7 @@ export default function Hero() {
         >
           <Typography
             fontSize={{ xs: 14, md: 16 }}
-            sx={{ color: "#767676" }}
+            light
             fontWeight={700}
             mb={{ xs: "14px", md: 0 }}
           >
@@ -53,29 +53,17 @@ export default function Hero() {
           <Typography
             fontSize={{ xs: 38, md: 64 }}
             fontWeight={800}
-            sx={{
-              color: "#0D1216",
-              mt: i18n.dir() === "rtl" ? "40px" : 0,
-            }}
-            lineHeight={
-              i18n.dir() === "rtl"
-                ? { xs: "40px", md: "100px" }
-                : { xs: "40px", md: "64px" }
-            }
+            lineHeight={{ xs: "40px", md: "64px" }}
             className="title-text"
           >
             <Trans
               i18nKey="landing:hero.title"
               components={{
-                span: <span style={{ color: "#A168BE" }} />,
+                span: <span style={{ color: "#A168BE", display: "block" }} />,
               }}
             />
           </Typography>
-          <Typography
-            fontSize={22}
-            fontWeight={800}
-            sx={{ color: "#767676", mt: "30px" }}
-          >
+          <Typography fontSize={22} fontWeight={800} light sx={{ mt: "30px" }}>
             {t("landing:hero.description")}
           </Typography>
 

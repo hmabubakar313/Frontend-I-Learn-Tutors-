@@ -38,5 +38,27 @@
 
     "continuous-support.title": "Continuous <br /> Support",
     "continuous-support.subtitle": "Always here to help"
+  },
+  "learning-journey": {
+    "title": "Everything Your Child Needs to Excel",
+    "subtitle": "Comprehensive tools and support to ensure academic success at every step of the learning journey.",
+
+    "expert-tutors.title": "Expert 1:1 Tutors",
+    "expert-tutors.description": "Personalized lessons designed for each learner's unique needs and pace.",
+
+    "achievement-tracking.title": "Achievement Tracking",
+    "achievement-tracking.description": "View progress in real-time with detailed analytics and reports.",
+
+    "video-sessions.title": "Video Sessions",
+    "video-sessions.description": "Interactive lessons for better understanding and engagement.",
+
+    "flexible-scheduling.title": "Flexible Scheduling",
+    "flexible-scheduling.description": "Learn at your own pace and time, fitting education into your life.",
+
+    "practice-resources.title": "Practice Resources",
+    "practice-resources.description": "Unlimited worksheets and key stage practice materials.",
+
+    "assessment-tools.title": "Assessment Tools",
+    "assessment-tools.description": "Regular quizzes to evaluate learning growth and comprehension."
   }
 }
