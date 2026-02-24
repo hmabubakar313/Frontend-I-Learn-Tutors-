@@ -1,5 +1,9 @@
 import type { Theme } from "@mui/material";
 import type { FunctionComponent, SVGProps } from "react";
+import GCSEIcon from "@/assets/icons/avatar/a-level.svg?react";
+import Keystage1Icon from "@/assets/icons/avatar/ai-bot.svg?react";
+import Keystage2Icon from "@/assets/icons/avatar/stage-2.svg?react";
+import Keystage3Icon from "@/assets/icons/avatar/stage-3.svg?react";
 import CommunityIcon from "@/assets/icons/landing/community.svg?react";
 import EducationIcon from "@/assets/icons/landing/education.svg?react";
 import TransparencyIcon from "@/assets/icons/landing/transparency.svg?react";
@@ -14,6 +18,7 @@ import ExpertTutor from "@/assets/images/landing/expert-tutors.png";
 import PracticeResources from "@/assets/images/landing/practice.png";
 import FlexibleScheduling from "@/assets/images/landing/scheduling.png";
 import VideoSessions from "@/assets/images/landing/video-sessions.png";
+import { DirectImpactSVG, MeasurableSVG, TranparentSVG } from "./SVGIcons";
 
 export interface NavbarItemConfig {
   label: string;
@@ -26,7 +31,7 @@ export interface CommonCardConfig {
   title: string;
   description: string;
   Icon: FunctionComponent<SVGProps<SVGSVGElement>>;
-  bgColor: keyof Theme["palette"]["semantic"];
+  bgColor?: keyof Theme["palette"]["semantic"];
 }
 
 export const navItems: NavbarItemConfig[] = [
@@ -124,5 +129,67 @@ export const learningJourneySteps: LearningJourneyCardConfig[] = [
     icon: AssessmentTools,
     bgColor: "#D3F9D8",
     textColor: "#287C74",
+  },
+];
+
+interface NationalCurriculumItemConfig
+  extends Omit<CommonCardConfig, "bgColor"> {
+  bgColor: keyof Theme["palette"]["keystage"];
+  tag: string;
+}
+
+export const nationalCurriculumItems: NationalCurriculumItemConfig[] = [
+  {
+    id: 1,
+    title: "key-stage-1.title",
+    description: "key-stage-1.description",
+    bgColor: "aLevels_bg",
+    tag: "key-stage-1.tag",
+    Icon: Keystage1Icon,
+  },
+  {
+    id: 2,
+    title: "key-stage-2.title",
+    description: "key-stage-2.description",
+    bgColor: "stage4_bg",
+    tag: "key-stage-2.tag",
+    Icon: Keystage2Icon,
+  },
+  {
+    id: 3,
+    title: "key-stage-3.title",
+    description: "key-stage-3.description",
+    bgColor: "stage3_bg",
+    tag: "key-stage-3.tag",
+    Icon: Keystage3Icon,
+  },
+  {
+    id: 4,
+    title: "gcse.title",
+    description: "gcse.description",
+    bgColor: "stage2_bg",
+    tag: "gcse.tag",
+    Icon: GCSEIcon,
+  },
+];
+
+export const educationSummaryItems: CommonCardConfig[] = [
+  {
+    id: 1,
+    title: "direct-impact.title",
+    description: "direct-impact.description",
+    Icon: DirectImpactSVG,
+  },
+  {
+    id: 2,
+    title: "transparent.title",
+    description: "transparent.description",
+    Icon: TranparentSVG,
+  },
+  {
+    id: 3,
+    title: "measurable.title",
+    description: "measurable.description",
+    Icon: MeasurableSVG,
   },
 ];

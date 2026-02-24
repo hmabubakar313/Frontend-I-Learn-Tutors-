@@ -3,10 +3,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
 import About from "./About";
+import EducationSummary from "./EducationSummary";
 import Header from "./Header";
 import Hero from "./Hero";
 import LearningJourney from "./LearningJourney";
 import MissionHighlights from "./MissionHighlights";
+import NationalCurriculum from "./NationalCurriculum";
+import PracticeSessions from "./PracticeSessions";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +31,9 @@ export default function Landing() {
       <MissionHighlights />
       <About />
       <LearningJourney />
+      <NationalCurriculum />
+      <PracticeSessions />
+      <EducationSummary />
       {Array.from({ length: 8 }).map((_, idx) => (
         <PlaceholderContent key={idx} />
       ))}

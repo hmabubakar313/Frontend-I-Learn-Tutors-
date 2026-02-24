@@ -29,36 +29,56 @@
     "description": "تأسست I Learn Tutor بهدف إعادة تعريف التعلم للطلاب في جميع أنحاء العالم. من خلال منصتنا التفاعلية عبر الإنترنت، يقدم المعلمون المعتمدون من المملكة المتحدة دروسًا مخصصة، وتتبع تقدم قابل للقياس، ودعم أكاديمي مستمر.",
     "qualified-tutors.title": "معلمون مؤهلون",
     "qualified-tutors.subtitle": "معلمون معتمدون من المملكة المتحدة",
-
     "affordable-learning.title": "تعلم بأسعار معقولة",
     "affordable-learning.subtitle": "أسعار ميسرة للجميع",
-
     "proven-outcomes.title": "نتائج مثبتة",
     "proven-outcomes.subtitle": "نجاح الطلاب قابل للقياس",
-
     "continuous-support.title": "دعم مستمر",
     "continuous-support.subtitle": "دائمًا هنا للمساعدة"
   },
   "learning-journey": {
     "title": "كل ما يحتاجه طفلك للتفوق",
     "subtitle": "أدوات ودعم شامل لضمان النجاح الأكاديمي في كل خطوة من رحلة التعلم.",
-
     "expert-tutors.title": "معلمون خبراء 1:1",
     "expert-tutors.description": "دروس مخصصة مصممة لتلبية احتياجات كل متعلم وسرعته الفريدة.",
-
     "achievement-tracking.title": "تتبع الإنجازات",
     "achievement-tracking.description": "عرض التقدم في الوقت الفعلي مع تحليلات وتقارير مفصلة.",
-
     "video-sessions.title": "جلسات الفيديو",
     "video-sessions.description": "دروس تفاعلية لفهم أفضل ومشاركة أكبر.",
-
     "flexible-scheduling.title": "جدولة مرنة",
     "flexible-scheduling.description": "تعلم وفقًا لسرعتك ووقتك، مما يتيح دمج التعليم في حياتك.",
-
     "practice-resources.title": "موارد التدريب",
     "practice-resources.description": "أوراق عمل غير محدودة ومواد تدريبية للمرحلة الأساسية.",
-
     "assessment-tools.title": "أدوات التقييم",
     "assessment-tools.description": "اختبارات منتظمة لتقييم نمو التعلم والفهم."
+  },
+  "national-curriculum": {
+    "title": "متوافق مع المنهج الوطني البريطاني",
+    "description": "توفر منصتنا دروسًا منظمة ومتوافقة مع المنهج الدراسي للطلاب من المرحلة الأساسية 1 إلى GCSE — لضمان الاتساق الأكاديمي والتقدم.",
+    "key-stage-1.title": "المرحلة الأساسية 1",
+    "key-stage-1.description": "اللغة الإنجليزية، الرياضيات، العلوم",
+    "key-stage-1.tag": "العمر 05-07",
+    "key-stage-2.title": "المرحلة الأساسية 2",
+    "key-stage-2.description": "المواد الأساسية + الحوسبة",
+    "key-stage-2.tag": "العمر 07-11",
+    "key-stage-3.title": "المرحلة الأساسية 3",
+    "key-stage-3.description": "المنهج الموسع",
+    "key-stage-3.tag": "العمر 11-14",
+    "gcse.title": "GCSE",
+    "gcse.description": "التحضير للامتحانات",
+    "gcse.tag": "العمر 14-17"
+  },
+  "practice-sessions": {
+    "title": "جلسات التدريب للمرحلة الأساسية وأوراق العمل غير المحدودة",
+    "description": "دعم الطلاب خطوة بخطوة — في أي وقت، وفي أي مكان.",
+    "button.learn-more": "تعرف على المزيد",
+    "button.explore-learning": "استكشف مواد التعلم",
+    "key-stage-pratice.title": "تدريب المرحلة الأساسية وأوراق الامتحانات السابقة",
+    "key-stage-pratice.description": "الوصول إلى مواد تدريبية شاملة متوافقة مع معايير المنهج البريطاني.",
+    "worksheets-library.title": "مكتبة أوراق العمل مع إمكانية التحميل",
+    "worksheets-library.description": "تحميل أوراق العمل غير المحدودة للتدريب في أي وقت يناسبك.",
+    "all-sessions.title": "تشمل جميع الجلسات",
+    "real-tutors.title": "معلمون حقيقيون والوصول إلى الفيديو",
+    "performance-feedback.title": "تقارير تقييم الأداء"
   }
 }
