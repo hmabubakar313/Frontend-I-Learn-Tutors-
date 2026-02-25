@@ -1,6 +1,6 @@
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { Box, IconButton } from "@mui/material";
+import { Box, Container, IconButton } from "@mui/material";
 import Slider, { type Settings } from "react-slick";
 import CommentIcon from "@/assets/icons/comment.svg?react";
 import ParentFeedbackImg from "@/assets/images/landing/feedback.png";
@@ -8,12 +8,17 @@ import Typography from "./Typography";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 
 export default function ParentFeedback() {
   const { t, i18n } = useTranslation();
   const sliderRef = useRef<Slider | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobileScreen();
 
   const settings: Settings = {
     dots: false,
@@ -24,38 +29,68 @@ export default function ParentFeedback() {
     slidesToScroll: 1,
     initialSlide: 1,
     centerMode: true,
-    centerPadding: "200px",
+    centerPadding: isMobile ? "15px" : "200px",
     autoplay: true,
     autoplaySpeed: 3000,
   };
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
+          end: "bottom 20%",
+        },
+      });
+
+      tl.fromTo(
+        ".heading",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+      ).fromTo(
+        ".description",
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+        "-=0.4",
+      );
+    },
+    { scope: containerRef },
+  );
+
   return (
-    <Box sx={{ bgcolor: "#fff", py: "60px" }}>
-      <Typography
-        maxWidth="xl"
-        sx={{ mx: "auto" }}
-        textAlign={{ xs: "center", md: "left" }}
-        fontSize={{ xs: 24, md: 44 }}
-      >
-        {t("landing:feedback.title")}
-      </Typography>
-      <Typography
-        maxWidth="xl"
-        sx={{ mx: "auto" }}
-        light
-        textAlign={{ xs: "center", md: "left" }}
-        fontSize={{ xs: 18, md: 24 }}
-      >
-        {t("landing:feedback.description")}
-      </Typography>
+    <Box sx={{ bgcolor: "#fff", py: "60px" }} ref={containerRef}>
+      <Container maxWidth="xl">
+        <Typography
+          textAlign={{ xs: "center", md: "left" }}
+          fontSize={{ xs: 24, md: 44 }}
+          className="heading"
+        >
+          {t("landing:feedback.title")}
+        </Typography>
+
+        <Typography
+          light
+          textAlign={{ xs: "center", md: "left" }}
+          fontSize={{ xs: 18, md: 24 }}
+          className="description"
+        >
+          {t("landing:feedback.description")}
+        </Typography>
+      </Container>
+
       <Box sx={{ mt: "20px" }}>
         <Slider ref={sliderRef} {...settings}>
           {Array.from({ length: 10 }).map((_, index) => (
-            <Box key={index} sx={{ px: 1 }}>
+            <Box key={index} sx={{ px: { xs: 0.5, md: 1 } }}>
               <Box
                 sx={{
                   height: "40px",
-                  ml: "180px",
-
+                  ml: { xs: 0, md: "180px" },
+                  ...(isMobile && {
+                    display: "flex",
+                    justifyContent: "end",
+                  }),
                   "& svg": {
                     "& path": {
                       fill: (theme) =>
@@ -68,7 +103,13 @@ export default function ParentFeedback() {
               >
                 <CommentIcon />
               </Box>
-              <Box sx={{ display: "flex", gap: { xs: "10px", md: "15px" } }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "column", md: "row" },
+                  gap: { xs: "10px", md: "15px" },
+                }}
+              >
                 <Box
                   component="img"
                   src={ParentFeedbackImg}
@@ -76,18 +117,18 @@ export default function ParentFeedback() {
                   title="Parent Feedback"
                   sx={{
                     width: { xs: "100%", md: 281 },
-                    height: 332,
-                    objectFit: "contain",
+                    height: { xs: 200, md: 332 },
+                    objectFit: "cover",
+                    borderRadius: { xs: "20px", md: 0 },
                   }}
                 />
                 <Box
                   sx={{
-                    bgcolor: "red",
                     flex: 1,
                     borderRadius: "40px",
-                    height: 332,
-                    py: "20px",
-                    px: "30px",
+                    height: { xs: "auto", md: 332 },
+                    py: { xs: "16px", md: "20px" },
+                    px: { xs: "16px", md: "30px" },
                     backgroundColor: (theme) =>
                       theme.palette.semantic[
                         `accent${(index % 5) + 1}` as keyof typeof theme.palette.semantic
@@ -95,9 +136,10 @@ export default function ParentFeedback() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
+                    gap: { xs: "12px", md: 0 },
                   }}
                 >
-                  <Typography fontSize={{ xs: 20, md: 24 }} fontWeight={400}>
+                  <Typography fontSize={{ xs: 14, md: 24 }} fontWeight={400}>
                     I absolutely love using this app to celebrate my loved ones
                     and make them feel special. It creates a space where I can
                     share meaningful moments, send thoughtful gestures, and stay
@@ -112,17 +154,24 @@ export default function ParentFeedback() {
                         alignItems: "center",
                         gap: 1,
                         mt: "10px",
+                        flexWrap: "wrap",
                       }}
                     >
-                      <Typography fontSize={{ xs: 20, md: 24 }}>
+                      <Typography fontSize={{ xs: 16, md: 24 }}>
                         Emily Thomson
                       </Typography>
                       <Box sx={{ display: "flex", gap: "3px" }}>
                         {Array.from({ length: 5 }).map((_, starIndex) => (
-                          <Box key={starIndex}>
+                          <Box
+                            key={starIndex}
+                            sx={{
+                              width: { xs: 20, md: 30 },
+                              height: { xs: 19, md: 29 },
+                            }}
+                          >
                             <svg
-                              width="30"
-                              height="29"
+                              width="100%"
+                              height="100%"
                               viewBox="0 0 30 29"
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
@@ -140,8 +189,8 @@ export default function ParentFeedback() {
                                   y2="14.2728"
                                   gradientUnits="userSpaceOnUse"
                                 >
-                                  <stop stop-color="#FCD635" />
-                                  <stop offset="1" stop-color="#F7A928" />
+                                  <stop stopColor="#FCD635" />
+                                  <stop offset="1" stopColor="#F7A928" />
                                 </linearGradient>
                               </defs>
                             </svg>
@@ -149,7 +198,7 @@ export default function ParentFeedback() {
                         ))}
                       </Box>
                     </Box>
-                    <Typography fontSize={{ xs: 18, md: 22 }} fontWeight={400}>
+                    <Typography fontSize={{ xs: 14, md: 22 }} fontWeight={400}>
                       CTO, Innovative Crop.
                     </Typography>
                   </Box>

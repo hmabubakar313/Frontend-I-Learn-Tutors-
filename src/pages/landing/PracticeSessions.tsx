@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 import { FileSVG, PDFSVG, PerformanceSVG, VideoPlaySVG } from "./SVGIcons";
 import Typography from "./Typography";
 
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function PracticeSessions() {
   const { t } = useTranslation();
+  const isMobileScreen = useIsMobileScreen();
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const subtitleRef = useRef<HTMLDivElement>(null);
@@ -132,7 +134,9 @@ export default function PracticeSessions() {
           </Typography>
         </div>
 
-        <Box sx={{ bgcolor: "#fff", borderRadius: "60px", p: "20px" }}>
+        <Box
+          sx={{ bgcolor: "#fff", borderRadius: "60px", p: "20px", mt: "30px" }}
+        >
           <Grid container spacing="30px">
             <Grid
               ref={card1Ref}
@@ -311,6 +315,9 @@ export default function PracticeSessions() {
                 <Button
                   label={t("landing:practice-sessions.button.explore-learning")}
                   variant="contained"
+                  {...(isMobileScreen && {
+                    fullWidth: true,
+                  })}
                 />
               </Box>
             </Grid>

@@ -1,15 +1,13 @@
 import { useGSAP } from "@gsap/react";
 import { Box, Chip, Container, Grid, useTheme } from "@mui/material";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import Stage3AvatarIcon from "@/assets/icons/avatar/stage-3.svg?react";
 import { nationalCurriculumItems } from "./config";
 import OrbitAnimation from "./OrbitAnimation";
 import TiltCard from "./TiltCard";
 import Typography from "./Typography";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function NationalCurriculum() {
   const { t } = useTranslation();
@@ -131,8 +129,14 @@ export default function NationalCurriculum() {
         </Box>
 
         <Box sx={{ mt: "30px", position: "relative" }}>
-          <Container maxWidth="md" disableGutters>
-            <Grid container spacing="30px">
+          <Container maxWidth="md" disableGutters sx={{ position: "relative" }}>
+            <Box
+              sx={{ position: "absolute", right: 0, top: "-130px", zIndex: 1 }}
+            >
+              <Stage3AvatarIcon width={169} height={169} />
+            </Box>
+
+            <Grid container spacing="30px" sx={{ mt: { xs: "120px", lg: 0 } }}>
               {nationalCurriculumItems.map((item, index) => (
                 <Grid size={{ xs: 12, md: 6 }} key={item.id}>
                   <Box
@@ -185,20 +189,21 @@ export default function NationalCurriculum() {
                 </Grid>
               ))}
             </Grid>
+            <Box
+              ref={orbitRef}
+              sx={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                pointerEvents: "none",
+                opacity: 0,
+                display: { xs: "none", md: "block" },
+              }}
+            >
+              <OrbitAnimation />
+            </Box>
           </Container>
-          <Box
-            ref={orbitRef}
-            sx={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              pointerEvents: "none",
-              opacity: 0,
-            }}
-          >
-            <OrbitAnimation />
-          </Box>
         </Box>
       </Container>
     </Box>

@@ -96,5 +96,33 @@
   "feedback": {
     "title": "What Parents Are Saying",
     "description": "Real feedback from families around the world."
+  },
+  "children-learning": {
+    "title": "Ready to Transform Your Child's Learning?",
+    "description": "Join thousands of parents and students benefiting from expert tutoring, structured lessons, and global support.",
+    "button.start-trial": "Start Trial",
+    "button.talk-advisor": "Talk to an Advisor",
+    "subscription.label": "No credit card required • Cancel anytime • 7-day free trial"
+  },
+  "footer": {
+    "description": "Empowering students worldwide with quality education and expert tutoring.",
+    "copyright.label": " I Learn Tutors®Besiny’s World of Adventures® Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny’s World of Adventures® all associated characters are created and owned by the founder.Unauthorised use, reproduction, distribution, or imitation is strictly prohibited. © I Learn Tutors® | © Besiny’s World of Adventures®All rights reserved.",
+    "quick-links": {
+      "title": "Quick Links",
+      "home": "Home",
+      "about": "About Us",
+      "curriculum": "Curriculum",
+      "contact": "Contact"
+    },
+    "resources": {
+      "title": "Resources",
+      "faqs": "FAQs",
+      "blog": "Privacy Policy",
+      "support": "Term of Services",
+      "help-center": "Help Center"
+    },
+    "contact-info": {
+      "title": "Contact Info"
+    }
   }
 }

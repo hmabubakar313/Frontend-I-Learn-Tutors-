@@ -193,3 +193,17 @@ export const educationSummaryItems: CommonCardConfig[] = [
     Icon: MeasurableSVG,
   },
 ];
+
+export const quickLinks = [
+  { label: "home", path: "/" },
+  { label: "about", path: "/" },
+  { label: "curriculum", path: "/" },
+  { label: "contact", path: "/" },
+];
+
+export const resourcesLinks = [
+  { label: "faqs", path: "/" },
+  { label: "blog", path: "/" },
+  { label: "support", path: "/" },
+  { label: "help-center", path: "/" },
+];

@@ -3,7 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
 import About from "./About";
+import ChildrenLearning from "./ChildrenLearning";
 import EducationSummary from "./EducationSummary";
+import Footer from "./Footer";
 import Header from "./Header";
 import Hero from "./Hero";
 import LearningJourney from "./LearningJourney";
@@ -36,6 +38,8 @@ export default function Landing() {
       <PracticeSessions />
       <EducationSummary />
       <ParentFeedback />
+      <ChildrenLearning />
+      <Footer />
     </Box>
   );
 }
