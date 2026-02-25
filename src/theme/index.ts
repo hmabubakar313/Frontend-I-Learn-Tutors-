@@ -3,6 +3,17 @@ import { createTheme } from "@mui/material";
 export function appTheme(language: string = "en") {
   const isArabic = language === "ar";
   return createTheme({
+    breakpoints: {
+      values: {
+        xs: 0,
+        sm: 600,
+        md: 900,
+        lg: 1200,
+        xl: 1536,
+        "2xl": 1920,
+      },
+    },
+
     palette: {
       mode: "light",
 
@@ -30,6 +41,7 @@ export function appTheme(language: string = "en") {
         accent2: "#FEEFE1",
         accent3: "#F7E5FF",
         accent4: "#EAF5FF",
+        accent5: "#F9ECFF",
       },
 
       progress_bar: {

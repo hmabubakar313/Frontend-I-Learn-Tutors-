@@ -1,0 +1,128 @@
+{
+  "nav-items": {
+    "home": "Home",
+    "my-plans": "My Plans",
+    "donate": "Donate",
+    "assignments": "Assignments",
+    "worksheets": "Worksheets"
+  },
+  "button.free_trial": "Free Trial",
+  "button.sign_in": "Sign In",
+  "button.apply_as_tutor": "Apply as Tutor",
+  "hero": {
+    "subtitle": "UK Curriculum Specialists • Ages 5-16",
+    "title": "Transform Learning Achieve <span>Excellence</span>",
+    "description": "Join thousands of students achieving their academic goals with personalised tutoring and intelligent learning support."
+  },
+  "mission-highlights": {
+    "title": "Supporting Vulnerable Students Worldwide",
+    "description": "At I Learn Tutor, we believe every child deserves quality education — regardless of their background. Our programs connect passionate tutors with students who need academic support the most.",
+    "education_for_all.title": "Education for All",
+    "education_for_all.description": "Bridging gaps through online learning access, ensuring no student is left behind regardless of location or circumstance.",
+    "community_impact.title": "Community Impact",
+    "community_impact.description": "Partnering with NGOs to empower underprivileged learners and create lasting educational opportunities.",
+    "transparency.title": "Transparency",
+    "transparency.description": "100% of sponsorships go directly to learning resources, with full accountability and regular updates."
+  },
+  "about": {
+    "title": "About I Learn Tutor",
+    "description": "I Learn Tutor was founded with a mission to redefine learning for students across the world. Through our interactive online platform, UK-certified tutors provide personalized lessons, measurable progress tracking, and continuous academic support.",
+    "qualified-tutors.title": "Qualified <br /> Tutors",
+    "qualified-tutors.subtitle": "UK-certified educators",
+    "affordable-learning.title": "Affordable <br /> Learning",
+    "affordable-learning.subtitle": "Accessible pricing for all",
+    "proven-outcomes.title": "Proven <br /> Outcomes",
+    "proven-outcomes.subtitle": "Measurable student success",
+    "continuous-support.title": "Continuous <br /> Support",
+    "continuous-support.subtitle": "Always here to help"
+  },
+  "learning-journey": {
+    "title": "Everything Your Child Needs to Excel",
+    "subtitle": "Comprehensive tools and support to ensure academic success at every step of the learning journey.",
+    "expert-tutors.title": "Expert 1:1 Tutors",
+    "expert-tutors.description": "Personalized lessons designed for each learner's unique needs and pace.",
+    "achievement-tracking.title": "Achievement Tracking",
+    "achievement-tracking.description": "View progress in real-time with detailed analytics and reports.",
+    "video-sessions.title": "Video Sessions",
+    "video-sessions.description": "Interactive lessons for better understanding and engagement.",
+    "flexible-scheduling.title": "Flexible Scheduling",
+    "flexible-scheduling.description": "Learn at your own pace and time, fitting education into your life.",
+    "practice-resources.title": "Practice Resources",
+    "practice-resources.description": "Unlimited worksheets and key stage practice materials.",
+    "assessment-tools.title": "Assessment Tools",
+    "assessment-tools.description": "Regular quizzes to evaluate learning growth and comprehension."
+  },
+  "national-curriculum": {
+    "title": "Aligned with the UK National Curriculum",
+    "description": "Our platform provides structured, curriculum-aligned lessons for students from Key Stage 1 to GCSE — ensuring academic consistency and progress.",
+    "key-stage-1.title": "Key Stage 1",
+    "key-stage-1.description": "English, Maths, Science",
+    "key-stage-1.tag": "Age 05-07",
+    "key-stage-2.title": "Key Stage 2",
+    "key-stage-2.description": "Core + Computing",
+    "key-stage-2.tag": "Age 07-11",
+    "key-stage-3.title": "Key Stage 3",
+    "key-stage-3.description": "Extended Curriculum",
+    "key-stage-3.tag": "Age 11-14",
+    "gcse.title": "GCSE",
+    "gcse.description": "Exam Preparation",
+    "gcse.tag": "Age 14-17"
+  },
+  "practice-sessions": {
+    "title": "Key Stage Practice Sessions & Unlimited Worksheets",
+    "description": "Supporting students step by step — anytime, anywhere.",
+    "button.learn-more": "Learn More",
+    "button.explore-learning": "Explore Learning Material",
+    "key-stage-pratice.title": "Key Stage Practice & Past Papers",
+    "key-stage-pratice.description": "Access comprehensive practice materials aligned with UK curriculum standards.",
+    "worksheets-library.title": "Worksheets Library with Download Access",
+    "worksheets-library.description": "Download unlimited worksheets for practice at your convenience.",
+    "all-sessions.title": "All sessions include",
+    "real-tutors.title": "Real Tutors & Video Access",
+    "performance-feedback.title": "Performance Feedback Reports"
+  },
+  "education-summary": {
+    "title": "Help Vulnerable Students Access Quality Education",
+    "description": "Every lesson you take helps fund educational programs for underprivileged students across Africa and Asia. Together, we can create equal learning opportunities for all.",
+    "button.donate": "Donate Now",
+    "button.subscribe": "Subscribe Pro",
+    "direct-impact.title": "Direct Student Impact",
+    "direct-impact.description": "100% of funds go directly to students in need.",
+    "transparent.title": "Transparent Reporting",
+    "transparent.description": "Regular updates on student progress and outcomes",
+    "measurable.title": "Measurable Results",
+    "measurable.description": "Track the real-world impact of your contribution"
+  },
+  "feedback": {
+    "title": "What Parents Are Saying",
+    "description": "Real feedback from families around the world."
+  },
+  "children-learning": {
+    "title": "Ready to Transform Your Child's Learning?",
+    "description": "Join thousands of parents and students benefiting from expert tutoring, structured lessons, and global support.",
+    "button.start-trial": "Start Trial",
+    "button.talk-advisor": "Talk to an Advisor",
+    "subscription.label": "No credit card required • Cancel anytime • 7-day free trial"
+  },
+  "footer": {
+    "description": "Empowering students worldwide with quality education and expert tutoring.",
+    "copyright.label": " I Learn Tutors®Besiny’s World of Adventures® Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny’s World of Adventures® all associated characters are created and owned by the founder.Unauthorised use, reproduction, distribution, or imitation is strictly prohibited. © I Learn Tutors® | © Besiny’s World of Adventures®All rights reserved.",
+    "quick-links": {
+      "title": "Quick Links",
+      "home": "Home",
+      "about": "About Us",
+      "curriculum": "Curriculum",
+      "contact": "Contact"
+    },
+    "resources": {
+      "title": "Resources",
+      "faqs": "FAQs",
+      "blog": "Privacy Policy",
+      "support": "Term of Services",
+      "help-center": "Help Center"
+    },
+    "contact-info": {
+      "title": "Contact Info"
+    }
+  }
+}

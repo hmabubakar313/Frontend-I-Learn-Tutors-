@@ -258,7 +258,7 @@ export default function TutorForm() {
                     color: "#fff",
                     width: 24,
                     height: 24,
-                    rotate: i18n.language === "ar" ? "180deg" : "0deg",
+                    rotate: i18n.dir() == "rtl" ? "180deg" : "0deg",
                   }}
                 />
               </IconButton>

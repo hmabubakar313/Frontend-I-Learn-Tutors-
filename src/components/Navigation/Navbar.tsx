@@ -1,4 +1,4 @@
-import { SignInButton } from "@clerk/clerk-react";
+import { useClerk } from "@clerk/clerk-react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
@@ -71,7 +71,12 @@ const MobileMenu: React.FC = () => {
       {isOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 transition-opacity"
+          role="button"
+          tabIndex={0}
           onClick={() => setIsOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" || e.key === "Enter") setIsOpen(false);
+          }}
         />
       )}
 
@@ -177,6 +182,8 @@ const MobileMenu: React.FC = () => {
 
 // Header Component
 const Header: React.FC = () => {
+  const { redirectToSignIn } = useClerk();
+
   return (
     <header className="bg-white/95 backdrop-blur-sm fixed w-[80vw] md:w-[94vw] top-0 z-40 border-b border-gray-100 mx-[40px] mt-[40px] rounded-[60px] shadow-sm h-[80px]">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
@@ -206,8 +213,11 @@ const Header: React.FC = () => {
             </button>
 
             {/* Sign In Button - Desktop */}
-            <button className="hidden md:flex items-center gap-1 bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-full font-semibold text-sm transition-all shadow-md hover:shadow-lg">
-              <SignInButton />
+            <button
+              onClick={() => redirectToSignIn()}
+              className="hidden md:flex items-center gap-1 bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-full font-semibold text-sm transition-all shadow-md hover:shadow-lg"
+            >
+              Sign In
             </button>
 
             {/* Mobile Menu Toggle */}
