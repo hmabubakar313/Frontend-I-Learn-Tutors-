@@ -9,6 +9,7 @@ import Hero from "./Hero";
 import LearningJourney from "./LearningJourney";
 import MissionHighlights from "./MissionHighlights";
 import NationalCurriculum from "./NationalCurriculum";
+import ParentFeedback from "./ParentFeedback";
 import PracticeSessions from "./PracticeSessions";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,64 +35,7 @@ export default function Landing() {
       <NationalCurriculum />
       <PracticeSessions />
       <EducationSummary />
-      {Array.from({ length: 8 }).map((_, idx) => (
-        <PlaceholderContent key={idx} />
-      ))}
-    </Box>
-  );
-}
-
-function PlaceholderContent() {
-  return (
-    <Box sx={{ maxWidth: 600, mx: "auto", my: 4, px: 2 }}>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto
-        obcaecati dolores asperiores sunt. Laudantium labore et officia libero.
-        Hic quos quam unde eius omnis asperiores eaque deleniti? Adipisci,
-        quibusdam accusantium!
-      </p>
+      <ParentFeedback />
     </Box>
   );
 }

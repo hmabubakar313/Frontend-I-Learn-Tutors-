@@ -80,5 +80,21 @@
     "all-sessions.title": "تشمل جميع الجلسات",
     "real-tutors.title": "معلمون حقيقيون والوصول إلى الفيديو",
     "performance-feedback.title": "تقارير تقييم الأداء"
+  },
+  "education-summary": {
+    "title": "مساعدة الطلاب الضعفاء في الوصول إلى تعليم عالي الجودة",
+    "description": "كل درس تتلقاه يساعد في تمويل البرامج التعليمية للطلاب المحرومين في جميع أنحاء إفريقيا وآسيا. معًا، يمكننا خلق فرص تعليمية متساوية للجميع.",
+    "button.donate": "تبرع الآن",
+    "button.subscribe": "اشترك في Pro",
+    "direct-impact.title": "تأثير مباشر على الطلاب",
+    "direct-impact.description": "100% من الأموال تذهب مباشرة إلى الطلاب المحتاجين.",
+    "transparent.title": "التقارير الشفافة",
+    "transparent.description": "تحديثات منتظمة حول تقدم الطلاب ونتائجهم",
+    "measurable.title": "نتائج قابلة للقياس",
+    "measurable.description": "تتبع التأثير الفعلي لمساهمتك"
+  },
+  "feedback": {
+    "title": "ماذا يقول الآباء",
+    "description": "تعليقات حقيقية من العائلات حول العالم."
   }
 }

@@ -86,16 +86,15 @@
     "description": "Every lesson you take helps fund educational programs for underprivileged students across Africa and Asia. Together, we can create equal learning opportunities for all.",
     "button.donate": "Donate Now",
     "button.subscribe": "Subscribe Pro",
-
     "direct-impact.title": "Direct Student Impact",
     "direct-impact.description": "100% of funds go directly to students in need.",
-
-
     "transparent.title": "Transparent Reporting",
     "transparent.description": "Regular updates on student progress and outcomes",
-
-
     "measurable.title": "Measurable Results",
     "measurable.description": "Track the real-world impact of your contribution"
+  },
+  "feedback": {
+    "title": "What Parents Are Saying",
+    "description": "Real feedback from families around the world."
   }
 }
