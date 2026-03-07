@@ -165,6 +165,8 @@
     "required_learning_preferences": "اختر تفضيل تعلم واحد على الأقل",
     "required_government_id": "الهوية الحكومية مطلوبة",
     "required_profile_picture": "الصورة الشخصية مطلوبة",
+    "required_signature": "التوقيع مطلوب",
+    "invalid_signature": "تنسيق التوقيع غير صالح",
     "required_email": "البريد الإلكتروني مطلوب",
     "invalid_email": "بريد إلكتروني غير صالح",
     "username_too_short": "اسم المستخدم يجب ألا يقل عن 5 أحرف",

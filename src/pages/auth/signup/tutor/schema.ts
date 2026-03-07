@@ -98,6 +98,13 @@ export const tutorSignupSchema = z
         "form.required_profile_picture",
       ),
 
+    signature: z
+      .string()
+      .min(1, "form.required_signature")
+      .refine((val) => val.startsWith("data:image/png;base64,"), {
+        message: "form.invalid_signature",
+      }),
+
     government_id: z
       .instanceof(File, { error: "form.required_government_id" })
       .nullable()

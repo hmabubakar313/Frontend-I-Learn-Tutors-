@@ -165,6 +165,8 @@
     "required_learning_preferences": "Select at least one learning preference",
     "required_government_id": "Government ID is required",
     "required_profile_picture": "Profile picture is required",
+    "required_signature": "Signature is required",
+    "invalid_signature": "Invalid signature format",
     "required_email": "Email is required",
     "invalid_email": "Invalid email",
     "username_too_short": "Username must be at least 5 characters long",

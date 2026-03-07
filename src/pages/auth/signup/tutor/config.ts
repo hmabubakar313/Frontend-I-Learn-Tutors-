@@ -451,6 +451,7 @@ export const stepFields: Record<number, FieldPath<TutorSignupFormType>[]> = {
     "gdpr_and_safeguard",
     "payment_terms",
     "upload_consent",
+    "signature",
   ],
   4: ["hourly_rate", "currency"],
   5: ["email", "username", "password", "confirm_password"],
@@ -504,4 +505,5 @@ export const defaultValues: TutorSignupFormType = {
     label: "USD",
     value: "USD",
   },
+  signature: "",
 };
