@@ -1,13 +1,17 @@
 import { Box, Grid } from "@mui/material";
+import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/new/Button";
 import ControlledDatePicker from "@/components/new/Form/ControlledDatePicker";
 import ControlledDropzone from "@/components/new/Form/ControlledDropzone";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import type { InputFieldError } from "@/components/new/Form/types";
+// import SignaturePad from "@/components/new/SignaturePad";
 import FilePreview from "../FilePreview";
 import ProfileUpload from "../ProfileUpload";
 import ConditionAndPoliciesCheckboxes from "./ConditionAndPoliciesCheckboxes";
+import SignaturePadModal from "./SignaturePadModal";
 import type { TutorSignupFormType } from "./schema";
 
 export default function Verification({
@@ -17,6 +21,7 @@ export default function Verification({
 }) {
   const { setValue, trigger, watch, control } = signupForm;
   const { t } = useTranslation();
+  const [isSignaturePadOpen, setIsSignaturePadOpen] = useState(false);
 
   return (
     <Box>
@@ -98,7 +103,44 @@ export default function Verification({
           />
         </Grid>
       </Grid>
+      <Button
+        label="Add Signature"
+        onClick={() => setIsSignaturePadOpen(true)}
+        variant="contained"
+      />
+      {signupForm.formState.errors.signature && (
+        <Box color="error.main" mt={1}>
+          {signupForm.formState.errors.signature.message &&
+            t(signupForm.formState.errors.signature.message)}
+        </Box>
+      )}
+      <br />
+      {/* Preview */}
+      {signupForm.watch("signature") && (
+        <Box
+          component="img"
+          src={signupForm.watch("signature")}
+          alt="Signature preview"
+          sx={{
+            width: "100%",
+            maxWidth: 360,
+            height: 240,
+            border: "1px solid #eee",
+            borderRadius: 2,
+            bgcolor: "#fff",
+            mt: "20px",
+          }}
+        />
+      )}
       <ConditionAndPoliciesCheckboxes signupForm={signupForm} />
+      <SignaturePadModal
+        isOpen={isSignaturePadOpen}
+        onClose={() => setIsSignaturePadOpen(false)}
+        onSave={(imgUrl) => {
+          signupForm.setValue("signature", imgUrl);
+          trigger("signature");
+        }}
+      />
     </Box>
   );
 }
