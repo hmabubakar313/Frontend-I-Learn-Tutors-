@@ -97,6 +97,240 @@
     "title": "What Parents Are Saying",
     "description": "Real feedback from families around the world."
   },
+  "faq": {
+    "title": "FAQs",
+    "description": "Find answers to common questions about our platform and how it works.",
+    "categories": [
+      {
+        "title": "General Questions",
+        "items": [
+          {
+            "question": "What is I Learn Tutors?",
+            "answer": "I Learn Tutors is an advanced digital learning platform designed to support students through AI-powered tutors, interactive worksheets, gamified learning, quizzes, guided AI assistance, VR classrooms, and one-to-one tutoring sessions. Our mission is to make high-quality education accessible, engaging, and personalized for every student."
+          },
+          {
+            "question": "Who can use I Learn Tutors?",
+            "answer": "I Learn Tutors is designed for students of all ages and learning levels, especially those studying under the British Curriculum (KS1, KS2, KS3, GCSE). The platform supports both independent learners and students who want guided tutoring."
+          },
+          {
+            "question": "Which curriculum does the platform follow?",
+            "answer": "Our primary learning structure follows the British Curriculum, including: <ul><li>KS1</li><li>KS2</li><li>KS3</li><li>GCSE</li></ul> However, our AI tutors can adapt explanations to different learning styles and international students."
+          },
+          {
+            "question": "Is I Learn Tutors available worldwide?",
+            "answer": "Yes. Students from anywhere in the world can use I Learn Tutors as long as they have an internet connection."
+          }
+        ]
+      },
+      {
+        "title": "AI Tutors & Guided AI",
+        "items": [
+          {
+            "question": "What are AI Tutors?",
+            "answer": "AI Tutors are intelligent assistants designed to help students understand concepts, solve problems, and guide them through exercises in real time.<br />They can:<ul><li>Explain concepts</li><li>Provide hints</li><li>Check answers</li><li>Help with assignments</li><li>Answer academic questions</li></ul>"
+          },
+          {
+            "question": "What is Guided AI?",
+            "answer": "Guided AI is a special learning mode where the AI does not simply give answers, but instead:<ul><li>Provides step-by-step guidance</li><li>Gives hints</li><li>Encourages thinking</li><li>Helps students reach the solution themselves</li></ul> This approach promotes true understanding rather than memorization."
+          },
+          {
+            "question": "Can AI solve my homework completely?",
+            "answer": "Depending on the mode selected: <ul><li>Hint Mode – gives hints only</li><li>Step-Guided Mode – explains steps but stops before final answer</li><li>Learning Mode – teaches the concept</li><li>Explanation Mode – gives full explanation</li></ul> Teachers or parents can choose the preferred mode."
+          },
+          {
+            "question": "Does the AI support multiple languages?",
+            "answer": "Yes. Students can communicate with the AI in multiple languages, and responses can be provided in the student's preferred language."
+          }
+        ]
+      },
+      {
+        "title": "Worksheets, Quizzes & Assignments",
+        "items": [
+          {
+            "question": "What are worksheets on the platform?",
+            "answer": "Worksheets are interactive practice exercises designed to reinforce learning in subjects such as:<ul><li>Mathematics</li><li>English</li><li>Science</li></ul> They help students practice concepts taught in lessons."
+          },
+          {
+            "question": "Are worksheets automatically graded?",
+            "answer": "Yes. Many worksheets include automatic grading and feedback, allowing students to immediately understand mistakes and improve."
+          },
+          {
+            "question": "Can teachers assign worksheets?",
+            "answer": "Yes. Tutors can assign worksheets to students, track their progress, and review performance."
+          },
+          {
+            "question": "What types of quizzes are available?",
+            "answer": "The platform provides:<ul><li>Practice quizzes</li><li>Timed quizzes</li><li>Exam-style assessments</li><li>Gamified quizzes</li></ul>"
+          }
+        ]
+      },
+      {
+        "title": "Gamification & Learning Games",
+        "items": [
+          {
+            "question": "Why does the platform include learning games?",
+            "answer": "Gamification helps students stay motivated and improves engagement. Educational games reinforce learning through fun and interactive challenges."
+          },
+          {
+            "question": "What types of learning games are available?",
+            "answer": "Examples include:<ul><li>Math Ninja</li><li>Fraction Forge</li><li>Algebra Arena</li><li>Logical reasoning challenges</li><li>Problem-solving adventures</li></ul> These games are designed to strengthen mathematical, logical, and analytical skills."
+          }
+        ]
+      },
+      {
+        "title": "VR Classrooms & Immersive Learning",
+        "items": [
+          {
+            "question": "What are VR classrooms?",
+            "answer": "VR classrooms simulate a real classroom environment in a virtual space, where students can interact with teachers, classmates, and educational content. <br />Features include:<ul><li>Virtual desks and boards</li><li>Interactive lessons</li><li>Laboratory simulations</li><li>Live discussions</li><li>Recorded lectures</li></ul>"
+          },
+          {
+            "question": "Can students interact with each other in VR classrooms?",
+            "answer": "Yes. Students can communicate and collaborate just like in a real classroom environment."
+          },
+          {
+            "question": "Will real tutors teach in VR classrooms?",
+            "answer": "Yes. Initially, classes may include AI-led or recorded sessions, but live tutors will also conduct sessions in VR classrooms."
+          }
+        ]
+      },
+      {
+        "title": "Accessibility & Support for Special Students",
+        "items": [
+          {
+            "question": "Does I Learn Tutors support students with disabilities?",
+            "answer": "Yes. Accessibility is a core principle of our platform.<br />We support students with:<ul><li>ADHD</li><li>Visual impairments</li><li>Hearing impairments</li><li>Learning difficulties</li></ul>"
+          },
+          {
+            "question": "How do you support visually impaired students?",
+            "answer": "Features include:<ul><li>Screen reader compatibility</li><li>Accessibility AI assistance</li><li>Simplified learning explanations</li><li>Voice interaction</li><li>Audio-based learning</li></ul> We are also working toward compatibility with Braille devices and assistive technologies."
+          },
+          {
+            "question": "How do you support students with ADHD?",
+            "answer": "The platform includes:<ul><li>Gamified learning</li><li>Short interactive lessons</li><li>Visual engagement</li><li>Guided AI explanations</li><li>Focus-friendly interface design</li></ul>"
+          },
+          {
+            "question": "How do you support deaf students?",
+            "answer": "Features include:<ul><li>Text-based AI communication</li><li>Visual learning materials</li><li>Captioned videos</li><li>Interactive diagrams</li></ul>"
+          }
+        ]
+      },
+      {
+        "title": "One-to-One Tutoring",
+        "items": [
+          {
+            "question": "Can students have private tutoring sessions?",
+            "answer": "Yes. Students can book one-to-one sessions with tutors for personalized learning."
+          },
+          {
+            "question": "What subjects are available for tutoring?",
+            "answer": "Tutoring is available for: <ul><li>Mathematics</li><li>English</li><li>Science</li><li>Other subjects depending on tutor availability</li></ul>"
+          },
+          {
+            "question": "Are tutors qualified?",
+            "answer": "All tutors are carefully evaluated to ensure they meet our platform standards."
+          }
+        ]
+      },
+      {
+        "title": "Progress Tracking & Reports",
+        "items": [
+          {
+            "question": "Can parents track their child’s progress?",
+            "answer": "Yes. The platform provides detailed insights including: <ul><li>Learning progress</li><li>Quiz performance</li><li>Worksheet completion</li><li>Skill development</li></ul>"
+          },
+          {
+            "question": "Do students receive reports?",
+            "answer": "Yes. Students receive progress reports that help identify strengths and areas that need improvement."
+          }
+        ]
+      },
+      {
+        "title": "Communication Features",
+        "items": [
+          {
+            "question": "Can students communicate with tutors?",
+            "answer": "Yes. Students can communicate with tutors through:<ul><li>Chat</li><li>Video sessions</li><li>Classroom discussions</li></ul>"
+          },
+          {
+            "question": "Can students collaborate with other students?",
+            "answer": "Yes. Collaboration is possible through: VR classrooms, Study groups, Interactive activities"
+          }
+        ]
+      },
+      {
+        "title": "Privacy & Safety",
+        "items": [
+          {
+            "question": "Is student data secure?",
+            "answer": "Yes. We prioritize data security and use modern technologies to protect user information."
+          },
+          {
+            "question": "Are chats and sessions monitored?",
+            "answer": "To ensure a safe learning environment, certain activities may be monitored or moderated according to platform policies."
+          }
+        ]
+      },
+      {
+        "title": "Pricing & Plans",
+        "items": [
+          {
+            "question": "Are there free features available?",
+            "answer": "Yes. Some features such as limited worksheets, AI access, and learning tools may be available in the free plan."
+          },
+          {
+            "question": "What are the paid plans?",
+            "answer": "Paid plans provide expanded access including: <ul><li>Extended AI tutoring</li><li>More worksheets and quizzes</li><li>Gamification features</li><li>VR classrooms</li><li>Private tutoring sessions</li><li>Learning analytics</li></ul>"
+          }
+        ]
+      },
+      {
+        "title": "Fair Rate Policy for Tutors",
+        "items": [
+          {
+            "question": "What is the Fair Rate Policy?",
+            "answer": "Our Fair Rate Policy ensures that tutors receive fair compensation based on their experience, subject expertise, and student demand.<br />This policy aims to:<ul><li>Maintain high-quality tutoring</li><li>Ensure fair payment to educators</li><li>Provide affordable learning options for students</li></ul>"
+          }
+        ]
+      },
+      {
+        "title": "How Is I Learn Tutors Different?",
+        "items": [
+          {
+            "question": "How Is I Learn Tutors Different?",
+            "answer": "I Learn Tutors combines several advanced technologies into a single learning ecosystem: <ul><li>AI-powered tutors</li><li>Guided AI learning</li><li>Interactive worksheets</li><li>Gamified education</li><li>VR classrooms</li><li>Personalized tutoring</li><li>Accessibility support</li><li>Global digital learning environment</li></ul> Our goal is to create a complete digital school experience that adapts to every student's learning needs."
+          }
+        ]
+      },
+      {
+        "title": "Technical Support",
+        "items": [
+          {
+            "question": "What if I experience technical issues?",
+            "answer": "If you encounter any problems while using the platform, please contact our support team through the help section of the platform."
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "items": [
+          {
+            "question": "How can I contact I Learn Tutors?",
+            "answer": "You can reach us through the contact section in the platform or through official support channels."
+          }
+        ]
+      },
+      {
+        "title": "Legal & Ownership Notice",
+        "items": [
+          {
+            "question": "Legal & Ownership Notice",
+            "answer": "2025 I Learn Tutors. All rights reserved. | Registered in England & Wales <br /><br />VLearn Tutors® Besiny's World of Adventures® <br /><br />Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny's World of Adventures®. All associated characters are created and owned by the founder.<br /><br />Unauthorized use, reproduction, distribution, or imitation is strictly prohibited."
+          }
+        ]
+      }
+    ]
+  },
   "children-learning": {
     "title": "Ready to Transform Your Child's Learning?",
     "description": "Join thousands of parents and students benefiting from expert tutoring, structured lessons, and global support.",

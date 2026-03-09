@@ -5,6 +5,7 @@ import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
 import About from "./About";
 import ChildrenLearning from "./ChildrenLearning";
 import EducationSummary from "./EducationSummary";
+import FAQs from "./FAQs";
 import Footer from "./Footer";
 import Header from "./Header";
 import Hero from "./Hero";
@@ -38,6 +39,7 @@ export default function Landing() {
       <PracticeSessions />
       <EducationSummary />
       <ParentFeedback />
+      <FAQs />
       <ChildrenLearning />
       <Footer />
     </Box>
