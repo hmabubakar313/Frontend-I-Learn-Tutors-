@@ -295,12 +295,7 @@
       },
       {
         "title": "How Is I Learn Tutors Different?",
-        "items": [
-          {
-            "question": "How Is I Learn Tutors Different?",
-            "answer": "I Learn Tutors combines several advanced technologies into a single learning ecosystem: <ul><li>AI-powered tutors</li><li>Guided AI learning</li><li>Interactive worksheets</li><li>Gamified education</li><li>VR classrooms</li><li>Personalized tutoring</li><li>Accessibility support</li><li>Global digital learning environment</li></ul> Our goal is to create a complete digital school experience that adapts to every student's learning needs."
-          }
-        ]
+        "description": "I Learn Tutors combines several advanced technologies into a single learning ecosystem: <ul><li>AI-powered tutors</li><li>Guided AI learning</li><li>Interactive worksheets</li><li>Gamified education</li><li>VR classrooms</li><li>Personalized tutoring</li><li>Accessibility support</li><li>Global digital learning environment</li></ul> Our goal is to create a complete digital school experience that adapts to every student's learning needs."
       },
       {
         "title": "Technical Support",
@@ -322,12 +317,7 @@
       },
       {
         "title": "Legal & Ownership Notice",
-        "items": [
-          {
-            "question": "Legal & Ownership Notice",
-            "answer": "2025 I Learn Tutors. All rights reserved. | Registered in England & Wales <br /><br />VLearn Tutors® Besiny's World of Adventures® <br /><br />Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny's World of Adventures®. All associated characters are created and owned by the founder.<br /><br />Unauthorized use, reproduction, distribution, or imitation is strictly prohibited."
-          }
-        ]
+        "description": "2025 I Learn Tutors. All rights reserved. | Registered in England & Wales <br /><br />VLearn Tutors® Besiny's World of Adventures® <br /><br />Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny's World of Adventures®. All associated characters are created and owned by the founder.<br /><br />Unauthorized use, reproduction, distribution, or imitation is strictly prohibited."
       }
     ]
   },

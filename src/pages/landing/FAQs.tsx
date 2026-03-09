@@ -81,67 +81,87 @@ export default function FAQs() {
             </AccordionSummary>
 
             <AccordionDetails>
-              {category.items.map((item, index) => {
-                const panelId = `${catIndex}-${index}`;
+              {category.items ? (
+                category.items.map((_, index) => {
+                  const panelId = `${catIndex}-${index}`;
 
-                return (
-                  <Accordion
-                    key={panelId}
-                    expanded={expandedItem === panelId}
-                    disableGutters
-                    onChange={() =>
-                      setExpandedItem(
-                        expandedItem === panelId ? false : panelId,
-                      )
-                    }
-                    sx={{
-                      boxShadow: "none",
-                      border: "none",
-                      "&::before": {
-                        display: "none",
-                      },
-                      "&.Mui-expanded": {
-                        margin: 0,
-                      },
-                    }}
-                  >
-                    <AccordionSummary
-                      expandIcon={
-                        expandedItem === panelId ? <CloseIcon /> : <AddIcon />
+                  return (
+                    <Accordion
+                      key={panelId}
+                      expanded={expandedItem === panelId}
+                      disableGutters
+                      onChange={() =>
+                        setExpandedItem(
+                          expandedItem === panelId ? false : panelId,
+                        )
                       }
+                      sx={{
+                        boxShadow: "none",
+                        border: "none",
+                        "&::before": {
+                          display: "none",
+                        },
+                        "&.Mui-expanded": {
+                          margin: 0,
+                        },
+                      }}
                     >
-                      <Typography
-                        fontWeight={600}
-                        fontSize={{ xs: 20, md: 26 }}
+                      <AccordionSummary
+                        expandIcon={
+                          expandedItem === panelId ? <CloseIcon /> : <AddIcon />
+                        }
                       >
-                        {t(
-                          `landing:faq.categories.${catIndex}.items.${index}.question`,
-                        )}
-                      </Typography>
-                    </AccordionSummary>
+                        <Typography
+                          fontWeight={600}
+                          fontSize={{ xs: 20, md: 26 }}
+                        >
+                          {t(
+                            `landing:faq.categories.${catIndex}.items.${index}.question`,
+                          )}
+                        </Typography>
+                      </AccordionSummary>
 
-                    <AccordionDetails>
-                      <Typography light fontSize={{ xs: 18, md: 24 }}>
-                        <Trans
-                          i18nKey={`landing:faq.categories.${catIndex}.items.${index}.answer`}
-                          components={{
-                            ul: (
-                              <ul
-                                style={{
-                                  listStyle: "disc",
-                                  marginLeft: "20px",
-                                }}
-                              />
-                            ),
-                            li: <li />,
-                            br: <br />,
+                      <AccordionDetails>
+                        <Typography light fontSize={{ xs: 18, md: 24 }}>
+                          <Trans
+                            i18nKey={`landing:faq.categories.${catIndex}.items.${index}.answer`}
+                            components={{
+                              ul: (
+                                <ul
+                                  style={{
+                                    listStyle: "disc",
+                                    marginLeft: "20px",
+                                  }}
+                                />
+                              ),
+                              li: <li />,
+                              br: <br />,
+                            }}
+                          />
+                        </Typography>
+                      </AccordionDetails>
+                    </Accordion>
+                  );
+                })
+              ) : (
+                <Typography light fontSize={{ xs: 18, md: 24 }}>
+                  <Trans
+                    i18nKey={`landing:faq.categories.${catIndex}.description`}
+                    components={{
+                      ul: (
+                        <ul
+                          style={{
+                            listStyle: "disc",
+                            marginLeft: "20px",
                           }}
                         />
-                      </Typography>
-                    </AccordionDetails>
-                  </Accordion>
-                );
-              })}
+                      ),
+                      li: <li />,
+                      br: <br />,
+                    }}
+                  />
+                </Typography>
+              )}
             </AccordionDetails>
           </Accordion>
         ))}
