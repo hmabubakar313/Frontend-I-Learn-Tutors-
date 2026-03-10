@@ -33,9 +33,10 @@ type UserRole = "student" | "tutor" | "parent" | "admin";
 export function getSidebarListConfig(
   user?: UserResource | null,
 ): SidebarItemConfig[] {
-  if (!user) return [];
+  // if (!user) return [];
 
-  const userType = user.publicMetadata?.role as UserRole;
+  // const userType = user.publicMetadata?.role as UserRole;
+  const userType = "student";
 
   const { STUDENT } = appPath;
 
@@ -105,6 +106,12 @@ export function getSidebarListConfig(
             {
               label: "sidebar.student.study.study_materials",
               path: STUDENT.STUDY_MATERIALS,
+              role: "student",
+            },
+            {
+              // label: "sidebar.student.study.study_materials",
+              label: "sidebar.student.study.courses",
+              path: STUDENT.COURSES,
               role: "student",
             },
           ],
