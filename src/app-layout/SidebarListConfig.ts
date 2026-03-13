@@ -33,10 +33,9 @@ type UserRole = "student" | "tutor" | "parent" | "admin";
 export function getSidebarListConfig(
   user?: UserResource | null,
 ): SidebarItemConfig[] {
-  // if (!user) return [];
+  if (!user) return [];
 
-  // const userType = user.publicMetadata?.role as UserRole;
-  const userType = "student";
+  const userType = user.publicMetadata?.role as UserRole;
 
   const { STUDENT } = appPath;
 

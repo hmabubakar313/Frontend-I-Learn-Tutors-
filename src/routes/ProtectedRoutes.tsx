@@ -10,21 +10,21 @@ interface ProtectedRouteProps {
 export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
   const { user, isLoaded } = useUser();
 
-  // if (!isLoaded) {
-  //   return <h1> Loading...</h1>;
-  // }
+  if (!isLoaded) {
+    return <h1> Loading...</h1>;
+  }
 
-  // if (!user) {
-  //   return (
-  //     <Navigate
-  //       to="/login"
-  //       replace
-  //       state={{
-  //         redirectTo: window.location.pathname,
-  //       }}
-  //     />
-  //   );
-  // }
+  if (!user) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{
+          redirectTo: window.location.pathname,
+        }}
+      />
+    );
+  }
 
   const role = user?.publicMetadata?.role as UserDTO["type"];
 
@@ -46,9 +46,9 @@ function RenderProtectedContent({
     return <Outlet />;
   }
 
-  // if (requiredRole != userRole) {
-  //   return <Navigate to="/dashboard" />;
-  // }
+  if (requiredRole != userRole) {
+    return <Navigate to="/dashboard" />;
+  }
 
   return <Outlet />;
 }
