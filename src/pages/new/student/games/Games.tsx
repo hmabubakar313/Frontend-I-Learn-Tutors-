@@ -26,12 +26,11 @@ export default function GamesPage() {
 	return (
 		<PageLayout title="Games">
 			<div className="w-full h-full p-4 bg-white shadow-md rounded-2xl relative">
-				<iframe ref={gameRef} src={`http://localhost:5173/?token=${authToken}`} style={{ width: "100%", height: "auto", aspectRatio: 16 / 9 }}></iframe>
+				<iframe ref={gameRef} src={`http://localhost:5173/?token=${authToken}`} style={{ width: "100%", height: "auto", maxHeight: "100%", aspectRatio: 16 / 9 }}></iframe>
 				<button onClick={toggleFullscreen} className="rounded-full bg-white shadow-lg absolute top-0 right-0 w-10 h-10 flex items-center justify-center hover:bg-gray-100">
 					<LucideFullscreen color="#000000" size={20} />
 				</button>
 			</div>
-			;
 		</PageLayout>
 	);
 }
