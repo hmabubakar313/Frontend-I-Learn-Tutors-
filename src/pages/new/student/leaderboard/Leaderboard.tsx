@@ -1,23 +1,19 @@
 import PageLayout from "@/app-layout/PageLayout";
 import { apiClient } from "@/services/api";
+import { ILbRankItem } from "@/types/gamification";
 import { useEffect, useState } from "react";
-
-type LbItem = {
-	_id: string;
-	name: string;
-	exp: number;
-};
+import TopRanking from "./Ranking";
+import XpIcon from "@/assets/images/xp_icon.svg";
 
 export default function Leaderboard() {
-	const [leaderboard, setLeaderboard] = useState<LbItem[]>([]);
+	const [rankings, setRankings] = useState<ILbRankItem[]>([]);
 
 	// Fetch upcoming sessions
 	const fetchLeaderboard = async () => {
 		try {
-			const res = await apiClient.get<{ leaderboard: LbItem[] }>(`/gamification/leaderboard`);
-			console.log(res.data);
+			const res = await apiClient.get<{ leaderboard: ILbRankItem[] }>(`/gamification/leaderboard`);
 			const { leaderboard } = res.data;
-			setLeaderboard(leaderboard);
+			setRankings(leaderboard);
 		} catch (err) {
 			console.error("Error fetching games:", err);
 		}
@@ -29,26 +25,28 @@ export default function Leaderboard() {
 
 	return (
 		<PageLayout title="Leaderboard">
+			<div className="w-full">
+				<TopRanking rankings={rankings} />
+			</div>
 			<div className="mt-5 w-full">
-				<div className="relative overflow-x-auto shadow-md sm:rounded-lg">
-					<table className="w-full text-sm text-left rtl:text-right text-white">
-						<thead className="text-xs uppercase bg-gray-300 text-gray-700">
-							<tr className="bg-gray-100 border-b border-gray-200">
-								<th className="w-32 px-6 py-4">#</th>
-								<th className="px-6 py-3">Name</th>
-								<th className="px-6 py-3 text-center">XP</th>
-							</tr>
-						</thead>
-						<tbody className="text-gray-700">
-							{leaderboard.map((user, index) => (
-								<tr className="even:bg-gray-100 odd:bg-gray-200 border-b border-gray-300" key={index}>
-									<td className="w-32 px-6 py-4">{index + 1}</td>
-									<td className="px-6 py-4">{user.name}</td>
-									<td className="px-6 py-4 text-center">{user.exp}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+				<div className="w-full rounded-3xl overflow-hidden bg-white border shadow p-4">
+					{rankings.map((rank, index) => (
+						<div className="mb-2 last:mb-0 flex items-center justify-between px-3 py-2 even:bg-orange-200 odd:bg-green-200 rounded-xl border-gray-300" key={index}>
+							<div className="flex items-center gap-3">
+								<div className="flex items-center gap-1">
+									<div className="px-4 py-2 rounded-full bg-white">{index + 1}</div>
+									<div className="w-10 h-10 rounded-full bg-white overflow-hidden">
+										<img src={rank.avatar} alt="" className="object-cover" />
+									</div>
+								</div>
+								<div className="text-lg font-medium">{rank.name}</div>
+							</div>
+							<div className="text-lg font-medium flex gap-1">
+								<img src={XpIcon} alt="" />
+								{rank.exp} XP
+							</div>
+						</div>
+					))}
 				</div>
 			</div>
 		</PageLayout>
