@@ -37,161 +37,167 @@ export function getSidebarListConfig(user?: UserResource | null): SidebarItemCon
 
 	const { STUDENT } = appPath;
 
-	switch (userType) {
-		case "student":
-			return [
-				{
-					path: STUDENT.DASHBOARD,
-					label: "sidebar.student.dashboard",
-					role: "student",
-					Icon: DashboardIcon,
-				},
-				{
-					path: "/learning-hub",
-					label: "sidebar.student.learning_hub",
-					role: "student",
-					Icon: AssignmentIcon,
-					children: [
-						{
-							label: "sidebar.student.learning_hub.assignment_help",
-							path: STUDENT.ASSIGNMENT_HELP,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.learning_hub.superpower",
-							path: STUDENT.SUPERPOWER,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.learning_hub.interactive_lessons",
-							path: STUDENT.INTERACTIVE_LESSONS,
-							role: "student",
-						},
-					],
-				},
-				{
-					path: "/study",
-					label: "sidebar.student.study",
-					role: "student",
-					Icon: LibraryIcon,
-					children: [
-						{
-							label: "sidebar.student.study.little_learners",
-							path: STUDENT.LITTLE_LEARNERS,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.study.worksheets",
-							path: STUDENT.WORKSHEETS,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.study.visual_learning",
-							path: STUDENT.VISUAL_LEARNING,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.study.language_worksheets",
-							path: STUDENT.LANGUAGE_WORKSHEETS,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.study.practice_exercises",
-							path: STUDENT.PRACITCE_EXERCISES,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.study.study_materials",
-							path: STUDENT.STUDY_MATERIALS,
-							role: "student",
-						},
-					],
-				},
-				{
-					path: "/gamification",
-					label: "sidebar.student.gamification",
-					role: "student",
-					Icon: GamificationIcon,
-					children: [
-						{
-							label: "sidebar.student.gamification.quizzes",
-							path: STUDENT.QUIZZES,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.gamification.games",
-							path: STUDENT.GAMES,
-							role: "student",
-						},
-					],
-				},
-				{
-					path: "/live-tutoring",
-					label: "sidebar.student.live_tutoring",
-					role: "student",
-					Icon: TeachingIcon,
-					children: [
-						{
-							label: "sidebar.student.live_tutoring.find_sessions",
-							path: STUDENT.FIND_SESSIONS,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.live_tutoring.book_sessions",
-							path: STUDENT.BOOK_SESSIONS,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.live_tutoring.my_sessions",
-							path: STUDENT.MY_SESSIONS,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.live_tutoring.video_call",
-							path: STUDENT.VIDEO_CALL,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.live_tutoring.request_live_tutor",
-							path: STUDENT.REQUEST_LIVE_TUTOR,
-							role: "student",
-						},
-					],
-				},
-				{
-					path: "/student-tools",
-					label: "sidebar.student.student_tools",
-					role: "student",
-					Icon: StudentIcon,
-					children: [
-						{
-							label: "sidebar.student.student_tools.homework_upload",
-							path: STUDENT.HOMEWORK_UPLOAD,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.student_tools.messages",
-							path: STUDENT.MESSAGES,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.student_tools.accessibility",
-							path: STUDENT.ACCESSIBILITY,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.student_tools.calendar",
-							path: STUDENT.CALENDAR,
-							role: "student",
-						},
-					],
-				},
-				{
-					path: STUDENT.LEADERBOARD,
-					label: "sidebar.student.leaderboard",
-					role: "student",
-					Icon: AwardIcon,
-				},
+  switch (userType) {
+    case "student":
+      return [
+        {
+          path: STUDENT.DASHBOARD,
+          label: "sidebar.student.dashboard",
+          role: "student",
+          Icon: DashboardIcon,
+        },
+        {
+          path: "/learning-hub",
+          label: "sidebar.student.learning_hub",
+          role: "student",
+          Icon: AssignmentIcon,
+          children: [
+            {
+              label: "sidebar.student.learning_hub.assignment_help",
+              path: STUDENT.ASSIGNMENT_HELP,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.learning_hub.superpower",
+              path: STUDENT.SUPERPOWER,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.learning_hub.interactive_lessons",
+              path: STUDENT.INTERACTIVE_LESSONS,
+              role: "student",
+            },
+          ],
+        },
+        {
+          path: "/study",
+          label: "sidebar.student.study",
+          role: "student",
+          Icon: LibraryIcon,
+          children: [
+            {
+              label: "sidebar.student.study.little_learners",
+              path: STUDENT.LITTLE_LEARNERS,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.study.worksheets",
+              path: STUDENT.WORKSHEETS,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.study.visual_learning",
+              path: STUDENT.VISUAL_LEARNING,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.study.language_worksheets",
+              path: STUDENT.LANGUAGE_WORKSHEETS,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.study.practice_exercises",
+              path: STUDENT.PRACITCE_EXERCISES,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.study.study_materials",
+              path: STUDENT.STUDY_MATERIALS,
+              role: "student",
+            },
+            {
+              // label: "sidebar.student.study.study_materials",
+              label: "sidebar.student.study.courses",
+              path: STUDENT.COURSES,
+              role: "student",
+            },
+          ],
+        },
+        {
+          path: "/gamification",
+          label: "sidebar.student.gamification",
+          role: "student",
+          Icon: GamificationIcon,
+          children: [
+            {
+              label: "sidebar.student.gamification.quizzes",
+              path: STUDENT.QUIZZES,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.gamification.games",
+              path: STUDENT.GAMES,
+              role: "student",
+            },
+          ],
+        },
+        {
+          path: "/live-tutoring",
+          label: "sidebar.student.live_tutoring",
+          role: "student",
+          Icon: TeachingIcon,
+          children: [
+            {
+              label: "sidebar.student.live_tutoring.find_sessions",
+              path: STUDENT.FIND_SESSIONS,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.live_tutoring.book_sessions",
+              path: STUDENT.BOOK_SESSIONS,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.live_tutoring.my_sessions",
+              path: STUDENT.MY_SESSIONS,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.live_tutoring.video_call",
+              path: STUDENT.VIDEO_CALL,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.live_tutoring.request_live_tutor",
+              path: STUDENT.REQUEST_LIVE_TUTOR,
+              role: "student",
+            },
+          ],
+        },
+        {
+          path: "/student-tools",
+          label: "sidebar.student.student_tools",
+          role: "student",
+          Icon: StudentIcon,
+          children: [
+            {
+              label: "sidebar.student.student_tools.homework_upload",
+              path: STUDENT.HOMEWORK_UPLOAD,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.student_tools.messages",
+              path: STUDENT.MESSAGES,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.student_tools.accessibility",
+              path: STUDENT.ACCESSIBILITY,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.student_tools.calendar",
+              path: STUDENT.CALENDAR,
+              role: "student",
+            },
+          ],
+        },
+        {
+          path: STUDENT.LEADERBOARD,
+          label: "sidebar.student.leaderboard",
+          role: "student",
+          Icon: AwardIcon,
+        },
 
 				{
 					path: "/setting",
