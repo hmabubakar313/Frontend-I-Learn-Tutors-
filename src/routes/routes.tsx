@@ -35,7 +35,7 @@ import { appPath } from "./appPaths";
 import ProtectedRoute from "./ProtectedRoutes";
 
 const appRoutes = (
-  <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
+ <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
     {/* All Tutor Routes */}
     <Route element={<ProtectedRoute requiredRole="tutor" />}>
       <Route
@@ -45,38 +45,21 @@ const appRoutes = (
       <Route
         path={appPath.TUTOR.LESSON_PLANNER}
         lazy={() => import("@/pages/new/tutor/lesson-planner")}
-      />
+      /> 
 
-      <Route
-        path={appPath.TUTOR.STUDENT_PROGRESS}
-        lazy={() => import("@/pages/new/tutor/student-progress")}
-      />
+			<Route path={appPath.TUTOR.STUDENT_PROGRESS} lazy={() => import("@/pages/new/tutor/student-progress")} />
 
-      <Route
-        path={appPath.TUTOR.ASSIGNMENTS}
-        lazy={() => import("@/pages/new/tutor/assignments")}
-      />
+			<Route path={appPath.TUTOR.ASSIGNMENTS} lazy={() => import("@/pages/new/tutor/assignments")} />
 
-      <Route
-        path={appPath.TUTOR.LIVE_TUTORING}
-        lazy={() => import("@/pages/new/tutor/live-tutoring")}
-      />
+			<Route path={appPath.TUTOR.LIVE_TUTORING} lazy={() => import("@/pages/new/tutor/live-tutoring")} />
 
-      <Route
-        path={appPath.TUTOR.SCHEDULE}
-        lazy={() => import("@/pages/new/tutor/schedule")}
-      />
+			<Route path={appPath.TUTOR.SCHEDULE} lazy={() => import("@/pages/new/tutor/schedule")} />
 
-      <Route
-        path={appPath.TUTOR.CHAT}
-        lazy={() => import("@/pages/new/tutor/chat")}
-      />
-      <Route
-        path={appPath.TUTOR.ACCOUNT_BILLING}
-        lazy={() => import("@/pages/new/tutor/account-billing")}
-      />
-    </Route>
+			<Route path={appPath.TUTOR.CHAT} lazy={() => import("@/pages/new/tutor/chat")} />
+			<Route path={appPath.TUTOR.ACCOUNT_BILLING} lazy={() => import("@/pages/new/tutor/account-billing")} />
+		</Route>
 
+ 
     {/* Student Routes */}
     <Route element={<ProtectedRoute requiredRole="student" />}>
       <Route path={appPath.STUDENT.DASHBOARD} element={<Dashboard />} />
@@ -115,11 +98,7 @@ const appRoutes = (
       <Route
         path={appPath.STUDENT.GAMES}
         lazy={() => import("@/pages/new/student/games")}
-      />
-      <Route
-        path={appPath.STUDENT.GAME_DETAILS}
-        lazy={() => import("@/pages/new/student/games/details")}
-      />
+      /> 
       <Route
         path={appPath.STUDENT.FIND_SESSIONS}
         lazy={() => import("@/pages/student/find-sessions")}
@@ -258,7 +237,7 @@ const appRoutes = (
     <Route path="/UserProfile" element={<UserProfile />} />
 
     <Route path="*" element={<NotFound />} />
-  </Route>
+  </Route> 
 );
 
 export default appRoutes;
