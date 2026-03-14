@@ -107,6 +107,12 @@ export function getSidebarListConfig(
               path: STUDENT.STUDY_MATERIALS,
               role: "student",
             },
+            {
+              // label: "sidebar.student.study.study_materials",
+              label: "sidebar.student.study.courses",
+              path: STUDENT.COURSES,
+              role: "student",
+            },
           ],
         },
         {
