@@ -41,11 +41,19 @@ export default function ControlledDatePicker<T extends FieldValues>({
             name={name}
             error={hasError}
             isRequired={isRequired}
-            value={field.value ? dayjs(field.value, "HH:mm") : null}
+            value={field.value ? dayjs(field.value) : null}
             onChange={(value) => {
-              // value is a dayjs object, extract "HH:mm"
-              const timeString = value ? value.format("HH:mm") : null;
-              field.onChange(timeString);
+              const dateString = value ? value.format("YYYY-MM-DD") : null;
+              field.onChange(dateString);
+            }}
+            slotProps={{
+              ...DatePickerProps?.slotProps,
+              textField: {
+                ...DatePickerProps?.slotProps?.textField,
+                onClick: (e) => {
+                  e.currentTarget.querySelector("button")?.click();
+                },
+              },
             }}
           />
         );

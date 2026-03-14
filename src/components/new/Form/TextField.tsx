@@ -5,6 +5,7 @@ import {
   InputLabel,
   TextField as MUITextField,
   type TextFieldProps as MUITextFieldProps,
+  type SxProps,
   styled,
 } from "@mui/material";
 import { type ReactNode, useState } from "react";
@@ -18,14 +19,25 @@ export interface TextFieldProps extends Omit<MUITextFieldProps, "error"> {
   label?: ReactNode;
   error?: InputFieldError;
   isRequired?: boolean;
+  BoxSx?: SxProps;
+  showErrorMessage?: boolean;
 }
 
 const StyledOutlinedTextField = styled(MUITextField)<{ error?: boolean }>(
-  ({ theme, error }) => ({
+  ({ theme, multiline, error }) => ({
     "& .MuiOutlinedInput-root": {
-      borderRadius: "60px",
+      borderRadius: multiline ? "20px" : "60px",
       fontSize: 14,
-      height: "50px !important",
+      height: multiline ? "auto" : "50px !important",
+      boxSizing: "border-box",
+
+      "& .MuiOutlinedInput-input": {
+        boxSizing: "border-box",
+        height: "100%",
+
+        paddingLeft: multiline ? "6px" : "20px",
+        paddingRight: "20px",
+      },
 
       "& fieldset": {
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -50,6 +62,8 @@ export default function TextField({
   name,
   error,
   isRequired,
+  BoxSx,
+  showErrorMessage = true,
   ...props
 }: TextFieldProps) {
   const { t } = useTranslation();
@@ -59,14 +73,16 @@ export default function TextField({
 
   const inputType = props.type;
 
+  const multiline = props.multiline || false;
+
   return (
-    <Box sx={{ mb: 1 }}>
+    <Box sx={{ mb: 1, ...BoxSx }}>
       {label && (
         <InputLabel
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -75,7 +91,7 @@ export default function TextField({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}
@@ -85,7 +101,8 @@ export default function TextField({
         id={name}
         name={name}
         error={invalid}
-        helperText={t(error?.message || "")}
+        helperText={showErrorMessage ? t(error?.message || "") : ""}
+        multiline={multiline}
         {...(inputType == "password" && {
           type: showPassword ? "text" : "password",
           slotProps: {

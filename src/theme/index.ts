@@ -3,11 +3,26 @@ import { createTheme } from "@mui/material";
 export function appTheme(language: string = "en") {
   const isArabic = language === "ar";
   return createTheme({
+    breakpoints: {
+      values: {
+        xs: 0,
+        sm: 600,
+        md: 900,
+        lg: 1200,
+        xl: 1536,
+        "2xl": 1920,
+      },
+    },
+
     palette: {
       mode: "light",
 
       primary: {
         main: "#287C74",
+      },
+
+      text: {
+        primary: "#111111",
       },
 
       progress: {
@@ -26,6 +41,7 @@ export function appTheme(language: string = "en") {
         accent2: "#FEEFE1",
         accent3: "#F7E5FF",
         accent4: "#EAF5FF",
+        accent5: "#F9ECFF",
       },
 
       progress_bar: {
@@ -33,6 +49,21 @@ export function appTheme(language: string = "en") {
         accent2: "#FF9F01",
         accent3: "#A168BE",
         accent4: "#379FFE",
+      },
+
+      keystage: {
+        stage1_bg: "#F9ECFF",
+        stage1_text: "#A168BE",
+        stage2_bg: "#EAF5FF",
+        stage2_text: "#3685C7",
+        stage3_bg: "#D3F9D8",
+        stage3_text: "#287C74",
+        stage4_bg: "#FEEFE1",
+        stage4_text: "#FF9F01",
+        aLevels_bg: "#FEE1E1",
+        aLevels_text: "#E51E1E",
+        university_bg: "#EEE1FE",
+        university_text: "#991EE5",
       },
 
       subject: {
@@ -44,7 +75,6 @@ export function appTheme(language: string = "en") {
 
     typography: {
       fontSize: 12,
-      // "Noto Sans Arabic", sans-serif;
       fontFamily: isArabic
         ? "'Noto Sans Arabic', sans-serif"
         : "'Poppins', sans-serif",

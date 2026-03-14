@@ -22,22 +22,22 @@ async function fetchStudentProgressBar(): Promise<SubjectProgressBarData[]> {
   return [
     {
       id: 1,
-      subject: "CHEMISTRY",
+      subject: "chemistry",
       percentage: 50,
     },
     {
       id: 2,
-      subject: "BIOLOGY",
+      subject: "biology",
       percentage: 70,
     },
     {
       id: 3,
-      subject: "MATH",
+      subject: "maths",
       percentage: 40,
     },
     {
       id: 4,
-      subject: "GEOGRAPHY",
+      subject: "geography",
       percentage: 90,
     },
   ];

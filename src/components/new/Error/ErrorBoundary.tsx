@@ -1,13 +1,26 @@
 import { Box } from "@mui/material";
 import { useRouteError } from "react-router-dom";
+import Button from "../Button";
 
-const ErrorBoundary = () => {
+export default function ErrorBoundary({
+  children,
+}: {
+  children?: React.ReactNode;
+}) {
   const error = useRouteError();
-  return (
-    <Box sx={{ p: "20px" }}>
-      <pre>{String(error)}</pre>
-    </Box>
-  );
-};
+  if (error) {
+    return (
+      <Box sx={{ p: "20px" }}>
+        <pre>{String(error)}</pre>
 
-export default ErrorBoundary;
+        <Button
+          variant="contained"
+          onClick={() => window.location.reload()}
+          label="Reload Page"
+        />
+      </Box>
+    );
+  }
+
+  return <>{children}</>;
+}

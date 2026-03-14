@@ -173,6 +173,8 @@ export default function AIChatbot({
                   borderRadius: "50%",
                   width: 70,
                   height: 70,
+                  minWidth: 70,
+                  minHeight: 70,
                 }}
               >
                 <Icon width="100%" height="100%" />
@@ -229,7 +231,7 @@ export default function AIChatbot({
                   >
                     <Box
                       sx={{
-                        maxWidth: "75%",
+                        maxWidth: "90%",
                         minWidth: 80,
                       }}
                     >

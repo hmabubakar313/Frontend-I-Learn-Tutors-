@@ -38,13 +38,13 @@ export default function Autocomplete({
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ mb: 1 }}>
+    <Box>
       {label && (
         <InputLabel
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -53,7 +53,7 @@ export default function Autocomplete({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}
@@ -70,7 +70,15 @@ export default function Autocomplete({
             return t(option.label) || "";
           }}
           isOptionEqualToValue={(option, value) => option.value === value.value}
-          popupIcon={<ExpandMoreRoundedIcon />}
+          popupIcon={
+            <ExpandMoreRoundedIcon
+              sx={{
+                color: (theme) => theme.palette.primary.main,
+                width: 24,
+                height: 24,
+              }}
+            />
+          }
           renderInput={(params) => {
             return (
               <TextField
@@ -80,8 +88,23 @@ export default function Autocomplete({
                 placeholder={placeholder}
                 error={error}
                 helperText={t(error?.message || "")}
+                slotProps={{
+                  htmlInput: {
+                    ...params.inputProps,
+                    autoComplete: "new-password",
+                  },
+                }}
               />
             );
+          }}
+          sx={{
+            "& .MuiInputBase-root": {
+              paddingLeft: "12px !important",
+
+              "& .MuiAutocomplete-endAdornment": {
+                right: "20px",
+              },
+            },
           }}
           {...props}
         />

@@ -14,23 +14,23 @@ import { RtlProvider } from "./theme/rtlPlugin";
 import ThemeWrapper from "./theme/ThemeWrapper";
 import { Toaster } from "react-hot-toast";
 
+import "react-phone-input-2/lib/style.css";
+
 const root = document.getElementById("root");
 
 if (!root) {
 	throw new Error("Root element not found!");
 }
 
-// const clerkFrontendApi = "https://secure-gecko-2.clerk.accounts.dev";
+const clerkFrontendApi = "https://secure-gecko-2.clerk.accounts.dev";
 // const clerkFrontendApi = "https://resolved-gator-63.clerk.accounts.dev";
-const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+const PUBLISHABLE_KEY = import.meta.env.CLERK_PUBLISHABLE_KEY || "pk_test_c2VjdXJlLWdlY2tvLTIuY2xlcmsuYWNjb3VudHMuZGV2JA";
 
 const router = createBrowserRouter(createRoutesFromElements(appRoutes));
 
 createRoot(root).render(
 	<StrictMode>
-		<ClerkProvider
-			// frontendApi={clerkFrontendApi}
-			publishableKey={PUBLISHABLE_KEY}>
+		<ClerkProvider frontendApi={clerkFrontendApi} publishableKey={PUBLISHABLE_KEY}>
 			<GlobalSnackbar />
 			<RtlProvider>
 				<ThemeWrapper>

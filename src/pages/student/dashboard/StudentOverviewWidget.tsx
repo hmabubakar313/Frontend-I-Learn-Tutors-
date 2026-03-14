@@ -25,15 +25,15 @@ export default function StudentOverviewWidget() {
   if (isError) return <ErrorUI />;
 
   return (
-    <Box sx={{ display: "flex", gap: 2 }}>
+    <Box sx={{ display: "flex", gap: { xs: "10px", md: "15px" } }}>
       {Array.isArray(data) &&
         data.map((item) => (
           <Card
             key={item.id}
             sx={{
               width: "100%",
-              height: 275,
-              borderRadius: "60px",
+              minHeight: { xs: 180, md: 275 },
+              borderRadius: { xs: "40px", md: "60px" },
               bgcolor: theme.palette.semantic[item.bgColor],
               display: "flex",
               alignItems: "center",
@@ -50,9 +50,9 @@ export default function StudentOverviewWidget() {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "space-between",
-                gap: 2,
-                px: 2,
-                py: 4,
+                gap: { xs: "20px", md: "30px" },
+                px: { xs: "20px", md: "30px" },
+                py: { xs: "20px", md: "30px" },
                 height: "100%",
               }}
             >
@@ -62,7 +62,7 @@ export default function StudentOverviewWidget() {
                 variant="h3"
                 sx={{
                   fontWeight: 600,
-                  fontSize: 40,
+                  fontSize: { xs: 24, md: 32 },
                   color: theme.palette.progress_bar[item.textColor],
                 }}
               >
@@ -72,8 +72,9 @@ export default function StudentOverviewWidget() {
               <Typography
                 variant="body1"
                 fontWeight={500}
-                fontSize={16}
+                fontSize={{ xs: 12, md: 16 }}
                 sx={{ color: "#000000" }}
+                textAlign="center"
               >
                 {t(`dashboard:${item.label}`)}
               </Typography>
@@ -87,14 +88,14 @@ export default function StudentOverviewWidget() {
 function LoadingUI() {
   const theme = useTheme();
   return (
-    <Box sx={{ display: "flex", gap: 2 }}>
+    <Box sx={{ display: "flex", gap: { xs: "10px", md: "15px" } }}>
       {(["accent1", "accent2", "accent3"] as const).map((item) => (
         <Card
           key={item}
           sx={{
             width: "100%",
-            height: 275,
-            borderRadius: "60px",
+            height: { xs: 180, md: 275 },
+            borderRadius: { xs: "40px", md: "60px" },
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -110,8 +111,9 @@ function LoadingUI() {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 2,
-              p: 3,
+              gap: { xs: "20px", md: "30px" },
+              px: { xs: "20px", md: "30px" },
+              py: { xs: "20px", md: "30px" },
             }}
           >
             <Skeleton variant="circular" width={80} height={80} />
@@ -136,10 +138,10 @@ function ErrorUI() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 2,
-        py: 4,
-        height: 275,
-        borderRadius: "60px",
+        gap: { xs: "20px", md: "30px" },
+        py: { xs: "20px", md: "30px" },
+        height: { xs: 180, md: 275 },
+        borderRadius: { xs: "40px", md: "60px" },
         bgcolor: "#FFE5E5",
       }}
     >

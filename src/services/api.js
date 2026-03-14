@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = import.meta.env.VITE_BACKEND_URL || "https://updateddeploymentnew1-production.up.railway.app";
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || "https://backend-development-2f3f.up.railway.app";
 
 export const BACKEND_URL = `${BASE_URL}/api`;
 

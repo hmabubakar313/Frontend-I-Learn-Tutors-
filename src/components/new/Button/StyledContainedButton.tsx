@@ -6,10 +6,16 @@ const StyledContainedButton = styled(Button)(({ theme }) => ({
   padding: theme.spacing(1.5, 4),
   color: "#fff",
   fontWeight: 500,
-  textTransform: "capitalize",
+  textTransform: "none",
+  cursor: "pointer",
   backgroundColor: theme.palette.primary.main,
   "&:hover": {
     backgroundColor: theme.palette.primary.dark,
+  },
+
+  "&.Mui-disabled": {
+    backgroundColor: theme.palette.action.disabledBackground,
+    color: theme.palette.action.disabled,
   },
 }));
 

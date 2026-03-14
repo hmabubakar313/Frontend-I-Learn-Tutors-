@@ -21,8 +21,10 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
   return (
     <Card
       sx={{
-        maxWidth: 192,
-        height: 59,
+        minWidth: { xs: 142, md: 192 },
+
+        height: { xs: 46, md: 59 },
+
         width: "100%",
         borderRadius: "100px",
         boxShadow: "none",
@@ -40,12 +42,14 @@ export default function ScheduleCard({ subject, time }: ScheduleCardProps) {
         <Typography
           variant="body1"
           fontWeight={500}
-          fontSize={16}
+          fontSize={{ xs: 10, md: 16 }}
           sx={{ textTransform: "capitalize" }}
         >
           {t(`subject.${subject}`)}
         </Typography>
-        <Typography variant="body2">{time}</Typography>
+        <Typography variant="body2" fontSize={{ xs: 10, md: 12 }}>
+          {time}
+        </Typography>
       </Box>
     </Card>
   );

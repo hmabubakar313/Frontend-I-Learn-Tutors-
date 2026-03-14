@@ -3,6 +3,7 @@ import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Avatar, Box, IconButton, Stack, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useIsMobile } from "@/hooks/use-mobile";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import AIButtonChatBot from "./AIButtonChatBot";
 import { useDrawer } from "./DrawerContext";
@@ -16,6 +17,7 @@ interface AppBarProps {
 export default function AppBar({ title }: AppBarProps) {
   const { isDrawerOpen, openDrawer, closeDrawer } = useDrawer();
   const isDesktopScreen = useIsDesktopScreen();
+  const isMobileScreen = useIsMobile();
   const { user, isLoaded } = useUser();
   const { t } = useTranslation();
 
@@ -33,35 +35,51 @@ export default function AppBar({ title }: AppBarProps) {
       alignItems="center"
       justifyContent="space-between"
       sx={{
-        m: 3,
-        px: 4,
-        py: 2,
+        m: { xs: "20px", md: "30px" },
+        px: { xs: "20px", md: "30px" },
+        py: { xs: 1, md: 2 },
         borderRadius: 20,
         height: 80,
         bgcolor: "#fff",
         borderBottom: "1px solid #ffffff",
       }}
     >
-      {!isDesktopScreen && (
-        <IconButton onClick={handleToggle}>
-          <MenuRoundedIcon />
-        </IconButton>
-      )}
+      <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        {!isDesktopScreen && (
+          <IconButton
+            onClick={handleToggle}
+            sx={{
+              bgcolor: "#287C74",
+              width: 42,
+              height: 42,
+              "&:hover": { bgcolor: "#287C74" },
+            }}
+          >
+            <MenuRoundedIcon sx={{ color: "#fff" }} />
+          </IconButton>
+        )}
 
-      <Typography variant="h4" fontSize={28} fontWeight={600}>
-        {title}
-      </Typography>
+        <Typography
+          variant="h4"
+          fontSize={isMobileScreen ? 16 : 28}
+          fontWeight={600}
+        >
+          {title}
+        </Typography>
+      </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-        <LanguageSwitcher />
+        <Box sx={{ display: isDesktopScreen ? "block" : "none" }}>
+          <LanguageSwitcher />
+        </Box>
         {user?.publicMetadata.role != "admin" && <AIButtonChatBot />}
 
         <Box
           sx={{
             marginLeft: "auto",
-            display: "flex",
             gap: 2,
             alignItems: "center",
+            display: { xs: "none", md: "flex" },
           }}
         >
           <Avatar sx={{ width: 48, height: 48 }} src={user?.imageUrl}>

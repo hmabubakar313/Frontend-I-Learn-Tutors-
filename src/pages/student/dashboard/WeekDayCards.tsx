@@ -53,9 +53,9 @@ export default function WeekDayCards() {
         <Card
           key={item.id}
           sx={{
-            minWidth: "85px",
-            width: "85px",
-            height: "100px",
+            minWidth: { xs: "63px", md: "85px" },
+            width: { xs: "63px", md: "85px" },
+            height: { xs: "75px", md: "100px" },
             borderRadius: "60px",
             bgcolor: "#D3F9D8",
             p: 2,
@@ -67,8 +67,18 @@ export default function WeekDayCards() {
             flexShrink: 0,
           }}
         >
-          <Typography variant="h6">{item.day}</Typography>
-          <Typography fontWeight={600} variant="h6">
+          <Typography
+            variant="h6"
+            fontSize={{ xs: 12, md: 16 }}
+            fontWeight={400}
+          >
+            {item.day}
+          </Typography>
+          <Typography
+            fontWeight={600}
+            variant="h6"
+            fontSize={{ xs: 14, md: 20 }}
+          >
             {item.completedModules}
           </Typography>
         </Card>

@@ -1,0 +1,23 @@
+{
+  "little_learners_title": "متعلمون صغار",
+  "tabs.all": "الكل",
+  "tabs.English": "اللغة الإنجليزية",
+  "tabs.History": "التاريخ",
+  "tabs.Maths": "الرياضيات",
+  "tabs.Science": "العلوم",
+  "key_stages": {
+    "stage_1": "المرحلة الأساسية الأولى",
+    "stage_2": "المرحلة الأساسية الثانية",
+    "stage_3": "المرحلة الإعدادية",
+    "stage_4": "المرحلة الثانوية",
+    "a_levels": "المستوى المتقدم",
+    "university": "الجامعة"
+  },
+  "topics":{
+    "A_to_Z_Alphabets": "الأبجدية من الألف إلى الياء",
+    "Number_Tracing": "تتبع الأرقام",
+    "Shape_Matching": "مطابقة الأشكال",
+    "Puzzles_for_Kids": "الألغاز للأطفال"
+  },
+  "age": "العمر"
+}

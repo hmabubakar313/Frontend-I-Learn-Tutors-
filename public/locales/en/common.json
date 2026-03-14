@@ -12,11 +12,23 @@
   },
 
   "subject": {
-    "MATH": "MATHS",
-    "SCIENCE": "SCIENCE",
-    "GEOGRAPHY": "GEOGRAPHY",
-    "BIOLOGY": "BIOLOGY",
-    "CHEMISTRY": "CHEMISTRY"
+    "maths": "Maths",
+    "science": "Science",
+    "english": "English",
+    "history": "History",
+    "geography": "Geography",
+    "computer_science": "Computer Science",
+    "art": "Art",
+    "music": "Music",
+    "general_knowledge": "General Knowledge",
+    "shakespeare_essay": "Shakespeare Essay",
+    "drawing": "Drawing",
+    "general_science": "General Science",
+    "science_labs": "Science Labs",
+    "algebra_problems": "Algebra Problems",
+    "physics": "Physics",
+    "chemistry": "Chemistry",
+    "biology": "Biology"
   },
 
   "sidebar": {
@@ -90,13 +102,15 @@
     "chat": "Chat",
     "setting": "Account & Billing",
     "learning_hub": "Learning Hub",
+    "learning_hub.assignment_help": "Assignment Help",
     "study_materials": "Study Materials",
     "gamification": "Gamification",
     "student_tools": "Students Tools",
     "leaderboard": "Leaderboard",
     "reading": "Reading",
     "tutor_updates": "Tutor Updates",
-    "progress_reports": "Progress Reports"
+    "progress_reports": "Progress Reports",
+    "set_password": "Set Password"
   },
 
   "ai_chatbot": {
@@ -144,16 +158,95 @@
     "required_full_name": "Full name is required",
     "full_name_too_long": "Full name is too long",
     "required_dob": "Date of birth is required",
+    "age_must_be_18": "You must be at least 18 years old",
     "required_keystage": "Select Keystage",
     "required_school_name": "School name is required",
     "required_accessibility_needs": "Select at least one accessibility need",
     "required_learning_preferences": "Select at least one learning preference",
+    "required_government_id": "Government ID is required",
+    "required_profile_picture": "Profile picture is required",
+    "required_signature": "Signature is required",
+    "invalid_signature": "Invalid signature format",
     "required_email": "Email is required",
     "invalid_email": "Invalid email",
-    "username_too_short": "Username must be at least 3 characters long",
+    "username_too_short": "Username must be at least 5 characters long",
     "username_too_long": "Username must be at most 30 characters long",
     "password_too_short": "Password must be at least 8 characters long",
-    "passwords_do_not_match": "Passwords do not match"
+    "passwords_do_not_match": "Passwords do not match",
+    "required_gender": "Select Gender",
+    "required_country": "Select Country",
+    "required_phone_number": "Phone number is required",
+    "invalid_phone_number": "Invalid phone number",
+    "required_policies": "You must accept the policies to proceed",
+    "required_address_line1": "Address Line 1 is required",
+    "minimum_5_characters": "String should have at least 5 characters",
+    "minimum_10_characters": "String should have at least 10 characters",
+    "required_city": "City is required",
+    "required_postal_code": "Postal Code is required",
+    "required_experience_years": "Select years of teaching experience",
+    "experience_years_must_be_positive": "Must be a positive number",
+    "required_bio": "Bio must be at least 60 characters long",
+    "bio_too_long": "Bio must be at most 1000 characters long",
+    "required_cv": "Upload your CV",
+    "required_certificate": " Upload your teaching certificate",
+    "required_qualification": "Select your highest qualification",
+    "required_other_certifications": "Select at least one other certification",
+    "other_certifications": "Select at least one certification",
+    "required_teaching_subjects": "Select at least one teaching subject",
+    "required_age_group": "Select at least one age group",
+    "required_dbs_check": "Background Check is required",
+    "required_dbs_issue_date": "DBS Issue Date is required",
+    "required_certificate_number": "Certificate Number is required",
+    "required_dbs_reason": "Why DBS is required",
+    "required_availability": "Set your weekly availability",
+    "availability_note_too_long": "Availability note is too long",
+    "required_hourly_rate": "Hourly rate is required",
+    "hourly_rate_must_be_positive": "Hourly rate must be a positive number",
+    "required_currency": "Currency is required",
+    "required_password": "Password is required",
+    "password_min_length": "Password must be at least 8 characters long",
+    "password_lowercase": "Password must contain at least 1 lowercase letter",
+    "password_uppercase": "Password must contain at least 1 uppercase letter",
+    "password_number": "Password must contain at least 1 number",
+    "password_special_char": "Password must contain at least 1 special character",
+    "password_strength.weak": "Weak",
+    "password_strength.medium": "Medium",
+    "password_strength.strong": "Strong",
+
+    "errors": {
+      "invalid_credentials": "Invalid email or password",
+      "invalid_token": "Invalid or expired reset link",
+      "something_went_wrong": "Something went wrong. Please try again"
+    },
+
+    "responses": {
+      "forgot_password_success": "If this email exists, a password reset link has been sent",
+      "password_reset_success": "Password reset successfully"
+    }
+  },
+
+  "common": {
+    "form_label.full_name": "Full Name",
+    "form_label.date_of_birth": "Date of Birth",
+    "form_label.keystage": "Keystage",
+    "form_label.school_name": "School Name",
+    "form_label.accessibility_needs": "Accessibility Needs",
+    "form_label.learning_preferences": "Learning Preferences",
+    "form_label.government_id": "Government ID",
+    "form_label.profile_picture": "Profile Picture",
+    "form_label.email": "Email",
+    "form_label.username": "Username",
+    "form_label.password": "Password",
+    "form_label.confirm_password": "Confirm Password",
+    "form_label.new_password": "New Password",
+    "button.next": "Next",
+    "button.previous": "Previous",
+    "button.submit": "Submit",
+    "button.cancel": "Cancel",
+    "button.save": "Save",
+    "button.continue": "Continue",
+    "button.confirm": "Confirm",
+    "button.save_changes": "Save Changes"
   },
 
   "upload_errors": {
@@ -172,5 +265,53 @@
     "a_levels": "A-Levels (Ages 16-18)",
     "college": "College/University",
     "adult": "Adult Learner"
+  },
+
+  "verify_otp.label": "Verify OTP",
+  "verify_otp.resend_code": "Didn’t receive the code? <0>Resend Code</0>",
+  "verify_otp.resend_in": "Resend code in <0>{{time}} sec</0>",
+  "verify_otp.invalid_otp_message": "The Code you entered is incorrect. Please Try again",
+  "verify_otp.info_message": "Enter the 6-digit code sent to your email.",
+  "verify_otp.button.submit": "Submit",
+  "verify_otp.button.try_again": "Try Again",
+
+  "button.confirm": "Confirm",
+
+  "gender.male": "Male",
+  "gender.female": "Female",
+  "gender.other": "Other",
+
+  "auth": {
+    "email_field_label": "Email",
+    "email_field_placeholder": "Johndoe@gmail.com",
+    "password_field_label": "Password",
+    "password_field_placeholder": "******"
+  },
+  "sign_in": {
+    "sign_in_label": "Sign In",
+    "forgot_password_label": "Forgot Password ?",
+    "sign_in_btn_label": "Sign In",
+    "no_account_label": "Don't have an account? ",
+    "sign_up_label": "Sign Up"
+  },
+  "forgot_password": {
+    "forgot_password_label": "Forgot Password",
+    "send_btn_label": "Send"
+  },
+  "study_material_tabs": {
+    "all": "All",
+    "english": "English",
+    "history": "History",
+    "math": "Math",
+    "science": "Science"
+  },
+
+  "study_material_key_stages": {
+    "stage_1": "Key Stage 1",
+    "stage_2": "Key Stage 2",
+    "stage_3": "Key Stage 3",
+    "stage_4": "Key Stage 4",
+    "a_levels": "A-Levels",
+    "university": "University"
   }
 }

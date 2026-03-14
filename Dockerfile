@@ -1,32 +1,34 @@
-# Use Node 20 LTS (Hydrogen)
-FROM node:20-slim as builder
+# =========================
+# Build stage
+# =========================
+FROM node:20-slim AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
+# Ensure devDependencies (vite plugins etc.) are available for the build step
+# npm ci will omit dev deps if NODE_ENV=production; explicitly include dev deps here.
+RUN npm ci --include=dev
 
-# Install dependencies
-RUN npm ci
+# Some build environments (CI or PaaS) set NODE_ENV=production which can
+# prevent devDependencies from being available during image build. To be
+# defensive, explicitly install the Vite plugin we rely on so the build
+# won't fail if devDeps are omitted by the environment.
+RUN npm i --no-save vite-tsconfig-paths@^6.0.3
 
-# Copy source code
 COPY . .
-
-# Build the application
 RUN npm run build
 
+
+# =========================
 # Production stage
+# =========================
 FROM nginx:alpine
 
-# Copy built assets from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Copy nginx configuration if you have any custom config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf.template /etc/nginx/nginx.conf.template
 
-# Expose port 80
-EXPOSE 80
+EXPOSE 8080
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+CMD sh -c "envsubst '\$PORT' < /etc/nginx/nginx.conf.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"

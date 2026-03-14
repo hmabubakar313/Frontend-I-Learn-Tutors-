@@ -16,14 +16,14 @@ export default function PageLayout({ title, children }: PageLayoutProps) {
         width: "100%",
         display: "flex",
         flexDirection: "column",
-        pb: 2,
+        pb: { xs: 2, md: 4 },
       }}
     >
       <AppBar title={title} />
 
       <Box
         sx={{
-          px: 3,
+          px: { xs: "20px", md: "30px" },
           height: "100%",
           width: "100%",
           overflow: "auto",

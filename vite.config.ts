@@ -1,7 +1,22 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, transformWithEsbuild } from "vite";
 import vitePluginSvgr from "vite-plugin-svgr";
-import tsconfigPaths from "vite-tsconfig-paths";
+
+// `vite-tsconfig-paths` is a dev-time helper. Some PaaS/build environments
+// (or production-focused npm installs) may omit devDependencies, which would
+// cause a hard crash when importing the package. Require it at runtime and
+// only register the plugin when available so the build is resilient.
+let tsconfigPaths: any;
+try {
+  // require() here so the module load only fails at runtime where we can handle it
+  // and not at module-evaluation time which would abort the whole config load.
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const mod = require("vite-tsconfig-paths");
+  tsconfigPaths = (mod && (mod.default || mod)) as any;
+} catch (e) {
+  // plugin not available — we'll skip it. This is intentional for some build environments.
+  tsconfigPaths = undefined;
+}
 
 export default defineConfig({
   define: {
@@ -25,14 +40,16 @@ export default defineConfig({
         });
       },
     },
-    tsconfigPaths(),
+    // register vite-tsconfig-paths only when present
+    ...(tsconfigPaths ? [tsconfigPaths()] : []),
   ],
   server: {
     port: 3000,
+    host: true,
   },
   resolve: {
     alias: {
-      "@/": "/src",
+      "@/": "/src/",
     },
   },
   optimizeDeps: {

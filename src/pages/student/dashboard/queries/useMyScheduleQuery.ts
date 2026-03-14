@@ -22,17 +22,17 @@ async function fetchMySchedule(): Promise<MyScheduleData[]> {
   return [
     {
       id: 1,
-      subject: "CHEMISTRY",
+      subject: "chemistry",
       time: "8:00 - 8:30",
     },
     {
       id: 2,
-      subject: "BIOLOGY",
+      subject: "biology",
       time: "8:30 - 9:00",
     },
     {
       id: 3,
-      subject: "GEOGRAPHY",
+      subject: "geography",
       time: "9:00 - 9:30",
     },
   ];

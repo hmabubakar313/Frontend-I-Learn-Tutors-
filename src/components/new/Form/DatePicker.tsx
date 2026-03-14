@@ -12,7 +12,7 @@ import type { InputFieldError } from "./types";
 import "dayjs/locale/en";
 import "dayjs/locale/ar";
 import "dayjs/locale/de";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 export interface DatePickerProps extends MUIDatePickerProps {
   name: string;
   label?: React.ReactNode;
@@ -24,16 +24,6 @@ export interface DatePickerProps extends MUIDatePickerProps {
 const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
   ({ theme, error }) => ({
     "&.MuiFormControl-root": {
-      borderRadius: "60px",
-
-      "& .MuiPickersSectionList-root": {
-        height: 50,
-      },
-
-      "& .MuiButtonBase-root": {
-        marginRight: -8,
-      },
-
       "& fieldset": {
         borderRadius: "60px",
         borderColor: error ? theme.palette.error.main : "#E7E7E7",
@@ -49,6 +39,17 @@ const StyledOutlinedDatePicker = styled(MUIDatePicker)<{ error?: boolean }>(
           : theme.palette.primary.main,
         borderWidth: 2,
       },
+
+      "& .MuiPickersInputBase-root": {
+        height: "50px !important",
+        borderRadius: 60,
+        paddingRight: "24px",
+        paddingLeft: "20px",
+
+        "& .MuiPickersSectionList-root": {
+          justifyContent: "left",
+        },
+      },
     },
   }),
 );
@@ -62,6 +63,7 @@ export default function DatePicker({
 }: DatePickerProps) {
   const invalid = Boolean(error);
   const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   // Dynamically set dayjs locale
   useEffect(() => {
@@ -71,7 +73,7 @@ export default function DatePicker({
   // Map i18n.language to a dayjs locale
   function getDayjsLocale(lang: string) {
     if (["en", "ar", "de"].includes(lang)) return lang;
-    return "en"; // fallback
+    return "en"; //
   }
 
   const direction = i18n.language === "ar" ? "rtl" : "ltr";
@@ -83,7 +85,7 @@ export default function DatePicker({
           htmlFor={name}
           error={invalid}
           sx={{
-            mb: 1,
+            mb: "10px",
             color: "#000",
             fontWeight: 500,
             textWrap: "wrap",
@@ -92,7 +94,7 @@ export default function DatePicker({
         >
           {label}
           {isRequired && (
-            <span style={{ color: "red", fontSize: "1rem" }}> * </span>
+            <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
           )}
         </InputLabel>
       )}
@@ -102,22 +104,22 @@ export default function DatePicker({
       >
         <StyledOutlinedDatePicker
           {...props}
-          format="DD-MM-YYYY"
+          format="DD/MM/YYYY"
           slots={{
             openPickerIcon: CalenderIcon,
           }}
+          open={open}
+          onOpen={() => setOpen(true)}
+          onClose={() => setOpen(false)}
           error={invalid}
           slotProps={{
             textField: {
               fullWidth: true,
               error: invalid,
               helperText: t(error?.message || ""),
-              inputProps: {
-                dir: direction,
-                style: {
-                  textAlign: "right",
-                  // textAlign: direction === "rtl" ? "right" : "left",
-                },
+              onClick: () => setOpen(true),
+              onKeyDown: (e) => {
+                if (e.key === "Enter") setOpen(true);
               },
             },
             desktopPaper: {

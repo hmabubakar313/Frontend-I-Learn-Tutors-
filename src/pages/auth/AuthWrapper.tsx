@@ -1,11 +1,14 @@
 import { Box, Container, type ContainerProps } from "@mui/material";
 import type { PropsWithChildren } from "react";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
+import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 
 export default function AuthWrapper({
   children,
   ...props
 }: PropsWithChildren<ContainerProps>) {
+  const isDesktopScreen = useIsDesktopScreen();
+
   return (
     <Box
       sx={{
@@ -17,15 +20,20 @@ export default function AuthWrapper({
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        flexDirection: "column",
       }}
     >
       <Box
         component="img"
         sx={{
-          width: 68,
-          position: "absolute",
-          top: 30,
-          left: 30,
+          width: isDesktopScreen ? 68 : 44,
+          ...(isDesktopScreen && {
+            position: "absolute",
+            top: "30px",
+            left: "30px",
+          }),
+          mb: isDesktopScreen ? 0 : "20px",
+          zIndex: 9999,
         }}
         src={LogoILearn}
         alt="I Learn Tutors"
@@ -38,12 +46,12 @@ export default function AuthWrapper({
           bgcolor: "#fff",
           minWidth: 320,
           borderRadius: "20px",
-          p: "20px",
-          minHeight: 800,
+          maxWidth: "810px !important",
+          p: "20px !important",
+          minHeight: isDesktopScreen ? 810 : 750,
           display: "flex",
           flexDirection: "column",
         }}
-        maxWidth="lg"
       >
         {children}
       </Container>

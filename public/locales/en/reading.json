@@ -1,0 +1,11 @@
+{
+    "reading_title": "Reading",
+    "topics": {
+        "history": "History",
+        "learn": "Learn",
+        "science": "Science",
+        "maths": "Maths"
+    },
+    "read_online": "Read Online",
+    "practice": "Practice"
+}

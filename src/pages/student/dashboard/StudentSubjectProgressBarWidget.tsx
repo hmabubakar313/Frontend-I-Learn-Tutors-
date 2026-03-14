@@ -14,7 +14,7 @@ export default function StudentSubjectProgressBarWidget() {
     <Box
       sx={{
         display: "flex",
-        gap: 4,
+        gap: { xs: "10px", md: "20px" },
         mt: "15px",
       }}
     >
@@ -37,7 +37,7 @@ function LoadingUI() {
     <Box
       sx={{
         display: "flex",
-        gap: 4,
+        gap: { xs: "10px", md: "20px" },
         mt: 4,
       }}
     >
@@ -45,7 +45,7 @@ function LoadingUI() {
         <Box
           sx={{
             width: 110,
-            height: 320,
+            height: { xs: 223, md: 320 },
             position: "relative",
             display: "flex",
             flexDirection: "column",
