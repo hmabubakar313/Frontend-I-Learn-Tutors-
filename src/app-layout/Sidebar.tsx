@@ -19,11 +19,11 @@ export default function Sidebar() {
     return getSidebarListConfig(user);
   }, [user]);
 
-  // if (!isLoaded) {
-  //   return <h1> Loading...</h1>;
-  // }
+  if (!isLoaded) {
+    return <h1> Loading...</h1>;
+  }
 
-  // if (!user) return;
+  if (!user) return;
 
   const activeItem = sidebarList.findIndex(
     (item) => item.path && location.pathname.startsWith(item.path),
