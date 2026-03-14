@@ -47,7 +47,9 @@
         "computing.label": "Computing",
         "computing.sub_label": "Basic computer skills, algorithms, coding games.",
         "physical_education.label": "Physical Education",
-        "physical_education.sub_label": "Games, gymnastics, dance."
+        "physical_education.sub_label": "Games, gymnastics, dance.",
+        "pshe_and_citizenship.label": "PSHE & Citizenship",
+        "pshe_and_citizenship.sub_label": "Careers, health, social responsibility."
     },
     "button": {
         "start": "Start"

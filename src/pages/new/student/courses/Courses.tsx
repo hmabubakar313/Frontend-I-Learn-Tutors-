@@ -13,8 +13,10 @@ const Courses = () => {
     "ALL" | "CORE SUBJECTS" | "FOUNDATION SUBJECTS"
   >("CORE SUBJECTS");
   const [activeStage, setActiveStage] = useState<number>(0);
+
   const activeStageValue = keyStageOptionsWithIcon[activeStage].value;
   const subjects = coursesByStage[activeStageValue] || [];
+
   return (
     <PageLayout title="Courses">
       <Box sx={{ bgcolor: "#fff", borderRadius: "60px", padding: "30px" }}>
