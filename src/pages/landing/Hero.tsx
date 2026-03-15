@@ -71,7 +71,7 @@ export default function Hero() {
             sx={{
               display: "flex",
               justifyContent: "center",
-              gap: "20px",
+              // gap: "20px",
               mt: "30px",
             }}
           >
@@ -80,12 +80,12 @@ export default function Hero() {
               variant="contained"
               onClick={() => navigate("/register")}
             />
-            <Button
+            {/* <Button
               label={t("landing:button.apply_as_tutor")}
               variant="contained"
               sx={{ bgcolor: "#A168BE" }}
               onClick={() => navigate("/register/tutor")}
-            />
+            /> */}
           </Box>
         </Container>
       </Box>
