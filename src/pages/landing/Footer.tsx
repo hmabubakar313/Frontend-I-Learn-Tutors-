@@ -2,16 +2,55 @@ import { useGSAP } from "@gsap/react";
 import { Box, Container, Divider, Grid, IconButton } from "@mui/material";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { quickLinks, resourcesLinks } from "./config";
+import ListComponent from "./ListComponent";
+import CustomModal from "./Modal";
 import Typography from "./Typography";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["landing"]);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [openModal, setOpenModal] = useState({
+    about: false,
+    contact: false,
+    faqs: false,
+    help_center: false,
+  });
+
+  type ListProps = {
+    title: string;
+    description: string;
+  };
+  type SectionProps = {
+    title: string;
+    description?: string;
+    bgColor: string;
+    textColor: string;
+    borderColor: string;
+    listItems?: ListProps[];
+  };
+
+  const aboutILearn = t("landing:footer.about-i-learn-tutor.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const contactInfo = t("landing:footer.contact-information.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const helpCenter = t("landing:footer.help-center.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+
+  const handleOpenoModal = (label: string) => {
+    setOpenModal((prev) => ({ ...prev, [label]: true }));
+  };
+
+  const handleCloseModal = (label: string) => {
+    setOpenModal((prev) => ({ ...prev, [label]: false }));
+  };
 
   useGSAP(
     () => {
@@ -137,77 +176,49 @@ export default function Footer() {
   }
 
   return (
-    <Box ref={containerRef} sx={{ bgcolor: "#1A2734", py: "60px" }}>
-      <Container maxWidth="xl">
-        <Grid container spacing="40px">
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Box className="footer-logo">
-              <IlearnWhiteLogo />
-            </Box>
-            <Typography
-              className="footer-description"
-              fontWeight={400}
-              sx={{ color: "#fff" }}
-              fontSize={24}
-              maxWidth={400}
-              mt="20px"
-            >
-              {t("landing:footer.description")}
-            </Typography>
-            <Box sx={{ display: "flex", gap: "15px", mt: "20px" }}>
-              <IconButton className="footer-social-icon" sx={{ p: 0 }}>
-                <LinkedinIcon />
-              </IconButton>
-              <IconButton
-                className="footer-social-icon"
-                sx={{ p: 0 }}
-                onClick={() => {
-                  window.open(
-                    "https://www.instagram.com/ilearn.tutors?igsh=Zjl4dWJta29tODF6",
-                    "_blank",
-                  );
-                }}
+    <>
+      <Box ref={containerRef} sx={{ bgcolor: "#1A2734", py: "60px" }}>
+        <Container maxWidth="xl">
+          <Grid container spacing="40px">
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Box className="footer-logo">
+                <IlearnWhiteLogo />
+              </Box>
+              <Typography
+                className="footer-description"
+                fontWeight={400}
+                sx={{ color: "#fff" }}
+                fontSize={24}
+                maxWidth={400}
+                mt="20px"
               >
-                <InstagramIcon />
-              </IconButton>
-            </Box>
-          </Grid>
-          <Grid size={{ xs: 12, md: 8 }}>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: { xs: "column", md: "row" },
-              }}
-            >
-              <Box sx={{ flex: 1 }}>
-                <Typography
-                  className="footer-col-title"
-                  sx={{
-                    color: "#fff",
-                    fontWeight: 600,
-                    fontSize: 24,
-                    mb: "40px",
+                {t("landing:footer.description")}
+              </Typography>
+              <Box sx={{ display: "flex", gap: "15px", mt: "20px" }}>
+                <IconButton className="footer-social-icon" sx={{ p: 0 }}>
+                  <LinkedinIcon />
+                </IconButton>
+                <IconButton
+                  className="footer-social-icon"
+                  sx={{ p: 0 }}
+                  onClick={() => {
+                    window.open(
+                      "https://www.instagram.com/ilearn.tutors?igsh=Zjl4dWJta29tODF6",
+                      "_blank",
+                    );
                   }}
                 >
-                  {t("landing:footer.quick-links.title")}
-                </Typography>
-                {quickLinks.map((link) => (
-                  <Typography
-                    component="button"
-                    key={link.label}
-                    className="footer-link-item"
-                    sx={{
-                      color: "#fff",
-                      fontSize: 24,
-                      fontWeight: 300,
-                      display: "block",
-                    }}
-                  >
-                    {t(`landing:footer.quick-links.${link.label}`)}
-                  </Typography>
-                ))}
+                  <InstagramIcon />
+                </IconButton>
               </Box>
-              <Box sx={{ flex: 1 }}>
+            </Grid>
+            <Grid size={{ xs: 12, md: 8 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "column", md: "row" },
+                }}
+              >
                 <Box sx={{ flex: 1 }}>
                   <Typography
                     className="footer-col-title"
@@ -218,12 +229,13 @@ export default function Footer() {
                       mb: "40px",
                     }}
                   >
-                    {t("landing:footer.resources.title")}
+                    {t("landing:footer.quick-links.title")}
                   </Typography>
-                  {resourcesLinks.map((link) => (
+                  {quickLinks.map((link) => (
                     <Typography
-                      key={link.label}
                       component="button"
+                      onClick={() => handleOpenoModal(link.label)}
+                      key={link.label}
                       className="footer-link-item"
                       sx={{
                         color: "#fff",
@@ -232,78 +244,161 @@ export default function Footer() {
                         display: "block",
                       }}
                     >
-                      {t(`landing:footer.resources.${link.label}`)}
+                      {t(`landing:footer.quick-links.${link.label}`)}
                     </Typography>
                   ))}
                 </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Box sx={{ flex: 1 }}>
+                    <Typography
+                      className="footer-col-title"
+                      sx={{
+                        color: "#fff",
+                        fontWeight: 600,
+                        fontSize: 24,
+                        mb: "40px",
+                      }}
+                    >
+                      {t("landing:footer.resources.title")}
+                    </Typography>
+                    {resourcesLinks.map((link) => (
+                      <Typography
+                        key={link.label}
+                        component="button"
+                        onClick={() => handleOpenoModal(link.label)}
+                        className="footer-link-item"
+                        sx={{
+                          color: "#fff",
+                          fontSize: 24,
+                          fontWeight: 300,
+                          display: "block",
+                        }}
+                      >
+                        {t(`landing:footer.resources.${link.label}`)}
+                      </Typography>
+                    ))}
+                  </Box>
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography
+                    className="footer-col-title"
+                    sx={{
+                      color: "#fff",
+                      fontWeight: 600,
+                      fontSize: 24,
+                      mb: "40px",
+                    }}
+                  >
+                    {t("landing:footer.contact-info.title")}
+                  </Typography>
+                  <Typography
+                    component="button"
+                    onClick={supportEmailClick}
+                    className="footer-contact-item"
+                    sx={{
+                      color: "#fff",
+                      fontSize: 24,
+                      fontWeight: 300,
+                      display: "block",
+                      textDecoration: "none",
+                      cursor: "pointer",
+                    }}
+                  >
+                    support@ilearn-tutor.com
+                  </Typography>
+                  <Typography
+                    component="a"
+                    {...{ href: "tel:+442012345678" }}
+                    className="footer-contact-item"
+                    sx={{
+                      color: "#fff",
+                      fontSize: 24,
+                      fontWeight: 300,
+                      display: "block",
+                      textDecoration: "none",
+                      cursor: "pointer",
+                    }}
+                  >
+                    +44 20 1234 5678
+                  </Typography>
+                  <Typography
+                    className="footer-contact-item"
+                    sx={{ color: "#fff", fontSize: 24, fontWeight: 300 }}
+                  >
+                    London, United Kingdom
+                  </Typography>
+                </Box>
               </Box>
-              <Box sx={{ flex: 1 }}>
-                <Typography
-                  className="footer-col-title"
-                  sx={{
-                    color: "#fff",
-                    fontWeight: 600,
-                    fontSize: 24,
-                    mb: "40px",
-                  }}
-                >
-                  {t("landing:footer.contact-info.title")}
-                </Typography>
-                <Typography
-                  component="button"
-                  onClick={supportEmailClick}
-                  className="footer-contact-item"
-                  sx={{
-                    color: "#fff",
-                    fontSize: 24,
-                    fontWeight: 300,
-                    display: "block",
-                    textDecoration: "none",
-                    cursor: "pointer",
-                  }}
-                >
-                  support@ilearn-tutor.com
-                </Typography>
-                <Typography
-                  component="a"
-                  {...{ href: "tel:+442012345678" }}
-                  className="footer-contact-item"
-                  sx={{
-                    color: "#fff",
-                    fontSize: 24,
-                    fontWeight: 300,
-                    display: "block",
-                    textDecoration: "none",
-                    cursor: "pointer",
-                  }}
-                >
-                  +44 20 1234 5678
-                </Typography>
-                <Typography
-                  className="footer-contact-item"
-                  sx={{ color: "#fff", fontSize: 24, fontWeight: 300 }}
-                >
-                  London, United Kingdom
-                </Typography>
-              </Box>
-            </Box>
+            </Grid>
           </Grid>
-        </Grid>
-        <Divider
-          className="footer-divider"
-          sx={{ bgcolor: "#fff", my: "20px" }}
-        />
-        <Typography
-          className="footer-copyright"
-          fontWeight={400}
-          sx={{ color: "#fff" }}
-          fontSize={22}
-          textAlign={{ xs: "center", md: "left" }}
-        >
-          {t("landing:footer.copyright.label")}
-        </Typography>
-      </Container>
-    </Box>
+          <Divider
+            className="footer-divider"
+            sx={{ bgcolor: "#fff", my: "20px" }}
+          />
+          <Typography
+            className="footer-copyright"
+            fontWeight={400}
+            sx={{ color: "#fff" }}
+            fontSize={22}
+            textAlign={{ xs: "center", md: "left" }}
+          >
+            {t("landing:footer.copyright.label")}
+          </Typography>
+        </Container>
+      </Box>
+      {/* about i learn tutors modal  */}
+      <CustomModal
+        openModal={openModal.about}
+        onClose={() => handleCloseModal("about")}
+        title={t("landing:footer.about-i-learn-tutor.title")}
+      >
+        {aboutILearn.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.contact}
+        onClose={() => handleCloseModal("contact")}
+        title={t("landing:footer.contact-information.title")}
+      >
+        {contactInfo.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.help_center}
+        onClose={() => handleCloseModal("help_center")}
+        title={t("landing:footer.help-center.title")}
+      >
+        {helpCenter.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+    </>
   );
 }
 

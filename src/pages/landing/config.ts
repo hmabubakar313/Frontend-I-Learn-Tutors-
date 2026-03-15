@@ -205,5 +205,5 @@ export const resourcesLinks = [
   { label: "faqs", path: "/" },
   { label: "blog", path: "/" },
   { label: "support", path: "/" },
-  { label: "help-center", path: "/" },
+  { label: "help_center", path: "/" },
 ];

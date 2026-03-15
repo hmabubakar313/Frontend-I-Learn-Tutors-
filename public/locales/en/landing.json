@@ -343,10 +343,141 @@
       "faqs": "FAQs",
       "blog": "Privacy Policy",
       "support": "Term of Services",
-      "help-center": "Help Center"
+      "help_center": "Help Center"
     },
     "contact-info": {
       "title": "Contact Info"
+    },
+    "about-i-learn-tutor": {
+      "title": "About I Learn Tutors",
+      "sections": [
+        {
+          "title": "🎓 Transforming Education Through Innovation:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Our Mission",
+              "description": "I Learn Tutors is dedicated to unlocking the intellectual potential of every student and nurturing the next generation of innovators, entrepreneurs, and academic achievers."
+            },
+            {
+              "title": "Founded",
+              "description": "2025 - Built by educators, for educators and students"
+            },
+            {
+              "title": "Vision",
+              "description": "Creating a world where quality education is accessible to all, regardless of location or background"
+            },
+            {
+              "title": "Values",
+              "description": "Excellence, Innovation, Inclusivity, Safety, and Student Success"
+            },
+            {
+              "title": "Global Reach",
+              "description": "Currently serving students in the UK and Morocco (Fez), with expansion plans to Gaza, Africa, and other regions where educational support is critically needed"
+            },
+            {
+              "title": "International Mission",
+              "description": "Our Live Tutors are making a difference worldwide, changing lives to create the next generation of Leaders and Entrepreneurs"
+            }
+          ]
+        },
+        {
+          "title": "✨ What Makes Us Different",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "We combine expert Real time tutoring with cutting-edge AI technology, enhanced safeguarding protocols, and a genuine commitment to student success."
+        },
+        {
+          "title": "🌍 Our Impact",
+          "bgColor": "#FEFCE8",
+          "textColor": "#854D0E",
+          "borderColor": "#EAB308",
+          "description": "85% of students improve by at least one grade level within 6 months. Over 500+ students supported with 50+ verified expert tutors."
+        }
+      ]
+    },
+    "contact-information": {
+      "title": "Contact Information",
+      "sections": [
+        {
+          "title": "📧 Get in Touch:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Main Office",
+              "description": " I Learn Tutors Education Ltd, London, UK"
+            },
+            {
+              "title": "General Inquiries",
+              "description": "info@ilearn-tutor.com"
+            },
+            {
+              "title": "Partnership Inquiries",
+              "description": "partnerships@ilearn-tutor.com"
+            },
+            {
+              "title": "Media & Press",
+              "description": "press@ilearn-tutor.com"
+            },
+            {
+              "title": "Careers",
+              "description": "- Upload CV via \"Work with us\" link"
+            }
+          ]
+        },
+        {
+          "title": "🕒 Business Hours",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "Support available Monday-Saturday. Tutoring available 7 days a week through booking calendar."
+        }
+      ]
+    },
+    "help-center": {
+      "title": "Comprehensive Help & Support",
+      "sections": [
+        {
+          "title": "📞 Get Help When You Need It:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Technical Support",
+              "description": "tech@ilearn-tutor.com - Platform issues, login problems"
+            },
+            {
+              "title": "General Support",
+              "description": "support@ilearn-tutor.com - Account help, general inquiries"
+            },
+            {
+              "title": "Billing Support",
+              "description": "billing@ilearn-tutor.com - Payment questions, refund policies"
+            },
+            {
+              "title": "Legal Team",
+              "description": "legal@ilearn-tutor.com - Terms of service, contracts"
+            },
+            {
+              "title": "Emergency Support",
+              "description": "safeguarding@ilearn-tutor.com - Available 24/7"
+            }
+          ]
+        },
+        {
+          "title": "⚡ Response Times",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "Technical issues: 12 hours | General queries: 24 hours | Emergency: Immediate"
+        }
+      ]
     }
   }
 }

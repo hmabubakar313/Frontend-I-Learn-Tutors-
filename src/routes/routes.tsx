@@ -27,6 +27,7 @@ import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
 import LandingPage from "@/pages/LandingPage";
+import Landing from "@/pages/landing/Landing";
 // import LandingPage from "@/pages/landing/Landing";
 import Courses from "@/pages/new/student/courses/Courses";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
@@ -244,7 +245,7 @@ const appRoutes = (
 
     {/* Old Routes  */}
     {/* <Route path="/" element={<LandingPage />} /> */}
-    <Route path="/" element={<LandingPage />} />
+    <Route path="/" element={<Landing />} />
     <Route path="/subscription" element={<SubscriptionTiers />} />
 
     <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />

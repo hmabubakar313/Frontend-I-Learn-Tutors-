@@ -343,10 +343,141 @@
       "faqs": "الأسئلة الشائعة",
       "blog": "سياسة الخصوصية",
       "support": "شروط الخدمة",
-      "help-center": "مركز المساعدة"
+      "help_center": "مركز المساعدة"
     },
     "contact-info": {
       "title": "معلومات الاتصال"
+    },
+    "about-i-learn-tutor": {
+      "title": "عن I Learn Tutors",
+      "sections": [
+        {
+          "title": "🎓 تحويل التعليم من خلال الابتكار:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "مهمتنا",
+              "description": "تلتزم I Learn Tutors بإطلاق الإمكانات العقلية لكل طالب وتنمية الجيل القادم من المبتكرين ورواد الأعمال والمتفوقين أكاديميًا."
+            },
+            {
+              "title": "تأسست",
+              "description": "2025 - تم تأسيسها بواسطة معلمين، للمعلمين والطلاب"
+            },
+            {
+              "title": "رؤيتنا",
+              "description": "خلق عالم حيث التعليم الجيد متاح للجميع، بغض النظر عن الموقع أو الخلفية"
+            },
+            {
+              "title": "قيمنا",
+              "description": "التميز، الابتكار، الشمولية، الأمان، ونجاح الطلاب"
+            },
+            {
+              "title": "الانتشار العالمي",
+              "description": "تخدم حاليًا الطلاب في المملكة المتحدة والمغرب (فاس)، مع خطط للتوسع إلى غزة، إفريقيا، ومناطق أخرى تحتاج إلى دعم تعليمي بشكل حرج"
+            },
+            {
+              "title": "المهمة الدولية",
+              "description": "يقوم مدرسونا المباشرون بإحداث فرق عالميًا، يغيرون الحياة لخلق الجيل القادم من القادة ورواد الأعمال"
+            }
+          ]
+        },
+        {
+          "title": "✨ ما الذي يميزنا",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "نحن نجمع بين التدريس المباشر بواسطة خبراء وتقنيات الذكاء الاصطناعي المتقدمة، مع بروتوكولات حماية معززة والتزام حقيقي بنجاح الطلاب."
+        },
+        {
+          "title": "🌍 تأثيرنا",
+          "bgColor": "#FEFCE8",
+          "textColor": "#854D0E",
+          "borderColor": "#EAB308",
+          "description": "تحسن 85٪ من الطلاب بمعدل مستوى واحد على الأقل خلال 6 أشهر. تم دعم أكثر من 500 طالب مع أكثر من 50 مدرسًا خبيرًا موثقًا."
+        }
+      ]
+    },
+    "contact-information": {
+      "title": "معلومات الاتصال",
+      "sections": [
+        {
+          "title": "📧 تواصل معنا:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "المكتب الرئيسي",
+              "description": "I Learn Tutors Education Ltd، لندن، المملكة المتحدة"
+            },
+            {
+              "title": "الاستفسارات العامة",
+              "description": "info@ilearn-tutor.com"
+            },
+            {
+              "title": "الاستفسارات حول الشراكات",
+              "description": "partnerships@ilearn-tutor.com"
+            },
+            {
+              "title": "الإعلام والصحافة",
+              "description": "press@ilearn-tutor.com"
+            },
+            {
+              "title": "الوظائف",
+              "description": "- قم برفع السيرة الذاتية عبر رابط \"العمل معنا\""
+            }
+          ]
+        },
+        {
+          "title": "🕒 ساعات العمل",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "الدعم متاح من الاثنين إلى السبت. التدريس متاح 7 أيام في الأسبوع عبر تقويم الحجز."
+        }
+      ]
+    },
+    "help-center": {
+      "title": "مركز المساعدة والدعم الشامل",
+      "sections": [
+        {
+          "title": "📞 احصل على المساعدة عند الحاجة:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "الدعم الفني",
+              "description": "tech@ilearn-tutor.com - مشاكل المنصة، مشكلات تسجيل الدخول"
+            },
+            {
+              "title": "الدعم العام",
+              "description": "support@ilearn-tutor.com - مساعدة الحساب، الاستفسارات العامة"
+            },
+            {
+              "title": "دعم الفواتير",
+              "description": "billing@ilearn-tutor.com - أسئلة الدفع، سياسات الاسترداد"
+            },
+            {
+              "title": "الفريق القانوني",
+              "description": "legal@ilearn-tutor.com - شروط الخدمة، العقود"
+            },
+            {
+              "title": "الدعم الطارئ",
+              "description": "safeguarding@ilearn-tutor.com - متاح على مدار الساعة طوال أيام الأسبوع"
+            }
+          ]
+        },
+        {
+          "title": "⚡ أوقات الاستجابة",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "المشاكل التقنية: 12 ساعة | الاستفسارات العامة: 24 ساعة | الطوارئ: فوري"
+        }
+      ]
     }
   }
 }
