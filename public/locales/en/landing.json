@@ -336,7 +336,8 @@
       "home": "Home",
       "about": "About Us",
       "curriculum": "Curriculum",
-      "contact": "Contact"
+      "contact": "Contact",
+      "work_with_us": "Work With Us"
     },
     "resources": {
       "title": "Resources",
@@ -358,27 +359,27 @@
           "borderColor": "#15803D",
           "listItems": [
             {
-              "title": "Our Mission",
+              "title": "Our Mission -",
               "description": "I Learn Tutors is dedicated to unlocking the intellectual potential of every student and nurturing the next generation of innovators, entrepreneurs, and academic achievers."
             },
             {
-              "title": "Founded",
+              "title": "Founded -",
               "description": "2025 - Built by educators, for educators and students"
             },
             {
-              "title": "Vision",
+              "title": "Vision -",
               "description": "Creating a world where quality education is accessible to all, regardless of location or background"
             },
             {
-              "title": "Values",
+              "title": "Values -",
               "description": "Excellence, Innovation, Inclusivity, Safety, and Student Success"
             },
             {
-              "title": "Global Reach",
+              "title": "Global Reach -",
               "description": "Currently serving students in the UK and Morocco (Fez), with expansion plans to Gaza, Africa, and other regions where educational support is critically needed"
             },
             {
-              "title": "International Mission",
+              "title": "International Mission -",
               "description": "Our Live Tutors are making a difference worldwide, changing lives to create the next generation of Leaders and Entrepreneurs"
             }
           ]
@@ -409,23 +410,23 @@
           "borderColor": "#15803D",
           "listItems": [
             {
-              "title": "Main Office",
+              "title": "Main Office -",
               "description": " I Learn Tutors Education Ltd, London, UK"
             },
             {
-              "title": "General Inquiries",
+              "title": "General Inquiries -",
               "description": "info@ilearn-tutor.com"
             },
             {
-              "title": "Partnership Inquiries",
+              "title": "Partnership Inquiries -",
               "description": "partnerships@ilearn-tutor.com"
             },
             {
-              "title": "Media & Press",
+              "title": "Media & Press -",
               "description": "press@ilearn-tutor.com"
             },
             {
-              "title": "Careers",
+              "title": "Careers -",
               "description": "- Upload CV via \"Work with us\" link"
             }
           ]
@@ -449,23 +450,23 @@
           "borderColor": "#15803D",
           "listItems": [
             {
-              "title": "Technical Support",
+              "title": "Technical Support -",
               "description": "tech@ilearn-tutor.com - Platform issues, login problems"
             },
             {
-              "title": "General Support",
+              "title": "General Support -",
               "description": "support@ilearn-tutor.com - Account help, general inquiries"
             },
             {
-              "title": "Billing Support",
+              "title": "Billing Support -",
               "description": "billing@ilearn-tutor.com - Payment questions, refund policies"
             },
             {
-              "title": "Legal Team",
+              "title": "Legal Team -",
               "description": "legal@ilearn-tutor.com - Terms of service, contracts"
             },
             {
-              "title": "Emergency Support",
+              "title": "Emergency Support -",
               "description": "safeguarding@ilearn-tutor.com - Available 24/7"
             }
           ]
@@ -476,6 +477,349 @@
           "textColor": "#1E3A8A",
           "borderColor": "#3B82F6",
           "description": "Technical issues: 12 hours | General queries: 24 hours | Emergency: Immediate"
+        }
+      ]
+    },
+    "work-with-us": {
+      "title": "Join ILearn Tutors - Terms & Conditions for Tutors",
+      "sections": [
+        {
+          "title": "📋 Tutor Application & Requirements",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "description": "Apply through our comprehensive online form with mandatory qualifications submission and safeguarding verification."
+        },
+        {
+          "title": "🎓 Essential Requirements:",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "listItems": [
+            {
+              "title": "Enhanced DBS Certificate",
+              "description": " Mandatory upload required"
+            },
+            {
+              "title": "Teaching Qualifications",
+              "description": "Degree + Teaching certification"
+            },
+            {
+              "title": "Safeguarding Training",
+              "description": "Current certificate required"
+            },
+            {
+              "title": "Professional References",
+              "description": "2 mandatory work references"
+            },
+            {
+              "title": "Identity Verification",
+              "description": "Government ID + Proof of address"
+            }
+          ]
+        },
+        {
+          "title": "💰 Commission & Payment Structure",
+          "bgColor": "#FEFCE8",
+          "textColor": "#854D0E",
+          "borderColor": "#EAB308",
+          "sub_title": {
+            "title": "⚠️ AUTOMATIC DEDUCTIONS:",
+            "description": "20% platform commission is automatically deducted from all session payments"
+          },
+          "payment-examples": {
+            "title": "Payment Examples:",
+            "listItems": [
+              {
+                "title": "GCSE Session (£25) → You receive:",
+                "price": "£20.00"
+              },
+              {
+                "title": "A-Level Session (£35) → You receive:",
+                "price": "£28.00"
+              },
+              {
+                "title": "Premium Session (£50) → You receive:",
+                "price": "£40.00"
+              }
+            ]
+          },
+          "description": "Commission covers platform maintenance, student acquisition, payment processing, and support services."
+        },
+        {
+          "title": "🔒 GDPR & Data Protection",
+          "bgColor": "#FEF2F2",
+          "textColor": "#991B1B",
+          "borderColor": "#EF4444",
+          "listItems": [
+            {
+              "description": "All personal data processed in accordance with UK GDPR"
+            },
+            {
+              "description": "Student data must never be shared outside platform"
+            },
+            {
+              "description": "Session recordings stored securely for 30 days only"
+            },
+            {
+              "description": "Right to data deletion upon contract termination"
+            },
+            {
+              "description": "Data breach notification within 72 hours"
+            }
+          ]
+        },
+        {
+          "title": "🛡️ Safeguarding Responsibilities",
+          "bgColor": "#FAF5FF",
+          "textColor": "#6B21A8",
+          "borderColor": "#7E22CE",
+          "listItems": [
+            {
+              "title": "Mandatory reporting",
+              "description": "of any safeguarding concerns"
+            },
+            {
+              "title": "Professional boundaries",
+              "description": "must be maintained at all times"
+            },
+            {
+              "title": "No private contact ",
+              "description": "with students outside platform"
+            },
+            {
+              "title": "Safeguarding training ",
+              "description": "must be renewed annually"
+            },
+            {
+              "title": "Background checks ",
+              "description": "updated every 3 years"
+            }
+          ]
+        },
+        {
+          "title": "🚨 STRICT NO-CONTACT POLICY",
+          "bgColor": "#FEF2F2",
+          "textColor": "#991B1B",
+          "borderColor": "#EF4444",
+          "listItems": [
+            {
+              "title": "NO PHONE NUMBERS",
+              "description": "to be shared with students outside this app"
+            },
+            {
+              "title": "NO EMAIL ADDRESSES",
+              "description": "to be shared with students outside this app"
+            },
+            {
+              "title": "NO SOCIAL MEDIA",
+              "description": "contacts to be shared with students"
+            },
+            {
+              "title": "NO PERSONAL CONTACT",
+              "description": "details of any form"
+            }
+          ],
+          "immediate-consequences": {
+            "title": "⚠️ IMMEDIATE CONSEQUENCES ⚠️",
+            "label": "Sharing ANY contact information will result in:",
+            "sub-title": "PERMANENT BAN from using this app"
+          },
+          "communication-breaks-down": {
+            "title": "Even if communication breaks down on the platform:",
+            "description": "Account will be SUSPENDED until further notice if ANY contact details are shared. No exceptions. No appeals. Platform communication ONLY."
+          }
+        },
+        {
+          "title": "✅ TEACHING DOS & DON'TS - PROFESSIONAL CONDUCT GUIDE",
+          "bgColor": "#F5F5F5",
+          "textColor": "#000000",
+          "borderColor": "#000000",
+          "do's": {
+            "title": "✅ DO's - REQUIRED BEHAVIOR",
+            "bgColor": "#DCFCE7",
+            "textColor": "#166534",
+            "listItems": [
+              {
+                "title": "Start sessions on time",
+                "description": "and prepared"
+              },
+              {
+                "title": "Use appropriate language",
+                "description": "at all times"
+              },
+              {
+                "title": "Maintain professional attire",
+                "description": "and background"
+              },
+              {
+                "title": "Focus solely on educational content"
+              },
+              {
+                "title": "Encourage and motivate students",
+                "description": "positively"
+              },
+              {
+                "title": "Document session progress",
+                "description": "after each lesson"
+              },
+              {
+                "title": "Report technical issues",
+                "description": "immediately"
+              },
+              {
+                "title": "Respect student's learning pace"
+              },
+              {
+                "title": "Use only approved teaching materials"
+              },
+              {
+                "title": "End sessions at scheduled time"
+              }
+            ]
+          },
+          "dont's": {
+            "title": "❌ DON'Ts - PROHIBITED BEHAVIOR",
+            "bgColor": "#FEE2E2",
+            "textColor": "#991B1B",
+            "listItems": [
+              {
+                "title": "NEVER discuss personal life",
+                "description": "with students"
+              },
+              {
+                "title": "NEVER ask personal questions ",
+                "description": "beyond academic needs"
+              },
+              {
+                "title": "NEVER share contact information",
+                "description": "(instant ban)"
+              },
+              {
+                "title": "NEVER meet students in person"
+              },
+              {
+                "title": "NEVER use inappropriate language",
+                "description": "or content"
+              },
+              {
+                "title": "NEVER discuss other students",
+                "description": "or their progress"
+              },
+              {
+                "title": "NEVER promote external services",
+                "description": "or tutoring"
+              },
+              {
+                "title": "NEVER record sessions privately"
+              },
+              {
+                "title": "NEVER be alone with camera off"
+              },
+              {
+                "title": "NEVER ignore safeguarding concerns"
+              }
+            ]
+          },
+          "best-practices": {
+            "title": "🎯 SESSION BEST practices",
+            "bgColor": "#FFFFFF",
+            "textColor": "#000000",
+            "listItems": [
+              {
+                "title": "Before Session",
+                "listItems": [
+                  {
+                    "title": "Review student's progress"
+                  },
+                  {
+                    "title": "Prepare lesson materials"
+                  },
+                  {
+                    "title": "Test audio/video"
+                  }
+                ]
+              },
+              {
+                "title": "During Session",
+                "listItems": [
+                  {
+                    "title": "Keep cameras on"
+                  },
+                  {
+                    "title": "Stay focused on learning"
+                  },
+                  {
+                    "title": "Maintain professionalism"
+                  }
+                ]
+              },
+              {
+                "title": "After Session",
+                "listItems": [
+                  {
+                    "title": "Complete session notes"
+                  },
+                  {
+                    "title": "Submit homework/tasks"
+                  },
+                  {
+                    "title": "Report any concerns"
+                  }
+                ]
+              }
+            ]
+          },
+          "platform-monitoring":{
+            "title": "🔍 PLATFORM MONITORING",
+            "bgColor":"#FFFFFF",
+            "textColor":"#000000",
+            "sub_title":{
+              "title":"All sessions are monitored and recorded.",
+              "description": " Platform staff regularly review sessions for quality and compliance. Violations of dos and don'ts will result in immediate investigation and potential account suspension."
+            }
+          }
+        },
+        {
+          "title": "📝 Terms & Conditions",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "listItems":[
+            {
+              "title":"Contract Type:",
+              "description":"Self-employed contractor basis"
+            },
+            {
+              "title":"Session Cancellation:",
+              "description":"24-hour notice required"
+            },
+            {
+              "title":"Quality Standards:",
+              "description":"Minimum 4.0/5.0 rating required"
+            },
+            {
+              "title":"Platform Compliance:",
+              "description":"Must use only approved teaching materials"
+            },
+            {
+              "title":"Termination:",
+              "description":"Either party may terminate with 14 days notice"
+            },
+            {
+              "title":"Dispute Resolution:",
+              "description":"UK law governs all agreements"
+            }
+            
+          ]
+        },
+        {
+          "refund-policy-and-tutor-accountability":{
+            "title": "Refund Policy & Tutor Accountability",
+            "bgColor": "#F5F5F5",
+            "textColor": "#000000",
+            "borderColor": "#000000"
+          }
         }
       ]
     }

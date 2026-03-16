@@ -199,6 +199,7 @@ export const quickLinks = [
   { label: "about", path: "/" },
   { label: "curriculum", path: "/" },
   { label: "contact", path: "/" },
+  { label: "work_with_us", path: "/" },
 ];
 
 export const resourcesLinks = [

@@ -8,6 +8,10 @@ import { quickLinks, resourcesLinks } from "./config";
 import ListComponent from "./ListComponent";
 import CustomModal from "./Modal";
 import Typography from "./Typography";
+import CommunicationBreaksDown from "./termsAndCondition/CommunicationBreaksDown";
+import ImmediateConsequences from "./termsAndCondition/ImmediateConsequences";
+import PaymentExamples from "./termsAndCondition/PaymentExamples";
+import SessionBestPractices from "./termsAndCondition/SessionBestPractices";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,21 +23,69 @@ export default function Footer() {
     contact: false,
     faqs: false,
     help_center: false,
+    work_with_us: false,
   });
 
   type ListProps = {
     title: string;
+    description?: string;
+  };
+  type PaymentExamples = {
+    title: string;
+    listItems: { title: string; price: string }[];
+  };
+  type SubTitle = {
+    title?: string;
+    description?: string;
+  };
+  type ImmediateConsequences = {
+    title: string;
+    label: string;
+    "sub-title": string;
+  };
+  type CommunicationBreaksDown = {
+    title: string;
     description: string;
   };
+
   type SectionProps = {
     title: string;
     description?: string;
     bgColor: string;
     textColor: string;
     borderColor: string;
+    sub_title?: SubTitle;
     listItems?: ListProps[];
+    "payment-examples"?: PaymentExamples;
+    "immediate-consequences"?: ImmediateConsequences;
+    "communication-breaks-down"?: CommunicationBreaksDown;
+    "do's"?: {
+      title: string;
+      bgColor: string;
+      textColor: string;
+      borderColor: string;
+      listItems: ListProps[];
+    };
+    "dont's"?: {
+      title: string;
+      bgColor: string;
+      textColor: string;
+      borderColor: string;
+      listItems: ListProps[];
+    };
+    "best-practices"?: {
+      title: string;
+      bgColor: string;
+      textColor: string;
+      listItems: { title: string; listItems: { title: string }[] }[];
+    };
+    "platform-monitoring"?: {
+      title: string;
+      bgColor: string;
+      textColor: string;
+      sub_title?: SubTitle;
+    };
   };
-
   const aboutILearn = t("landing:footer.about-i-learn-tutor.sections", {
     returnObjects: true,
   }) as SectionProps[];
@@ -41,6 +93,9 @@ export default function Footer() {
     returnObjects: true,
   }) as SectionProps[];
   const helpCenter = t("landing:footer.help-center.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const tutorsTermsConditions = t("landing:footer.work-with-us.sections", {
     returnObjects: true,
   }) as SectionProps[];
 
@@ -364,6 +419,7 @@ export default function Footer() {
           />
         ))}
       </CustomModal>
+      {/* contact information modal */}
       <CustomModal
         openModal={openModal.contact}
         onClose={() => handleCloseModal("contact")}
@@ -381,6 +437,7 @@ export default function Footer() {
           />
         ))}
       </CustomModal>
+      {/* help center modal */}
       <CustomModal
         openModal={openModal.help_center}
         onClose={() => handleCloseModal("help_center")}
@@ -396,6 +453,74 @@ export default function Footer() {
             listItems={section.listItems}
             description={section.description}
           />
+        ))}
+      </CustomModal>
+      {/* work with us modal */}
+      <CustomModal
+        openModal={openModal.work_with_us}
+        onClose={() => handleCloseModal("work_with_us")}
+        title={t("landing:footer.work-with-us.title")}
+      >
+        {tutorsTermsConditions.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            subTitle={section?.sub_title?.title}
+            subTitleDescription={section?.sub_title?.description}
+            description={section.description}
+          >
+            {section["payment-examples"] && (
+              <PaymentExamples data={section["payment-examples"]} />
+            )}
+            {section["immediate-consequences"] && (
+              <ImmediateConsequences data={section["immediate-consequences"]} />
+            )}
+            {section["communication-breaks-down"] && (
+              <CommunicationBreaksDown
+                data={section["communication-breaks-down"]}
+              />
+            )}
+            <Box sx={{ display: "flex", gap: "16px", alignItems: "center" }}>
+              {section["do's"] && (
+                <ListComponent
+                  title={section["do's"].title}
+                  bgColor={section["do's"].bgColor}
+                  textColor={section["do's"].textColor}
+                  borderColor={section["do's"].borderColor}
+                  listItems={section["do's"].listItems}
+                />
+              )}
+              {section["dont's"] && (
+                <ListComponent
+                  title={section["dont's"].title}
+                  bgColor={section["dont's"].bgColor}
+                  textColor={section["dont's"].textColor}
+                  borderColor={section["dont's"].borderColor}
+                  listItems={section["dont's"].listItems}
+                />
+              )}
+            </Box>
+            {section["best-practices"] && (
+              <SessionBestPractices data={section["best-practices"]} />
+            )}
+            {section["platform-monitoring"] && (
+              <Box mt={1.25}>
+                <ListComponent
+                  title={section["platform-monitoring"].title}
+                  subTitle={section["platform-monitoring"].sub_title?.title}
+                  subTitleDescription={
+                    section["platform-monitoring"].sub_title?.description
+                  }
+                  bgColor="#FFFFFF"
+                  textColor="#000000"
+                />
+              </Box>
+            )}
+          </ListComponent>
         ))}
       </CustomModal>
     </>
