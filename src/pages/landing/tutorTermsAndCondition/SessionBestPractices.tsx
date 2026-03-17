@@ -17,7 +17,6 @@ type BestPracticesData = {
 };
 
 const SessionBestPractices = ({ data }: { data: BestPracticesData }) => {
-  console.log("data :>> ", data);
   return (
     <Box
       sx={{
@@ -26,7 +25,7 @@ const SessionBestPractices = ({ data }: { data: BestPracticesData }) => {
         bgcolor: data.bgColor,
         gap: "10px",
         p: 2,
-        mt: 1.5,
+        // mt: 1.5,
         borderRadius: "12px",
         alignItems: "flex-start",
       }}
@@ -51,7 +50,7 @@ const SessionBestPractices = ({ data }: { data: BestPracticesData }) => {
               flex: 1,
               justifyContent: "space-between",
               flexDirection: "column",
-              gap: "8px",
+              gap: "2px",
             }}
           >
             <Typography fontSize={12} fontWeight={700} color={data.textColor}>
@@ -67,7 +66,7 @@ const SessionBestPractices = ({ data }: { data: BestPracticesData }) => {
                 pb: 0,
                 listStyle: "disc",
                 "& li": {
-                  mb: 1.25,
+                  mb: "2px",
                 },
                 "& li::marker": {
                   color: "#2B2720",

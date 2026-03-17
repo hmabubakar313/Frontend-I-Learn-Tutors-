@@ -331,6 +331,20 @@
   "footer": {
     "description": "Empowering students worldwide with quality education and expert tutoring.",
     "copyright.label": " I Learn Tutors®Besiny’s World of Adventures® Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny’s World of Adventures® all associated characters are created and owned by the founder.Unauthorised use, reproduction, distribution, or imitation is strictly prohibited. © I Learn Tutors® | © Besiny’s World of Adventures®All rights reserved.",
+    "platform": {
+      "title": "Platform",
+      "find_expert_tutors": "Find Tutors",
+      "ai_assistant": "Ai Assistant",
+      "study_materials": "Study Materials",
+      "practice_tests": "Practice Tests"
+    },
+    "support": {
+      "title": "Support",
+      "safety": "Safety",
+      "community": "Community",
+      "quality_standards": "Quality Standards",
+      "partnerships": "Partnerships"
+    },
     "quick-links": {
       "title": "Quick Links",
       "home": "Home",
@@ -338,6 +352,13 @@
       "curriculum": "Curriculum",
       "contact": "Contact",
       "work_with_us": "Work With Us"
+    },
+    "legal-and-policies": {
+      "title": "legal & policies",
+      "safeguarding_policy": "Safeguarding Policy",
+      "gdpr_privacy_policy": "GDPR Privacy Policy",
+      "refund_policy": "Refund Policy",
+      "terms_and_conditions": "Terms & Conditions"
     },
     "resources": {
       "title": "Resources",
@@ -480,21 +501,969 @@
         }
       ]
     },
+    "find-expert-tutors": {
+      "title": "Find Expert Tutors",
+      "sections": [
+        {
+          "title": "🔍 How to Find the Perfect Tutor:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Browse by Subject",
+              "description": "Filter tutors by Mathematics, English, Science, and more"
+            },
+            {
+              "title": "Select Key Stage",
+              "description": "Choose tutors experienced with your child's level (KS1-4, A-Levels)"
+            },
+            {
+              "title": "Check Credentials",
+              "description": "All tutors are Enhanced DBS checked with verified qualifications"
+            },
+            {
+              "title": "Read Reviews",
+              "description": "See ratings and feedback from other students and parents"
+            },
+            {
+              "title": "Book Trial Session",
+              "description": "Start with a £5 trial session to ensure the right fit"
+            }
+          ]
+        },
+        {
+          "title": "🚀 Free Features",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "description": "Apply through our comprehensive online form with mandatory qualifications submission and safeguarding verification."
+        }
+      ]
+    },
+    "ai-assistant": {
+      "title": "24/7 AI Learning Assistant",
+      "sections": [
+        {
+          "title": "🤖 AI Assistant Capabilities:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Homework Help",
+              "description": "Step-by-step explanations for Math, Science, and English problems"
+            },
+            {
+              "title": "Concept Clarification",
+              "description": "Instant answers to curriculum questions in British English"
+            },
+            {
+              "title": "Study Planning",
+              "description": "personalised revision schedules based on exam dates"
+            },
+            {
+              "title": "Practice Questions",
+              "description": "Generate unlimited practice problems for any topic"
+            },
+            {
+              "title": "Language Support",
+              "description": "Available in 15 languages for international students"
+            }
+          ]
+        },
+        {
+          "title": "🕒 Always Available",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "24/7 access, no scheduling required, instant responses for urgent homework questions"
+        }
+      ]
+    },
+    "study-materials": {
+      "title": "Comprehensive Study Resources",
+      "sections": [
+        {
+          "title": "📚 Available Study Materials:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Interactive Worksheets",
+              "description": "Curriculum-aligned exercises with automatic marking"
+            },
+            {
+              "title": "Video Lessons",
+              "description": "Professional recordings covering key topics"
+            },
+            {
+              "title": "Revision Guides",
+              "description": "Concise summaries for exam preparation"
+            },
+            {
+              "title": "Past Papers",
+              "description": "GCSE and A-Level past exam papers with mark schemes"
+            },
+            {
+              "title": "Subject Guides",
+              "description": "Comprehensive coverage from KS1 to A-Level"
+            }
+          ]
+        },
+        {
+          "title": "🧩 All Subjects Covered",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "Mathematics, English, Science, Languages, Humanities, and more"
+        }
+      ]
+    },
+    "practice-tests": {
+      "title": "Practice Tests & Assessments",
+      "sections": [
+        {
+          "title": "📝 Test Preparation Tools:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Mock Exams",
+              "description": "Timed practice tests that simulate real exam conditions"
+            },
+            {
+              "title": "Topic Tests",
+              "description": "Focused assessments on specific curriculum areas"
+            },
+            {
+              "title": "Progress Tracking",
+              "description": "Detailed analytics showing strengths and improvement areas"
+            },
+            {
+              "title": "Instant Feedback",
+              "description": "Immediate results with explanations for incorrect answers"
+            },
+            {
+              "title": "Adaptive Testing",
+              "description": "Difficulty adjusts based on student performance"
+            }
+          ]
+        },
+        {
+          "title": "🧪 Exam Ready",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#3B82F6",
+          "description": "Prepare for SATs, GCSEs, A-Levels, and entrance exams with confidence"
+        }
+      ]
+    },
+    "safety": {
+      "title": "Student Safety Protocols",
+      "sections": [
+        {
+          "title": "🛡️ Your Child's Safety is Our Priority:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Enhanced DBS Checks",
+              "description": "All tutors undergo comprehensive background screening"
+            },
+            {
+              "title": "Session Monitoring",
+              "description": "All video sessions are recorded for safety purposes"
+            },
+            {
+              "title": "Safeguarding Training",
+              "description": "Every tutor completes mandatory child protection training"
+            },
+            {
+              "title": "Secure Platform",
+              "description": "End-to-end encryption for all communications"
+            },
+            {
+              "title": "Incident Reporting",
+              "description": "24/7 reporting system for any concerns"
+            }
+          ]
+        },
+        {
+          "title": "🚨 Emergency Contact",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "description": "For immediate safeguarding concerns, contact safeguarding@ilearn-tutor.com or call 999"
+        }
+      ]
+    },
+    "community": {
+      "title": "Learning Community Guidelines",
+      "sections": [
+        {
+          "title": "👥 Building a Positive Learning Environment:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Respect & Inclusion -",
+              "description": "We welcome students from all backgrounds and cultures"
+            },
+            {
+              "title": "Academic Excellence -",
+              "description": "Encouraging growth mindset and continuous improvement"
+            },
+            {
+              "title": "Peer Support -",
+              "description": "Students can form study groups and collaborative learning sessions"
+            },
+            {
+              "title": "Cultural Celebration -",
+              "description": "15 language support options for international students"
+            },
+            {
+              "title": "Innovation Focus -",
+              "description": "Preparing students for entrepreneurial success - creating tomorrow's Leaders and Entrepreneurs"
+            },
+            {
+              "title": "Global Mission -",
+              "description": "Currently active in Morocco (Fez), expanding to Gaza, Africa, and other destitute countries where our Live Tutors can transform lives"
+            }
+          ]
+        },
+        {
+          "title": "🤝 Community Values",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "description": "Excellence, Inclusivity, Growth, Innovation, and Mutual Respect"
+        },
+        {
+          "title": "🌍 Worldwide Impact",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "description": "From UK classrooms to Morocco (Fez) communities, and soon Gaza and Africa - our Live Tutors are changing lives globally to develop the next generation of Leaders and Entrepreneurs."
+        }
+      ]
+    },
+    "quality-standards": {
+      "title": "Quality Standards & Accreditation",
+      "sections": [
+        {
+          "title": "⭐ Maintaining Excellence in Education:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "Tutor Standards -",
+              "description": "All tutors hold relevant qualifications and undergo rigorous vetting including Enhanced DBS checks"
+            },
+            {
+              "title": "Curriculum Alignment -",
+              "description": "All content follows official UK curriculum guidelines from Key Stage 1 to A-Levels"
+            },
+            {
+              "title": "Safety Compliance -",
+              "description": "Full adherence to UK safeguarding regulations and GDPR data protection"
+            },
+            {
+              "title": "Quality Assurance -",
+              "description": "Regular session monitoring, feedback collection, and continuous improvement processes"
+            },
+            {
+              "title": "Academic Standards -",
+              "description": "Consistent delivery of high-quality educational content and assessments"
+            }
+          ]
+        },
+        {
+          "title": "📜 Certifications",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "description": "ICO Registered (ZB908996), Enhanced DBS Verified, UK Curriculum Compliant, PCI DSS Payment Security"
+        },
+        {
+          "title": "📈 Continuous Improvement",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "description": "We regularly review and update our practices based on student feedback, educational research, and industry best practices."
+        }
+      ]
+    },
+    "partnerships": {
+      "title": "Partnership Opportunities",
+      "sections": [
+        {
+          "title": "🤝 Join Our Educational Network:",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "listItems": [
+            {
+              "title": "School Partnerships",
+              "description": "Collaborate with I Learn Tutors to provide additional support for your students"
+            },
+            {
+              "title": "Educational Organisations",
+              "description": "Partner with us to expand learning opportunities and resources"
+            },
+            {
+              "title": "Technology Partners",
+              "description": "Integrate innovative educational tools and platforms"
+            },
+            {
+              "title": "Content Creators",
+              "description": "Develop curriculum-aligned materials and resources"
+            },
+            {
+              "title": "Corporate Partnerships",
+              "description": "Sponsor student scholarships and educational initiatives"
+            }
+          ]
+        },
+        {
+          "title": "🎁 Partnership Benefits",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "description": "Expanded reach, shared expertise, enhanced student outcomes, mutual growth opportunities"
+        },
+        {
+          "title": "🚀 Get Started",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "description": "Contact our partnerships team at partnerships@ilearn-tutor.com to explore collaboration opportunities"
+        }
+      ]
+    },
+    "safeguarding-policy": {
+      "title": "Safeguarding Policy",
+      "description": "I Learn Tutors is committed to safeguarding and promoting the welfare of all children and young people. We recognise that all children, regardless of age, disability, gender, racial heritage, religious belief, sexual orientation or identity, have the right to protection from abuse.",
+      "sections": [
+        {
+          "title": "🛡️ Tutor Application & Requirements",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "description": "I Learn Tutors is committed to safeguarding and promoting the welfare of all children and young people. We recognise that all children, regardless of age, disability, gender, racial heritage, religious belief, sexual orientation or identity, have the right to protection from abuse."
+        },
+        {
+          "title": "🔍 Safeguarding Measures",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "listItems": [
+            {
+              "title": "Enhanced DBS checks",
+              "description": "for all tutors and staff"
+            },
+            {
+              "title": "Mandatory safeguarding",
+              "description": "training for all personnel"
+            },
+            {
+              "title": "Regular monitoring",
+              "description": "of all tutoring sessions"
+            },
+            {
+              "title": "Secure recording",
+              "description": "of all video interactions"
+            },
+            {
+              "title": "Clear reporting",
+              "description": "procedures for concerns"
+            },
+            {
+              "title": "Regular review",
+              "description": "of safeguarding policies"
+            }
+          ]
+        },
+        {
+          "title": "🚨 Reporting Concerns",
+          "description": "If you have any safeguarding concerns, please contact us immediately:",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "listItems": [
+            {
+              "title": "Emergency:",
+              "description": "Call 999"
+            },
+            {
+              "title": "Safeguarding Team:",
+              "description": "safeguarding@ilearn-tutor.com"
+            },
+            {
+              "title": "24/7 Hotline:",
+              "description": "Available through platform messaging"
+            },
+            {
+              "title": "NSPCC Helpline:",
+              "description": "0808 800 5000"
+            }
+          ]
+        },
+        {
+          "title": "👥 Child Protection",
+          "bgColor": "#FEF2F2",
+          "textColor": "#B91C1C",
+          "borderColor": "#EF4444",
+          "listItems": [
+            {
+              "title": "Parent/guardian",
+              "description": "oversight encouraged"
+            },
+            {
+              "title": "Age-appropriate",
+              "description": "content and communication"
+            },
+            {
+              "title": "Professional boundaries",
+              "description": "maintained at all times"
+            },
+            {
+              "title": "Zero tolerance",
+              "description": "for inappropriate behaviour"
+            },
+            {
+              "title": "24/7 incident",
+              "description": "reporting system"
+            }
+          ]
+        },
+        {
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "description": "<strong>Document Reference:</strong> MMSG-001 |<strong> Last Updated:</strong> January 2025 |<strong> Next Review:</strong> January 2026 This policy is in line with UK government guidance and follows best practices recommended by the NSPCC and local safeguarding partnerships."
+        }
+      ]
+    },
+    "gdpr-privacy-policy": {
+      "title": "GDPR Privacy Policy",
+      "sections": [
+        {
+          "title": "🔒 Data Protection Commitment",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "description": "I Learn Tutors is committed to protecting your personal data and respecting your privacy in accordance with the General Data Protection Regulation (GDPR) and UK Data Protection Act 2018."
+        },
+        {
+          "title": "📊 What Data We Collect:",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "personal-information": {
+            "title": "Personal Information:",
+            "listItems": [
+              {
+                "description": "Name, email address, phone number."
+              },
+              {
+                "description": "Age and educational level."
+              },
+              {
+                "description": "Payment and billing information."
+              },
+              {
+                "description": "Communication preferences."
+              }
+            ]
+          },
+          "educational-data": {
+            "title": "Educational Data:",
+            "listItems": [
+              {
+                "description": "Academic progress and performance."
+              },
+              {
+                "description": "Learning objectives and goals."
+              },
+              {
+                "description": "Session recordings for safeguarding."
+              },
+              {
+                "description": "Communication with tutors."
+              }
+            ]
+          }
+        },
+        {
+          "title": "🔐 How We Protect Your Data:",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "listItems": [
+            {
+              "description": "End-to-end encryption for all communications."
+            },
+            {
+              "description": "Secure UK-based data centres with ISO 27001 certification."
+            },
+            {
+              "description": "Regular security audits and penetration testing."
+            },
+            {
+              "description": "Staff training on data protection best practices."
+            },
+            {
+              "description": "Limited access on a need-to-know basis only."
+            }
+          ]
+        },
+        {
+          "title": "⚖️ Your Rights Under GDPR:",
+          "bgColor": "#FEF2F2",
+          "textColor": "#B91C1C",
+          "borderColor": "#EF4444",
+          "listItems": [
+            {
+              "title": "Right to Access:",
+              "description": "Request copies of your personal data."
+            },
+            {
+              "title": "Right to Rectification:",
+              "description": "Request correction of inaccurate data."
+            },
+            {
+              "title": "Right to Erasure:",
+              "description": "Request deletion of your data."
+            },
+            {
+              "title": "Right to Portability:",
+              "description": "Receive your data in a usable format."
+            },
+            {
+              "title": "Right to Object:",
+              "description": "Object to processing of your data."
+            },
+            {
+              "title": "Right to Restriction:",
+              "description": "Request processing be limited."
+            },
+            {
+              "title": "Right to Withdraw Consent:",
+              "description": "Withdraw consent at any time."
+            },
+            {
+              "title": "Right to Complain",
+              "description": "Lodge complaints with the ICO."
+            }
+          ]
+        },
+        {
+          "title": "📞 Contact Our Data Protection Officer:",
+          "bgColor": "#F9FAFB",
+          "textColor": "#374151",
+          "borderColor": "#000000",
+          "listItems": [
+            {
+              "title": "Email:",
+              "description": "privacy@ilearn-tutor.com"
+            },
+            {
+              "title": "ICO Registration:",
+              "description": "ZB908996"
+            },
+            {
+              "title": "ICO Website:",
+              "description": "https://ico.org.uk"
+            },
+            {
+              "description": "By using I Learn Tutors services, you acknowledge and agree to this refund policy."
+            }
+          ]
+        },
+        {
+          "bgColor": "#FEF2F2",
+          "textColor": "#1E40AF",
+          "description": "<strong>Policy Reference:</strong> MMGDPR-001 | <strong>Effective Date:</strong> January 2025 | <strong>Next Review:</strong> January 2026"
+        }
+      ]
+    },
+    "terms-and-conditions": {
+      "title": "Terms & Conditions",
+      "sections": [
+        {
+          "title": "📜 Terms & Conditions",
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "description": "These Terms and Conditions govern your use of the I Learn Tutors platform and services. By accessing our platform, you agree to be bound by these terms."
+        },
+        {
+          "title": "1. Platform Services:",
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E3A8A",
+          "borderColor": "#1E40AF",
+          "listItems": [
+            {
+              "description": "Online tutoring services with qualified tutors."
+            },
+            {
+              "description": "AI-powered educational assistance."
+            },
+            {
+              "description": "Study materials and interactive resources."
+            },
+            {
+              "description": "Session booking and management platform."
+            },
+            {
+              "description": "Progress tracking and analytics."
+            }
+          ]
+        },
+        {
+          "title": "2. Termination",
+          "description": "Either party may terminate services:",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "listItems": [
+            {
+              "description": "With immediate effect for breach of terms."
+            },
+            {
+              "description": "With 30 days notice for convenience."
+            },
+            {
+              "description": "Automatic termination for safeguarding concerns."
+            },
+            {
+              "description": "All payments remain non-refundable upon termination."
+            }
+          ]
+        },
+        {
+          "title": "3. User Responsibilities",
+          "bgColor": "#FEF2F2",
+          "textColor": "#B91C1C",
+          "borderColor": "#EF4444",
+          "students-parents": {
+            "title": "Students/Parents:",
+            "listItems": [
+              {
+                "description": "Provide accurate registration information."
+              },
+              {
+                "description": "Maintain appropriate behaviour during sessions."
+              },
+              {
+                "description": "Pay fees on time as agreed."
+              },
+              {
+                "description": "Respect tutor professional boundaries."
+              },
+              {
+                "description": "Follow platform community guidelines."
+              }
+            ]
+          },
+          "tutors": {
+            "title": "Tutors",
+            "listItems": [
+              {
+                "description": "Maintain valid Enhanced DBS certification."
+              },
+              {
+                "description": "Provide accurate qualification information."
+              },
+              {
+                "description": "Deliver professional tutoring services."
+              },
+              {
+                "description": "Follow safeguarding protocols."
+              },
+              {
+                "description": "Respect student privacy and confidentiality."
+              }
+            ]
+          }
+        },
+        {
+          "title": "4. Payment Terms",
+          "bgColor": "#FAF5FF",
+          "textColor": "#6B21A8",
+          "borderColor": "#7E22CE",
+          "listItems": [
+            {
+              "description": "All payments processed securely through Stripe."
+            },
+            {
+              "description": "Trial sessions: £5 for 30 minutes (non-refundable)."
+            },
+            {
+              "description": "Regular sessions priced according to tutor rates."
+            },
+            {
+              "description": "Platform commission: 20% of session fees."
+            },
+            {
+              "description": "No refunds policy applies to all transactions."
+            },
+            {
+              "description": "Subscription cancellations prevent future charges only."
+            }
+          ]
+        },
+        {
+          "bgColor": "#F0FDF4",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "title": "5. Limitation of Liability",
+          "listItems": [
+            {
+              "description": "Direct damages arising from proven platform negligence."
+            },
+            {
+              "description": "Maximum liability capped at fees paid in preceding 12 months."
+            },
+            {
+              "description": "Regular sessions priced according to tutor rates."
+            },
+            {
+              "description": "No liability for educational outcomes or academic results."
+            },
+            {
+              "description": "SNo liability for third-party technical issues."
+            },
+            {
+              "description": "No liability for internet connectivity problems."
+            }
+          ]
+        },
+        {
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "borderColor": "#3B82F6",
+          "title": "6. Governing Law",
+          "description": "These terms are governed by English law and subject to the exclusive jurisdiction of English courts. Any disputes will be resolved through UK legal procedures."
+        },
+        {
+          "bgColor": "#FEFCE8",
+          "textColor": "#CA8A04",
+          "borderColor": "#EAB308",
+          "title": "7. Intellectual Property",
+          "listItems": [
+            {
+              "description": "I Learn Tutors owns all platform technology and branding."
+            },
+            {
+              "description": "Study materials remain property of I Learn Tutors."
+            },
+            {
+              "description": "Users retain rights to their personal content."
+            },
+            {
+              "description": "Session recordings used for safeguarding purposes only."
+            },
+            {
+              "description": "No unauthorised distribution of platform content."
+            }
+          ]
+        },
+        {
+          "bgColor": "#F9FAFB",
+          "textColor": "#374151",
+          "borderColor": "#000000",
+          "title": "📞 Legal Enquiries:",
+          "listItems": [
+            {
+              "title": "Email:",
+              "description": "legal@ilearn-tutor.com"
+            },
+            {
+              "title": "Address:",
+              "description": "I Learn Tutors Education Ltd, London, UK"
+            },
+            {
+              "title": "ICO Registration:",
+              "description": "ZB908996"
+            }
+          ]
+        },
+        {
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "description": "<strong>Document Reference:</strong> MMTC-001 | <strong>Effective Date:</strong> January 2025 | <strong>Version:</strong> 1.0These terms may be updated periodically. Continued use constitutes acceptance of revised terms."
+        }
+      ]
+    },
+    "refund-policy": {
+      "title": "Refund Policy",
+      "bgColor": "#F0FDF4",
+      "borderColor": "#15803D",
+      "textColor": "#166534",
+      "sections": [
+        {
+          "title": "⚠️ Strictly no refunds policy",
+          "bgColor": "#EFF6FF",
+          "textColor": "#15803D",
+          "borderColor": "#15803D",
+          "description": "ALL SALES ARE FINAL - NO EXCEPTIONS"
+        },
+        {
+          "title": "📋 Important Conditions:",
+          "bgColor": "#EFF6FF",
+          "textColor": "#3B82F6",
+          "borderColor": "#3B82F6",
+          "listItems": [
+            {
+              "description": "Payment confirmation constitutes acceptance of this policy."
+            },
+            {
+              "description": "Session cancellations within 24 hours = no refund."
+            },
+            {
+              "description": "Technical issues resolved via make-up sessions only."
+            },
+            {
+              "description": "Student dissatisfaction does not qualify for refunds."
+            },
+            {
+              "description": "Subscription cancellations prevent future charges only."
+            },
+            {
+              "description": "Disputed payments subject to this no-refund policy."
+            },
+            {
+              "description": "Third-party payment processor fees non-refundable."
+            },
+            {
+              "description": "Force majeure events do not entitle refunds."
+            }
+          ]
+        },
+        {
+          "title": "❌ No Refunds Apply To:",
+          "bgColor": "#FEFCE8",
+          "textColor": "#A16207",
+          "borderColor": "#EAB308",
+          "listItems": [
+            {
+              "description": "Individual tutoring sessions (including trial sessions)."
+            },
+            {
+              "description": "Group tutoring sessions and workshops."
+            },
+            {
+              "description": "AI Assistant subscription access."
+            },
+            {
+              "description": "Study materials and digital resources."
+            },
+            {
+              "description": "Platform access and membership fees."
+            },
+            {
+              "description": "Booking and administrative charges."
+            },
+            {
+              "description": "Charity donations and contributions."
+            },
+            {
+              "description": "Subscription packages and bundles."
+            }
+          ]
+        },
+        {
+          "title": "🔄 Alternative Solutions:",
+          "bgColor": "#FEF2F2",
+          "textColor": "#B91C1C",
+          "borderColor": "#EF4444",
+          "listItems": [
+            {
+              "title": "Technical Issues:",
+              "description": "We provide make-up sessions at no additional cost."
+            },
+            {
+              "title": "Tutor Mismatch:",
+              "description": "We facilitate switching to a different tutor."
+            },
+            {
+              "title": "Scheduling Conflicts:",
+              "description": "Sessions can be rescheduled with 24+ hours notice."
+            },
+            {
+              "title": "Service Issues:",
+              "description": "We offer additional support and resources"
+            }
+          ]
+        },
+        {
+          "title": "💡 Before You Purchase:",
+          "description": "We strongly encourage all students to:",
+          "bgColor": "#FAF5FF",
+          "textColor": "#7E22CE",
+          "borderColor": "#7E22CE",
+          "listItems": [
+            {
+              "description": "Book a £5 trial session before committing to regular sessions."
+            },
+            {
+              "description": "Review tutor profiles and qualifications carefully."
+            },
+            {
+              "description": "Understand our teaching methodology and approach."
+            },
+            {
+              "description": "Contact our support team with any questions."
+            }
+          ]
+        },
+        {
+          "bgColor": "#F9FAFB",
+          "textColor": "#1F2937",
+          "borderColor": "#000000",
+          "title": "📞 Questions About This Policy:",
+          "listItems": [
+            {
+              "title": "Email:",
+              "description": "billing@ilearn-tutor.com"
+            },
+            {
+              "title": "Support:",
+              "description": "Available Monday-Saturday for policy clarification"
+            },
+            {
+              "description": "By using I Learn Tutors services, you acknowledge and agree to this refund policy."
+            }
+          ]
+        },
+        {
+          "bgColor": "#EFF6FF",
+          "textColor": "#1E40AF",
+          "description": "<strong>Policy Reference:</strong> MMRF-001 | <strong>Effective Date:</strong> January 2025 | <strong>Legal Jurisdiction:</strong> England & Wales"
+        }
+      ]
+    },
     "work-with-us": {
       "title": "Join ILearn Tutors - Terms & Conditions for Tutors",
       "sections": [
         {
           "title": "📋 Tutor Application & Requirements",
           "bgColor": "#F0FDF4",
-          "textColor": "#15803D",
+          "textColor": "#166534",
           "borderColor": "#15803D",
           "description": "Apply through our comprehensive online form with mandatory qualifications submission and safeguarding verification."
         },
         {
           "title": "🎓 Essential Requirements:",
           "bgColor": "#EFF6FF",
-          "textColor": "#1E3A8A",
-          "borderColor": "#3B82F6",
+          "textColor": "#1E40AF",
+          "borderColor": "#1E40AF",
           "listItems": [
             {
               "title": "Enhanced DBS Certificate",
@@ -544,7 +1513,7 @@
               }
             ]
           },
-          "description": "Commission covers platform maintenance, student acquisition, payment processing, and support services."
+          "description": "<italic>Commission covers platform maintenance, student acquisition, payment processing, and support services.</italic>"
         },
         {
           "title": "🔒 GDPR & Data Protection",
@@ -770,12 +1739,12 @@
               }
             ]
           },
-          "platform-monitoring":{
+          "platform-monitoring": {
             "title": "🔍 PLATFORM MONITORING",
-            "bgColor":"#FFFFFF",
-            "textColor":"#000000",
-            "sub_title":{
-              "title":"All sessions are monitored and recorded.",
+            "bgColor": "#FFFFFF",
+            "textColor": "#000000",
+            "sub_title": {
+              "title": "All sessions are monitored and recorded.",
               "description": " Platform staff regularly review sessions for quality and compliance. Violations of dos and don'ts will result in immediate investigation and potential account suspension."
             }
           }
@@ -785,43 +1754,164 @@
           "bgColor": "#EFF6FF",
           "textColor": "#1E3A8A",
           "borderColor": "#3B82F6",
-          "listItems":[
+          "listItems": [
             {
-              "title":"Contract Type:",
-              "description":"Self-employed contractor basis"
+              "title": "Contract Type:",
+              "description": "Self-employed contractor basis"
             },
             {
-              "title":"Session Cancellation:",
-              "description":"24-hour notice required"
+              "title": "Session Cancellation:",
+              "description": "24-hour notice required"
             },
             {
-              "title":"Quality Standards:",
-              "description":"Minimum 4.0/5.0 rating required"
+              "title": "Quality Standards:",
+              "description": "Minimum 4.0/5.0 rating required"
             },
             {
-              "title":"Platform Compliance:",
-              "description":"Must use only approved teaching materials"
+              "title": "Platform Compliance:",
+              "description": "Must use only approved teaching materials"
             },
             {
-              "title":"Termination:",
-              "description":"Either party may terminate with 14 days notice"
+              "title": "Termination:",
+              "description": "Either party may terminate with 14 days notice"
             },
             {
-              "title":"Dispute Resolution:",
-              "description":"UK law governs all agreements"
+              "title": "Dispute Resolution:",
+              "description": "UK law governs all agreements"
             }
-            
           ]
         },
         {
-          "refund-policy-and-tutor-accountability":{
-            "title": "Refund Policy & Tutor Accountability",
-            "bgColor": "#F5F5F5",
-            "textColor": "#000000",
-            "borderColor": "#000000"
+          "title": "💰 REFUND POLICY & TUTOR ACCOUNTABILITY",
+          "bgColor": "#F5F5F5",
+          "textColor": "#000000",
+          "borderColor": "#000000",
+          "late-arrival-policy": {
+            "title": "🕐 Late Arrival Policy:",
+            "listItems": [
+              {
+                "title": "MUST message students via app",
+                "description": "if running late"
+              },
+              {
+                "title": "No automatic refunds",
+                "description": "for tardiness with communication"
+              },
+              {
+                "title": "Session time extends",
+                "description": "to compensate for lost minutes"
+              },
+              {
+                "title": "Professional courtesy required",
+                "description": "- inform students immediately"
+              }
+            ]
+          },
+          "no-refund-policy": {
+            "title": "🚫 STRICT NO REFUND POLICY:",
+            "listItems": [
+              {
+                "title": "Platform does NOT provide refunds",
+                "description": "for individual late sessions"
+              },
+              {
+                "title": "Students must resolve",
+                "description": "tardiness issues directly with tutors"
+              },
+              {
+                "title": "App is not responsible",
+                "description": "for tutor punctuality or attendance"
+              },
+              {
+                "title": "One-off lateness",
+                "description": "= No refund eligibility"
+              }
+            ]
+          },
+          "constant-absence-consequences": {
+            "title": "⚡ CONSTANT ABSENCE CONSEQUENCES:",
+            "label": "If tutor misses multiple sessions without notice:",
+            "listItems": [
+              {
+                "title": "Payment deduction",
+                "description": "from tutor's future earnings"
+              },
+              {
+                "title": "Refund processed via app",
+                "description": "to affected students"
+              },
+              {
+                "title": "Platform facilitates refund",
+                "description": "but money comes from tutor"
+              },
+              {
+                "title": "Account suspension",
+                "description": "for repeated no-shows"
+              }
+            ]
+          },
+          "commission-on-refunds": {
+            "title": "💸 COMMISSION ON REFUNDS:",
+            "label": "⚠️ IMPORTANT: 20% Commission Still Required",
+            "listItems": [
+              {
+                "title": "Refund amount:",
+                "description": "80% returned to student"
+              },
+              {
+                "title": "Platform commission:",
+                "description": "20% retained for processing"
+              },
+              {
+                "title": "Total deduction from tutor:",
+                "description": "100% of session fee"
+              },
+              {
+                "title": "Example:",
+                "description": "£25 session = £20 refund to student + £5 platform fee"
+              }
+            ]
+          },
+          "refund-process": {
+            "title": "🔄 REFUND PROCESS:",
+            "listItems": [
+              {
+                "title": "Student reports",
+                "description": "repeated missed sessions"
+              },
+              {
+                "title": "Platform investigates",
+                "description": "session attendance records"
+              },
+              {
+                "title": "Tutor account debited",
+                "description": "full session amount"
+              },
+              {
+                "title": "Student receives refund",
+                "description": "via app (80% of fee)"
+              },
+              {
+                "title": "Platform retains commission",
+                "description": "(20% for processing)"
+              }
+            ]
+          },
+          "key-responsibility": {
+            "title": "⚠️ KEY RESPONSIBILITY ⚠️",
+            "description": "Tutors are 100% responsible for session refunds. Platform commission applies even to refunded sessions."
           }
         }
-      ]
+      ],
+      "ready-to-apply": {
+        "title": "📋 Ready to Apply?",
+        "description": "Complete application with DBS, qualifications, and safeguarding certificates",
+        "button-text": "🚀 Start Application Process"
+      },
+      "confirm": {
+        "title": "By applying, you confirm:",
+        "description": "Understanding of 20% commission deduction, agreement to GDPR compliance, commitment to safeguarding standards, acceptance of Enhanced DBS requirement, and <highlight>STRICT ADHERENCE TO NO-CONTACT POLICY</highlight> (sharing any contact details = permanent ban)."
+      }
     }
   }
 }

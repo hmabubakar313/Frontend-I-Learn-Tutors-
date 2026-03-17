@@ -4,14 +4,20 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { quickLinks, resourcesLinks } from "./config";
+import {
+  legal_and_policies,
+  platform,
+  quickLinks,
+  resourcesLinks,
+  support,
+} from "./config";
+import GdprPrivacyPolicyModal from "./GdprPrivacyPolicyModal";
 import ListComponent from "./ListComponent";
 import CustomModal from "./Modal";
+import TermAndConditionModal from "./TermAndConditionModal";
 import Typography from "./Typography";
-import CommunicationBreaksDown from "./termsAndCondition/CommunicationBreaksDown";
-import ImmediateConsequences from "./termsAndCondition/ImmediateConsequences";
-import PaymentExamples from "./termsAndCondition/PaymentExamples";
-import SessionBestPractices from "./termsAndCondition/SessionBestPractices";
+import TutorTermsAndConditionModal from "./tutorTermsAndCondition/TutorTermsAndConditionModal";
+import type { SectionProps } from "./type";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,68 +30,21 @@ export default function Footer() {
     faqs: false,
     help_center: false,
     work_with_us: false,
+    ai_assistant: false,
+    find_expert_tutors: false,
+    study_materials: false,
+    practice_tests: false,
+    safety: false,
+    community: false,
+    quality_standards: false,
+    partnerships: false,
+    safeguarding_policy: false,
+    gdpr_privacy_policy: false,
+    refund_policy: false,
+    terms_and_conditions: false,
+    hardship_funds: false,
   });
 
-  type ListProps = {
-    title: string;
-    description?: string;
-  };
-  type PaymentExamples = {
-    title: string;
-    listItems: { title: string; price: string }[];
-  };
-  type SubTitle = {
-    title?: string;
-    description?: string;
-  };
-  type ImmediateConsequences = {
-    title: string;
-    label: string;
-    "sub-title": string;
-  };
-  type CommunicationBreaksDown = {
-    title: string;
-    description: string;
-  };
-
-  type SectionProps = {
-    title: string;
-    description?: string;
-    bgColor: string;
-    textColor: string;
-    borderColor: string;
-    sub_title?: SubTitle;
-    listItems?: ListProps[];
-    "payment-examples"?: PaymentExamples;
-    "immediate-consequences"?: ImmediateConsequences;
-    "communication-breaks-down"?: CommunicationBreaksDown;
-    "do's"?: {
-      title: string;
-      bgColor: string;
-      textColor: string;
-      borderColor: string;
-      listItems: ListProps[];
-    };
-    "dont's"?: {
-      title: string;
-      bgColor: string;
-      textColor: string;
-      borderColor: string;
-      listItems: ListProps[];
-    };
-    "best-practices"?: {
-      title: string;
-      bgColor: string;
-      textColor: string;
-      listItems: { title: string; listItems: { title: string }[] }[];
-    };
-    "platform-monitoring"?: {
-      title: string;
-      bgColor: string;
-      textColor: string;
-      sub_title?: SubTitle;
-    };
-  };
   const aboutILearn = t("landing:footer.about-i-learn-tutor.sections", {
     returnObjects: true,
   }) as SectionProps[];
@@ -95,7 +54,34 @@ export default function Footer() {
   const helpCenter = t("landing:footer.help-center.sections", {
     returnObjects: true,
   }) as SectionProps[];
-  const tutorsTermsConditions = t("landing:footer.work-with-us.sections", {
+  const findTutors = t("landing:footer.find-expert-tutors.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const aiAssistant = t("landing:footer.ai-assistant.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const practiceTests = t("landing:footer.practice-tests.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const studyMaterials = t("landing:footer.study-materials.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const safety = t("landing:footer.safety.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const community = t("landing:footer.community.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const qualityStandards = t("landing:footer.quality-standards.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const partnership = t("landing:footer.partnerships.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const safeguardingPolicy = t("landing:footer.safeguarding-policy.sections", {
+    returnObjects: true,
+  }) as SectionProps[];
+  const refundPolicy = t("landing:footer.refund-policy.sections", {
     returnObjects: true,
   }) as SectionProps[];
 
@@ -213,22 +199,22 @@ export default function Footer() {
     { scope: containerRef },
   );
 
-  function supportEmailClick() {
-    const email = "support@ilearn-tutor.com";
-    const subject = encodeURIComponent("Hello, I Learn Tutors!");
-    const body = encodeURIComponent(
-      "Dear I Learn Tutors Team,\n\nI hope this message finds you well! \n\nI am reaching out to learn more about your tutoring services.\n\nLooking forward to hearing from you!\n\nWarm regards,",
-    );
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isMobile) {
-      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    } else {
-      window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`,
-        "_blank",
-      );
-    }
-  }
+  // function supportEmailClick() {
+  //   const email = "support@ilearn-tutor.com";
+  //   const subject = encodeURIComponent("Hello, I Learn Tutors!");
+  //   const body = encodeURIComponent(
+  //     "Dear I Learn Tutors Team,\n\nI hope this message finds you well! \n\nI am reaching out to learn more about your tutoring services.\n\nLooking forward to hearing from you!\n\nWarm regards,",
+  //   );
+  //   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  //   if (isMobile) {
+  //     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  //   } else {
+  //     window.open(
+  //       `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`,
+  //       "_blank",
+  //     );
+  //   }
+  // }
 
   return (
     <>
@@ -243,7 +229,7 @@ export default function Footer() {
                 className="footer-description"
                 fontWeight={400}
                 sx={{ color: "#fff" }}
-                fontSize={24}
+                fontSize={18}
                 maxWidth={400}
                 mt="20px"
               >
@@ -279,8 +265,68 @@ export default function Footer() {
                     className="footer-col-title"
                     sx={{
                       color: "#fff",
-                      fontWeight: 600,
-                      fontSize: 24,
+                      fontWeight: 700,
+                      fontSize: 18,
+                      mb: "40px",
+                    }}
+                  >
+                    {t("landing:footer.platform.title")}
+                  </Typography>
+                  {platform.map((link) => (
+                    <Typography
+                      component="button"
+                      onClick={() => handleOpenoModal(link.label)}
+                      key={link.label}
+                      className="footer-link-item"
+                      mb={0.5}
+                      sx={{
+                        color: "#fff",
+                        fontSize: 18,
+                        fontWeight: 300,
+                        display: "block",
+                      }}
+                    >
+                      {t(`landing:footer.platform.${link.label}`)}
+                    </Typography>
+                  ))}
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography
+                    className="footer-col-title"
+                    sx={{
+                      color: "#fff",
+                      fontWeight: 700,
+                      fontSize: 18,
+                      mb: "40px",
+                    }}
+                  >
+                    {t("landing:footer.support.title")}
+                  </Typography>
+                  {support.map((link) => (
+                    <Typography
+                      component="button"
+                      onClick={() => handleOpenoModal(link.label)}
+                      key={link.label}
+                      className="footer-link-item"
+                      mb={0.5}
+                      sx={{
+                        color: "#fff",
+                        fontSize: 18,
+                        fontWeight: 300,
+                        display: "block",
+                      }}
+                    >
+                      {t(`landing:footer.support.${link.label}`)}
+                    </Typography>
+                  ))}
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography
+                    className="footer-col-title"
+                    sx={{
+                      color: "#fff",
+                      fontWeight: 700,
+                      fontSize: 18,
                       mb: "40px",
                     }}
                   >
@@ -292,9 +338,10 @@ export default function Footer() {
                       onClick={() => handleOpenoModal(link.label)}
                       key={link.label}
                       className="footer-link-item"
+                      mb={0.5}
                       sx={{
                         color: "#fff",
-                        fontSize: 24,
+                        fontSize: 18,
                         fontWeight: 300,
                         display: "block",
                       }}
@@ -309,8 +356,8 @@ export default function Footer() {
                       className="footer-col-title"
                       sx={{
                         color: "#fff",
-                        fontWeight: 600,
-                        fontSize: 24,
+                        fontWeight: 700,
+                        fontSize: 18,
                         mb: "40px",
                       }}
                     >
@@ -322,9 +369,10 @@ export default function Footer() {
                         component="button"
                         onClick={() => handleOpenoModal(link.label)}
                         className="footer-link-item"
+                        mb={0.5}
                         sx={{
                           color: "#fff",
-                          fontSize: 24,
+                          fontSize: 18,
                           fontWeight: 300,
                           display: "block",
                         }}
@@ -339,8 +387,39 @@ export default function Footer() {
                     className="footer-col-title"
                     sx={{
                       color: "#fff",
-                      fontWeight: 600,
-                      fontSize: 24,
+                      fontWeight: 700,
+                      fontSize: 18,
+                      mb: "40px",
+                    }}
+                  >
+                    {t("landing:footer.legal-and-policies.title")}
+                  </Typography>
+                  {legal_and_policies.map((link) => (
+                    <Typography
+                      component="button"
+                      onClick={() => handleOpenoModal(link.label)}
+                      key={link.label}
+                      className="footer-link-item"
+                      mb={0.5}
+                      sx={{
+                        color: "#fff",
+                        textAlign: "left",
+                        fontSize: 18,
+                        fontWeight: 300,
+                        display: "block",
+                      }}
+                    >
+                      {t(`landing:footer.legal-and-policies.${link.label}`)}
+                    </Typography>
+                  ))}
+                </Box>
+                {/* <Box sx={{ flex: 1 }}>
+                  <Typography
+                    className="footer-col-title"
+                    sx={{
+                      color: "#fff",
+                      fontWeight: 700,
+                      fontSize: 18,
                       mb: "40px",
                     }}
                   >
@@ -352,8 +431,9 @@ export default function Footer() {
                     className="footer-contact-item"
                     sx={{
                       color: "#fff",
-                      fontSize: 24,
+                      fontSize: 18,
                       fontWeight: 300,
+                      textAlign: 'left',
                       display: "block",
                       textDecoration: "none",
                       cursor: "pointer",
@@ -367,7 +447,7 @@ export default function Footer() {
                     className="footer-contact-item"
                     sx={{
                       color: "#fff",
-                      fontSize: 24,
+                      fontSize: 18,
                       fontWeight: 300,
                       display: "block",
                       textDecoration: "none",
@@ -378,11 +458,11 @@ export default function Footer() {
                   </Typography>
                   <Typography
                     className="footer-contact-item"
-                    sx={{ color: "#fff", fontSize: 24, fontWeight: 300 }}
+                    sx={{ color: "#fff", fontSize: 18, fontWeight: 300, textAlign: 'left' }}
                   >
                     London, United Kingdom
                   </Typography>
-                </Box>
+                </Box> */}
               </Box>
             </Grid>
           </Grid>
@@ -455,13 +535,12 @@ export default function Footer() {
           />
         ))}
       </CustomModal>
-      {/* work with us modal */}
       <CustomModal
-        openModal={openModal.work_with_us}
-        onClose={() => handleCloseModal("work_with_us")}
-        title={t("landing:footer.work-with-us.title")}
+        openModal={openModal.find_expert_tutors}
+        onClose={() => handleCloseModal("find_expert_tutors")}
+        title={t("landing:footer.find-expert-tutors.title")}
       >
-        {tutorsTermsConditions.map((section: SectionProps, index: number) => (
+        {findTutors.map((section: SectionProps, index: number) => (
           <ListComponent
             key={index}
             title={section.title}
@@ -469,60 +548,179 @@ export default function Footer() {
             textColor={section.textColor}
             borderColor={section.borderColor}
             listItems={section.listItems}
-            subTitle={section?.sub_title?.title}
-            subTitleDescription={section?.sub_title?.description}
             description={section.description}
-          >
-            {section["payment-examples"] && (
-              <PaymentExamples data={section["payment-examples"]} />
-            )}
-            {section["immediate-consequences"] && (
-              <ImmediateConsequences data={section["immediate-consequences"]} />
-            )}
-            {section["communication-breaks-down"] && (
-              <CommunicationBreaksDown
-                data={section["communication-breaks-down"]}
-              />
-            )}
-            <Box sx={{ display: "flex", gap: "16px", alignItems: "center" }}>
-              {section["do's"] && (
-                <ListComponent
-                  title={section["do's"].title}
-                  bgColor={section["do's"].bgColor}
-                  textColor={section["do's"].textColor}
-                  borderColor={section["do's"].borderColor}
-                  listItems={section["do's"].listItems}
-                />
-              )}
-              {section["dont's"] && (
-                <ListComponent
-                  title={section["dont's"].title}
-                  bgColor={section["dont's"].bgColor}
-                  textColor={section["dont's"].textColor}
-                  borderColor={section["dont's"].borderColor}
-                  listItems={section["dont's"].listItems}
-                />
-              )}
-            </Box>
-            {section["best-practices"] && (
-              <SessionBestPractices data={section["best-practices"]} />
-            )}
-            {section["platform-monitoring"] && (
-              <Box mt={1.25}>
-                <ListComponent
-                  title={section["platform-monitoring"].title}
-                  subTitle={section["platform-monitoring"].sub_title?.title}
-                  subTitleDescription={
-                    section["platform-monitoring"].sub_title?.description
-                  }
-                  bgColor="#FFFFFF"
-                  textColor="#000000"
-                />
-              </Box>
-            )}
-          </ListComponent>
+          />
         ))}
       </CustomModal>
+      <CustomModal
+        openModal={openModal.ai_assistant}
+        onClose={() => handleCloseModal("ai_assistant")}
+        title={t("landing:footer.ai-assistant.title")}
+      >
+        {aiAssistant.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.practice_tests}
+        onClose={() => handleCloseModal("practice_tests")}
+        title={t("landing:footer.practice-tests.title")}
+      >
+        {practiceTests.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.study_materials}
+        onClose={() => handleCloseModal("study_materials")}
+        title={t("landing:footer.study-materials.title")}
+      >
+        {studyMaterials.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.safety}
+        onClose={() => handleCloseModal("safety")}
+        title={t("landing:footer.safety.title")}
+      >
+        {safety.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.community}
+        onClose={() => handleCloseModal("community")}
+        title={t("landing:footer.community.title")}
+      >
+        {community.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.quality_standards}
+        onClose={() => handleCloseModal("quality_standards")}
+        title={t("landing:footer.quality-standards.title")}
+      >
+        {qualityStandards.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.partnerships}
+        onClose={() => handleCloseModal("partnerships")}
+        title={t("landing:footer.partnerships.title")}
+      >
+        {partnership.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <CustomModal
+        openModal={openModal.safeguarding_policy}
+        onClose={() => handleCloseModal("safeguarding_policy")}
+        title={t("landing:footer.safeguarding-policy.title")}
+      >
+        {safeguardingPolicy.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      {/* gdpr modal */}
+      <GdprPrivacyPolicyModal
+        open={openModal.gdpr_privacy_policy}
+        onClose={() => handleCloseModal("gdpr_privacy_policy")}
+        title={t("landing:footer.gdpr-privacy-policy.title")}
+      />
+      <CustomModal
+        openModal={openModal.refund_policy}
+        onClose={() => handleCloseModal("refund_policy")}
+        title={t("landing:footer.refund-policy.title")}
+      >
+        {refundPolicy.map((section: SectionProps, index: number) => (
+          <ListComponent
+            key={index}
+            title={section.title}
+            bgColor={section.bgColor}
+            textColor={section.textColor}
+            borderColor={section.borderColor}
+            listItems={section.listItems}
+            description={section.description}
+          />
+        ))}
+      </CustomModal>
+      <TermAndConditionModal
+        open={openModal.terms_and_conditions}
+        onClose={() => handleCloseModal("terms_and_conditions")}
+        title={t("landing:footer.terms-and-conditions.title")}
+      />
+      <TutorTermsAndConditionModal
+        open={openModal.work_with_us}
+        onClose={() => handleCloseModal("work_with_us")}
+        title={t("landing:footer.work-with-us.title")}
+      />
     </>
   );
 }

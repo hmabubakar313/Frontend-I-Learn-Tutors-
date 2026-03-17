@@ -12,6 +12,7 @@ const CommunicationBreaksDown = ({
         borderRadius: "4px",
         p: 1.5,
         mt: 1.25,
+        color: "#9A3412",
       }}
     >
       <Typography fontSize={14} fontWeight={700}>

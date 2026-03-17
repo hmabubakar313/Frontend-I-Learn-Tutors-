@@ -1,11 +1,14 @@
 import { Box, List, ListItem, Typography } from "@mui/material";
+import React from "react";
+import { Trans } from "react-i18next";
 
 type ListComponentProps = {
-  title: string;
+  title: string | undefined;
   listItems?: { title: string; description?: string }[];
   bgColor?: string;
   children?: React.ReactNode;
   textColor?: string;
+  listColor?: string;
   description?: string;
   borderColor?: string;
   subTitle?: string;
@@ -17,18 +20,21 @@ const ListComponent = ({
   listItems,
   bgColor = "#F0FDF4",
   textColor = "#15803D",
+  listColor,
   description,
   borderColor,
   subTitle,
   subTitleDescription,
   children,
 }: ListComponentProps) => {
+  const hasChildren = React.Children.count(children) > 0;
   return (
     <Box
       sx={{
         bgcolor: bgColor,
         borderLeft: `4px solid ${borderColor}`,
         borderRadius: "12px",
+        flex: 1,
       }}
     >
       <Box
@@ -36,10 +42,10 @@ const ListComponent = ({
         sx={{
           display: "flex",
           flexDirection: "column",
-          gap: !description ? 1.25 : 0.75,
+          gap: 1.25,
         }}
       >
-        <Typography fontSize={14} fontWeight={600} color={textColor}>
+        <Typography fontSize={14} fontWeight={700} color={textColor}>
           {title}
         </Typography>
         {subTitle && subTitleDescription && (
@@ -47,7 +53,7 @@ const ListComponent = ({
             fontSize={14}
             fontWeight={600}
             color={textColor}
-            mt={1.25}
+            // mt={1.25}
           >
             {subTitle}{" "}
             {subTitleDescription && (
@@ -60,7 +66,7 @@ const ListComponent = ({
             component="ul"
             sx={{
               pl: 3,
-              color: textColor,
+              color: listColor || textColor,
               pt: 0,
               pb: 0,
               listStyle: "disc",
@@ -68,7 +74,7 @@ const ListComponent = ({
                 mb: 0.75,
               },
               "& li::marker": {
-                color: textColor,
+                color: listColor || textColor,
                 fontSize: "14px",
               },
             }}
@@ -95,13 +101,16 @@ const ListComponent = ({
             ))}
           </List>
         )}
-        {children && <Box mt={1}>{children}</Box>}
-        {(!listItems || listItems.length === 0) && (
-          <Box mt={1.25}>
-            <Typography fontSize={14} fontWeight={400} color={textColor}>
-              {description}
-            </Typography>
-          </Box>
+        {hasChildren && <>{children}</>}
+        {description && (
+          <Typography fontSize={14} color={textColor}>
+            <Trans
+              i18nKey={description}
+              components={{
+                italic: <span style={{ fontStyle: "italic" }} />,
+              }}
+            />
+          </Typography>
         )}
       </Box>
     </Box>

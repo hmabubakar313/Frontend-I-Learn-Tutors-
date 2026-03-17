@@ -1,6 +1,6 @@
-import { Box, IconButton, Modal } from "@mui/material";
+import { Box, Button, IconButton, Modal } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import CrossIcon from "@/assets/icons/landing/cross.svg?react";
-import Button from "@/components/new/Button";
 import Typography from "./Typography";
 
 type ModalProps = {
@@ -26,6 +26,7 @@ const style = {
 };
 
 const CustomModal = ({ openModal, onClose, title, children }: ModalProps) => {
+  const { t } = useTranslation(["common"]);
   return (
     <Modal
       open={openModal}
@@ -70,11 +71,21 @@ const CustomModal = ({ openModal, onClose, title, children }: ModalProps) => {
           justifyContent="flex-end"
         >
           <Button
-            label="Close"
             variant="contained"
-            sx={{ bgcolor: "#B82B4A" }}
+            sx={{
+              bgcolor: "#B82B4A",
+              px: 5,
+              py: 1.25,
+              borderRadius: "60px",
+              fontSize: 14,
+              fontWeight: 500,
+              textTransform: "capitalize",
+              "&:hover": { bgcolor: "#A0263F" },
+            }}
             onClick={onClose}
-          />
+          >
+            {t("common:common.button.close")}
+          </Button>
         </Box>
       </Box>
     </Modal>

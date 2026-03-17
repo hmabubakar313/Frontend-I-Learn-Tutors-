@@ -208,3 +208,22 @@ export const resourcesLinks = [
   { label: "support", path: "/" },
   { label: "help_center", path: "/" },
 ];
+
+export const platform = [
+  { label: "find_expert_tutors", path: "/" },
+  { label: "ai_assistant", path: "/" },
+  { label: "study_materials", path: "/" },
+  { label: "practice_tests", path: "/" },
+];
+export const support = [
+  { label: "safety", path: "/" },
+  { label: "community", path: "/" },
+  { label: "quality_standards", path: "/" },
+  { label: "partnerships", path: "/" },
+];
+export const legal_and_policies = [
+  { label: "safeguarding_policy", path: "/" },
+  { label: "gdpr_privacy_policy", path: "/" },
+  { label: "terms_and_conditions", path: "/" },
+  { label: "refund_policy", path: "/" },
+];
