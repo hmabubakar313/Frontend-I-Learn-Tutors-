@@ -15,27 +15,29 @@ import TeachingIcon from "@/assets/icons/sidebar/teaching.svg?react";
 import { appPath } from "@/routes/appPaths";
 
 export interface SidebarItemConfig {
-	label: string;
-	role: UserDTO["type"];
-	path?: string;
-	Icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
-	children?: SidebarItemConfig[];
-	disabled?: boolean;
+  label: string;
+  role: UserDTO["type"];
+  path?: string;
+  Icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
+  children?: SidebarItemConfig[];
+  disabled?: boolean;
 }
 
 export interface UserDTO {
-	username: string;
-	type: "student" | "tutor" | "parent" | "admin"; // update as needed
+  username: string;
+  type: "student" | "tutor" | "parent" | "admin"; // update as needed
 }
 
 type UserRole = "student" | "tutor" | "parent" | "admin";
 
-export function getSidebarListConfig(user?: UserResource | null): SidebarItemConfig[] {
-	if (!user) return [];
+export function getSidebarListConfig(
+  user?: UserResource | null,
+): SidebarItemConfig[] {
+  if (!user) return [];
 
-	const userType = user.publicMetadata?.role as UserRole;
+  const userType = user.publicMetadata?.role as UserRole;
 
-	const { STUDENT } = appPath;
+  const { STUDENT } = appPath;
 
   switch (userType) {
     case "student":
@@ -199,172 +201,172 @@ export function getSidebarListConfig(user?: UserResource | null): SidebarItemCon
           Icon: AwardIcon,
         },
 
-				{
-					path: "/setting",
-					label: "sidebar.student.setting",
-					role: "student",
-					Icon: SettingIcon,
-					children: [
-						{
-							label: "sidebar.student.setting.subscription_plan",
-							path: STUDENT.SUBSCRIPTION_PLAN,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.setting.payment_history",
-							path: STUDENT.PAYMENT_HISTORY,
-							role: "student",
-						},
-						{
-							label: "sidebar.student.setting.support_education",
-							path: STUDENT.SUPPORT_EDUCATION,
-							role: "student",
-						},
-					],
-				},
-			];
-		case "tutor":
-			return [
-				{
-					path: appPath.TUTOR.DASHBOARD,
-					label: "sidebar.tutor.dashboard",
-					role: "tutor",
-					Icon: DashboardIcon,
-				},
-				{
-					path: appPath.TUTOR.LESSON_PLANNER,
-					label: "sidebar.tutor.lesson_planner",
-					role: "tutor",
-					Icon: LessonIcon,
-				},
-				{
-					path: appPath.TUTOR.STUDENT_PROGRESS,
-					label: "sidebar.tutor.student_progress",
-					role: "tutor",
-					Icon: StudentIcon,
-				},
-				{
-					path: appPath.TUTOR.ASSIGNMENTS,
-					label: "sidebar.tutor.assignments",
-					role: "tutor",
-					Icon: AssignmentIcon,
-				},
-				{
-					path: appPath.TUTOR.LIVE_TUTORING,
-					label: "sidebar.tutor.live_tutoring",
-					role: "tutor",
-					Icon: TeachingIcon,
-				},
-				{
-					path: appPath.TUTOR.SCHEDULE,
-					label: "sidebar.tutor.schedule",
-					role: "tutor",
-					Icon: TeachingIcon,
-				},
-				{
-					path: appPath.TUTOR.CHAT,
-					label: "sidebar.tutor.chat",
-					role: "tutor",
-					Icon: ChatIcon,
-				},
-				{
-					path: appPath.TUTOR.ACCOUNT_BILLING,
-					label: "sidebar.tutor.setting",
-					role: "tutor",
-					Icon: SettingIcon,
-				},
-			];
-		case "admin":
-			return [
-				{
-					label: "Dashboard",
-					path: "/admin/dashboard",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Tutor Applications",
-					path: "/admin/applications",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Active Tutors",
-					path: "/admin/tutors",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Revenue Analytics",
-					path: "/admin/revenue",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Live Sessions",
-					path: "/admin/sessions",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Waiting List",
-					path: "/admin/waiting-list",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Emails",
-					path: "/admin/emails",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-				{
-					label: "Gamification",
-					path: "/admin/gamification",
-					role: "admin",
-					Icon: DashboardIcon,
-				},
-			];
-		case "parent":
-			return [
-				{
-					path: appPath.PARENT.DASHBOARD,
-					label: "sidebar.parent.dashboard",
-					role: "parent",
-					Icon: DashboardIcon,
-				},
-				{
-					path: appPath.PARENT.TUTOR_UPDATES,
-					label: "sidebar.parent.tutor_updates",
-					role: "parent",
-					Icon: AnnouncementIcon,
-				},
-				{
-					path: appPath.PARENT.PROGRESS_REPORTS,
-					label: "sidebar.parent.progress_reports",
-					role: "parent",
-					Icon: ReportIcon,
-				},
-				{
-					path: appPath.PARENT.SCHEDULE,
-					label: "sidebar.parent.schedule",
-					role: "parent",
-					Icon: TeachingIcon,
-				},
-				{
-					path: appPath.PARENT.CHAT,
-					label: "sidebar.parent.chat",
-					role: "parent",
-					Icon: ChatIcon,
-				},
-				{
-					path: appPath.PARENT.ACCOUNT_BILLING,
-					label: "sidebar.parent.setting",
-					role: "parent",
-					Icon: TeachingIcon,
-				},
-			];
-		default:
-			return [];
-	}
+        {
+          path: "/setting",
+          label: "sidebar.student.setting",
+          role: "student",
+          Icon: SettingIcon,
+          children: [
+            {
+              label: "sidebar.student.setting.subscription_plan",
+              path: STUDENT.SUBSCRIPTION_PLAN,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.setting.payment_history",
+              path: STUDENT.PAYMENT_HISTORY,
+              role: "student",
+            },
+            {
+              label: "sidebar.student.setting.support_education",
+              path: STUDENT.SUPPORT_EDUCATION,
+              role: "student",
+            },
+          ],
+        },
+      ];
+    case "tutor":
+      return [
+        {
+          path: appPath.TUTOR.DASHBOARD,
+          label: "sidebar.tutor.dashboard",
+          role: "tutor",
+          Icon: DashboardIcon,
+        },
+        {
+          path: appPath.TUTOR.LESSON_PLANNER,
+          label: "sidebar.tutor.lesson_planner",
+          role: "tutor",
+          Icon: LessonIcon,
+        },
+        {
+          path: appPath.TUTOR.STUDENT_PROGRESS,
+          label: "sidebar.tutor.student_progress",
+          role: "tutor",
+          Icon: StudentIcon,
+        },
+        {
+          path: appPath.TUTOR.ASSIGNMENTS,
+          label: "sidebar.tutor.assignments",
+          role: "tutor",
+          Icon: AssignmentIcon,
+        },
+        {
+          path: appPath.TUTOR.LIVE_TUTORING,
+          label: "sidebar.tutor.live_tutoring",
+          role: "tutor",
+          Icon: TeachingIcon,
+        },
+        {
+          path: appPath.TUTOR.SCHEDULE,
+          label: "sidebar.tutor.schedule",
+          role: "tutor",
+          Icon: TeachingIcon,
+        },
+        {
+          path: appPath.TUTOR.CHAT,
+          label: "sidebar.tutor.chat",
+          role: "tutor",
+          Icon: ChatIcon,
+        },
+        {
+          path: appPath.TUTOR.ACCOUNT_BILLING,
+          label: "sidebar.tutor.setting",
+          role: "tutor",
+          Icon: SettingIcon,
+        },
+      ];
+    case "admin":
+      return [
+        {
+          label: "Dashboard",
+          path: "/admin/dashboard",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Tutor Applications",
+          path: "/admin/applications",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Active Tutors",
+          path: "/admin/tutors",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Revenue Analytics",
+          path: "/admin/revenue",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Live Sessions",
+          path: "/admin/sessions",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Waiting List",
+          path: "/admin/waiting-list",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Emails",
+          path: "/admin/emails",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+        {
+          label: "Gamification",
+          path: "/admin/gamification",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
+      ];
+    case "parent":
+      return [
+        {
+          path: appPath.PARENT.DASHBOARD,
+          label: "sidebar.parent.dashboard",
+          role: "parent",
+          Icon: DashboardIcon,
+        },
+        {
+          path: appPath.PARENT.TUTOR_UPDATES,
+          label: "sidebar.parent.tutor_updates",
+          role: "parent",
+          Icon: AnnouncementIcon,
+        },
+        {
+          path: appPath.PARENT.PROGRESS_REPORTS,
+          label: "sidebar.parent.progress_reports",
+          role: "parent",
+          Icon: ReportIcon,
+        },
+        {
+          path: appPath.PARENT.SCHEDULE,
+          label: "sidebar.parent.schedule",
+          role: "parent",
+          Icon: TeachingIcon,
+        },
+        {
+          path: appPath.PARENT.CHAT,
+          label: "sidebar.parent.chat",
+          role: "parent",
+          Icon: ChatIcon,
+        },
+        {
+          path: appPath.PARENT.ACCOUNT_BILLING,
+          label: "sidebar.parent.setting",
+          role: "parent",
+          Icon: TeachingIcon,
+        },
+      ];
+    default:
+      return [];
+  }
 }

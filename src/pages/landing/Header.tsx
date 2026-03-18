@@ -11,7 +11,7 @@ import { navItems } from "./config";
 import MobileMenuIconButton from "./MobileMenuIconButton";
 
 export default function Header() {
-  const { t, i18n } = useTranslation(["landing"]);
+  const { t, i18n } = useTranslation();
   const headerRef = useRef<HTMLDivElement>(null);
   const theme = useTheme();
   const navigate = useNavigate();

@@ -2,7 +2,6 @@
   "layout": {
     "logout.label": "Logout"
   },
-
   "role": {
     "admin": "Admin",
     "student": "Student",
@@ -10,7 +9,6 @@
     "parent": "Parent",
     "member": "Member"
   },
-
   "subject": {
     "maths": "Maths",
     "science": "Science",
@@ -30,7 +28,6 @@
     "chemistry": "Chemistry",
     "biology": "Biology"
   },
-
   "sidebar": {
     "tutor": {
       "dashboard": "Dashboard",
@@ -48,7 +45,6 @@
       "learning_hub.assignment_help": "Assignment Help",
       "learning_hub.superpower": "Superpower",
       "learning_hub.interactive_lessons": "Interactive Lessons",
-
       "study": "Study Materials",
       "study.little_learners": "Little Learners",
       "study.worksheets": "Worksheets",
@@ -57,27 +53,22 @@
       "study.practice_exercises": "Practice Exercises",
       "study.study_materials": "Study Materials",
       "study.courses": "Courses",
-
       "gamification": "Gamification",
       "gamification.quizzes": "Quizzes",
       "gamification.games": "Games",
-
       "live_tutoring": "Live Tutoring",
       "live_tutoring.find_sessions": "Find Sessions",
       "live_tutoring.book_sessions": "Book Sessions",
       "live_tutoring.my_sessions": "My Sessions",
       "live_tutoring.video_call": "Live Video Call",
       "live_tutoring.request_live_tutor": "Request Live Tutor",
-
       "student_tools": "Students Tools",
       "student_tools.homework_upload": "Homework Upload",
       "student_tools.messages": "Messages",
       "student_tools.accessibility": "Accessibility Setup",
       "student_tools.calendar": "Calendar",
-
       "leaderboard": "Leaderboard",
       "reading": "Reading",
-
       "setting": "Account & Billing",
       "setting.subscription_plan": "Subscription Plan",
       "setting.payment_history": "Payment History",
@@ -92,7 +83,6 @@
       "setting": "Account & Billing"
     }
   },
-
   "page_titles": {
     "dashboard": "Dashboard",
     "lesson_planner": "Lesson Planner",
@@ -113,7 +103,6 @@
     "progress_reports": "Progress Reports",
     "set_password": "Set Password"
   },
-
   "ai_chatbot": {
     "emotion_ai.title": "Mr. Meddle",
     "emotion_ai.description": "Tell me how you feel",
@@ -126,7 +115,6 @@
     "input_placeholder": "Typing Something...",
     "loading_message": "AI is thinking..."
   },
-
   "greetings": {
     "morning": "Good Morning",
     "afternoon": "Good Afternoon",
@@ -134,7 +122,6 @@
     "night": "Good Night",
     "hello_user": "Hello, {{name}}! {{greeting}}"
   },
-
   "cookies_and_privacy": {
     "title": "Privacy & Cookies",
     "description": "We use essential cookies to make our site work. We'd also like to set optional cookies to help us improve.",
@@ -145,13 +132,11 @@
     "essential.description": "Required for the website to function properly.",
     "analytics.title": "Analytics Cookies",
     "analytics.description": "Help us understand how visitors interact with our website",
-
     "marketing.title": "Marketing Cookies",
     "marketing.description": "Used to track visitors across websites for advertising",
     "button.save_preferences": "Save Preferences",
     "button.cancel": "Cancel"
   },
-
   "form": {
     "upload.profile": "Upload Profile",
     "upload.file": "Upload File",
@@ -213,19 +198,16 @@
     "password_strength.weak": "Weak",
     "password_strength.medium": "Medium",
     "password_strength.strong": "Strong",
-
     "errors": {
       "invalid_credentials": "Invalid email or password",
       "invalid_token": "Invalid or expired reset link",
       "something_went_wrong": "Something went wrong. Please try again"
     },
-
     "responses": {
       "forgot_password_success": "If this email exists, a password reset link has been sent",
       "password_reset_success": "Password reset successfully"
     }
   },
-
   "common": {
     "form_label.full_name": "Full Name",
     "form_label.date_of_birth": "Date of Birth",
@@ -247,9 +229,9 @@
     "button.save": "Save",
     "button.continue": "Continue",
     "button.confirm": "Confirm",
-    "button.save_changes": "Save Changes"
+    "button.save_changes": "Save Changes",
+    "button.close": "Close"
   },
-
   "upload_errors": {
     "file_too_large": "File size exceeds the maximum limit of {{maxMb}}MB.",
     "file_invalid_type": "File type is not supported.",
@@ -257,7 +239,6 @@
     "too_few_files": "At least one file must be uploaded.",
     "default": "Something went wrong. Try again"
   },
-
   "key_stages": {
     "stage_1": "Key Stage 1 (Ages 5-7)",
     "stage_2": "Key Stage 2 (Ages 7-11)",
@@ -267,7 +248,6 @@
     "college": "College/University",
     "adult": "Adult Learner"
   },
-
   "verify_otp.label": "Verify OTP",
   "verify_otp.resend_code": "Didn’t receive the code? <0>Resend Code</0>",
   "verify_otp.resend_in": "Resend code in <0>{{time}} sec</0>",
@@ -275,13 +255,10 @@
   "verify_otp.info_message": "Enter the 6-digit code sent to your email.",
   "verify_otp.button.submit": "Submit",
   "verify_otp.button.try_again": "Try Again",
-
   "button.confirm": "Confirm",
-
   "gender.male": "Male",
   "gender.female": "Female",
   "gender.other": "Other",
-
   "auth": {
     "email_field_label": "Email",
     "email_field_placeholder": "Johndoe@gmail.com",
@@ -306,7 +283,6 @@
     "math": "Math",
     "science": "Science"
   },
-
   "study_material_key_stages": {
     "stage_1": "Key Stage 1",
     "stage_2": "Key Stage 2",
