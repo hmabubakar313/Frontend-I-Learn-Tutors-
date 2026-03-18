@@ -320,6 +320,12 @@ export function getSidebarListConfig(
           role: "admin",
           Icon: DashboardIcon,
         },
+        {
+          label: "Gamification",
+          path: "/admin/gamification",
+          role: "admin",
+          Icon: DashboardIcon,
+        },
       ];
     case "parent":
       return [

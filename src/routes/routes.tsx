@@ -26,9 +26,8 @@ import TermsOfService from "@/components/TermsOfService";
 import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
-import LandingPage from "@/pages/LandingPage";
+// import LandingPage from "@/pages/LandingPage";
 import Landing from "@/pages/landing/Landing";
-// import LandingPage from "@/pages/landing/Landing";
 import Courses from "@/pages/new/student/courses/Courses";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
@@ -116,10 +115,6 @@ const appRoutes = (
       <Route
         path={appPath.STUDENT.GAMES}
         lazy={() => import("@/pages/new/student/games")}
-      />
-      <Route
-        path={appPath.STUDENT.GAME_DETAILS}
-        lazy={() => import("@/pages/new/student/games/details")}
       />
       <Route
         path={appPath.STUDENT.FIND_SESSIONS}

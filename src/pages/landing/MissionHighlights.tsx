@@ -86,7 +86,9 @@ export default function MissionHighlights() {
               data-card
               sx={{
                 height: 314,
-                bgcolor: theme.palette.semantic[item.bgColor],
+                bgcolor: item.bgColor
+                  ? theme.palette.semantic[item.bgColor]
+                  : undefined,
               }}
             >
               <item.Icon />

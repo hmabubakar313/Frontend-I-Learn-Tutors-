@@ -13,6 +13,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
 import "@/i18n";
+import { Toaster } from "react-hot-toast";
 import GlobalSnackbar from "./components/new/GlobalSnackbar";
 import { RtlProvider } from "./theme/rtlPlugin";
 import ThemeWrapper from "./theme/ThemeWrapper";
@@ -51,5 +52,6 @@ createRoot(root).render(
         </ThemeWrapper>
       </RtlProvider>
     </ClerkProvider>
+    <Toaster />
   </StrictMode>,
 );
