@@ -1,3 +1,4 @@
+import { useClerk } from "@clerk/clerk-react";
 import { useGSAP } from "@gsap/react";
 import { AppBar, Box, Container, Toolbar, useTheme } from "@mui/material";
 import gsap from "gsap";
@@ -14,6 +15,7 @@ export default function Header() {
   const { t, i18n } = useTranslation();
   const headerRef = useRef<HTMLDivElement>(null);
   const theme = useTheme();
+  const { redirectToSignIn } = useClerk();
   const navigate = useNavigate();
 
   //   Menu Appear Animation
@@ -140,7 +142,8 @@ export default function Header() {
                 variant="contained"
                 sx={{ height: 48, whiteSpace: "nowrap" }}
                 className="button-sign-in"
-                onClick={() => navigate("/login")}
+                // onClick={() => navigate("/login")}
+                onClick={() => redirectToSignIn()}
               />
             </Box>
           </Toolbar>
