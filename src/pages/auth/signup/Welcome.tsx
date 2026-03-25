@@ -139,13 +139,13 @@ export default function Welcome() {
         </IconButton>
 
         <Typography fontWeight={600} variant="h5" fontSize={24}>
-          {t("auth:register.title")}
+          {t("auth:title")}
         </Typography>
         <LanguageSwitcher />
       </Box>
       <Box mt={2}>
         <Typography variant="h6" fontWeight={600} fontSize={16} mb={2}>
-          {t("auth:register.role.label")}
+          {t("auth:role.label")}
         </Typography>
 
         <Box
@@ -175,7 +175,7 @@ export default function Welcome() {
               textAlign="center"
               mt={1}
             >
-              {t("auth:register.role.parent.label")}
+              {t("auth:role.parent.label")}
             </Typography>
           </Box>
 
@@ -198,7 +198,7 @@ export default function Welcome() {
               textAlign="center"
               mt={1}
             >
-              {t("auth:register.role.tutor.label")}
+              {t("auth:role.tutor.label")}
             </Typography>
           </Box>
           <Box sx={{ flex: 1, textAlign: "center" }}>
@@ -220,13 +220,13 @@ export default function Welcome() {
               textAlign="center"
               mt={1}
             >
-              {t("auth:register.role.student.label")}
+              {t("auth:role.student.label")}
             </Typography>
           </Box>
         </Box>
         <Box sx={{ textAlign: "center", mt: 4 }}>
           <Button
-            label={t("auth:register.button.next")}
+            label={t("auth:button.next")}
             variant="contained"
             sx={{ height: "45px", maxWidth: 390 }}
             fullWidth

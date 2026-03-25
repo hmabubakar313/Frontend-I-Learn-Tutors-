@@ -9,7 +9,8 @@ import {
   createRoutesFromElements,
   RouterProvider,
 } from "react-router-dom";
-import { AuthProvider } from "./contexts/AuthContext";
+// import { AuthProvider } from "./contexts/AuthContext";
+
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
 import "@/i18n";
@@ -19,6 +20,7 @@ import { RtlProvider } from "./theme/rtlPlugin";
 import ThemeWrapper from "./theme/ThemeWrapper";
 
 import "react-phone-input-2/lib/style.css";
+import { AuthProvider } from "./contexts/AuthhContext";
 
 const root = document.getElementById("root");
 

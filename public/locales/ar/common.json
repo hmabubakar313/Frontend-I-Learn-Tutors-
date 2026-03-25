@@ -144,6 +144,7 @@
     "full_name_too_long": "الاسم الكامل طويل جدًا",
     "required_dob": "تاريخ الميلاد مطلوب",
     "age_must_be_18": "يجب أن يكون عمرك 18 عامًا على الأقل",
+    "age_must_be_16":"يجب أن يكون عمرك 16 سنوات على الأقل",
     "required_keystage": "اختر المرحلة الدراسية",
     "required_school_name": "اسم المدرسة مطلوب",
     "required_accessibility_needs": "اختر حاجة واحدة على الأقل لإمكانية الوصول",

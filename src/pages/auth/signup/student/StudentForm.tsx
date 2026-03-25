@@ -4,9 +4,14 @@ import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
 import { useMemo, useState } from "react";
 import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useFetcher, useNavigate } from "react-router-dom";
+import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
+import useFetcherDataError from "@/hooks/useFetcherDataError";
+import useFetcherDataSnackbar from "@/hooks/useFetcherDataSnackbar";
+import useSnackbar from "@/hooks/useSnackbar";
+import type { OTPDTO } from "@/types/user";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../../VerifyOTP";
@@ -43,10 +48,14 @@ export default function StudentForm() {
 
   const { t, i18n } = useTranslation(["common", "auth"]);
   const navigate = useNavigate();
+  const { showSnackbar } = useSnackbar();
+
+  const fetcher = useFetcher();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
+  const [isOTPLoading, setIsOTPLoading] = useState(false);
 
   const watchStepValues = useWatch({
     control: signupForm.control,
@@ -86,23 +95,51 @@ export default function StudentForm() {
     return signupForm.trigger(stepFields[step]);
   }
 
-  function handleNext() {
-    if (step == 1 && !signupForm.getValues("isOtpVerified")) {
-      setIsOtpDialogOpen(true);
-      return;
-    }
+  async function handleNext() {
+    if (step == 3 && !signupForm.getValues("isOtpVerified")) {
+      try {
+        setIsOTPLoading(true);
 
-    if (step == 3) {
-      signupForm.handleSubmit(
-        (data) => {
-          console.log("data", data);
-          alert("Form completed ready to be submitted!");
-          // submit to API here
-        },
-        () => {
-          // invalid submit
-        },
-      )();
+        const checkUserExist: {
+          success: boolean;
+          exists: boolean;
+          email: string;
+          user_type: string;
+          message: string;
+        } = await ILearnApi.get(
+          `auth/check-user-exists?email=${signupForm.getValues("email")}`,
+        );
+
+        if (checkUserExist.exists) {
+          throw new Error("auth:form_errors.email_exists");
+        }
+
+        const response: OTPDTO = await ILearnApi.post("auth/send-otp", {
+          user_email: signupForm.getValues("email"),
+        });
+
+        if (
+          !response.success &&
+          response?.message.includes("Maximum OTP sends reached for today")
+        ) {
+          throw new Error(response.message);
+        }
+        setIsOtpDialogOpen(true);
+      } catch (error: unknown) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : typeof error === "string"
+              ? error
+              : "Failed to send OTP.";
+
+        showSnackbar({
+          message: t(message),
+          AlertProps: { severity: "error" },
+        });
+      } finally {
+        setIsOTPLoading(false);
+      }
       return;
     }
 
@@ -120,6 +157,21 @@ export default function StudentForm() {
     if (!isRTL(i18n.language)) return dir; // LTR (English)
     return dir === "left" ? "right" : "left"; // RTL (Arabic)
   }
+
+  useFetcherDataError({
+    fetcher: fetcher,
+    translationNamespace: "auth",
+  });
+
+  useFetcherDataSnackbar({
+    fetcher,
+    onSuccess: () => {
+      navigate("/pricings");
+    },
+  });
+
+  const isActionInProgress = isOTPLoading || fetcher.state == "submitting";
+  const isButtonDisabled = isActionInProgress || !isCurrentStepValid;
 
   return (
     <>
@@ -162,7 +214,7 @@ export default function StudentForm() {
             </IconButton>
 
             <Typography fontWeight={600} variant="h5" fontSize={24}>
-              {t("auth:register.title")}
+              {t("auth:title")}
             </Typography>
             <LanguageSwitcher />
           </Box>
@@ -182,12 +234,13 @@ export default function StudentForm() {
 
         <Box sx={{ textAlign: "center", mt: 4 }}>
           <Button
-            label={t(`auth:register.button.${step == 3 ? "submit" : "next"}`)}
+            label={t(`auth:button.${step == 3 ? "submit" : "next"}`)}
             variant="contained"
             sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
             onClick={handleNext}
-            disabled={!isCurrentStepValid}
+            disabled={isButtonDisabled}
+            isLoading={isActionInProgress}
           />
         </Box>
       </AuthWrapper>
@@ -201,6 +254,31 @@ export default function StudentForm() {
         onSuccess={() => {
           signupForm.setValue("isOtpVerified", true);
           setIsOtpDialogOpen(false);
+          const formData = new FormData();
+          Object.entries(signupForm.getValues()).forEach(([key, value]) => {
+            if (value === undefined || value === null) return;
+
+            // ✅ File
+            if (value instanceof File) {
+              formData.append(key, value);
+              return;
+            }
+
+            // ✅ Arrays & Objects → JSON
+            if (Array.isArray(value) || typeof value === "object") {
+              formData.append(key, JSON.stringify(value));
+              return;
+            }
+
+            formData.append(key, String(value));
+          });
+
+          fetcher.submit(formData, {
+            method: "POST",
+            encType: "multipart/form-data",
+            action: ".",
+          });
+
           setDirection("left");
           setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
         }}

@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import AuthWrapper from "./AuthWrapper";
 import PricingCard from "./PricingCard";
@@ -17,11 +18,11 @@ import { Plans, pricingConfig } from "./PricingConfig";
 import ProgressBar from "./ProgressBar";
 
 const Pricings = () => {
-  const [activePlan, setActivePlan] = useState<Plans>(Plans.FREE);
-
   const theme = useTheme();
-  const { t, i18n } = useTranslation(["common", "auth", "pricing"]);
-  const [step, setStep] = useState<1 | 2>(1);
+  const { t, i18n } = useTranslation(["pricing"]);
+  const navigate = useNavigate();
+
+  const [activePlan, setActivePlan] = useState<Plans>(Plans.FREE);
 
   return (
     <AuthWrapper
@@ -49,6 +50,11 @@ const Pricings = () => {
                 opacity: 0.9,
               },
             }}
+            onClick={() =>
+              navigate("/login", {
+                replace: true,
+              })
+            }
           >
             <ArrowBackIosNewRoundedIcon
               sx={{
@@ -76,18 +82,16 @@ const Pricings = () => {
           </Box>
           <LanguageSwitcher />
         </Box>
-        <ProgressBar step={step} />
+        <ProgressBar step={1} />
       </Box>
 
       <Grid container py={4}>
         <Grid textAlign={"center"} size={{ xs: 12, md: 12 }}>
           <Typography variant="h6" mb={1}>
-            {" "}
-            {t("pricing:trial_status", { current: 1, total: 3 })}{" "}
+            {t("pricing:trial_status", { current: 1, total: 3 })}
           </Typography>
           <Typography fontWeight={500} mb={2}>
-            {" "}
-            {t("pricing:trial_description")}{" "}
+            {t("pricing:trial_description")}
           </Typography>
         </Grid>
 
@@ -133,6 +137,11 @@ const Pricings = () => {
             boxShadow: "none",
           },
         }}
+        onClick={() =>
+          navigate("/login", {
+            replace: true,
+          })
+        }
       >
         {t("pricing:button.get_started")}
       </Button>

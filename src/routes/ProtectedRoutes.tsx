@@ -1,20 +1,20 @@
-import { useUser } from "@clerk/clerk-react";
 import { Navigate, Outlet } from "react-router-dom";
 import AppLayout from "@/app-layout/AppLayout";
 import type { UserDTO } from "@/app-layout/SidebarListConfig";
+import { useAuth } from "@/contexts/AuthhContext";
 
 interface ProtectedRouteProps {
   requiredRole: UserDTO["type"] | null;
 }
 
 export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
-  const { user, isLoaded } = useUser();
+  const { isLoading, token, user } = useAuth();
 
-  if (!isLoaded) {
+  if (isLoading) {
     return <h1> Loading...</h1>;
   }
 
-  if (!user) {
+  if (!token || !user) {
     return (
       <Navigate
         to="/login"
@@ -26,7 +26,7 @@ export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
     );
   }
 
-  const role = user?.publicMetadata?.role as UserDTO["type"];
+  const role = user.user_type as UserDTO["type"];
 
   return (
     <AppLayout>

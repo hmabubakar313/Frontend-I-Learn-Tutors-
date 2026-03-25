@@ -18,9 +18,9 @@ export default function AccountSetup({
         <ControlledTextField
           control={control}
           name="email"
-          label={t("auth:register.form.email")}
+          label={t("auth:form.email")}
           isRequired
-          placeholder={t("auth:register.form.email.placeholder")}
+          placeholder={t("auth:form.email.placeholder")}
           TextFieldProps={{
             fullWidth: true,
             name: "email",
@@ -32,8 +32,8 @@ export default function AccountSetup({
         <ControlledTextField
           control={control}
           name="username"
-          label={t("auth:register.form.name")}
-          placeholder={t("auth:register.form.name.placeholder")}
+          label={t("auth:form.name")}
+          placeholder={t("auth:form.name.placeholder")}
           TextFieldProps={{ fullWidth: true, name: "username", disabled: true }}
         />
       </Grid>
@@ -41,8 +41,8 @@ export default function AccountSetup({
         <ControlledTextField
           control={control}
           name="password"
-          label={t("auth:register.form.password")}
-          placeholder={t("auth:register.form.password.placeholder")}
+          label={t("auth:form.password")}
+          placeholder={t("auth:form.password.placeholder")}
           isRequired
           TextFieldProps={{
             fullWidth: true,
@@ -56,8 +56,8 @@ export default function AccountSetup({
         <ControlledTextField
           control={control}
           name="confirm_password"
-          label={t("auth:register.form.confirm_password")}
-          placeholder={t("auth:register.form.confirm_password.placeholder")}
+          label={t("auth:form.confirm_password")}
+          placeholder={t("auth:form.confirm_password.placeholder")}
           isRequired
           TextFieldProps={{
             fullWidth: true,
