@@ -29,6 +29,7 @@ import { signupPath } from "@/pages/auth/signup/path";
 // import LandingPage from "@/pages/LandingPage";
 import Landing from "@/pages/landing/Landing";
 import Courses from "@/pages/new/student/courses/Courses";
+import Pricings from "@/pages/pricing/Pricings";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
@@ -252,7 +253,8 @@ const appRoutes = (
     <Route path="/ad-dashboard" element={<AdDashboard />} />
 
     <Route path="/UserProfile" element={<UserProfile />} />
-
+    {/* pricing  */}
+    <Route path="/pricings" element={<Pricings />} />
     <Route path="*" element={<NotFound />} />
   </Route>
 );
