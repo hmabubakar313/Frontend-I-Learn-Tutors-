@@ -1,16 +1,16 @@
-import { useUser } from "@clerk/clerk-react";
 import { ExpandMoreRounded } from "@mui/icons-material";
 import { Box, Button, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthhContext";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,
 } from "./SidebarListConfig";
 
 export default function Sidebar() {
-  const { user, isLoaded } = useUser();
+  const { isLoading, user } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -19,11 +19,11 @@ export default function Sidebar() {
     return getSidebarListConfig(user);
   }, [user]);
 
-  if (!isLoaded) {
+  if (isLoading) {
     return <h1> Loading...</h1>;
   }
 
-  if (!user) return;
+  if (!user) return null;
 
   const activeItem = sidebarList.findIndex(
     (item) => item.path && location.pathname.startsWith(item.path),

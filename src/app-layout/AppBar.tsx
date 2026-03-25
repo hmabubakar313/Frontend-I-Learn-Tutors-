@@ -1,8 +1,8 @@
-import { useUser } from "@clerk/clerk-react";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Avatar, Box, IconButton, Stack, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/contexts/AuthhContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import AIButtonChatBot from "./AIButtonChatBot";
@@ -18,7 +18,7 @@ export default function AppBar({ title }: AppBarProps) {
   const { isDrawerOpen, openDrawer, closeDrawer } = useDrawer();
   const isDesktopScreen = useIsDesktopScreen();
   const isMobileScreen = useIsMobile();
-  const { user, isLoaded } = useUser();
+  const { user, isLoading } = useAuth();
   const { t } = useTranslation();
 
   function handleToggle() {
@@ -72,7 +72,7 @@ export default function AppBar({ title }: AppBarProps) {
         <Box sx={{ display: isDesktopScreen ? "block" : "none" }}>
           <LanguageSwitcher />
         </Box>
-        {user?.publicMetadata.role != "admin" && <AIButtonChatBot />}
+        {user?.user_type != "admin" && <AIButtonChatBot />}
 
         <Box
           sx={{
@@ -82,12 +82,12 @@ export default function AppBar({ title }: AppBarProps) {
             display: { xs: "none", md: "flex" },
           }}
         >
-          <Avatar sx={{ width: 48, height: 48 }} src={user?.imageUrl}>
+          <Avatar sx={{ width: 48, height: 48 }} src={user?.name || undefined}>
             {getInitials(user)}
           </Avatar>
           <Box sx={{ display: { xs: "none", sm: "block" } }}>
             <Typography fontWeight={500} fontSize={16}>
-              {isLoaded ? `${getDisplayName(user)}` : "Hello"}
+              {isLoading ? "Loading..." : `${getDisplayName(user)}`}
             </Typography>
             <Typography variant="body1" fontSize={14}>
               {t(getRoleLabel(user))}

@@ -15,7 +15,7 @@ import z from "zod";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import { requiredEmailSchema } from "@/components/new/Form/commonSchema";
-import { useAuth } from "@/contexts/AuthhContext";
+import { type UserProfileDTO, useAuth } from "@/contexts/AuthhContext";
 import useActionSnacbar from "@/hooks/useActionSnackbar";
 import { useFormSubmitOnEnter } from "@/hooks/useFormSubmitOnEnter";
 import { appPath } from "@/routes/appPaths";
@@ -56,12 +56,12 @@ export default function Login() {
   useActionSnacbar({
     actionData,
     onSuccess: () => {
-      console.log("actionData", actionData);
-
-      if (actionData.user.user_type == "student") {
-        signIn(actionData.access_token);
+      if (actionData?.user?.user_type == "student") {
+        signIn(actionData.access_token, actionData.user as UserProfileDTO);
+        navigate("/dashboard", { replace: true });
       } else if (
-        actionData.user.user_type == "tutor" &&
+        actionData?.user?.user_type == "tutor" &&
+        "status" in actionData.user &&
         actionData.user.status == "pending_verification"
       ) {
         navigate(appPath.PENDING_VERIFICATION, {
