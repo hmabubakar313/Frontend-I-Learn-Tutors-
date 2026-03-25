@@ -89,7 +89,7 @@ export default async function action({ request }: ActionFunctionArgs) {
 
     return {
       error: false,
-      message: "tutor-signup:tutor_registration_success",
+      message: "auth:form.success.message",
     };
   } catch (error: unknown) {
     const apiError = error as StudentErrorDTO;
@@ -97,7 +97,7 @@ export default async function action({ request }: ActionFunctionArgs) {
 
     return {
       error: true,
-      message: `tutor-signup:form_errors.${parseApiError(backendMessage).code}`,
+      message: `auth:form_errors.${parseApiError(backendMessage).code}`,
     };
   }
 }

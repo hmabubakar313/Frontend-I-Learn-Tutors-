@@ -111,7 +111,7 @@ export default function StudentForm() {
         );
 
         if (checkUserExist.exists) {
-          throw new Error(t("tutor-auth:form_errors.email_exists"));
+          throw new Error("auth:form_errors.email_exists");
         }
 
         const response: OTPDTO = await ILearnApi.post("auth/send-otp", {
@@ -134,7 +134,7 @@ export default function StudentForm() {
               : "Failed to send OTP.";
 
         showSnackbar({
-          message,
+          message: t(message),
           AlertProps: { severity: "error" },
         });
       } finally {
@@ -166,9 +166,8 @@ export default function StudentForm() {
   useFetcherDataSnackbar({
     fetcher,
     onSuccess: () => {
-      // here logic for show pricing
+      navigate("/pricings");
     },
-    showNotificationOnSuccess: false,
   });
 
   const isActionInProgress = isOTPLoading || fetcher.state == "submitting";
@@ -215,7 +214,7 @@ export default function StudentForm() {
             </IconButton>
 
             <Typography fontWeight={600} variant="h5" fontSize={24}>
-              {t("auth:register.title")}
+              {t("auth:title")}
             </Typography>
             <LanguageSwitcher />
           </Box>
@@ -235,7 +234,7 @@ export default function StudentForm() {
 
         <Box sx={{ textAlign: "center", mt: 4 }}>
           <Button
-            label={t(`auth:register.button.${step == 3 ? "submit" : "next"}`)}
+            label={t(`auth:button.${step == 3 ? "submit" : "next"}`)}
             variant="contained"
             sx={{ height: "45px", maxWidth: 390 }}
             fullWidth

@@ -30,8 +30,6 @@ export default function useActionDataError({
   const { t } = useTranslation([translationNamespace]);
   const { showSnackbar } = useSnackbar();
 
-  console.log("actionData", actionData);
-
   useLayoutEffect(() => {
     if (!actionData) return;
 

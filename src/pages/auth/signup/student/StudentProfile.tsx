@@ -24,10 +24,10 @@ export default function StudentProfile({
     <Grid container mt={4} columnSpacing={1} rowSpacing={0.5}>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledTextField
-          label={t("auth:register.form.full_name")}
+          label={t("auth:form.full_name")}
           control={control}
           name="username"
-          placeholder={t("auth:register.form.full_name.placeholder")}
+          placeholder={t("auth:form.full_name.placeholder")}
           isRequired
           TextFieldProps={{ fullWidth: true, name: "name" }}
         />
@@ -36,7 +36,7 @@ export default function StudentProfile({
         <ControlledDatePicker
           control={control}
           name="dob"
-          label={t("auth:register.form.dob")}
+          label={t("auth:form.dob")}
           isRequired
           DatePickerProps={{
             name: "dob",
@@ -49,37 +49,37 @@ export default function StudentProfile({
         <ControlledAutocomplete
           control={control}
           name="stage"
-          label={t("auth:register.form.stage")}
+          label={t("auth:form.stage")}
           options={keyStageOptions}
           isRequired
-          placeholder={t("auth:register.form.stage.placeholder")}
+          placeholder={t("auth:form.stage.placeholder")}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledAutocomplete
           control={control}
           name="gender"
-          label={t("auth:register.form.gender")}
+          label={t("auth:form.gender")}
           options={genderOptions}
           isRequired
-          placeholder={t("auth:register.form.gender.placeholder")}
+          placeholder={t("auth:form.gender.placeholder")}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledAutocomplete
           control={control}
           name="country"
-          label={t("auth:register.form.country")}
+          label={t("auth:form.country")}
           options={countriesOptions}
           isRequired
-          placeholder={t("auth:register.form.country.placeholder")}
+          placeholder={t("auth:form.country.placeholder")}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <ControlledPhoneTextField
           control={control}
           name="phoneData.dirtyPhoneNumber"
-          label={t("auth:register.form.phone")}
+          label={t("auth:form.phone")}
           isRequired
           onPhoneNumberChange={(rawPhone, country) => {
             signupForm.setValue("phoneData.rawPhoneNumber", rawPhone);

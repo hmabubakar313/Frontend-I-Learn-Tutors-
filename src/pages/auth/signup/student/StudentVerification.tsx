@@ -40,7 +40,7 @@ export default function StudentVerification({
         <ControlledDropzone
           control={signupForm.control}
           name="government_id"
-          label={t("auth:register.form.upload.government.id")}
+          label={t("auth:form.upload.government.id")}
           isRequired
           onDropAccepted={(acceptedFiles) => {
             signupForm.setValue("government_id", acceptedFiles[0]);

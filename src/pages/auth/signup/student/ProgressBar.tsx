@@ -48,7 +48,7 @@ export default function ProgressBar({ step }: { step: number }) {
               textOverflow: { xs: "ellipsis", sm: "clip" },
             }}
           >
-            {index + 1}. {t(`auth:register.student.${label}`)}
+            {index + 1}. {t(`auth:student.${label}`)}
           </Typography>
         ))}
       </Box>

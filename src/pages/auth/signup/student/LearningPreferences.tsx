@@ -26,21 +26,21 @@ type LearningOptionTypes = {
 const learningOptions: LearningOptionTypes[] = [
   {
     icon: EyeIcon,
-    label: "register.form.learning_preferences.visual",
+    label: "form.learning_preferences.visual",
     value: "VISUAL",
     bgColor: "#EAF5FF",
     activeColor: "#3685C7",
   },
   {
     icon: EarIcon,
-    label: "register.form.learning_preferences.auditory",
+    label: "form.learning_preferences.auditory",
     value: "AUDITORY",
     bgColor: "#FEEFE1",
     activeColor: "#FF9F01",
   },
   {
     icon: HandIcon,
-    label: "register.form.learning_preferences.kinesthetic",
+    label: "form.learning_preferences.kinesthetic",
     value: "KINESTHETIC",
     bgColor: "#F7E5FF",
     activeColor: "#A168BE",
@@ -81,7 +81,7 @@ export default function LearningPreferences({
           fontSize: 16,
         }}
       >
-        {t("auth:register.form.learning_preferences")}{" "}
+        {t("auth:form.learning_preferences")}{" "}
         <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
       <Box sx={{ display: "flex", gap: "11px", flexWrap: "wrap" }}>
