@@ -1,4 +1,5 @@
 import { Grid } from "@mui/material";
+import dayjs from "dayjs";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
@@ -40,6 +41,7 @@ export default function StudentProfile({
           DatePickerProps={{
             name: "dob",
             disableFuture: true,
+            maxDate: dayjs().subtract(16, "year"),
           }}
         />
       </Grid>

@@ -1,6 +1,6 @@
+import dayjs from "dayjs";
 import z from "zod";
 import {
-  dobSchema,
   requiredCountrySchema,
   requiredEmailSchema,
   requiredPhoneDataSchema,
@@ -16,10 +16,10 @@ export const studentSignupSchema = z
         value: z.string().min(1, "form.required_keystage"),
         label: z.string().min(1, "form.required_keystage"),
       })
-      .refine(
-        (data) => data.value !== "" && data.label !== "",
-        "form.required_keystage",
-      ),
+      .optional()
+      .refine((data) => data !== undefined, {
+        error: "form.required_keystage",
+      }),
     gender: z
       .object({
         label: z.string().min(1, "form.required_gender"),
@@ -29,7 +29,25 @@ export const studentSignupSchema = z
       .refine((val) => val !== undefined, {
         error: "form.required_gender",
       }),
-    dob: dobSchema,
+    dob: z
+      .string()
+      .nullable()
+      .refine((val) => val !== null && val.trim().length > 0, {
+        message: "form.required_dob",
+      })
+      .refine(
+        (val) => {
+          if (!val) return false;
+
+          const dob = dayjs(val, "YYYY-MM-DD", true);
+          if (!dob.isValid()) return false;
+
+          return dob.isSameOrBefore(dayjs().subtract(16, "year"), "day");
+        },
+        {
+          message: "form.age_must_be_16",
+        },
+      ),
     country: requiredCountrySchema,
     phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
