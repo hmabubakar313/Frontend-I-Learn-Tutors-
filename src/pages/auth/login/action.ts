@@ -5,6 +5,7 @@ import type { UserDTO } from "@/types/user";
 
 export interface ActionReturn extends ActionDataOptions {
   user: UserDTO;
+  access_token: string;
 }
 
 const action = async ({ request }: ActionFunctionArgs) => {
@@ -17,6 +18,7 @@ const action = async ({ request }: ActionFunctionArgs) => {
       error: false,
       message: "Login successful",
       user: response.user,
+      access_token: response.access_token,
     };
   } catch {
     return {

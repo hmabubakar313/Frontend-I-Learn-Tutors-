@@ -50,7 +50,11 @@ const Pricings = () => {
                 opacity: 0.9,
               },
             }}
-            onClick={() => navigate(-1)}
+            onClick={() =>
+              navigate("/login", {
+                replace: true,
+              })
+            }
           >
             <ArrowBackIosNewRoundedIcon
               sx={{
@@ -133,7 +137,11 @@ const Pricings = () => {
             boxShadow: "none",
           },
         }}
-        onClick={() => navigate("/login")}
+        onClick={() =>
+          navigate("/login", {
+            replace: true,
+          })
+        }
       >
         {t("pricing:button.get_started")}
       </Button>
