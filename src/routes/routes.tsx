@@ -1,6 +1,5 @@
 import { Route } from "react-router-dom";
 import App from "@/App";
-import AdDashboard from "@/components/AdDashboard";
 import AdminDashboard from "@/components/Admin/AdminDashboard";
 import AudioSetup from "@/components/AudioSetup";
 import CalendarBooking from "@/components/CalendarBooking";
@@ -17,7 +16,6 @@ import StudyMaterialsNew from "@/components/StudyMaterialsNew";
 import TermsOfService from "@/components/TermsOfService";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
-// import LandingPage from "@/pages/LandingPage";
 import Landing from "@/pages/landing/Landing";
 import Courses from "@/pages/new/student/courses/Courses";
 import PracticeExercises from "@/pages/new/student/practice-exercises/PracticeExercises";
@@ -248,7 +246,6 @@ const appRoutes = (
     <Route path="/cookies" element={<CookiePolicy />} />
     {/* <Route path="/waiting-list" element={<WaitingList />} /> */}
     <Route path="/quiz" element={<JotFormQuiz />} />
-    <Route path="/ad-dashboard" element={<AdDashboard />} />
 
     <Route path="/UserProfile" element={<UserProfile />} />
     {/* pricing  */}
