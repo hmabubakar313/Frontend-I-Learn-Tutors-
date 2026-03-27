@@ -4,7 +4,9 @@ import { Outlet } from "react-router-dom";
 
 import BrandUpdater from "./components/BrandUpdater";
 import GDPRConsentPopup from "./components/GDPRConsentPopup";
+import { ConfirmDialogProvider } from "./components/new/ConfirmationDialogue/context";
 import ErrorBoundary from "./components/new/Error/ErrorBoundary";
+import PageLoading from "./components/new/Loading/PageLoading";
 
 const queryClient = new QueryClient();
 
@@ -51,9 +53,11 @@ function MainComponent() {
 
 export default function App() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<PageLoading />}>
       <ErrorBoundary>
-        <MainComponent />
+        <ConfirmDialogProvider>
+          <MainComponent />
+        </ConfirmDialogProvider>
       </ErrorBoundary>
     </Suspense>
   );

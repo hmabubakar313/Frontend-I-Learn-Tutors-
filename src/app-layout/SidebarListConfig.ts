@@ -11,12 +11,12 @@ import ReportIcon from "@/assets/icons/sidebar/report.svg?react";
 import SettingIcon from "@/assets/icons/sidebar/setting.svg?react";
 import StudentIcon from "@/assets/icons/sidebar/student.svg?react";
 import TeachingIcon from "@/assets/icons/sidebar/teaching.svg?react";
-import type { UserProfileDTO } from "@/contexts/AuthhContext";
+import type { UserProfileDTO } from "@/contexts/AuthContext";
 import { appPath } from "@/routes/appPaths";
 
 export interface SidebarItemConfig {
   label: string;
-  role: UserProfileDTO["user_type"];
+  role: UserProfileDTO["userType"];
   path?: string;
   Icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
   children?: SidebarItemConfig[];
@@ -35,7 +35,7 @@ export function getSidebarListConfig(
 ): SidebarItemConfig[] {
   if (!user) return [];
 
-  const userType = user.user_type as UserRole;
+  const userType = user.userType as UserRole;
 
   const { STUDENT } = appPath;
 

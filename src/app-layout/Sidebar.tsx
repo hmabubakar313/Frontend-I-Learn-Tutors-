@@ -3,7 +3,7 @@ import { Box, Button, Collapse, Tab, Tabs, Typography } from "@mui/material";
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
-import { useAuth } from "@/contexts/AuthhContext";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   getSidebarListConfig,
   type SidebarItemConfig,

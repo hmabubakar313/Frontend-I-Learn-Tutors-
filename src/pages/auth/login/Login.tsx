@@ -15,7 +15,7 @@ import z from "zod";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import { requiredEmailSchema } from "@/components/new/Form/commonSchema";
-import { type UserProfileDTO, useAuth } from "@/contexts/AuthhContext";
+import { type UserProfileDTO, useAuth } from "@/contexts/AuthContext";
 import useActionSnacbar from "@/hooks/useActionSnackbar";
 import { useFormSubmitOnEnter } from "@/hooks/useFormSubmitOnEnter";
 import { appPath } from "@/routes/appPaths";

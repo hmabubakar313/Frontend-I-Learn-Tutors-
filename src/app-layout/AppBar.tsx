@@ -2,7 +2,7 @@ import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Avatar, Box, IconButton, Stack, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/contexts/AuthhContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import AIButtonChatBot from "./AIButtonChatBot";
@@ -72,7 +72,7 @@ export default function AppBar({ title }: AppBarProps) {
         <Box sx={{ display: isDesktopScreen ? "block" : "none" }}>
           <LanguageSwitcher />
         </Box>
-        {user?.user_type != "admin" && <AIButtonChatBot />}
+        {user?.userType != "admin" && <AIButtonChatBot />}
 
         <Box
           sx={{

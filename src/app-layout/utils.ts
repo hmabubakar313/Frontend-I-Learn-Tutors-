@@ -1,4 +1,4 @@
-import type { UserProfileDTO } from "@/contexts/AuthhContext";
+import type { UserProfileDTO } from "@/contexts/AuthContext";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "role.admin",
@@ -26,7 +26,7 @@ export function getInitials(user?: UserProfileDTO | null | undefined) {
 }
 
 export const getRoleLabel = (user?: UserProfileDTO | null | undefined) => {
-  const metadata = user?.user_type;
+  const metadata = user?.userType;
 
   if (!metadata) return ROLE_LABELS.default;
 
