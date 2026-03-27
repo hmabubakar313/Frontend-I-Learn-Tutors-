@@ -1,6 +1,6 @@
 import { useUser } from "@clerk/clerk-react";
 import PageLayout from "@/app-layout/PageLayout";
-import { SubscriptionTiers } from "@/components/SubscriptionTiers";
+// import { SubscriptionTiers } from "@/components/SubscriptionTiers";
 
 export default function SubscriptionPlan() {
   const { user } = useUser();
@@ -66,7 +66,7 @@ export default function SubscriptionPlan() {
           <h2 className="text-2xl font-bold text-gray-900 mb-6">
             Available Plans
           </h2>
-          <SubscriptionTiers />
+          {/* <SubscriptionTiers /> */}
         </div>
       </div>
     </PageLayout>
