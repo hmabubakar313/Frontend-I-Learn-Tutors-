@@ -144,7 +144,7 @@
     "full_name_too_long": "الاسم الكامل طويل جدًا",
     "required_dob": "تاريخ الميلاد مطلوب",
     "age_must_be_18": "يجب أن يكون عمرك 18 عامًا على الأقل",
-    "age_must_be_16":"يجب أن يكون عمرك 16 سنوات على الأقل",
+    "age_must_be_16": "يجب أن يكون عمرك 16 سنوات على الأقل",
     "required_keystage": "اختر المرحلة الدراسية",
     "required_school_name": "اسم المدرسة مطلوب",
     "required_accessibility_needs": "اختر حاجة واحدة على الأقل لإمكانية الوصول",
@@ -207,6 +207,14 @@
       "forgot_password_success": "إذا كان هذا البريد الإلكتروني موجودًا، فقد تم إرسال رابط إعادة تعيين كلمة المرور",
       "password_reset_success": "تم إعادة تعيين كلمة المرور بنجاح"
     }
+  },
+  "confirm-modal": {
+    "label.cancel": "يلغي",
+    "label.confirm": "يتأكد",
+    "label.reject": "رفض",
+    "label.logout": "تسجيل الخروج",
+    "logout.label": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "logout.body": "ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى حسابك."
   },
   "common": {
     "form_label.full_name": "الاسم الكامل",

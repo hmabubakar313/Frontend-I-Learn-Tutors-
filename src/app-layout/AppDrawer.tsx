@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
 import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
+import { useConfirm } from "@/components/new/ConfirmationDialogue/useConfirm";
 import { useAuth } from "@/contexts/AuthContext";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
@@ -27,14 +28,23 @@ export default function AppDrawer() {
   const navigate = useNavigate();
   const { isLoading, user, logout } = useAuth();
 
-  const handleLogout = () => {
-    const confirm = window.confirm("Are you sure?");
+  const { confirm } = useConfirm();
 
-    if (confirm) {
+  async function handleLogout() {
+    const isConfirmed = await confirm({
+      title: t("confirm-modal.logout.label"),
+      body: t("confirm-modal.logout.body"),
+      confirmLabel: t("confirm-modal.label.logout"),
+      confirmButtonProps: {
+        sx: { bgcolor: "error.main", "&:hover": { bgcolor: "error.dark" } },
+      },
+    });
+
+    if (isConfirmed) {
       logout();
-      navigate("/");
+      navigate("/login");
     }
-  };
+  }
 
   return (
     <SwipeableDrawer

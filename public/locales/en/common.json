@@ -145,7 +145,7 @@
     "full_name_too_long": "Full name is too long",
     "required_dob": "Date of birth is required",
     "age_must_be_18": "You must be at least 18 years old",
-    "age_must_be_16":"You must be at least 16 years old",
+    "age_must_be_16": "You must be at least 16 years old",
     "required_keystage": "Select Keystage",
     "required_school_name": "School name is required",
     "required_accessibility_needs": "Select at least one accessibility need",
@@ -232,6 +232,14 @@
     "button.confirm": "Confirm",
     "button.save_changes": "Save Changes",
     "button.close": "Close"
+  },
+  "confirm-modal": {
+    "label.cancel": "Cancel",
+    "label.confirm": "Confirm",
+    "label.reject": "Reject",
+    "label.logout": "Logout",
+    "logout.label": "Are you sure you want to logout?",
+    "logout.body": "You will need to login again to access your account."
   },
   "upload_errors": {
     "file_too_large": "File size exceeds the maximum limit of {{maxMb}}MB.",
