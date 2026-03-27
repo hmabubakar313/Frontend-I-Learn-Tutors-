@@ -9,7 +9,7 @@ import {
   createRoutesFromElements,
   RouterProvider,
 } from "react-router-dom";
-// import { AuthProvider } from "./contexts/AuthContext";
+import { AuthProvider as OldAuthprovider } from "./contexts/AuthContext";
 
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
@@ -46,11 +46,13 @@ createRoot(root).render(
       <RtlProvider>
         <ThemeWrapper>
           <CssBaseline />
-          <AuthProvider>
-            <LanguageProvider>
-              <RouterProvider router={router} />
-            </LanguageProvider>
-          </AuthProvider>
+          <OldAuthprovider>
+            <AuthProvider>
+              <LanguageProvider>
+                <RouterProvider router={router} />
+              </LanguageProvider>
+            </AuthProvider>
+          </OldAuthprovider>
         </ThemeWrapper>
       </RtlProvider>
     </ClerkProvider>

@@ -72,7 +72,7 @@ export default function AppBar({ title }: AppBarProps) {
         <Box sx={{ display: isDesktopScreen ? "block" : "none" }}>
           <LanguageSwitcher />
         </Box>
-        {user?.user_type != "admin" && <AIButtonChatBot />}
+        {user?.userType != "admin" && <AIButtonChatBot />}
 
         <Box
           sx={{

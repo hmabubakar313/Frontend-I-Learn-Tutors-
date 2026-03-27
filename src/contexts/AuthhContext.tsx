@@ -3,8 +3,11 @@ import {
   type PropsWithChildren,
   useCallback,
   useContext,
+  useEffect,
   useState,
 } from "react";
+import ILearnApi from "@/api/ILearnApi";
+import PageLoading from "@/components/new/Loading/PageLoading";
 
 interface AuthContextType {
   token: string | null;
@@ -40,10 +43,11 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     localStorage.getItem("token"),
   );
   const [user, setUser] = useState<UserProfileDTO | null>(null);
-  const [isLoading, _setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const signIn = async (token: string, user: UserProfileDTO) => {
     localStorage.setItem("token", token);
+
     setToken(token);
     setUser(user);
   };
@@ -56,50 +60,30 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
   logoutFn = logout;
 
-  //   const fetchUserProfile = useCallback(async () => {
-  //     if (!token) return;
+  const fetchUserProfile = useCallback(async () => {
+    if (!token) return setIsLoading(false);
 
-  //     try {
-  //       setIsLoading(true);
-  //       const response = (await LauderhillAPI.get("/users/profile", {
-  //         headers: { Authorization: `Bearer ${token}` },
-  //       })) as UserProfileDTO;
+    try {
+      setIsLoading(true);
+      const response = (await ILearnApi.get("/auth/profile", {
+        headers: { Authorization: `Bearer ${token}` },
+      })) as { user: UserProfileDTO };
 
-  //       if (response.role === "user") {
-  //         logout();
-  //         return Toast.fire({
-  //           icon: "error",
-  //           text: "Unauthorize access",
-  //         });
-  //       }
+      setUser(response.user);
+    } catch {
+      logout();
+    } finally {
+      setIsLoading(false);
+    }
+  }, [token, logout]);
 
-  //       setUser(response);
-  //     } catch (error: unknown) {
-  //       if (error instanceof AxiosError) {
-  //         Toast.fire({
-  //           icon: "error",
-  //           text: error.response?.data,
-  //         });
-  //       } else if (error instanceof Error) {
-  //         return Toast.fire({
-  //           icon: "error",
-  //           text: error.message,
-  //         });
-  //       }
-  //       logout();
-  //     } finally {
-  //       setIsLoading(false);
-  //     }
-  //   }, [token, logout]);
-
-  //   useEffect(() => {
-  //     fetchUserProfile();
-  //   }, [fetchUserProfile]);
+  useEffect(() => {
+    fetchUserProfile();
+  }, [fetchUserProfile]);
 
   return (
     <AuthContext.Provider value={{ token, user, signIn, logout, isLoading }}>
-      {/* {isLoading ? <UIPageLoading /> : children} */}
-      {children}
+      {isLoading ? <PageLoading /> : children}
     </AuthContext.Provider>
   );
 };

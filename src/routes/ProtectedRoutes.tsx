@@ -8,11 +8,7 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
-  const { isLoading, token, user } = useAuth();
-
-  if (isLoading) {
-    return <h1> Loading...</h1>;
-  }
+  const { token, user } = useAuth();
 
   if (!token || !user) {
     return (
@@ -26,7 +22,7 @@ export default function ProtectedRoutes({ requiredRole }: ProtectedRouteProps) {
     );
   }
 
-  const role = user.user_type as UserDTO["type"];
+  const role = user.userType as UserDTO["type"];
 
   return (
     <AppLayout>

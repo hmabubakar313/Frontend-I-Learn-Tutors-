@@ -7,7 +7,6 @@ import CalendarBooking from "@/components/CalendarBooking";
 import CharityDonation from "@/components/CharityDonation";
 import CompleteWorkingVideoCall from "@/components/CompleteWorkingVideoCall";
 import CookiePolicy from "@/components/CookiePolicy";
-import EnhancedQuizSystem from "@/components/EnhancedQuizSystem";
 import FixedHomeworkUpload from "@/components/FixedHomeworkUpload";
 import KhanAcademyContent from "@/components/KhanAcademyContent";
 import LanguageLearning from "@/components/LanguageLearning";
@@ -34,6 +33,7 @@ import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
 import { appPath } from "./appPaths";
 import ProtectedRoute from "./ProtectedRoutes";
+import PublicRoutes from "./PublicRoutes";
 
 const appRoutes = (
   <Route path="/" element={<App />} errorElement={<ErrorBoundary />}>
@@ -93,6 +93,7 @@ const appRoutes = (
       <Route
         path={appPath.STUDENT.VISUAL_LEARNING}
         element={<VisualLearningWorksheets />}
+        // element={<div>Visual Learning</div>}
       />
       <Route
         path={appPath.STUDENT.INTERACTIVE_LESSONS}
@@ -201,50 +202,52 @@ const appRoutes = (
     </Route>
 
     {/* Auth Routes  */}
-    <Route
-      path={signupPath.main}
-      id={signupPath.ROUTE_ID}
-      lazy={() => import("@/pages/auth/signup")}
-    >
+    <Route element={<PublicRoutes />}>
+      <Route path="/" element={<Landing />} />
+
       <Route
-        path={signupPath.parent}
-        lazy={() => import("@/pages/auth/signup/parent")}
+        path={signupPath.main}
+        id={signupPath.ROUTE_ID}
+        lazy={() => import("@/pages/auth/signup")}
       >
         <Route
-          path={`${signupPath.student}/create`}
+          path={signupPath.parent}
+          lazy={() => import("@/pages/auth/signup/parent")}
+        >
+          <Route
+            path={`${signupPath.student}/create`}
+            lazy={() => import("@/pages/auth/signup/student")}
+          />
+        </Route>
+        <Route
+          path={signupPath.student}
           lazy={() => import("@/pages/auth/signup/student")}
+        />
+        <Route
+          path={signupPath.tutor}
+          lazy={() => import("@/pages/auth/signup/tutor")}
+        />
+      </Route>
+      <Route path={appPath.LOGIN} lazy={() => import("@/pages/auth/login")}>
+        <Route
+          path={appPath.PENDING_VERIFICATION}
+          element={<PendingVerification />}
         />
       </Route>
       <Route
-        path={signupPath.student}
-        lazy={() => import("@/pages/auth/signup/student")}
+        path={appPath.FORGOT_PASSWORD}
+        lazy={() => import("@/pages/auth/forgot-password")}
       />
       <Route
-        path={signupPath.tutor}
-        lazy={() => import("@/pages/auth/signup/tutor")}
+        lazy={() => import("@/pages/auth/reset-password")}
+        path={appPath.RESET_PASSWORD}
       />
     </Route>
-    <Route path={appPath.LOGIN} lazy={() => import("@/pages/auth/login")}>
-      <Route
-        path={appPath.PENDING_VERIFICATION}
-        element={<PendingVerification />}
-      />
-    </Route>
-    <Route
-      path={appPath.FORGOT_PASSWORD}
-      lazy={() => import("@/pages/auth/forgot-password")}
-    />
-    <Route
-      lazy={() => import("@/pages/auth/reset-password")}
-      path={appPath.RESET_PASSWORD}
-    />
 
     {/* Old Routes  */}
     {/* <Route path="/" element={<LandingPage />} /> */}
-    <Route path="/" element={<Landing />} />
     <Route path="/subscription" element={<SubscriptionTiers />} />
 
-    <Route path="/student/quizzes" element={<EnhancedQuizSystem />} />
     <Route path="/privacy" element={<PrivacyPolicy />} />
     <Route path="/terms" element={<TermsOfService />} />
     <Route path="/cookies" element={<CookiePolicy />} />
