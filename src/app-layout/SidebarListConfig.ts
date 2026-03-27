@@ -11,7 +11,7 @@ import ReportIcon from "@/assets/icons/sidebar/report.svg?react";
 import SettingIcon from "@/assets/icons/sidebar/setting.svg?react";
 import StudentIcon from "@/assets/icons/sidebar/student.svg?react";
 import TeachingIcon from "@/assets/icons/sidebar/teaching.svg?react";
-import type { UserProfileDTO } from "@/contexts/AuthhContext";
+import type { UserProfileDTO } from "@/contexts/AuthContext";
 import { appPath } from "@/routes/appPaths";
 
 export interface SidebarItemConfig {

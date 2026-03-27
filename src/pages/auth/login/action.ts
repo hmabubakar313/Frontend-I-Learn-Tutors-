@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs } from "react-router-dom";
 import ILearnApi from "@/api/ILearnApi";
-import type { UserProfileDTO } from "@/contexts/AuthhContext";
+import type { UserProfileDTO } from "@/contexts/AuthContext";
 import type { ActionDataOptions } from "@/hooks/useActionSnackbar";
 import type { UserDTO } from "@/types/user";
 

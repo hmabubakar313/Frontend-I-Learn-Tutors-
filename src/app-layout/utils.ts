@@ -1,4 +1,4 @@
-import type { UserProfileDTO } from "@/contexts/AuthhContext";
+import type { UserProfileDTO } from "@/contexts/AuthContext";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "role.admin",

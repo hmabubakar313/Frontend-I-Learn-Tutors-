@@ -9,7 +9,6 @@ import {
   createRoutesFromElements,
   RouterProvider,
 } from "react-router-dom";
-import { AuthProvider as OldAuthprovider } from "./contexts/AuthContext";
 
 import { LanguageProvider } from "./contexts/LanguageContext";
 import appRoutes from "./routes/routes";
@@ -20,7 +19,7 @@ import { RtlProvider } from "./theme/rtlPlugin";
 import ThemeWrapper from "./theme/ThemeWrapper";
 
 import "react-phone-input-2/lib/style.css";
-import { AuthProvider } from "./contexts/AuthhContext";
+import { AuthProvider } from "./contexts/AuthContext";
 
 const root = document.getElementById("root");
 
@@ -46,13 +45,11 @@ createRoot(root).render(
       <RtlProvider>
         <ThemeWrapper>
           <CssBaseline />
-          <OldAuthprovider>
-            <AuthProvider>
-              <LanguageProvider>
-                <RouterProvider router={router} />
-              </LanguageProvider>
-            </AuthProvider>
-          </OldAuthprovider>
+          <AuthProvider>
+            <LanguageProvider>
+              <RouterProvider router={router} />
+            </LanguageProvider>
+          </AuthProvider>
         </ThemeWrapper>
       </RtlProvider>
     </ClerkProvider>

@@ -7,27 +7,20 @@ import CalendarBooking from "@/components/CalendarBooking";
 import CharityDonation from "@/components/CharityDonation";
 import CompleteWorkingVideoCall from "@/components/CompleteWorkingVideoCall";
 import CookiePolicy from "@/components/CookiePolicy";
-import FixedHomeworkUpload from "@/components/FixedHomeworkUpload";
 import KhanAcademyContent from "@/components/KhanAcademyContent";
 import LanguageLearning from "@/components/LanguageLearning";
-import LiveTutoringRequest from "@/components/LiveTutoringRequest";
-import MessagingSystem from "@/components/MessagingSystem";
-import MySessions from "@/components/MySessions";
 import ErrorBoundary from "@/components/new/Error/ErrorBoundary";
 import NotFound from "@/components/new/Error/NotFound";
-import PracticeExercises from "@/components/PracticeExercises";
-import PrintableWorksheets from "@/components/PrintableWorksheets";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
 import JotFormQuiz from "@/components/Quiz/page";
 import StudyMaterialsNew from "@/components/StudyMaterialsNew";
-import { SubscriptionTiers } from "@/components/SubscriptionTiers";
 import TermsOfService from "@/components/TermsOfService";
-import VisualLearningWorksheets from "@/components/VisualLearningWorksheets";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
 // import LandingPage from "@/pages/LandingPage";
 import Landing from "@/pages/landing/Landing";
 import Courses from "@/pages/new/student/courses/Courses";
+import PracticeExercises from "@/pages/new/student/practice-exercises/PracticeExercises";
 import Pricings from "@/pages/pricing/Pricings";
 import Dashboard from "@/pages/student/dashboard/Dashboard";
 import UserProfile from "@/pages/UserProfile/UserProfile";
@@ -87,13 +80,12 @@ const appRoutes = (
       />
       <Route
         path={appPath.STUDENT.LITTLE_LEARNERS}
-        element={<PrintableWorksheets />}
+        element={<div>Little Learners</div>}
       />
 
       <Route
         path={appPath.STUDENT.VISUAL_LEARNING}
-        element={<VisualLearningWorksheets />}
-        // element={<div>Visual Learning</div>}
+        element={<div>Visual Learning</div>}
       />
       <Route
         path={appPath.STUDENT.INTERACTIVE_LESSONS}
@@ -136,9 +128,12 @@ const appRoutes = (
       />
       <Route
         path={appPath.STUDENT.REQUEST_LIVE_TUTOR}
-        element={<LiveTutoringRequest />}
+        element={<div>Live Tutoring Request</div>}
       />
-      <Route path={appPath.STUDENT.MY_SESSIONS} element={<MySessions />} />
+      <Route
+        path={appPath.STUDENT.MY_SESSIONS}
+        element={<div>My Sessions</div>}
+      />
 
       <Route
         path={appPath.STUDENT.LEADERBOARD}
@@ -164,7 +159,7 @@ const appRoutes = (
       />
       <Route path="/practice" element={<PracticeExercises />} />
       <Route path="/audio-setup" element={<AudioSetup />} />
-      <Route path={appPath.STUDENT.MESSAGES} element={<MessagingSystem />} />
+      <Route path={appPath.STUDENT.MESSAGES} element={<div>Messages</div>} />
       <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route
         path={appPath.STUDENT.PAYMENT_HISTORY}
@@ -191,7 +186,7 @@ const appRoutes = (
       />
       <Route
         path={appPath.STUDENT.HOMEWORK_UPLOAD}
-        element={<FixedHomeworkUpload />}
+        element={<div>Fixed Home Work Upload</div>}
       />
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
     </Route>
@@ -246,7 +241,7 @@ const appRoutes = (
 
     {/* Old Routes  */}
     {/* <Route path="/" element={<LandingPage />} /> */}
-    <Route path="/subscription" element={<SubscriptionTiers />} />
+    {/* <Route path="/subscription" element={<SubscriptionTiers />} /> */}
 
     <Route path="/privacy" element={<PrivacyPolicy />} />
     <Route path="/terms" element={<TermsOfService />} />

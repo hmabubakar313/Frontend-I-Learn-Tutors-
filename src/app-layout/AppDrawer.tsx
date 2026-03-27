@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
 import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
-import { useAuth } from "@/contexts/AuthhContext";
+import { useAuth } from "@/contexts/AuthContext";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";

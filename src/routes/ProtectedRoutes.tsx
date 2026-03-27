@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 import AppLayout from "@/app-layout/AppLayout";
 import type { UserDTO } from "@/app-layout/SidebarListConfig";
-import { useAuth } from "@/contexts/AuthhContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface ProtectedRouteProps {
   requiredRole: UserDTO["type"] | null;

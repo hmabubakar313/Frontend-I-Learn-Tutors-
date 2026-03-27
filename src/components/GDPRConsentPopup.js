@@ -1,6 +1,5 @@
 import { Shield } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../hooks/use-toast";
 import { BACKEND_URL } from "../services/api";
 import { Button } from "./ui/button";
@@ -11,7 +10,6 @@ const GDPRConsentPopup = ({
   onConsentDeclined,
   forRecording = false,
 }) => {
-  const { user } = useAuth();
   const { toast } = useToast();
   const [showPopup, setShowPopup] = useState(false);
   const [consentStep, setConsentStep] = useState(1);
@@ -79,7 +77,7 @@ const GDPRConsentPopup = ({
     // Check if user has already given consent
     const hasConsent = localStorage.getItem("ilearnttutors_gdpr_consent");
     const lastConsentDate = localStorage.getItem(
-      "ilearnttutors_gdpr_consent_date"
+      "ilearnttutors_gdpr_consent_date",
     );
 
     if (!hasConsent || shouldRequestConsentAgain(lastConsentDate)) {
@@ -93,7 +91,7 @@ const GDPRConsentPopup = ({
     // If recording consent is specifically needed
     if (forRecording) {
       const hasRecordingConsent = localStorage.getItem(
-        "ilearnttutors_recording_consent"
+        "ilearnttutors_recording_consent",
       );
       if (!hasRecordingConsent) {
         setSelectedConsents((prev) => ({ ...prev, recording: false }));
@@ -178,11 +176,11 @@ const GDPRConsentPopup = ({
 
       localStorage.setItem(
         "ilearnttutors_gdpr_consent",
-        JSON.stringify(consentData)
+        JSON.stringify(consentData),
       );
       localStorage.setItem(
         "ilearnttutors_gdpr_consent_date",
-        new Date().toISOString()
+        new Date().toISOString(),
       );
 
       if (selectedConsents.recording) {
@@ -195,7 +193,7 @@ const GDPRConsentPopup = ({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            user_id: user?.id,
+            user_id: "1",
             consents: selectedConsents,
             consent_text: JSON.stringify(consentText),
             user_agent: navigator.userAgent,
@@ -240,11 +238,11 @@ const GDPRConsentPopup = ({
 
     localStorage.setItem(
       "ilearnttutors_gdpr_consent",
-      JSON.stringify(minimalConsentData)
+      JSON.stringify(minimalConsentData),
     );
     localStorage.setItem(
       "ilearnttutors_gdpr_consent_date",
-      new Date().toISOString()
+      new Date().toISOString(),
     );
 
     setShowPopup(false);
