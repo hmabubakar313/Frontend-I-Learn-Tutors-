@@ -11,9 +11,9 @@ export default function Leaderboard() {
 	// Fetch upcoming sessions
 	const fetchLeaderboard = async () => {
 		try {
-			const res = await apiClient.get<{ leaderboard: ILbRankItem[] }>(`/gamification/leaderboard`);
-			const { leaderboard } = res.data;
-			setRankings(leaderboard);
+			const res = await apiClient.get<{ data: { profiles: ILbRankItem[] } }>(`/gamification/leaderboard`);
+			const { profiles } = res.data.data;
+			setRankings(profiles);
 		} catch (err) {
 			console.error("Error fetching games:", err);
 		}
