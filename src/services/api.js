@@ -15,14 +15,14 @@ export const apiClient = axios.create({
 // Helper: logout user and redirect to login
 function logoutAndRedirect() {
 	// localStorage.removeItem("ilearnttutors_user");
-	// localStorage.removeItem('authToken');
+	// localStorage.removeItem('token');
 	// window.location.href = "/";
 }
 
 // Request interceptor: Attach Bearer token from localStorage
 apiClient.interceptors.request.use(
 	(config) => {
-		const token = localStorage.getItem("authToken");
+		const token = localStorage.getItem("token");
 		if (token) {
 			config.headers.Authorization = `Bearer ${token}`;
 		}
