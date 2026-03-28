@@ -2,7 +2,7 @@ import { LucideFullscreen } from "lucide-react";
 import { useRef } from "react";
 import PageLayout from "@/app-layout/PageLayout";
 
-const VITE_GAMES_URL = import.meta.env.VITE_GAMES_URL;
+const VITE_GAMES_URL = import.meta.env.VITE_GAMES_URL || "https://i-learn-tutors-games.up.railway.app";
 
 export default function GamesPage() {
 	const gameRef = useRef<HTMLIFrameElement | null>(null);
