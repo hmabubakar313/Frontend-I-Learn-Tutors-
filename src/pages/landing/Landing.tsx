@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRedirectBasedOnRole } from "@/hooks/useRedirectBasedOnRole";
+import { useTranslation } from "react-i18next";
 import About from "./About";
 import ChildrenLearning from "./ChildrenLearning";
 import EducationSummary from "./EducationSummary";
@@ -18,9 +18,7 @@ import PracticeSessions from "./PracticeSessions";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Landing() {
-  const { isLoading } = useRedirectBasedOnRole();
-
-  if (isLoading) return <div>Loading...</div>;
+  useTranslation(["landing"]);
 
   return (
     <Box

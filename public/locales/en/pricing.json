@@ -1,0 +1,41 @@
+{
+    "title": "Welcome",
+    "subtitle": "Your 3-day free trial has started",
+    "trial_status": "Day {{current}}/{{total}}",
+    "trial_description": "Enjoy Full access to Early Years and Sample worksheets across other categories",
+    "button": {
+        "get_started": "Get Started",
+        "active": "Active",
+        "choose": "Choose"
+    },
+    "plans": {
+        "Free": {
+            "title": "Free",
+            "description": "3-Day Trial",
+            "points": [
+                "30 Worksheets per day",
+                "Early Years Games Unlocked",
+                "Basic Progress Tracker"
+            ]
+        },
+        "Premium": {
+            "title": "Premium",
+            "description": "Popular",
+            "points": [
+                "30 Worksheets/month",
+                "200 coins/month",
+                "Priority support"
+            ]
+        },
+        "Yearly": {
+            "title": "Yearly",
+            "description": "Best Value",
+            "points": [
+                "400 worksheets/year",
+                "500 coins/month"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/mo"
+}

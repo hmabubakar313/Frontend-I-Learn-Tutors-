@@ -86,7 +86,7 @@ export default function ConditionAndPoliciesCheckboxes({
               variant="body2"
             >
               <Trans
-                i18nKey="auth:register.policies.gdpr_and_safeguard.checkbox.label"
+                i18nKey="auth:policies.gdpr_and_safeguard.checkbox.label"
                 components={[
                   <button
                     key="gdpr-policy-link"
@@ -124,7 +124,7 @@ export default function ConditionAndPoliciesCheckboxes({
               variant="body2"
             >
               <Trans
-                i18nKey="auth:register.policies.payment_terms.checkbox.label"
+                i18nKey="auth:policies.payment_terms.checkbox.label"
                 components={[
                   <button
                     key="terms-policy-link"
@@ -175,7 +175,7 @@ function PolicyDialogBox(props: PolicyDailogProps) {
   if (!policyName) return null;
 
   const sections = policyName
-    ? (t(`auth:register.policies.${policyName}.sections`, {
+    ? (t(`auth:policies.${policyName}.sections`, {
         returnObjects: true,
       }) as PoliciesSectionProps[])
     : [];
@@ -183,7 +183,7 @@ function PolicyDialogBox(props: PolicyDailogProps) {
     <PolicyDialog
       isOpen={open}
       onClose={onClose}
-      title={`auth:register.policies.${policyName}.title`}
+      title={`auth:policies.${policyName}.title`}
     >
       <Box sx={{ flex: 1, overflowY: "auto" }}>
         {sections.map((policy) => (
@@ -227,7 +227,7 @@ function PolicyDialogBox(props: PolicyDailogProps) {
             sx={{ color: "#6C717A", fontWeight: 500, fontSize: "12px" }}
           >
             <Trans
-              i18nKey={`auth:register.policies.${policyName}.checkbox.label`}
+              i18nKey={`auth:policies.${policyName}.checkbox.label`}
               components={[
                 <span
                   key="gdpr-policy-link"

@@ -117,7 +117,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
     return {
       error: false,
-      message: "tutor-signup:tutor_registration_success",
+      message: "tutor-signup:form.success.message",
     };
   } catch (error: unknown) {
     const apiError = error as TutorErrorDTO;

@@ -1,4 +1,3 @@
-import { useUser } from "@clerk/clerk-react";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import {
   Avatar,
@@ -12,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import LogoILearn from "@/assets/icons/logo_iLearn.svg";
 import LogoutIcon from "@/assets/icons/sidebar/logout.svg?react";
+import { useConfirm } from "@/components/new/ConfirmationDialogue/useConfirm";
 import { useAuth } from "@/contexts/AuthContext";
 import useIsDesktopScreen from "@/hooks/useIsDesktopScreen";
 import { useDrawer } from "./DrawerContext";
@@ -24,19 +24,27 @@ export const DRAWER_WIDTH_OPEN = 260;
 export default function AppDrawer() {
   const isDesktopScreen = useIsDesktopScreen();
   const { isDrawerOpen, closeDrawer, openDrawer } = useDrawer();
-  const { logout } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { user, isLoaded } = useUser();
+  const { isLoading, user, logout } = useAuth();
 
-  const handleLogout = () => {
-    const confirm = window.confirm("Are you sure?");
+  const { confirm } = useConfirm();
 
-    if (confirm) {
+  async function handleLogout() {
+    const isConfirmed = await confirm({
+      title: t("confirm-modal.logout.label"),
+      body: t("confirm-modal.logout.body"),
+      confirmLabel: t("confirm-modal.label.logout"),
+      confirmButtonProps: {
+        sx: { bgcolor: "error.main", "&:hover": { bgcolor: "error.dark" } },
+      },
+    });
+
+    if (isConfirmed) {
       logout();
-      navigate("/");
+      navigate("/login");
     }
-  };
+  }
 
   return (
     <SwipeableDrawer
@@ -118,12 +126,12 @@ export default function AppDrawer() {
         >
           <Avatar
             sx={{ width: 48, height: 48, border: "2px solid #287C74" }}
-            src={user?.imageUrl}
+            src={user?.name || undefined}
           >
             {getInitials(user)}
           </Avatar>
           <Typography fontWeight={500} fontSize={18} sx={{ mt: "10px" }}>
-            {isLoaded ? `${getDisplayName(user)}` : "Hello"}
+            {isLoading ? "Loading..." : `${getDisplayName(user)}`}
           </Typography>
           <Typography variant="body1" fontSize={14} sx={{ color: "#4C4C4C" }}>
             {t(getRoleLabel(user))}

@@ -27,28 +27,28 @@ type AccessibilityOptionTypes = {
 const accessibilityOptions: AccessibilityOptionTypes[] = [
   {
     icon: HandIcon,
-    label: "register.form.accessibility_needs.bsl",
+    label: "form.accessibility_needs.bsl",
     value: "BSL",
     bgColor: "#FEE1E1",
     activeColor: "#F8201D",
   },
   {
     icon: BookIcon,
-    label: "register.form.accessibility_needs.braille",
+    label: "form.accessibility_needs.braille",
     value: "BRAILLE",
     bgColor: "#FEEFE1",
     activeColor: "#FF9F01",
   },
   {
     icon: AbcdIcon,
-    label: "register.form.accessibility_needs.dyslexia_font",
+    label: "form.accessibility_needs.dyslexia_font",
     value: "DYSLEXIA_FONT",
     bgColor: "#F7E5FF",
     activeColor: "#A168BE",
   },
   {
     icon: PuzzleIcon,
-    label: "register.form.accessibility_needs.autism_friendly",
+    label: "form.accessibility_needs.autism_friendly",
     value: "AUTISM_FRIENDLY",
     bgColor: "#D3F9D8",
     activeColor: "#287C74",
@@ -88,7 +88,7 @@ export default function AccessibilityNeeds({
           fontSize: 16,
         }}
       >
-        {t("auth:register.form.accessibility_needs")}{" "}
+        {t("auth:form.accessibility_needs")}{" "}
         <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
       <Box sx={{ display: "flex", gap: "11px", flexWrap: "wrap" }}>

@@ -31,3 +31,56 @@ export const stepFields: Record<number, FieldPath<StudentSignupFormType>[]> = {
   ],
   3: ["email", "username", "password", "confirm_password"],
 };
+
+export async function studentSignupPayload(data: StudentSignupFormType) {
+  return {
+    username: data.username.trim(),
+
+    stage: data.stage,
+    gender: data.gender,
+
+    dob: data.dob,
+
+    country: data.country,
+
+    phone_number: data.phoneData,
+    country_code: data.phoneData,
+
+    accessibility_needs: data.accessibility_needs || [],
+    learning_preferences: data.learning_preferences || [],
+
+    email: data.email,
+    password: data.password,
+    confirm_password: data.confirm_password,
+
+    gdpr_and_safeguard: data.gdpr_and_safeguard,
+    payment_terms: data.payment_terms,
+
+    government_id: data.government_id
+      ? await fileToBase64(data.government_id)
+      : null,
+
+    profile_picture: data.profile_picture
+      ? await fileToBase64(data.profile_picture)
+      : null,
+  };
+}
+
+const fileToBase64 = (file: File) =>
+  new Promise<{ filename: string; content_base64: string }>(
+    (resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onloadend = () => {
+        const base64 = (reader.result as string).split(",")[1];
+
+        resolve({
+          filename: file.name,
+          content_base64: base64,
+        });
+      };
+
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    },
+  );

@@ -1,4 +1,4 @@
-import type { UserResource } from "@clerk/types";
+import type { UserProfileDTO } from "@/contexts/AuthContext";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "role.admin",
@@ -8,13 +8,14 @@ const ROLE_LABELS: Record<string, string> = {
   default: "role.member",
 };
 
-export function getDisplayName(user?: UserResource | null | undefined): string {
+export function getDisplayName(
+  user?: UserProfileDTO | null | undefined,
+): string {
   if (!user) return "Member";
 
-  return user.fullName?.trim() || user.firstName?.trim() || "Member";
+  return user.name?.trim() || "Member";
 }
-// UserResource | null | undefined
-export function getInitials(user?: UserResource | null | undefined) {
+export function getInitials(user?: UserProfileDTO | null | undefined) {
   const displayName = getDisplayName(user);
   if (!displayName || displayName === "User") return "U";
 
@@ -24,8 +25,8 @@ export function getInitials(user?: UserResource | null | undefined) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-export const getRoleLabel = (user?: UserResource | null | undefined) => {
-  const metadata = user?.publicMetadata;
+export const getRoleLabel = (user?: UserProfileDTO | null | undefined) => {
+  const metadata = user?.userType;
 
   if (!metadata) return ROLE_LABELS.default;
 
