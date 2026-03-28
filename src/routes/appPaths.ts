@@ -69,6 +69,7 @@ export const appPath = {
     LANGUAGE_WORKSHEETS: "/study-materials/language-worksheets",
     PRACITCE_EXERCISES: "/study-materials/practice",
     STUDY_MATERIALS: "/study-materials/study-materials-home",
+    COURSES: "/study-materials/courses", //courses page path added
     READING: "study-materials/reading",
 
     QUIZZES: "/new/gamification/quizzes",
