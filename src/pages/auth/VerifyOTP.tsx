@@ -210,7 +210,7 @@ export default function VerifyOTP({
           sx: {
             bgcolor: "#fff",
             boxShadow: "none",
-            height: 810,
+            minHeight: 500,
             width: "100%",
             maxWidth: "810px !important",
             borderRadius: "20px",

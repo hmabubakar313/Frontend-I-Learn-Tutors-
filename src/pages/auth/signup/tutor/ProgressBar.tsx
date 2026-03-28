@@ -6,6 +6,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import useIsMobileScreen from "@/hooks/useIsMobileScreen";
 
 const BorderLinearProgress = styled(LinearProgress)(() => ({
   height: 15,
@@ -23,6 +24,7 @@ const BorderLinearProgress = styled(LinearProgress)(() => ({
 
 export default function ProgressBar({ step }: { step: number }) {
   const { t, i18n } = useTranslation();
+  const isMobileScreen = useIsMobileScreen();
 
   const steps = [
     "step_1.label",
@@ -54,7 +56,7 @@ export default function ProgressBar({ step }: { step: number }) {
           <Typography
             key={label}
             fontWeight={600}
-            fontSize={{ xs: 10, sm: 12, md: 14 }}
+            fontSize={{ xs: 12, sm: 12, md: 14 }}
             color={index + 1 == step ? "#287C74" : "#131313"}
             sx={{
               whiteSpace: { xs: "nowrap", sm: "normal" },
@@ -62,7 +64,11 @@ export default function ProgressBar({ step }: { step: number }) {
               textOverflow: { xs: "ellipsis", sm: "clip" },
             }}
           >
-            {index + 1}. {t(`tutor-signup:${label}`)}
+            {index + 1}
+            {!isMobileScreen && `. ${t(`auth:student.${label}`)}`}
+            {isMobileScreen && index + 1 == step
+              ? `. ${t(`auth:student.${label}`)}`
+              : ""}
           </Typography>
         ))}
       </Box>
