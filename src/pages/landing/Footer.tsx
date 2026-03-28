@@ -257,7 +257,7 @@ export default function Footer() {
                   sx={{ p: 0 }}
                   onClick={() => {
                     window.open(
-                      "https://www.facebook.com/profile.php?id=61578583836086&rdid=AmlUv2AOkeEOBKhI&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F16nmk9FSWY%2F#",
+                      "https://www.facebook.com/profile.php?id=61578583836086&rdid=AmlUv2AOkeEOBKhI",
                       "_blank",
                     );
                   }}
