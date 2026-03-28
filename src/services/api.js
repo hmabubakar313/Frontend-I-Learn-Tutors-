@@ -1,12 +1,9 @@
 import axios from "axios";
 
-const BASE_URL = import.meta.env.VITE_BACKEND_URL || "";
-
-export const BACKEND_URL = `${BASE_URL}/api`;
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || "https://backend-development-2f3f.up.railway.app/api/";
 
 export const apiClient = axios.create({
-	baseURL: BACKEND_URL,
-	timeout: 1209600000, // 2 weeks
+	baseURL: BASE_URL,
 	headers: {
 		"Content-Type": "application/json",
 	},
