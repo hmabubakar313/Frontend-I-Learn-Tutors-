@@ -65,9 +65,9 @@ export default function ProgressBar({ step }: { step: number }) {
             }}
           >
             {index + 1}
-            {!isMobileScreen && `. ${t(`auth:student.${label}`)}`}
+            {!isMobileScreen && `. ${t(`tutor-signup:${label}`)}`}
             {isMobileScreen && index + 1 == step
-              ? `. ${t(`auth:student.${label}`)}`
+              ? `. ${t(`tutor-signup:${label}`)}`
               : ""}
           </Typography>
         ))}
