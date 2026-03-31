@@ -57,6 +57,18 @@ export default function Login() {
     actionData,
     onSuccess: () => {
       if (actionData?.user?.user_type == "student") {
+        if (actionData.user.verification_status == "pending_verification") {
+          navigate(appPath.PENDING_VERIFICATION, {
+            state: {
+              type: "student-register-success",
+              user: {
+                username: actionData.user.name,
+              },
+            },
+            replace: true,
+          });
+          return;
+        }
         signIn(actionData.access_token, actionData.user as UserProfileDTO);
         navigate("/dashboard", { replace: true });
       } else if (

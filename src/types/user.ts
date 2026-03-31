@@ -18,4 +18,5 @@ export interface UserDTO {
   verified: boolean;
   created_at: Date;
   password_is_temporary: boolean;
+  verification_status?: string;
 }

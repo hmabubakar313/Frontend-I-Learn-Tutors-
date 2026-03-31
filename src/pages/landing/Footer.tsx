@@ -315,6 +315,7 @@ export default function Footer() {
                         fontSize: 18,
                         fontWeight: 300,
                         display: "block",
+                        textTransform: "capitalize",
                       }}
                     >
                       {t(`landing:footer.platform.${link.label}`)}
