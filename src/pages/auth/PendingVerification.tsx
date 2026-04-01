@@ -7,7 +7,7 @@ import MailIcon from "@/assets/icons/mail.svg?react";
 import Button from "@/components/new/Button";
 
 type SuccessState = {
-  type: "tutor-register-success";
+  type: "tutor-register-success" | "student-register-success";
   user: {
     username: string;
     email: string;
@@ -21,7 +21,11 @@ export default function PendingVerification() {
 
   const { t } = useTranslation(["tutor-signup"]);
 
-  if (!state || state.type !== "tutor-register-success") {
+  if (
+    !state ||
+    (state.type !== "tutor-register-success" &&
+      state.type !== "student-register-success")
+  ) {
     return <Navigate to="/login" replace />;
   }
 

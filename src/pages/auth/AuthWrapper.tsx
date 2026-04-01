@@ -48,7 +48,7 @@ export default function AuthWrapper({
           borderRadius: "20px",
           maxWidth: "810px !important",
           p: "20px !important",
-          minHeight: isDesktopScreen ? 810 : 750,
+          minHeight: 500,
           display: "flex",
           flexDirection: "column",
         }}

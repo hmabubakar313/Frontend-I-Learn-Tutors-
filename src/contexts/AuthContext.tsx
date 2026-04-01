@@ -30,6 +30,8 @@ export interface UserProfileDTO {
   trial_ends: string;
   created_at: string;
   password_is_temporary: boolean;
+  status?: string;
+  verification_status?: string;
 }
 
 let logoutFn: () => void;

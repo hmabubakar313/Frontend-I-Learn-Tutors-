@@ -164,7 +164,7 @@ export default function Welcome() {
               disableRipple
             >
               <ParentIcon
-                width={isMobileScreen ? 140 : 225}
+                width={isMobileScreen ? 100 : 225}
                 height={isMobileScreen ? 100 : 83}
               />
             </StyledSelectRoleButton>
@@ -187,8 +187,8 @@ export default function Welcome() {
               disableRipple
             >
               <TutorIcon
-                width={isMobileScreen ? 121 : 167}
-                height={isMobileScreen ? 121 : 167}
+                width={isMobileScreen ? 100 : 167}
+                height={isMobileScreen ? 100 : 167}
               />
             </StyledSelectRoleButton>
             <Typography
@@ -209,8 +209,8 @@ export default function Welcome() {
               disableRipple
             >
               <StudentIcon
-                width={isMobileScreen ? 121 : 167}
-                height={isMobileScreen ? 121 : 167}
+                width={isMobileScreen ? 100 : 167}
+                height={isMobileScreen ? 100 : 167}
               />
             </StyledSelectRoleButton>
             <Typography

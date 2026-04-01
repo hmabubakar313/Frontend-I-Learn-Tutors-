@@ -264,7 +264,7 @@ export default function TutorForm() {
               </IconButton>
 
               <Typography fontWeight={600} variant="h5" fontSize={24}>
-                {t("auth:register.title")}
+                {t("auth:title")}
               </Typography>
               <LanguageSwitcher />
             </Box>
