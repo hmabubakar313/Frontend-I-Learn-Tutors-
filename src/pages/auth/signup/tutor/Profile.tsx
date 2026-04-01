@@ -29,7 +29,11 @@ export default function Profile({
           name="username"
           placeholder={t("tutor-signup:form.full_name.placeholder")}
           isRequired
-          TextFieldProps={{ fullWidth: true, name: "name" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "name",
+            autoComplete: "off",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
@@ -44,6 +48,7 @@ export default function Profile({
             name: "email",
             inputMode: "email",
             disabled: getValues("isOtpVerified"),
+            autoComplete: "new-email",
           }}
         />
       </Grid>
@@ -92,7 +97,7 @@ export default function Profile({
           TextFieldProps={{
             fullWidth: true,
             name: "address_line1",
-            autoComplete: "off",
+            autoComplete: "new-address-line1",
           }}
         />
       </Grid>
@@ -102,7 +107,11 @@ export default function Profile({
           control={control}
           name="address_line2"
           placeholder={t("tutor-signup:form.address_line2.placeholder")}
-          TextFieldProps={{ fullWidth: true, name: "address_line2" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "address_line2",
+            autoComplete: "new-address-line2",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
@@ -112,7 +121,11 @@ export default function Profile({
           name="city"
           placeholder={t("tutor-signup:form.city.placeholder")}
           isRequired
-          TextFieldProps={{ fullWidth: true, name: "city" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "city",
+            autoComplete: "new-city",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
@@ -122,7 +135,11 @@ export default function Profile({
           name="postal_code"
           placeholder={t("tutor-signup:form.postal_code.placeholder")}
           isRequired
-          TextFieldProps={{ fullWidth: true, name: "postal_code" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "postal_code",
+            autoComplete: "new-postal-code",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>

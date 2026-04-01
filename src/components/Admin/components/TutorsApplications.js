@@ -20,7 +20,7 @@ export const TutorApplications = ({ admin }) => {
   const fetchApplications = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/admin/tutor-applications?status=${filter}&admin_id=${admin.id}`
+        `${BACKEND_URL}/admin/tutor-applications?status=${filter}&admin_id=${admin.id}`,
       );
       if (response.ok) {
         const data = await response.json();
@@ -46,7 +46,7 @@ export const TutorApplications = ({ admin }) => {
             decision,
             notes,
           }),
-        }
+        },
       );
 
       if (response.ok) {
@@ -104,10 +104,10 @@ export const TutorApplications = ({ admin }) => {
                         app.status === "pending"
                           ? "default"
                           : app.status === "approved"
-                          ? "success"
-                          : app.status === "rejected"
-                          ? "destructive"
-                          : "secondary"
+                            ? "success"
+                            : app.status === "rejected"
+                              ? "destructive"
+                              : "secondary"
                       }
                     >
                       {app.status}
@@ -139,7 +139,7 @@ export const TutorApplications = ({ admin }) => {
                           reviewApplication(
                             app.id,
                             "approve",
-                            "Application approved"
+                            "Application approved",
                           )
                         }
                         className="bg-green-600 hover:bg-green-700"
@@ -154,7 +154,7 @@ export const TutorApplications = ({ admin }) => {
                           reviewApplication(
                             app.id,
                             "reject",
-                            "Application rejected"
+                            "Application rejected",
                           )
                         }
                       >
@@ -209,7 +209,7 @@ export const TutorApplications = ({ admin }) => {
                       reviewApplication(
                         selectedApplication.id,
                         "approve",
-                        "Application approved after review"
+                        "Application approved after review",
                       )
                     }
                     className="bg-green-600 hover:bg-green-700"
@@ -222,7 +222,7 @@ export const TutorApplications = ({ admin }) => {
                       reviewApplication(
                         selectedApplication.id,
                         "reject",
-                        "Application rejected after review"
+                        "Application rejected after review",
                       )
                     }
                   >

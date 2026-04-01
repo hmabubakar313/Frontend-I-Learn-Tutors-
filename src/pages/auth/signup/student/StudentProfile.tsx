@@ -29,7 +29,11 @@ export default function StudentProfile({
           name="username"
           placeholder={t("auth:form.full_name.placeholder")}
           isRequired
-          TextFieldProps={{ fullWidth: true, name: "name" }}
+          TextFieldProps={{
+            fullWidth: true,
+            name: "name",
+            autoComplete: "off",
+          }}
         />
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
