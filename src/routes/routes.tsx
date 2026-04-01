@@ -1,6 +1,13 @@
 import { Route } from "react-router-dom";
 import App from "@/App";
-import AdminDashboard from "@/components/Admin/AdminDashboard";
+// import AdminDashboard from "@/components/Admin/AdminDashboard";
+import { AdminOverview } from "@/components/Admin/components/AdminOverview";
+import RevenueDashboard from "@/components/Admin/components/RevenueDashboard";
+import { TutorApplications } from "@/components/Admin/components/TutorsApplications";
+import AdminEmailTab from "@/components/Admin/EmailsTab/AdminEmailsTab";
+import MathKingdomPage from "@/components/Admin/Gamification/MathKingdom/Page";
+import GamificationPage from "@/components/Admin/Gamification/Page";
+import ProfilesDashboard from "@/components/Admin/ProfilesDashboard/ProfilesDashboard";
 import AudioSetup from "@/components/AudioSetup";
 import CalendarBooking from "@/components/CalendarBooking";
 import CharityDonation from "@/components/CharityDonation";
@@ -14,6 +21,7 @@ import PrivacyPolicy from "@/components/PrivacyPolicy";
 import JotFormQuiz from "@/components/Quiz/page";
 import StudyMaterialsNew from "@/components/StudyMaterialsNew";
 import TermsOfService from "@/components/TermsOfService";
+import TutorApplicationManager from "@/components/TutorApplicationManager";
 import PendingVerification from "@/pages/auth/PendingVerification";
 import { signupPath } from "@/pages/auth/signup/path";
 import Landing from "@/pages/landing/Landing";
@@ -191,7 +199,25 @@ const appRoutes = (
 
     {/* Old Admin Layout with new Layout  */}
     <Route element={<ProtectedRoute requiredRole="admin" />}>
-      <Route path="/admin/*" element={<AdminDashboard />} />
+      <Route path="/dashboard" element={<AdminOverview />} />
+      <Route path="/revenue" element={<RevenueDashboard admin={undefined} />} />
+      <Route
+        path="/applications"
+        element={<TutorApplications admin={undefined} />}
+      />
+      <Route path="/tutors" element={<TutorApplicationManager />} />
+
+      {/* <Route path="/create-tutor" element={<ManualTutorCreation  />} /> */}
+      <Route path="/students" element={<div>Student Management</div>} />
+      <Route path="/sessions" element={<div>Session Management</div>} />
+      <Route path="/analytics" element={<div>Analytics</div>} />
+      <Route path="/settings" element={<div>Settings</div>} />
+      <Route path="/waiting-list" element={<ProfilesDashboard />} />
+      <Route path="/emails" element={<AdminEmailTab />} />
+      <Route path="/gamification">
+        <Route index element={<GamificationPage />} />
+        <Route path="math-kingdom" element={<MathKingdomPage />} />
+      </Route>
     </Route>
 
     {/* Auth Routes  */}

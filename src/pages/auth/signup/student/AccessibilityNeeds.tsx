@@ -64,7 +64,7 @@ export default function AccessibilityNeeds({
   const { t } = useTranslation();
   const isMobileScreen = useIsMobileScreen();
 
-  const watchActive = watch("accessibility_needs");
+  const watchActive = watch("accessibility_needs") || [];
 
   let hasError = null;
 
@@ -89,7 +89,6 @@ export default function AccessibilityNeeds({
         }}
       >
         {t("auth:form.accessibility_needs")}{" "}
-        <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
       </InputLabel>
       <Box sx={{ display: "flex", gap: "11px", flexWrap: "wrap" }}>
         {accessibilityOptions.map((option) => (

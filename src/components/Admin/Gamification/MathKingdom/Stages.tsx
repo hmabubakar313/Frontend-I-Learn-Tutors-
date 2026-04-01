@@ -64,7 +64,7 @@ const StagesPage = () => {
     <div>
       <div className="flex gap-4">
         <Link
-          to="/admin/gamification"
+          to="/gamification"
           className="inline-flex items-center justify-center rounded-full text-white whitespace-nowrap gap-2"
         >
           <FaChevronCircleLeft size={24} fill="#287C74" />

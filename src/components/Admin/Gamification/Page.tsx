@@ -9,7 +9,7 @@ const GamificationPage = () => {
         <hr />
         <div className="mt-8">
           <Link
-            to={"/admin/gamification/math-kingdom"}
+            to={"/gamification/math-kingdom"}
             className="px-4 py-4 rounded-lg bg-white shadow border text-lg font-medium"
           >
             Math Kingdom

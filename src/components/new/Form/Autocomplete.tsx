@@ -91,7 +91,7 @@ export default function Autocomplete({
                 slotProps={{
                   htmlInput: {
                     ...params.inputProps,
-                    autoComplete: "new-password",
+                    autoComplete: "off",
                   },
                 }}
               />
