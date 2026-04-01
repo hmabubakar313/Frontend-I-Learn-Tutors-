@@ -72,12 +72,12 @@ export default function ParentRoleSelection({
       <Box
         sx={{
           display: "flex",
-          flexWrap: isMobileScreen ? "nowrap" : "wrap",
+          flexWrap: "wrap",
           alignItems: "center",
           gap: isMobileScreen ? "9px" : "19px",
         }}
       >
-        <Box sx={{ flex: 1 }}>
+        <Box sx={{ flex: 1, textAlign: "center" }}>
           <StyledSelectRoleButton
             sx={{ bgcolor: theme.palette.keystage.aLevels_bg }}
             onClick={() => handleSelectRole("father")}
@@ -97,7 +97,7 @@ export default function ParentRoleSelection({
           </Typography>
         </Box>
 
-        <Box sx={{ flex: 1 }}>
+        <Box sx={{ flex: 1, textAlign: "center" }}>
           <StyledSelectRoleButton
             sx={{ bgcolor: theme.palette.keystage.aLevels_bg }}
             onClick={() => handleSelectRole("mother")}
@@ -116,7 +116,7 @@ export default function ParentRoleSelection({
             {t("parent-signup:form.parent_role.mother.label")}
           </Typography>
         </Box>
-        <Box sx={{ flex: 1 }}>
+        <Box sx={{ flex: 1, textAlign: "center" }}>
           <StyledSelectRoleButton
             sx={{ bgcolor: theme.palette.keystage.stage2_bg }}
             onClick={() => handleSelectRole("guardian")}
