@@ -14,8 +14,9 @@ const ILearnApi = axios.create({
 ILearnApi.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const token = localStorage.getItem("token");
+    const tokenType = localStorage.getItem("token_type") || "Bearer";
     if (token && config.headers) {
-      config.headers.Authorization = `Bearer ${token}`;
+      config.headers.Authorization = `${tokenType} ${token}`;
     }
     return config;
   },

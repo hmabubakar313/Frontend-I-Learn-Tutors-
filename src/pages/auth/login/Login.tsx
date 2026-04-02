@@ -69,7 +69,11 @@ export default function Login() {
           });
           return;
         }
-        signIn(actionData.access_token, actionData.user as UserProfileDTO);
+        signIn(
+          actionData.access_token,
+          actionData.user as UserProfileDTO,
+          actionData.token_type,
+        );
         navigate("/dashboard", { replace: true });
       } else if (
         actionData?.user?.user_type == "tutor" &&
@@ -86,7 +90,11 @@ export default function Login() {
           replace: true,
         });
       } else if (actionData?.user?.user_type == "admin") {
-        signIn(actionData.access_token, actionData.user as UserProfileDTO);
+        signIn(
+          actionData.access_token,
+          actionData.user as UserProfileDTO,
+          actionData.token_type,
+        );
         navigate("/dashboard", { replace: true });
       }
     },
