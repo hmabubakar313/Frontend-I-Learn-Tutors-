@@ -81,8 +81,7 @@ export default function LearningPreferences({
           fontSize: 16,
         }}
       >
-        {t("auth:form.learning_preferences")}{" "}
-        <span style={{ color: "#287C74", fontSize: "1rem" }}> * </span>
+        {t("auth:form.learning_preferences")}
       </InputLabel>
       <Box sx={{ display: "flex", gap: "11px", flexWrap: "wrap" }}>
         {learningOptions.map((option) => (

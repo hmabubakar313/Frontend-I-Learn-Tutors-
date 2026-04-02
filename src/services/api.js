@@ -1,6 +1,7 @@
 import axios from "axios";
 
-export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "https://backend-development-2f3f.up.railway.app/api/";
+export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL ||
+ "https://backend-development-2f3f.up.railway.app/api/";
 
 export const apiClient = axios.create({
 	baseURL: BACKEND_URL,
@@ -20,8 +21,9 @@ function logoutAndRedirect() {
 apiClient.interceptors.request.use(
 	(config) => {
 		const token = localStorage.getItem("token");
+		const tokenType = localStorage.getItem("token_type") || "Bearer";
 		if (token) {
-			config.headers.Authorization = `Bearer ${token}`;
+			config.headers.Authorization = `${tokenType} ${token}`;
 		}
 		return config;
 	},

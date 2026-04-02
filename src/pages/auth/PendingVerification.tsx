@@ -1,13 +1,13 @@
 import { Alert, Box, Typography, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import DoubleTickIcon from "@/assets/icons/double-tick.svg?react";
 import LinkIcon from "@/assets/icons/link.svg?react";
 import MailIcon from "@/assets/icons/mail.svg?react";
 import Button from "@/components/new/Button";
 
 type SuccessState = {
-  type: "tutor-register-success";
+  type: "tutor-register-success" | "student-register-success";
   user: {
     username: string;
     email: string;
@@ -17,11 +17,14 @@ export default function PendingVerification() {
   const location = useLocation();
   const state = location.state as SuccessState | null;
   const theme = useTheme();
-  const navigate = useNavigate();
 
   const { t } = useTranslation(["tutor-signup"]);
 
-  if (!state || state.type !== "tutor-register-success") {
+  if (
+    !state ||
+    (state.type !== "tutor-register-success" &&
+      state.type !== "student-register-success")
+  ) {
     return <Navigate to="/login" replace />;
   }
 
@@ -249,7 +252,7 @@ export default function PendingVerification() {
             },
           }}
         />
-        <Button
+        {/* <Button
           label={t("tutor-signup:success.button.go_to_dashboard")}
           variant="contained"
           sx={{ height: "45px", width: 260 }}
@@ -258,7 +261,7 @@ export default function PendingVerification() {
               replace: true,
             })
           }
-        />
+        /> */}
       </Box>
     </Box>
   );

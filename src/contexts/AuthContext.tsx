@@ -12,7 +12,7 @@ import PageLoading from "@/components/new/Loading/PageLoading";
 interface AuthContextType {
   token: string | null;
   user: UserProfileDTO | null;
-  signIn: (token: string, user: UserProfileDTO) => void;
+  signIn: (token: string, user: UserProfileDTO, tokenType?: string) => void;
   logout: () => void;
   isLoading: boolean;
 }
@@ -30,6 +30,8 @@ export interface UserProfileDTO {
   trial_ends: string;
   created_at: string;
   password_is_temporary: boolean;
+  status?: string;
+  verification_status?: string;
 }
 
 let logoutFn: () => void;
@@ -45,8 +47,13 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
   const [user, setUser] = useState<UserProfileDTO | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const signIn = async (token: string, user: UserProfileDTO) => {
+  const signIn = async (
+    token: string,
+    user: UserProfileDTO,
+    tokenType = "Bearer",
+  ) => {
     localStorage.setItem("token", token);
+    localStorage.setItem("token_type", tokenType);
 
     setToken(token);
     setUser(user);
@@ -54,6 +61,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
   const logout = useCallback(() => {
     localStorage.removeItem("token");
+    localStorage.removeItem("token_type");
     setToken(null);
     setUser(null);
   }, []);
@@ -65,8 +73,9 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
     try {
       setIsLoading(true);
+      const tokenType = localStorage.getItem("token_type") || "Bearer";
       const response = (await ILearnApi.get("/auth/profile", {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `${tokenType} ${token}` },
       })) as { user: UserProfileDTO };
 
       setUser(response.user);

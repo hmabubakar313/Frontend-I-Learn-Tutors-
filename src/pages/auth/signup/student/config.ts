@@ -20,8 +20,6 @@ export const stepFields: Record<number, FieldPath<StudentSignupFormType>[]> = {
     "country",
     "stage",
     "phoneData.dirtyPhoneNumber",
-    "accessibility_needs",
-    "learning_preferences",
   ],
   2: [
     "profile_picture",

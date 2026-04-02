@@ -42,7 +42,7 @@ export default function GlobalSnackbar() {
       autoHideDuration={3000}
       slots={{ transition: SlideTransition }}
       onClose={() => setIsOpen(false)}
-      sx={{ zIndex: 1500 }}
+      sx={{ zIndex: 3000 }}
     >
       <Alert
         variant="filled"

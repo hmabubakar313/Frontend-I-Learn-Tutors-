@@ -25,6 +25,7 @@ export default function AccountSetup({
             fullWidth: true,
             name: "email",
             inputMode: "email",
+            autoComplete: "new-email",
           }}
         />
       </Grid>
@@ -48,6 +49,7 @@ export default function AccountSetup({
             fullWidth: true,
             name: "password",
             type: "password",
+            autoComplete: "off",
           }}
         />
         <PasswordStrength password={signupForm.watch("password")} />
@@ -63,6 +65,7 @@ export default function AccountSetup({
             fullWidth: true,
             name: "confirm_password",
             type: "password",
+            autoComplete: "off",
           }}
         />
       </Grid>

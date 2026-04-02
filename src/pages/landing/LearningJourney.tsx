@@ -204,7 +204,7 @@ export default function LearningJourney() {
                   <Typography
                     fontSize={{ xs: 24, md: 28 }}
                     fontWeight="bold"
-                    sx={{ color: item.textColor }}
+                    sx={{ color: item.textColor, textTransform: "capitalize" }}
                   >
                     {t(`landing:learning-journey.${item.title}`)}
                   </Typography>

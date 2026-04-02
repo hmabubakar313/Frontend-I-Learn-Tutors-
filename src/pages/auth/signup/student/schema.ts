@@ -53,10 +53,10 @@ export const studentSignupSchema = z
     isOtpVerified: z.boolean().optional(),
     accessibility_needs: z
       .array(z.enum(["BSL", "BRAILLE", "DYSLEXIA_FONT", "AUTISM_FRIENDLY"]))
-      .min(1, "form.required_accessibility_needs"),
-    learning_preferences: z
-      .array(z.enum(["VISUAL", "AUDITORY", "KINESTHETIC"]))
-      .min(1, "form.required_learning_preferences"),
+      .optional(),
+    learning_preferences: z.array(
+      z.enum(["VISUAL", "AUDITORY", "KINESTHETIC"]).optional(),
+    ),
     government_id: z
       .instanceof(File, { error: "form.required_government_id" })
       .refine((file) => file.size > 0, "form.required_government_id")

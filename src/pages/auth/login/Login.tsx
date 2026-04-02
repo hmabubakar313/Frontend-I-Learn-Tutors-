@@ -57,7 +57,23 @@ export default function Login() {
     actionData,
     onSuccess: () => {
       if (actionData?.user?.user_type == "student") {
-        signIn(actionData.access_token, actionData.user as UserProfileDTO);
+        if (actionData.user.verification_status == "pending_verification") {
+          navigate(appPath.PENDING_VERIFICATION, {
+            state: {
+              type: "student-register-success",
+              user: {
+                username: actionData.user.name,
+              },
+            },
+            replace: true,
+          });
+          return;
+        }
+        signIn(
+          actionData.access_token,
+          actionData.user as UserProfileDTO,
+          actionData.token_type,
+        );
         navigate("/dashboard", { replace: true });
       } else if (
         actionData?.user?.user_type == "tutor" &&
@@ -73,7 +89,13 @@ export default function Login() {
           },
           replace: true,
         });
-      } else {
+      } else if (actionData?.user?.user_type == "admin") {
+        signIn(
+          actionData.access_token,
+          actionData.user as UserProfileDTO,
+          actionData.token_type,
+        );
+        navigate("/dashboard", { replace: true });
       }
     },
     showNotificationOnSuccess: false,
@@ -126,6 +148,7 @@ export default function Login() {
               TextFieldProps={{
                 fullWidth: true,
                 name: "email",
+                autoComplete: "off",
               }}
             />
             <ControlledTextField
@@ -137,6 +160,7 @@ export default function Login() {
                 fullWidth: true,
                 name: "password",
                 type: "password",
+                autoComplete: "off",
               }}
             />
             <Typography
