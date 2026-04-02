@@ -67,7 +67,10 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 				toast.error("Options are required!");
 				return;
 			}
-			options = questionData.options.split("\n").map((o) => o.trim());
+			options = questionData.options
+				.split("\n")
+				.map((o) => o.trim())
+				.filter((h) => h.length > 0);
 			if (options.length < 2 || options.length > 4) {
 				toast.error("Invalid options length!");
 				return;
@@ -81,7 +84,10 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 
 		let hints;
 		if (questionData.hints) {
-			hints = questionData.hints.split("\n").map((h) => h.trim());
+			hints = questionData.hints
+				.split("\n")
+				.map((h) => h.trim())
+				.filter((h) => h.length > 0);
 		}
 
 		let question = questionData.question.trim();
@@ -133,7 +139,10 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 				toast.error("Options are required!");
 				return;
 			}
-			options = questionData.options.split("\n").map((o) => o.trim());
+			options = questionData.options
+				.split("\n")
+				.map((o) => o.trim())
+				.filter((h) => h.length > 0);
 			if (options.length < 2 || options.length > 4) {
 				toast.error("Invalid options length!");
 				return;
@@ -142,7 +151,10 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 
 		let hints;
 		if (questionData.hints) {
-			hints = questionData.hints.split("\n").map((h) => h.trim());
+			hints = questionData.hints
+				.split("\n")
+				.map((h) => h.trim())
+				.filter((h) => h.length > 0);
 		}
 
 		let question = questionData.question.trim();
