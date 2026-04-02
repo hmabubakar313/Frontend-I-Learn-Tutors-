@@ -3,9 +3,8 @@ import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { FaChevronCircleLeft, FaEdit, FaEye, FaTrash } from "react-icons/fa";
 import { FiX } from "react-icons/fi";
-import { Select } from "@/components/ui/select";
 import mathKingdomService from "@/services/MathKingdomService";
-import { EQuestionTypes, EStageKeys, type IGameLevel, type IGameQuestion, type IGameStage } from "@/types/gamification";
+import { EQuestionTypes, type IGameLevel, type IGameQuestion, type IGameStage } from "@/types/gamification";
 
 type Props = {
 	stage: IGameStage;
@@ -121,7 +120,7 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 				toast.error("Options are required!");
 				return;
 			}
-			options = questionData.options.split(",");
+			options = questionData.options.split("\n").map((o) => o.trim());
 			if (options.length < 2 || options.length > 4) {
 				toast.error("Invalid options length!");
 				return;
@@ -130,7 +129,7 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 
 		let hints;
 		if (questionData.hints) {
-			hints = questionData.hints.split(",");
+			hints = questionData.hints.split("\n").map((h) => h.trim());
 		}
 
 		const data = {
@@ -207,6 +206,9 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 											onClick={() => setQuestion(question)}>
 											<FaEye size={18} /> <span>Details</span>
 										</button>
+										{/* <button className="inline-flex items-center justify-center px-3 py-2 rounded bg-blue-500 text-white whitespace-nowrap gap-2" onClick={() => setEditing(stage)}>
+											<FaEdit size={18} /> <span>Update</span>
+										</button> */}
 										<button
 											className="inline-flex items-center justify-center px-3 py-2 rounded bg-red-500 text-white whitespace-nowrap gap-2"
 											onClick={() => setDeleting(question)}>
@@ -303,11 +305,10 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 								{questionData.type == "choice" && (
 									<div className="mt-4">
 										<label htmlFor="q-options" className="mb-1 block font-medium">
-											Options (Coma (,) separated, 2 to 4 options)
+											Options (Press enter for next option, 2 to 4 options)
 										</label>
-										<input
+										<textarea
 											id="q-options"
-											type="text"
 											className="w-full px-6 py-4 rounded-lg focus:outline-none border"
 											placeholder="Enter options..."
 											value={questionData.options}
@@ -322,11 +323,10 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 								)}
 								<div className="mt-4">
 									<label htmlFor="q-hints" className="mb-1 block font-medium">
-										Hints (Coma (,) separated)
+										Hints (Press enter for next hint)
 									</label>
-									<input
+									<textarea
 										id="q-hints"
-										type="text"
 										className="w-full px-6 py-4 rounded-lg focus:outline-none border"
 										placeholder="Enter hints..."
 										value={questionData.hints}
