@@ -1,0 +1,266 @@
+{
+  "step_1.label": "Profil",
+  "step_2.label": "Lehrprofil & Fächer",
+  "step_3.label": "Verifizierung",
+  "step_4.label": "Verfügbarkeit",
+  "step_5.label": "Kontoeinrichtung",
+  "button.next": "Weiter",
+  "button.submit": "Kostenloses Konto erstellen",
+
+  "week_days": {
+    "monday": "Montag",
+    "short_monday": "Mo",
+    "tuesday": "Dienstag",
+    "short_tuesday": "Di",
+    "wednesday": "Mittwoch",
+    "short_wednesday": "Mi",
+    "thursday": "Donnerstag",
+    "short_thursday": "Do",
+    "friday": "Freitag",
+    "short_friday": "Fr",
+    "saturday": "Samstag",
+    "short_saturday": "Sa",
+    "sunday": "Sonntag",
+    "short_sunday": "So",
+    "today": "Heute"
+  },
+
+  "form": {
+    "full_name.label": "Vollständiger Name",
+    "full_name.placeholder": "Geben Sie Ihren vollständigen Namen ein",
+    "date_of_birth.label": "Geburtsdatum",
+    "date_of_birth.placeholder": "Wählen Sie Ihr Geburtsdatum",
+    "email.label": "E-Mail",
+    "email.placeholder": "Geben Sie Ihre E-Mail-Adresse ein",
+    "gender.label": "Geschlecht",
+    "gender.placeholder": "Wählen Sie Ihr Geschlecht",
+    "phone_number.label": "Telefonnummer",
+    "address_line1.label": "Adresse Zeile 1",
+    "address_line1.placeholder": "Geben Sie Adresse Zeile 1 ein",
+    "address_line2.label": "Adresse Zeile 2",
+    "address_line2.placeholder": "Geben Sie Adresse Zeile 2 ein (optional)",
+    "city.label": "Stadt",
+    "city.placeholder": "Geben Sie Ihre Stadt ein",
+    "postal_code.label": "Postleitzahl",
+    "postal_code.placeholder": "Geben Sie Ihre Postleitzahl ein",
+    "country.label": "Land",
+    "country.placeholder": "Wählen Sie Ihr Land",
+    "experience_years.label": "Unterrichtserfahrung (Jahre)",
+    "experience_years.placeholder": "0-1",
+    "bio.label": "Kurze Biografie / Unterrichtsphilosophie",
+    "bio.placeholder": "Schreiben",
+    "upload.cv.label": "Laden Sie Ihren Lebenslauf hoch (PDF/DOC)",
+    "upload.file.label": "Datei hochladen",
+    "teaching_certificate.label": "Unterrichtszertifikat hochladen (optional)",
+    "qualification.label": "Höchste Qualifikation",
+    "qualification.placeholder": "Höchste Qualifikation",
+    "other_certifications": {
+      "label": "Weitere Zertifikate",
+      "tesol": "TESOL-zertifiziert",
+      "child_psychology_basics": "Grundlagen der Kinderpsychologie",
+      "online_teaching": "Zertifikat für Online-Unterricht",
+      "sen_training": "(SEN) Training",
+      "dbs": "DBS-zertifiziert",
+      "safeguarding": "Safeguarding-zertifiziert"
+    },
+    "age_group": {
+      "label": "Altersgruppen, die Sie unterrichten können",
+      "preschool": "5-7 (Jahre)",
+      "primary": "8-12 (Jahre)",
+      "school": "13-16 (Jahre)",
+      "adult": "Erwachsene"
+    },
+    "teaching_subjects": {
+      "label": "Fächer, die Sie unterrichten können",
+      "math": "Mathematik",
+      "science": "Naturwissenschaften",
+      "english": "Englisch",
+      "history": "Geschichte",
+      "geography": "Geographie",
+      "physics": "Physik",
+      "chemistry": "Chemie",
+      "biology": "Biologie",
+      "computer_science": "Informatik",
+      "art": "Kunst",
+      "music": "Musik",
+      "languages": "Sprachen",
+      "sign_language": "Gebärdensprache",
+      "special_education": "Sonderpädagogik",
+      "test_preparation": "Prüfungsvorbereitung",
+      "coding": "Programmieren",
+      "web_development": "Webentwicklung",
+      "graphic_design": "Grafikdesign",
+      "psychology": "Psychologie",
+      "economics": "Wirtschaft",
+      "sociology": "Soziologie",
+      "law": "Recht",
+      "philosophy": "Philosophie",
+      "business_studies": "Betriebswirtschaft"
+    },
+    "upload.government_id.label": "Behördenausweis hochladen",
+    "upload.dbs_check.label": "DBS / Führungszeugnis",
+    "dbs_issue_date.label": "DBS-Ausstellungsdatum",
+    "certificate_number.label": "Zertifikatsnummer",
+    "certificate_number.placeholder": "CERT-AX92-5581",
+    "why_dbs_required.label": "Warum DBS erforderlich ist",
+    "why_dbs_required.placeholder": "Schreiben",
+    "step.label": "Schritt",
+    "weekly_availability.label": "Wöchentliche Verfügbarkeit",
+    "custom_availability_note.label": "Benutzerdefinierte Verfügbarkeit (Optional)",
+    "custom_availability_note.placeholder": "Schreiben",
+
+    "hourly_rate.label": "Stundenhonorar",
+    "hourly_rate.placeholder": "50",
+
+    "first_free_class.label": "Erste Stunde kostenlos anbieten",
+    "first_free_class.description": "Gewinnen Sie mehr Schüler mit einer kostenlosen Probestunde.",
+
+    "qualfication_options": {
+      "high_school": "Gymnasium",
+      "intermediate": "Mittlere Reife / Höhere Schulbildung",
+      "diploma": "Diplom / Zertifikat",
+      "bachelors": "Bachelor-Abschluss",
+      "masters": "Master-Abschluss",
+      "mphil": "MPhil",
+      "phd": "Doktor / PhD",
+      "certification": "Berufliche Zertifizierung"
+    },
+
+    "success.message": "Tutor erfolgreich registriert"
+  },
+
+  "form_errors": {
+    "validation_error": "Bitte füllen Sie alle erforderlichen Felder korrekt aus.",
+    "email_exists": "Diese E-Mail ist bereits registriert. Bitte verwenden Sie eine andere E-Mail-Adresse.",
+    "file_size_exceeded": "Die hochgeladene Datei überschreitet das Größenlimit von 10 MB. Bitte laden Sie eine kleinere Datei hoch.",
+    "server_error": "Ein Fehler ist bei der Verarbeitung Ihrer Registrierung aufgetreten. Bitte versuchen Sie es später erneut.",
+    "minimum_5_characters": "Die Zeichenkette sollte mindestens 5 Zeichen lang sein"
+  },
+
+  "policies": {
+    "payment_terms": {
+      "checkbox.label": "<0>Zahlungsbedingungen</0> und Kartenautorisierung bestätigen.",
+      "title": "Allgemeine Geschäftsbedingungen",
+      "sections": [
+        {
+          "title": "<strong>1. Was wir anbieten</strong>",
+          "description": "Bei iLearn Tutors wird der Lernweg Ihres Kindes unterstützt durch:",
+          "list": [
+            "Eins-zu-eins-Online-Unterricht mit qualifizierten Pädagogen",
+            "Intelligente, KI-gestützte akademische Unterstützung",
+            "Zugang zu kuratierten Lernmaterialien und interaktiven Tools",
+            "Ein Schul-Tracking- und Verwaltungs-Dashboard",
+            "Fortschrittsberichte und Leistungsanalysen"
+          ]
+        },
+        {
+          "title": "<strong>2. Was wir von Ihnen erwarten</strong>",
+          "description": "Um ein reibungsloses und unterstützendes Erlebnis zu gewährleisten:",
+          "list": [
+            "Geben Sie bei der Registrierung genaue Informationen an",
+            "Fördern Sie respektvolles Verhalten während der Sessions",
+            "Zahlen Sie rechtzeitig für Dienstleistungen",
+            "Helfen Sie dabei, professionelle Grenzen zwischen Tutoren und Schülern zu wahren",
+            "Befolgen Sie die Plattformrichtlinien und Richtlinien"
+          ]
+        },
+        {
+          "title": "<strong>3. Zahlungen & Probationssitzungen</strong>",
+          "description": "",
+          "list": [
+            "Alle Zahlungen werden sicher über Stripe abgewickelt",
+            "Probationsstunden sind für £5 für 30 Minuten verfügbar (nicht erstattbar)",
+            "Rückerstattungen werden erwogen, wenn die Tutorleistung nicht den Erwartungen entspricht"
+          ]
+        },
+        {
+          "title": "<strong>4. Plattformgebühren & Abonnements</strong>",
+          "description": "",
+          "list": [
+            "iLearn Tutors behält 20% Provision von jeder Sitzungsgebühr",
+            "Alle Transaktionen unterliegen einer Rückgaberichtlinie",
+            "Das Kündigen eines Abonnements stoppt zukünftige Gebühren, erstattet aber keine vergangenen Zahlungen"
+          ]
+        },
+        {
+          "title": "<strong>5. Geistiges Eigentum & Datenschutz</strong>",
+          "description": "",
+          "list": [
+            "Alle Plattformtechnologien und Marken gehören iLearn Tutors",
+            "Lernmaterialien sind Eigentum der Plattform",
+            "Sie behalten Rechte an den persönlichen Inhalten, die Sie teilen",
+            "Sitzungsaufzeichnungen werden nur zu Sicherungszwecken verwendet",
+            "Das Teilen oder Verteilen von Plattforminhalten ohne Genehmigung ist nicht zulässig"
+          ]
+        }
+      ]
+    },
+    "gdpr_and_safeguard": {
+      "title": "DSGVO & Sicherungszustimmung",
+      "checkbox.label": "Ich stimme den <0>DSGVO- und Sicherungsrichtlinien</0> zu",
+
+      "sections": [
+        {
+          "title": "<strong>1. Datenschutz (DSGVO-Compliance)</strong>",
+          "list": [
+            "Ihre persönlichen Daten – einschließlich Kontaktdaten, Sitzungsverlauf und Fortschrittsberichte – werden sicher gespeichert und in Übereinstimmung mit der Datenschutz-Grundverordnung (DSGVO) verarbeitet.",
+            "Daten werden ausschließlich zur Erbringung von Bildungsdienstleistungen, Verbesserung der Plattformfunktionalität und Gewährleistung von Sicherungsmaßnahmen verwendet.",
+            "Sie haben das Recht, jederzeit auf Ihre Daten zuzugreifen, sie zu korrigieren oder deren Löschung anzufordern.",
+            "Wir verkaufen oder teilen Ihre Daten nicht zu Marketingzwecken mit Dritten."
+          ]
+        },
+        {
+          "title": "<strong>2. Sicherungsverpflichtungen</strong>",
+          "list": [
+            "Alle Tutoren werden überprüft und halten gültige Enhanced DBS-Zertifikate.",
+            "Sessions können zu Sicherungs- und Qualitätssicherungszwecken aufgezeichnet werden. Diese Aufzeichnungen werden sicher gespeichert und nur bei Bedarf zugegriffen.",
+            "Tutoren sind geschult, professionelle Grenzen zu wahren und Kinderschutzstandards einzuhalten.",
+            "Alle Sicherheitsbedenken werden sofort adressiert und können zu Dienstunterbrechung oder Kündigung führen."
+          ]
+        },
+        {
+          "title": "<strong>3. Elterliche Verantwortung</strong>",
+          "list": [
+            "Eltern/Erziehungsberechtigte sind verantwortlich für die Gewährleistung angemessener Beaufsichtigung und Verhalten während der Sessions.",
+            "Sie erklären sich bereit, Bedenken bezüglich Tutorverhalten, Plattformsicherheit oder Schülerwohlbefinden zu melden."
+          ]
+        },
+        {
+          "title": "<strong>4. Zustimmung</strong>",
+          "description": "Durch Ankreuzen des Kontrollkästchens unten bestätigen Sie, dass:",
+          "list": [
+            "Sie unsere Datenschutz- und Sicherungsrichtlinien verstehen und akzeptieren.",
+            "Sie der sicheren Verarbeitung Ihrer Daten und Sitzungsaufzeichnungen für die oben beschriebenen Zwecke zustimmen."
+          ]
+        }
+      ]
+    },
+    "upload_consent": {
+      "checkbox.label": "Ich bestätige, dass alle hochgeladenen Dokumente authentisch sind."
+    },
+    "button.confirm": "Bestätigen"
+  },
+
+  "success": {
+    "title": "Registrierung abgeschlossen!",
+    "message": "Willkommen bei I Learn Tutors, {{username}}!",
+    "subtitle": "Ihr Profil wird innerhalb von 24-48 Stunden überprüft",
+    "pending_status": "⏳ Verifizierung ausstehend",
+    "confirmation_sent.title": "Bestätigungsgmail gesendet",
+    "confirmation_email_note": "an <strong>{{email}}</strong>. Bitte überprüfen Sie Ihren Posteingang oder Spam-Ordner",
+    "confirmation_description": "Ihr Konto hat vorübergehend begrenzte Zugriff, bis unser Team Ihre Verifizierung genehmigt. Sie erhalten eine E-Mail-Benachrichtigung, sobald Ihr Konto vollständig aktiviert ist.",
+    "what_happens_next.title": "Was passiert als nächstes",
+    "what_happens_next.point_1": "Dokumentenprüfung: Unser Team überprüft Ihre Dokumente und Qualifikationen",
+    "what_happens_next.point_2": "Beglaubigung: Wir überprüfen Ihre Beglaubigung und Erfahrung",
+    "what_happens_next.point_3": "Dokumentenprüfung: Unser Team überprüft Ihre Dokumente und Qualifikationen",
+
+    "while_waiting.title": "Während Sie warten",
+    "while_waiting.point_1": "Überprüfen Sie Ihre E-Mail auf die Bestätigungsmitteilung",
+    "while_waiting.point_2": "Lesen Sie unsere Tutorrichtlinien und Best Practices",
+    "while_waiting.point_3": "Bereiten Sie Ihre Unterrichtsmaterialien und Zeitplan vor",
+
+    "visit_help_center": "Besuchen Sie Hilfezentrum",
+    "button.about_i_learn_tutors": "Über I Learn Tutors",
+    "button.go_to_dashboard": "Zum Dashboard anzeigen"
+  }
+}

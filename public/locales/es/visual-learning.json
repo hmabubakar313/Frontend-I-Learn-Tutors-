@@ -1,0 +1,9 @@
+{
+    "visual_learning_title": "Aprendizaje Visual",
+    "visual_larnaing_cards_data" : {
+        "history": "Historia",
+        "learn": "Aprender",
+        "science": "Ciencia",
+        "math": "Matemáticas"
+    }
+}

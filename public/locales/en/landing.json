@@ -328,6 +328,22 @@
     "button.talk-advisor": "Talk to an Advisor",
     "subscription.label": "No credit card required • Cancel anytime • 7-day free trial"
   },
+  "contact-form": {
+    "title": "Talk to an Advisor",
+    "description": "Our team is here to help you find the best learning solutions for your child. Fill out the form below, and we'll get back to you within 24 hours.",
+    "full-name.label": "Full Name",
+    "full-name.placeholder": "Enter your full name",
+    "email.label": "Email Address",
+    "email.placeholder": "Enter your email address",
+    "message.label": "Message",
+    "message.placeholder": "Enter your message",
+    "message.required": "Message is required",
+    "message.too-short": "Message must be at least 10 characters",
+    "button.send": "Send",
+    "button.cancel": "Cancel",
+    "success": "Your message has been sent successfully! We will get back to you within 24 hours.",
+    "error": "An error occurred while sending your message. Please try again later."
+  },
   "footer": {
     "description": "Empowering students worldwide with quality education and expert tutoring.",
     "copyright.label": "I Learn Tutors®Besiny’s World of Adventures® Full ownership and rights notice: All content, characters, names, logos, videos, animations, songs, learning materials, and digital assets are the exclusive property of I Learn Tutors® and Besiny’s World of Adventures® all associated characters are created and owned by the founder.Unauthorised use, reproduction, distribution, or imitation is strictly prohibited. © I Learn Tutors® | © Besiny’s World of Adventures®All rights reserved.",

@@ -1,0 +1,41 @@
+{
+    "title": "Willkommen",
+    "subtitle": "Ihre 3-tägige kostenlose Testversion hat begonnen",
+    "trial_status": "Tag {{current}}/{{total}}",
+    "trial_description": "Genießen Sie vollständigen Zugriff auf Early Years und Beispielarbeitsblätter in anderen Kategorien",
+    "button": {
+        "get_started": "Erste Schritte",
+        "active": "Aktiv",
+        "choose": "Wählen"
+    },
+    "plans": {
+        "Free": {
+            "title": "Kostenlos",
+            "description": "3-Tage Testversion",
+            "points": [
+                "30 Arbeitsblätter pro Tag",
+                "Early Years Spiele freigeschaltet",
+                "Grundlegender Fortschritts-Tracker"
+            ]
+        },
+        "Premium": {
+            "title": "Premium",
+            "description": "Beliebt",
+            "points": [
+                "30 Arbeitsblätter/Monat",
+                "200 Münzen/Monat",
+                "Vorrangiger Support"
+            ]
+        },
+        "Yearly": {
+            "title": "Jährlich",
+            "description": "Bestes Angebot",
+            "points": [
+                "400 Arbeitsblätter/Jahr",
+                "500 Münzen/Monat"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/Mo"
+}
