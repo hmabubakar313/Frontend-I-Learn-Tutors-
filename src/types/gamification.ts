@@ -8,14 +8,6 @@ export enum EModelStatus {
   paused = "paused",
 }
 
-export enum EStageKeys {
-  addition = "addition",
-  subtraction = "subtraction",
-  multiplication = "multiplication",
-  fractions = "fractions",
-  decimals = "decimals",
-}
-
 export enum EQuestionTypes {
   choice = "choice",
   writing = "writing",

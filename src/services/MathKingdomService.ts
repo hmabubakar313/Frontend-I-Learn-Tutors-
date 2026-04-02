@@ -1,6 +1,5 @@
 import type {
   EQuestionTypes,
-  EStageKeys,
   IGameLevel,
   IGameQuestion,
   IGameStage,
@@ -8,12 +7,21 @@ import type {
 import { apiClient } from "./api";
 
 class MathKingdomService {
-  addGameStage = async (data: { key: EStageKeys; name: string }) => {
+  addGameStage = async (data: { name: string }) => {
     return apiClient
-      .post<{ message: string }>(
-        `/gamification/math_kingdom/admin/add_stage`,
-        data,
-      )
+      .post<{
+        message: string;
+      }>(`/gamification/math_kingdom/admin/add_stage`, data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  deleteStage = async (id: string) => {
+    return apiClient
+      .delete<{
+        message: string;
+      }>(`/gamification/math_kingdom/admin/stages/${id}`)
       .then((res) => {
         return res.data;
       });
@@ -27,12 +35,21 @@ class MathKingdomService {
       });
   };
 
-  addGameLevel = async (stageId: string, data: { level: number }) => {
+  addOneLevel = async (stageId: string) => {
     return apiClient
-      .post<{ message: string }>(
-        `/gamification/math_kingdom/admin/stages/${stageId}/add_level`,
-        data,
-      )
+      .post<{
+        message: string;
+      }>(`/gamification/math_kingdom/admin/stages/${stageId}/add_level`)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  deleteOneLevel = async (stageId: string) => {
+    return apiClient
+      .delete<{
+        message: string;
+      }>(`/gamification/math_kingdom/admin/stages/${stageId}/delete_level`)
       .then((res) => {
         return res.data;
       });
@@ -40,9 +57,9 @@ class MathKingdomService {
 
   getGameLevels = async (stageId: string) => {
     return apiClient
-      .get<{ levels: IGameLevel[] }>(
-        `/gamification/math_kingdom/admin/stages/${stageId}/levels`,
-      )
+      .get<{
+        levels: IGameLevel[];
+      }>(`/gamification/math_kingdom/admin/stages/${stageId}/levels`)
       .then((res) => {
         return res.data;
       });
@@ -62,7 +79,9 @@ class MathKingdomService {
     },
   ) => {
     return apiClient
-      .post<{ message: string }>(
+      .post<{
+        message: string;
+      }>(
         `/gamification/math_kingdom/admin/levels/${levelId}/add_question`,
         data,
       )
@@ -73,9 +92,9 @@ class MathKingdomService {
 
   getGameQuestions = async (levelId: string) => {
     return apiClient
-      .get<{ questions: IGameQuestion[] }>(
-        `/gamification/math_kingdom/admin/levels/${levelId}/questions`,
-      )
+      .get<{
+        questions: IGameQuestion[];
+      }>(`/gamification/math_kingdom/admin/levels/${levelId}/questions`)
       .then((res) => {
         return res.data;
       });
@@ -95,7 +114,9 @@ class MathKingdomService {
     },
   ) => {
     return apiClient
-      .put<{ message: string }>(
+      .put<{
+        message: string;
+      }>(
         `/gamification/math_kingdom/admin/questions/${questionId}/add_question`,
         data,
       )
@@ -106,9 +127,9 @@ class MathKingdomService {
 
   deleteGameQuestion = async (questionId: string) => {
     return apiClient
-      .delete<{ message: string }>(
-        `/gamification/math_kingdom/admin/questions/${questionId}/delete`,
-      )
+      .delete<{
+        message: string;
+      }>(`/gamification/math_kingdom/admin/questions/${questionId}/delete`)
       .then((res) => {
         return res.data;
       });
