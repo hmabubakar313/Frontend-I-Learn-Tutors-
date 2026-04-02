@@ -1,9 +1,15 @@
-import type { EQuestionTypes, EStageKeys, IGameLevel, IGameQuestion, IGameStage } from "@/types/gamification";
+import type { EQuestionTypes, IGameLevel, IGameQuestion, IGameStage } from "@/types/gamification";
 import { apiClient } from "./api";
 
 class MathKingdomService {
-	addGameStage = async (data: { key: EStageKeys; name: string }) => {
+	addGameStage = async (data: { name: string }) => {
 		return apiClient.post<{ message: string }>(`/gamification/math_kingdom/admin/add_stage`, data).then((res) => {
+			return res.data;
+		});
+	};
+
+	deleteStage = async (id: string) => {
+		return apiClient.delete<{ message: string }>(`/gamification/math_kingdom/admin/stages/${id}`).then((res) => {
 			return res.data;
 		});
 	};
@@ -14,8 +20,14 @@ class MathKingdomService {
 		});
 	};
 
-	addGameLevel = async (stageId: string, data: { level: number }) => {
-		return apiClient.post<{ message: string }>(`/gamification/math_kingdom/admin/stages/${stageId}/add_level`, data).then((res) => {
+	addOneLevel = async (stageId: string) => {
+		return apiClient.post<{ message: string }>(`/gamification/math_kingdom/admin/stages/${stageId}/add_level`).then((res) => {
+			return res.data;
+		});
+	};
+
+	deleteOneLevel = async (stageId: string) => {
+		return apiClient.delete<{ message: string }>(`/gamification/math_kingdom/admin/stages/${stageId}/delete_level`).then((res) => {
 			return res.data;
 		});
 	};

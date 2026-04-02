@@ -43,7 +43,7 @@ export default function Leaderboard() {
 							</div>
 							<div className="text-lg font-medium flex gap-1">
 								<img src={XpIcon} alt="" />
-								{rank.credits} XP
+								{rank.credits}
 							</div>
 						</div>
 					))}
