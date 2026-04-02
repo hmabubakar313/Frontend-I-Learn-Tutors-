@@ -1,0 +1,38 @@
+{
+  "page_title": "Superpotencia",
+  "placeholder": "Escribe algo...",
+  "recent_chats": [
+   {"chat": "¿Cómo mantenerse en forma sin hacer ejercicio?", "time": "hace 2 min"},
+  {"chat": "Hackear servidor FBI con raspberry pi", "time": "..."},
+  {"chat": "Curso tutorial SICP de informática", "time": "hace 2 min"},
+  {"chat": "Solución de problemas de fallo de proxy", "time": "hace 2 min"},
+  {"chat": "Despiértame cuando termina septiembre", "time": "hace 2 min"},
+  {"chat": "Mejores canciones de Oasis top 100 de todos los tiempos", "time": "hace 2 min"},
+  {"chat": "Corregir error SSL/TLS", "time": "hace 2 min"}
+  ],
+  "dummy_chat": [
+  {
+    "message": "¿Sueñan los androides con ovejas eléctricas? es una novela de ciencia ficción distópica de 1968 del escritor estadounidense Philip K. Dick...",
+    "list": [
+    "Androides y humanos: La novela explora la incómoda coexistencia de humanos y androides...",
+    "Empatía e identidad: Para distinguir androides de humanos, la prueba Voigt-Kampff mide respuestas emocionales...",
+    "Símbolos de estatus: Poseer animales reales es un símbolo de estatus debido a las extinciones masivas..."
+    ],
+    "time": "12:25",
+    "isSeen": true
+  },
+  {
+    "message": "Tengo una pregunta sobre mi tarea.",
+    "link": "https://www.externallink.com",
+    "link_title": "Título del enlace externo",
+    "link_description": "Descripción del enlace externo",
+    "time": "01:25",
+    "isSeen": true
+  },
+  {
+    "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+    "time": "2:25",
+    "isSeen": false
+  }
+  ]
+}

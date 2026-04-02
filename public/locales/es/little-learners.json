@@ -1,0 +1,23 @@
+{
+  "little_learners_title": "Pequeños Aprendices",
+  "tabs.all": "Todos",
+  "tabs.English": "Inglés",
+  "tabs.History": "Historia",
+  "tabs.Maths": "Matemáticas",
+  "tabs.Science": "Ciencias",
+  "key_stages": {
+    "stage_1": "Etapa Clave 1",
+    "stage_2": "Etapa Clave 2",
+    "stage_3": "Etapa Clave 3",
+    "stage_4": "Etapa Clave 4",
+    "a_levels": "Niveles A",
+    "university": "Universidad"
+  },
+  "topics": {
+    "A_to_Z_Alphabets": "Alfabeto de la A a la Z",
+    "Number_Tracing": "Rastreo de Números",
+    "Shape_Matching": "Coincidencia de Formas",
+    "Puzzles_for_Kids": "Rompecabezas para Niños"
+  },
+  "age": "Edad"
+}
