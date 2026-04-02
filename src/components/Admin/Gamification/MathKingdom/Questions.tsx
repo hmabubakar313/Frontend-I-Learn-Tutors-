@@ -84,8 +84,13 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 			hints = questionData.hints.split("\n").map((h) => h.trim());
 		}
 
+		let question = questionData.question.trim();
+		let answer = questionData.answer.trim();
+
 		const data = {
 			...questionData,
+			question,
+			answer,
 			hints,
 			options,
 		};
@@ -95,6 +100,14 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 			.then((data) => {
 				toast.success(data.message);
 				getGameQuestions();
+				setQuestionData({
+					type: EQuestionTypes.choice,
+					answer: "",
+					question: "",
+					hints: "",
+					options: "",
+					duration: 30,
+				});
 				setCreating(false);
 			})
 			.catch((err) => {
@@ -104,7 +117,7 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 	};
 
 	const updateQuestion = () => {
-		if (!question) {
+		if (!editing) {
 			toast.error("No selected question!");
 			return;
 		}
@@ -132,18 +145,31 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 			hints = questionData.hints.split("\n").map((h) => h.trim());
 		}
 
+		let question = questionData.question.trim();
+		let answer = questionData.answer.trim();
+
 		const data = {
 			...questionData,
+			question,
+			answer,
 			hints,
 			options,
 		};
 
 		mathKingdomService
-			.updateGameQuestion(level._id, data)
+			.updateGameQuestion(editing._id, data)
 			.then((data) => {
 				toast.success(data.message);
 				getGameQuestions();
-				setCreating(false);
+				setQuestionData({
+					type: EQuestionTypes.choice,
+					answer: "",
+					question: "",
+					hints: "",
+					options: "",
+					duration: 30,
+				});
+				setEditing(null);
 			})
 			.catch((err) => {
 				console.log(err);
@@ -395,12 +421,20 @@ const QuestionsPage = ({ stage, level, setLevel }: Props) => {
 								{question.type == "choice" && (
 									<div className="mt-4">
 										<div className="mb-1 block font-medium">Options</div>
-										<div className="w-full px-6 py-4 rounded-lg focus:outline-none border">{question.options.join(", ")}</div>
+										<div className="w-full px-6 py-4 rounded-lg focus:outline-none border">
+											{question.options.map((o, i) => (
+												<div key={i}>{o}</div>
+											))}
+										</div>
 									</div>
 								)}
 								<div className="mt-4">
 									<div className="mb-1 block font-medium">Hints</div>
-									<div className="w-full px-6 py-4 rounded-lg focus:outline-none border">{question.hints.join(", ")}</div>
+									<div className="w-full px-6 py-4 rounded-lg focus:outline-none border">
+										{question.hints.map((h, i) => (
+											<div key={i}>{h}</div>
+										))}
+									</div>
 								</div>
 								<div className="mt-4">
 									<div className="mb-1 block font-medium">Duration</div>
