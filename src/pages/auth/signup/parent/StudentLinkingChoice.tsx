@@ -2,19 +2,33 @@ import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRigh
 import { Box, Button as MUIButton, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/new/Button";
+import type { DraftExistingStudent } from "@/types/parent";
 import LinkExistingStudentAccount from "./LinkExistingStudentAccount";
+import ManageChildren from "./ManageChildren";
 
 interface StudentLinkingChoiceProps {
-  currentStep: 1 | 2;
-  setCurrentStep: React.Dispatch<React.SetStateAction<1 | 2>>;
-  onNo: () => void;
+  currentStep: 1 | 2 | 3;
+  setCurrentStep: React.Dispatch<React.SetStateAction<1 | 2 | 3>>;
+  draftId: string | null;
+  linkedStudents: DraftExistingStudent[];
+  onChildRemoved: (studentUserId: string) => void;
+  pendingLinkEmails: string[];
+  onAddPendingEmail: (email: string) => Promise<void>;
+  onRemovePendingEmail: (email: string) => void;
+  isLinkingEmail?: boolean;
   onNext: () => void;
 }
 
 export default function StudentLinkingChoice({
   currentStep,
   setCurrentStep,
-  onNo,
+  draftId,
+  linkedStudents,
+  onChildRemoved,
+  pendingLinkEmails,
+  onAddPendingEmail,
+  onRemovePendingEmail,
+  isLinkingEmail = false,
   onNext,
 }: StudentLinkingChoiceProps) {
   const { t, i18n } = useTranslation();
@@ -85,10 +99,12 @@ export default function StudentLinkingChoice({
             textTransform: "none",
           }}
           fullWidth
-          onClick={onNo}
+          onClick={() => {
+            setCurrentStep(3);
+          }}
         >
           <Typography fontSize={16} fontWeight={600}>
-            {t("parent-signup:no_children_account")}
+            Register a New Child Student Account
           </Typography>
           {/* <IconButton onClick={onNo}> */}
           <KeyboardArrowRightRoundedIcon
@@ -104,7 +120,21 @@ export default function StudentLinkingChoice({
         </MUIButton>
       </>
     ),
-    2: <LinkExistingStudentAccount />,
+    2: (
+      <LinkExistingStudentAccount
+        pendingEmails={pendingLinkEmails}
+        onAddEmail={onAddPendingEmail}
+        onRemoveEmail={onRemovePendingEmail}
+        isLoading={isLinkingEmail}
+      />
+    ),
+    3: (
+      <ManageChildren
+        draftId={draftId}
+        linkedStudents={linkedStudents}
+        onChildRemoved={onChildRemoved}
+      />
+    ),
   };
 
   return (
@@ -116,8 +146,8 @@ export default function StudentLinkingChoice({
         gap: 1,
       }}
     >
-      <Box sx={{ flex: 1 }}>{steps[currentStep as 1 | 2]}</Box>
-      {currentStep != 1 && (
+      <Box sx={{ flex: 1 }}>{steps[currentStep as 1 | 2 | 3]}</Box>
+      {currentStep !== 1 && (
         <Button
           label={t("parent-signup:button.continue_to_verification")}
           variant="contained"
@@ -128,6 +158,7 @@ export default function StudentLinkingChoice({
           }}
           fullWidth
           onClick={onNext}
+          disabled={currentStep === 2 && pendingLinkEmails.length === 0}
         />
       )}
     </Box>

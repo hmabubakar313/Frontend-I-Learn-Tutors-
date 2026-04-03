@@ -1,0 +1,14 @@
+{
+    "language_worksheet_title" : "Spracharbeitsblätter",
+    "language_worksheet_data":{
+        "french": "Französisch",
+        "spanish": "Spanisch",
+        "english": "Englisch",
+        "arabic": "Arabisch"
+    },
+    "language_workseet_button": {
+        "download": "Herunterladen",
+        "practice": "Üben"
+    }
+    
+}

@@ -1,9 +1,8 @@
 import { Alert, Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import { InvitationCards } from "./LinkExistingStudentAccount";
-
 export default function ConfirmationAndAccess() {
   const { t } = useTranslation();
+
   return (
     <Box>
       <Typography
@@ -52,11 +51,11 @@ export default function ConfirmationAndAccess() {
           color: "#000000",
         }}
       >
-        {t("parent-signup:linked.children.label")}
+        Linked Students Visibility
       </Typography>
-
-      <InvitationCards status="approved" />
-      <InvitationCards status="pending" />
+      <Typography fontSize={14} fontWeight={500} color="#6C717A">
+        Linked student account details are available on your Parent Dashboard after you log in.
+      </Typography>
     </Box>
   );
 }

@@ -96,6 +96,13 @@ export default function Login() {
           actionData.token_type,
         );
         navigate("/dashboard", { replace: true });
+      } else if (actionData?.user?.user_type == "parent") {
+        signIn(
+          actionData.access_token,
+          actionData.user as UserProfileDTO,
+          actionData.token_type,
+        );
+        navigate(appPath.PARENT.DASHBOARD, { replace: true });
       }
     },
     showNotificationOnSuccess: false,

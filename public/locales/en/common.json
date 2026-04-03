@@ -145,7 +145,7 @@
     "full_name_too_long": "Full name is too long",
     "required_dob": "Date of birth is required",
     "age_must_be_18": "You must be at least 18 years old",
-    "age_must_be_16": "You must be at least 16 years old",
+    "age_must_be_3": "You must be at least 16 years old",
     "required_keystage": "Select Keystage",
     "required_school_name": "School name is required",
     "required_accessibility_needs": "Select at least one accessibility need",

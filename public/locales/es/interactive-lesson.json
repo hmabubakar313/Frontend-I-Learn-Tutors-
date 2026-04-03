@@ -1,0 +1,20 @@
+{
+    "title": "Interactive Lesson",
+    "lessons":{
+        "math_worksheet": "Math Worksheets",
+        "math_worksheet_label":"Algebra practice problems",
+        "reading_materials": "Reading Materials",
+        "reading_materials_label":"Comprehensive reading passages",
+        "Chemistry_guide":"Chemistry Guide",
+        "Chemistry_guide_label":"Chemistry concepts explained",
+        "visual_learning":"Visual Learning",
+        "visual_learning_label":"Daigrams & Infographics",
+        "science_labs":"Science Labs",
+        "science_labs_label":"Virtual experiments",
+        "history":"History",
+        "history_label":"World history summaries",
+        "microbial_worksheets":"Microbial Worksheets",
+        "microbial_worksheets_label":"Microbiology exercises"
+    }
+
+}

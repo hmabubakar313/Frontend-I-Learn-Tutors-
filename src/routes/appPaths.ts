@@ -103,11 +103,11 @@ export const appPath = {
     ACCOUNT_BILLING: "/new/account-billing",
   },
   PARENT: {
-    DASHBOARD: "/new/dashboard",
-    TUTOR_UPDATES: "/new/tutor-updates",
-    PROGRESS_REPORTS: "/new/progress-reports",
-    SCHEDULE: "/new/schedule",
-    CHAT: "/new/chat",
-    ACCOUNT_BILLING: "/new/account-billing",
+    DASHBOARD: "/parent/dashboard",
+    TUTOR_UPDATES: "/parent/tutor-updates",
+    PROGRESS_REPORTS: "/parent/progress-reports",
+    SCHEDULE: "/parent/schedule",
+    CHAT: "/parent/chat",
+    ACCOUNT_BILLING: "/parent/account-billing",
   },
 };

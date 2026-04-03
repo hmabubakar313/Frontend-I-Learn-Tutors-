@@ -1,0 +1,38 @@
+{
+  "page_title": "Superkraft",
+  "placeholder": "Etwas eingeben...",
+  "recent_chats": [
+   {"chat": "Wie man fit wird, ohne Sport zu treiben?", "time": "vor 2 Min."},
+  {"chat": "FBI-Server mit Himbeere hacken", "time": "..."},
+  {"chat": "Compsci SICP Tutorial-Kurs", "time": "vor 2 Min."},
+  {"chat": "Proxy-Fehler beheben", "time": "vor 2 Min."},
+  {"chat": "Weck mich auf, wenn September endet", "time": "vor 2 Min."},
+  {"chat": "Die besten Oasis-Songs Top 100 aller Zeiten", "time": "vor 2 Min."},
+  {"chat": "SSL/TLS-Fehler beheben", "time": "vor 2 Min."}
+  ],
+  "dummy_chat": [
+  {
+    "message": "Do Androids Dream of Electric Sheep? ist ein dystopischer Science-Fiction-Roman von 1968 des amerikanischen Schriftstellers Philip K. Dick...",
+    "list": [
+    "Androiden und Menschen: Der Roman erforscht das angespannte Zusammenleben von Menschen und Androiden...",
+    "Empathie und Identität: Um Androiden von Menschen zu unterscheiden, misst der Voigt-Kampff-Test emotionale Reaktionen...",
+    "Statusymbole: Der Besitz echter Tiere ist aufgrund von Massenausrottungen ein Statussymbol..."
+    ],
+    "time": "12:25",
+    "isSeen": true
+  },
+  {
+    "message": "Ich habe eine Frage zu meinen Hausaufgaben.",
+    "link": "https://www.externallink.com",
+    "link_title": "Externer Link Titel",
+    "link_description": "Beschreibung des externen Links",
+    "time": "01:25",
+    "isSeen": true
+  },
+  {
+    "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+    "time": "2:25",
+    "isSeen": false
+  }
+  ]
+}
