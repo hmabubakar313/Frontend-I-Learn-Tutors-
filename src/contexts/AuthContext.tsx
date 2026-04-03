@@ -32,6 +32,10 @@ export interface UserProfileDTO {
   password_is_temporary: boolean;
   status?: string;
   verification_status?: string;
+  parent_id?: string;
+  profile?: {
+    parent_id?: string;
+  };
 }
 
 let logoutFn: () => void;

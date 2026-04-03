@@ -45,7 +45,7 @@ export default function StudentProfile({
           DatePickerProps={{
             name: "dob",
             disableFuture: true,
-            maxDate: dayjs().subtract(16, "year"),
+            maxDate: dayjs().subtract(3, "year"),
           }}
         />
       </Grid>

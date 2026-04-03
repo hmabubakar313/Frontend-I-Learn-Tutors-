@@ -1,30 +1,63 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
-import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  Slide,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import { useMemo, useState } from "react";
 import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useFetcher, useNavigate } from "react-router-dom";
+import { useFetcher, useLocation, useNavigate } from "react-router-dom";
 import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import useFetcherDataError from "@/hooks/useFetcherDataError";
 import useFetcherDataSnackbar from "@/hooks/useFetcherDataSnackbar";
+import {
+  fileToBase64Upload,
+  parseApiError,
+  useAddChildToDraft,
+} from "@/hooks/useParentRegistration";
 import useSnackbar from "@/hooks/useSnackbar";
+import type { DraftExistingStudent } from "@/types/parent";
 import type { OTPDTO } from "@/types/user";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../../VerifyOTP";
+import { signupPath } from "../path";
 import AccountSetup from "./AccountSetup";
 import { stepFields } from "./config";
 import ProgressBar from "./ProgressBar";
 import StudentProfile from "./StudentProfile";
 import StudentVerification from "./StudentVerification";
-import { type StudentSignupFormType, studentSignupSchema } from "./schema";
+import {
+  parentChildStudentSignupSchema,
+  type StudentSignupFormType,
+  studentSignupSchema,
+} from "./schema";
 
 export default function StudentForm() {
+  const location = useLocation();
+  const parentFlowState = location.state as
+    | {
+        fromParentSignup?: boolean;
+        draftId?: string;
+      }
+    | undefined;
+  const isParentChildFlow = Boolean(parentFlowState?.fromParentSignup);
+  const parentDraftId = parentFlowState?.draftId ?? null;
+
   const signupForm = useForm({
-    resolver: zodResolver(studentSignupSchema),
+    resolver: zodResolver(
+      isParentChildFlow ? parentChildStudentSignupSchema : studentSignupSchema,
+    ),
     defaultValues: {
       username: "",
       stage: {
@@ -51,11 +84,13 @@ export default function StudentForm() {
   const { showSnackbar } = useSnackbar();
 
   const fetcher = useFetcher();
+  const { mutate: addChildToDraft, loading: addingChild } = useAddChildToDraft();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
   const [isOTPLoading, setIsOTPLoading] = useState(false);
+  const [showUnderAgeDisclaimer, setShowUnderAgeDisclaimer] = useState(false);
 
   const watchStepValues = useWatch({
     control: signupForm.control,
@@ -93,6 +128,69 @@ export default function StudentForm() {
 
   function validateCurrentStep() {
     return signupForm.trigger(stepFields[step]);
+  }
+
+  async function submitAsParentChildFlow() {
+    if (!parentDraftId) {
+      showSnackbar({
+        message: "Parent draft not found. Please restart parent registration step.",
+        AlertProps: { severity: "error" },
+      });
+      return;
+    }
+
+    try {
+      const values = signupForm.getValues();
+
+      let govIdUpload;
+      let profilePicUpload;
+
+      if (values.government_id instanceof File) {
+        govIdUpload = await fileToBase64Upload(values.government_id);
+      }
+
+      if (values.profile_picture instanceof File) {
+        profilePicUpload = await fileToBase64Upload(values.profile_picture);
+      }
+
+      const linkedStudent = await addChildToDraft(parentDraftId, {
+        username: values.username,
+        dob: values.dob || "",
+        stage: values.stage as any,
+        gender: values.gender as any,
+        country: values.country as any,
+        phoneData: values.phoneData as any,
+        accessibility_needs: (values.accessibility_needs || []).filter(Boolean) as string[],
+        learning_preferences: (values.learning_preferences || []).filter(Boolean) as string[],
+        email: values.email,
+        password: values.password,
+        government_id: govIdUpload,
+        profile_picture: profilePicUpload,
+      });
+
+      const childStudent: DraftExistingStudent = {
+        student_id: linkedStudent.student.student_id,
+        user_id: linkedStudent.student.user_id,
+        username: linkedStudent.student.username,
+        email: linkedStudent.student.email,
+        dob: values.dob || "",
+        stage: linkedStudent.student.stage,
+        gender: values.gender as any,
+        is_managed_account: linkedStudent.student.is_managed_account,
+      };
+
+      navigate(`/${signupPath.main}/${signupPath.parent}`, {
+        state: {
+          parentChildCreated: true,
+          childStudent,
+        },
+      });
+    } catch (error) {
+      showSnackbar({
+        message: parseApiError(error),
+        AlertProps: { severity: "error" },
+      });
+    }
   }
 
   async function handleNext() {
@@ -144,7 +242,22 @@ export default function StudentForm() {
     }
 
     validateCurrentStep().then((isValid) => {
-      if (!isValid) {
+      if (!isParentChildFlow && isValid) {
+        if ( step === 1) {
+          const dob = signupForm.getValues("dob");
+          const dobDate = dob ? new Date(dob) : null;
+          if (dobDate && !Number.isNaN(dobDate.getTime())) {
+            const now = new Date();
+            const age =
+              now.getFullYear() -
+              dobDate.getFullYear() -
+              (now < new Date(now.getFullYear(), dobDate.getMonth(), dobDate.getDate()) ? 1 : 0);
+
+            if (age < 16) {
+              setShowUnderAgeDisclaimer(true);
+            }
+          }
+        }
         return;
       }
 
@@ -166,11 +279,13 @@ export default function StudentForm() {
   useFetcherDataSnackbar({
     fetcher,
     onSuccess: () => {
-      navigate("/pricings");
+      if (!isParentChildFlow) {
+        navigate("/pricings");
+      }
     },
   });
 
-  const isActionInProgress = isOTPLoading || fetcher.state == "submitting";
+  const isActionInProgress = isOTPLoading || fetcher.state == "submitting" || addingChild;
   const isButtonDisabled = isActionInProgress || !isCurrentStepValid;
 
   return (
@@ -196,6 +311,9 @@ export default function StudentForm() {
               }}
               onClick={() => {
                 if (step == 1) {
+                  if (isParentChildFlow) {
+                    return navigate(`/${signupPath.main}/${signupPath.parent}`);
+                  }
                   return navigate("..");
                 }
 
@@ -214,7 +332,7 @@ export default function StudentForm() {
             </IconButton>
 
             <Typography fontWeight={600} variant="h5" fontSize={24}>
-              {t("auth:title")}
+              {isParentChildFlow ? "Register Child Student" : t("auth:title")}
             </Typography>
             <LanguageSwitcher />
           </Box>
@@ -234,7 +352,13 @@ export default function StudentForm() {
 
         <Box sx={{ textAlign: "center", mt: 4 }}>
           <Button
-            label={t(`auth:button.${step == 3 ? "submit" : "next"}`)}
+            label={
+              step == 3
+                ? isParentChildFlow
+                  ? "Create Child Account"
+                  : t("auth:button.submit")
+                : t("auth:button.next")
+            }
             variant="contained"
             sx={{ height: "45px", maxWidth: 390 }}
             fullWidth
@@ -254,6 +378,12 @@ export default function StudentForm() {
         onSuccess={() => {
           signupForm.setValue("isOtpVerified", true);
           setIsOtpDialogOpen(false);
+
+          if (isParentChildFlow) {
+            void submitAsParentChildFlow();
+            return;
+          }
+
           const formData = new FormData();
           Object.entries(signupForm.getValues()).forEach(([key, value]) => {
             if (value === undefined || value === null) return;
@@ -283,6 +413,35 @@ export default function StudentForm() {
           setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
         }}
       />
+
+      <Dialog
+        open={showUnderAgeDisclaimer}
+        onClose={() => setShowUnderAgeDisclaimer(false)}
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle>Parent Registration Required</DialogTitle>
+        <DialogContent>
+          <Typography>
+            Students under 16 years old must be registered by a parent or legal guardian.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            label="Go to Parent Signup"
+            variant="contained"
+            onClick={() => {
+              setShowUnderAgeDisclaimer(false);
+              navigate(`/${signupPath.main}/${signupPath.parent}`);
+            }}
+          />
+          <Button
+            label="Close"
+            variant="outlined"
+            onClick={() => setShowUnderAgeDisclaimer(false)}
+          />
+        </DialogActions>
+      </Dialog>
     </>
   );
 }

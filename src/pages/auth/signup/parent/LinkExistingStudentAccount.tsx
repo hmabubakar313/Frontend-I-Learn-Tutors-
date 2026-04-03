@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { Alert, Box, styled, Typography } from "@mui/material";
-import { useState } from "react";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import z from "zod";
@@ -32,7 +33,19 @@ const StyledStatusChip = styled(Box)<{
         : "rgba(248, 32, 29, 0.1)",
 }));
 
-export default function LinkExistingStudentAccount() {
+interface LinkExistingStudentAccountProps {
+  pendingEmails: string[];
+  onAddEmail: (email: string) => Promise<void>;
+  onRemoveEmail: (email: string) => void;
+  isLoading?: boolean;
+}
+
+export default function LinkExistingStudentAccount({
+  pendingEmails,
+  onAddEmail,
+  onRemoveEmail,
+  isLoading = false,
+}: LinkExistingStudentAccountProps) {
   const { t } = useTranslation();
 
   const { control, handleSubmit, reset } = useForm({
@@ -42,18 +55,14 @@ export default function LinkExistingStudentAccount() {
       }),
     ),
   });
-  const [successEmail, setSuccessEmail] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const successEmail = useMemo(() => {
+    if (!pendingEmails.length) return null;
+    return pendingEmails[pendingEmails.length - 1];
+  }, [pendingEmails]);
 
-  function onSubmit(data: { email: string }) {
-    setIsLoading(true);
-
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      setSuccessEmail(data.email);
-      reset({ email: "" });
-    }, 2000);
+  async function onSubmit(data: { email: string }) {
+    await onAddEmail(data.email.trim().toLowerCase());
+    reset({ email: "" });
   }
 
   return (
@@ -90,7 +99,7 @@ export default function LinkExistingStudentAccount() {
             fontSize={16}
             sx={(theme) => ({ color: theme.palette.primary.main })}
           >
-            ✓ {t("parent-signup:link.email.sent.message")}
+            ✓ Students will get the verification link after your registration is submitted successfully.
           </Typography>
           <Typography fontWeight={400} fontSize={14} color="#000000" mt={1}>
             <Trans
@@ -124,22 +133,32 @@ export default function LinkExistingStudentAccount() {
               label={!isLoading && t("parent-signup:button.send")}
               sx={{ height: 50, width: 136 }}
               type="submit"
-              loading={isLoading}
+              isLoading={isLoading}
             />
           </Box>
         </form>
 
-        <InvitationCards status="approved" />
-        <InvitationCards status="pending" />
+        {pendingEmails.map((email) => (
+          <InvitationCards
+            key={email}
+            email={email}
+            status="pending"
+            onRemove={() => onRemoveEmail(email)}
+          />
+        ))}
       </Box>
     </Box>
   );
 }
 
 export function InvitationCards({
+  email,
   status,
+  onRemove,
 }: {
+  email: string;
   status: "pending" | "approved";
+  onRemove?: () => void;
 }) {
   const { t } = useTranslation();
 
@@ -159,22 +178,12 @@ export function InvitationCards({
     >
       <Box>
         <Typography fontSize={16} fontWeight={600} color="#131313">
-          sarah.johnson@email.com
+          {email}
         </Typography>
         <Typography fontSize={14} fontWeight={500} color="#6C717A" mt={0.5}>
-          {t(
-            `parent-signup:${
-              status === "pending"
-                ? "student_account_request_sent.label"
-                : "student_account_linked_on.label"
-            }`,
-            {
-              date:
-                status === "pending"
-                  ? "Dec 28, 2025, 09:15 AM"
-                  : "Dec 29, 2025, 11:11 AM",
-            },
-          )}
+          {status === "pending"
+            ? "Verification link will be sent after successful registration submission."
+            : "Student is linked to this parent account."}
         </Typography>
       </Box>
       <StyledStatusChip status={status}>
@@ -188,6 +197,23 @@ export function InvitationCards({
           }.message`,
         )}
       </StyledStatusChip>
+      {onRemove && (
+        <Box
+          onClick={onRemove}
+          sx={{
+            width: 36,
+            height: 36,
+            borderRadius: "50%",
+            border: "1px solid #E7E7E7",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+          }}
+        >
+          <DeleteOutlineIcon fontSize="small" />
+        </Box>
+      )}
     </Box>
   );
 }

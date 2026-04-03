@@ -197,6 +197,34 @@ const appRoutes = (
       <Route path={appPath.STUDENT.CALENDAR} element={<CalendarBooking />} />
     </Route>
 
+    {/* Parent Routes */}
+    <Route element={<ProtectedRoute requiredRole="parent" />}>
+      <Route
+        path={appPath.PARENT.DASHBOARD}
+        lazy={() => import("@/pages/new/parent/dashboard")}
+      />
+      <Route
+        path={appPath.PARENT.TUTOR_UPDATES}
+        element={<div>Parent Tutor Updates</div>}
+      />
+      <Route
+        path={appPath.PARENT.PROGRESS_REPORTS}
+        element={<div>Parent Progress Reports</div>}
+      />
+      <Route
+        path={appPath.PARENT.SCHEDULE}
+        element={<div>Parent Schedule</div>}
+      />
+      <Route
+        path={appPath.PARENT.CHAT}
+        element={<div>Parent Chat</div>}
+      />
+      <Route
+        path={appPath.PARENT.ACCOUNT_BILLING}
+        element={<div>Parent Account Billing</div>}
+      />
+    </Route>
+
     {/* Old Admin Layout with new Layout  */}
     <Route element={<ProtectedRoute requiredRole="admin" />}>
       <Route path="/dashboard" element={<AdminOverview />} />

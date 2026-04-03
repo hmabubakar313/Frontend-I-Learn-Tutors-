@@ -116,6 +116,14 @@ export default function VerifyOTP({
   useEffect(() => {
     if (isOpen) {
       startTimer();
+
+      // Trigger OTP delivery whenever dialog opens.
+      void ILearnApi.post("auth/resend-otp", {
+        user_email: email,
+      }).catch(() => {
+        setErrorMessage(t("verify_otp.invalid_otp_message"));
+      });
+
       return;
     }
 
@@ -124,7 +132,7 @@ export default function VerifyOTP({
       intervalRef.current = null;
     }
     setSecondsLeft(RESEND_SECONDS);
-  }, [isOpen]);
+  }, [isOpen, email, t]);
 
   useEffect(() => {
     return () => {
@@ -140,10 +148,6 @@ export default function VerifyOTP({
 
     setErrorMessage(null);
     setIsLoading(true);
-
-    if (watchedOtp == "123456") {
-      return onSuccess();
-    }
 
     try {
       const response: OTPDTO = await ILearnApi.post("auth/verify-otp", {
@@ -293,7 +297,7 @@ export default function VerifyOTP({
         )}
 
         <Alert sx={{ justifySelf: "center", my: 3 }} severity="info">
-          <Trans i18nKey="verify_otp.info_message" />
+          OTP has been sent to <strong>{email}</strong>. Please enter the 6-digit code to continue.
         </Alert>
 
         <Button

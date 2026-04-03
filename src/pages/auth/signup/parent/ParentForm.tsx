@@ -1,13 +1,23 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { Box, IconButton, Slide, Typography, useTheme } from "@mui/material";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Outlet, useMatch, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useMatch, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import { isRTL } from "@/utils/new";
+import { useToast } from "@/hooks/use-toast";
+import {
+  useCheckUserExists,
+  fileToBase64Upload,
+  useCompleteParentDraft,
+  useLinkStudent,
+  useStartOrResumeDraft,
+  parseApiError,
+} from "@/hooks/useParentRegistration";
+import type { DraftExistingStudent, SelectOption } from "@/types/parent";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../../VerifyOTP";
 import { signupPath } from "../path";
@@ -35,52 +45,79 @@ export default function ParentForm() {
       },
       phoneData: undefined,
       government_id: null,
+      supporting_document: null,
       isOtpVerified: false,
+      confirm_legal_parent_or_guardian: false,
     },
     mode: "onChange",
   });
 
   const { t, i18n } = useTranslation(["common", "parent-signup"]);
   const navigate = useNavigate();
+  const location = useLocation();
   const theme = useTheme();
+  const { toast } = useToast();
 
+  // ========== STATE ==========
   const [step, setStep] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
-  const [linkingStep, setLinkingStep] = useState<1 | 2>(1);
+  const [linkingStep, setLinkingStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
+  const [draftId, setDraftId] = useState<string | null>(null);
+  const [linkedStudents, setLinkedStudents] = useState<DraftExistingStudent[]>([]);
+  const [pendingLinkEmails, setPendingLinkEmails] = useState<string[]>([]);
 
+  // ========== HOOKS ==========
+  const { mutate: startOrResumeDraft, loading: draftLoading, error: draftError } = useStartOrResumeDraft();
+  const { mutate: completeDraft, loading: completingDraft, error: completeError } = useCompleteParentDraft();
+  const { mutate: linkStudent, loading: linkingStudent, error: linkStudentError } = useLinkStudent();
+  const { mutate: checkUserExists, loading: checkingUser, error: checkUserError } = useCheckUserExists();
+
+  useEffect(() => {
+    const message = draftError || completeError || linkStudentError || checkUserError;
+    if (!message) return;
+
+    toast({
+      title: "Request Error",
+      description: message,
+      variant: "destructive",
+    });
+  }, [draftError, completeError, linkStudentError, checkUserError, toast]);
+
+  useEffect(() => {
+    const state = location.state as
+      | {
+          parentChildCreated?: boolean;
+          childStudent?: DraftExistingStudent;
+        }
+      | undefined;
+
+    if (!state?.parentChildCreated || !state.childStudent) return;
+
+    setLinkedStudents((prev) => {
+      if (prev.some((student) => student.user_id === state.childStudent?.user_id)) {
+        return prev;
+      }
+      return [state.childStudent!, ...prev];
+    });
+
+    setStep(2);
+    setLinkingStep(3);
+
+    toast({
+      title: "Child Account Linked",
+      description: `${state.childStudent.username} has been added to this parent registration.`,
+      variant: "default",
+    });
+
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location.pathname, location.state, navigate, toast]);
+
+  // ========== STEP WATCH & VALIDATION ==========
   const watchStepValues = useWatch({
     control: signupForm.control,
     name: stepFields[step],
   });
-
-  const steps = {
-    0: (
-      <ParentRoleSelection
-        signupForm={signupForm}
-        onNext={() => {
-          setDirection("left");
-          setStep(1);
-        }}
-      />
-    ),
-    1: <Profile signupForm={signupForm} />,
-    2: (
-      <StudentLinkingChoice
-        currentStep={linkingStep}
-        setCurrentStep={setLinkingStep}
-        onNo={() => {
-          navigate(`${signupPath.student}/create`);
-        }}
-        onNext={() => {
-          handleNext();
-        }}
-      />
-    ),
-    3: <Verification signupForm={signupForm} />,
-    4: <ConfirmationAndAccess />,
-    5: <div>Parent Step 5</div>,
-  };
 
   const isCurrentStepValid = useMemo(() => {
     if (step == 0) return;
@@ -118,9 +155,196 @@ export default function ParentForm() {
     return baseValid;
   }, [step, watchStepValues, signupForm, signupForm.formState.errors]);
 
+  // ========== HANDLERS ==========
+
+  /**
+   * Start fresh draft or resume existing when moving to step 2
+   */
+  const handleStartOrResumeDraftOnStep2 = useCallback(async () => {
+    try {
+      const formData = signupForm.getValues();
+
+      const result = await startOrResumeDraft({
+        username: formData.username,
+        email: formData.email,
+        password: formData.password,
+        confirm_password: formData.confirm_password,
+        country: formData.country as SelectOption,
+        phoneData: formData.phoneData as any,
+        isOtpVerified: true,
+      });
+
+      setDraftId(result.draft_id);
+      setLinkedStudents(result.existing_students || []);
+
+      setDirection("left");
+      setStep(2);
+    } catch (err) {
+      const errorMsg = parseApiError(err);
+      toast({
+        title: "Error",
+        description: errorMsg,
+        variant: "destructive",
+      });
+    }
+  }, [signupForm, startOrResumeDraft, toast]);
+
+  /**
+   * Complete parent registration
+   */
+  const handleCompleteRegistration = useCallback(async () => {
+    try {
+      if (!draftId) {
+        toast({
+          title: "Error",
+          description: "No draft found. Please start from the beginning.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const formData = signupForm.getValues();
+
+      // Convert files to base64
+      let govIdUpload = null;
+      let supportDocUpload = null;
+
+      if (formData.government_id) {
+        govIdUpload = await fileToBase64Upload(formData.government_id);
+      }
+
+      if (formData.supporting_document) {
+        supportDocUpload = await fileToBase64Upload(formData.supporting_document);
+      }
+
+      const completionResult = await completeDraft(draftId, {
+        parent_role: (formData.parent_role as any) || "other",
+        government_id: govIdUpload as any,
+        supporting_document: supportDocUpload as any,
+        confirm_legal_parent_or_guardian: formData.confirm_legal_parent_or_guardian === true,
+      });
+
+      // Send link requests for existing student emails collected during step 2.
+      if (completionResult.parent_id && pendingLinkEmails.length) {
+        await Promise.all(
+          pendingLinkEmails.map((studentEmail) =>
+            linkStudent({
+              parent_id: completionResult.parent_id,
+              student_email: studentEmail,
+            }),
+          ),
+        );
+      }
+
+      toast({
+        title: "Success!",
+        description: "Your parent account has been created successfully!",
+        variant: "default",
+      });
+
+      // Clear draft from storage
+      localStorage.removeItem("parent_draft_id");
+      sessionStorage.removeItem("parent_draft_id");
+
+      // Parent dashboard data should be accessed only after login.
+      setTimeout(() => navigate("/login"), 1200);
+    } catch (err) {
+      const errorMsg = parseApiError(err);
+      toast({
+        title: "Registration Error",
+        description: errorMsg,
+        variant: "destructive",
+      });
+    }
+  }, [draftId, signupForm, completeDraft, pendingLinkEmails, linkStudent, toast, navigate]);
+
+  const handleAddPendingEmail = useCallback(async (email: string) => {
+    if (!email) return;
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const parentEmail = signupForm.getValues("email")?.trim().toLowerCase();
+
+    if (normalizedEmail === parentEmail) {
+      toast({
+        title: "Invalid Student Email",
+        description: "You cannot link your own parent email as a student.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (pendingLinkEmails.includes(normalizedEmail)) {
+      toast({
+        title: "Already Added",
+        description: "This student email is already queued.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (linkedStudents.some((student) => student.email?.toLowerCase() === normalizedEmail)) {
+      toast({
+        title: "Already Linked",
+        description: "This student is already linked in the current draft.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const existsResult = await checkUserExists(normalizedEmail);
+
+      if (!existsResult.exists) {
+        toast({
+          title: "Student Not Found",
+          description: "Only registered student emails can be added.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      if ((existsResult.user_type || "").toLowerCase() !== "student") {
+        toast({
+          title: "Invalid User Type",
+          description: "Only registered student emails can be added.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      setPendingLinkEmails((prev) => [...prev, normalizedEmail]);
+
+      toast({
+        title: "Student Added",
+        description:
+          "Student will get a verification link after parent registration is successfully submitted.",
+        variant: "default",
+      });
+    } catch (error) {
+      toast({
+        title: "Validation Failed",
+        description: parseApiError(error),
+        variant: "destructive",
+      });
+    }
+  }, [signupForm, pendingLinkEmails, linkedStudents, checkUserExists, toast]);
+
+  const handleRemovePendingEmail = useCallback((email: string) => {
+    setPendingLinkEmails((prev) => prev.filter((item) => item !== email));
+    toast({
+      title: "Removed",
+      description: "Student email removed from pending requests.",
+      variant: "default",
+    });
+  }, [toast]);
+
+  const handleChildRemoved = useCallback((studentUserId: string) => {
+    setLinkedStudents((prev) => prev.filter((student) => student.user_id !== studentUserId));
+  }, []);
+
   function getSlideDirection(dir: "left" | "right") {
-    if (!isRTL(i18n.language)) return dir; // LTR (English)
-    return dir === "left" ? "right" : "left"; // RTL (Arabic)
+    if (!isRTL(i18n.language)) return dir;
+    return dir === "left" ? "right" : "left";
   }
 
   function validateCurrentStep() {
@@ -133,18 +357,15 @@ export default function ParentForm() {
       return;
     }
 
+    if (step == 1) {
+      // Moving to step 2, start/resume draft
+      handleStartOrResumeDraftOnStep2();
+      return;
+    }
+
     if (step == 4) {
-      navigate("/dashboard");
-      // signupForm.handleSubmit(
-      //   (data) => {
-      //     console.log("data", data);
-      //     alert("Form completed ready to be submitted!");
-      //     // submit to API here
-      //   },
-      //   () => {
-      //     // invalid submit
-      //   }
-      // )();
+      // Complete registration
+      handleCompleteRegistration();
       return;
     }
 
@@ -165,7 +386,7 @@ export default function ParentForm() {
 
     if (step == 2 && linkingStep > 1) {
       setDirection("right");
-      setLinkingStep((prev) => (prev - 1) as 1 | 2);
+      setLinkingStep((prev) => (prev - 1) as 1 | 2 | 3);
       return;
     }
 
@@ -181,6 +402,41 @@ export default function ParentForm() {
   if (createStudentPathMatch) {
     return <Outlet />;
   }
+
+  // ========== RENDER STEPS ==========
+  const steps = {
+    0: (
+      <ParentRoleSelection
+        signupForm={signupForm}
+        onNext={() => {
+          setDirection("left");
+          setStep(1);
+        }}
+      />
+    ),
+    1: <Profile signupForm={signupForm} />,
+    2: (
+      <StudentLinkingChoice
+        currentStep={linkingStep}
+        setCurrentStep={setLinkingStep}
+        draftId={draftId}
+        linkedStudents={linkedStudents}
+        onChildRemoved={handleChildRemoved}
+        pendingLinkEmails={pendingLinkEmails}
+        onAddPendingEmail={handleAddPendingEmail}
+        onRemovePendingEmail={handleRemovePendingEmail}
+        isLinkingEmail={checkingUser || linkingStudent}
+        onNext={() => {
+          handleNext();
+        }}
+      />
+    ),
+    3: <Verification signupForm={signupForm} />,
+    4: (
+      <ConfirmationAndAccess />
+    ),
+    5: <div>Parent Step 5</div>,
+  };
 
   return (
     <>
@@ -212,6 +468,7 @@ export default function ParentForm() {
                   },
                 }}
                 onClick={handleClose}
+                disabled={draftLoading || completingDraft}
               >
                 <ArrowBackIosNewRoundedIcon
                   sx={{
@@ -229,6 +486,7 @@ export default function ParentForm() {
               <LanguageSwitcher />
             </Box>
             {step != 0 && <ProgressBar step={step} />}
+
           </Box>
 
           <Slide
@@ -265,11 +523,14 @@ export default function ParentForm() {
               sx={{ height: "45px", maxWidth: 390 }}
               fullWidth
               onClick={handleNext}
-              disabled={!isCurrentStepValid}
+              disabled={!isCurrentStepValid || draftLoading || completingDraft}
+              isLoading={draftLoading || completingDraft}
             />
           </Box>
         )}
       </AuthWrapper>
+
+      {/* OTP Verification Modal */}
       <VerifyOTP
         isOpen={isOtpDialogOpen}
         email={signupForm.getValues("email")}
@@ -279,8 +540,7 @@ export default function ParentForm() {
         onSuccess={() => {
           signupForm.setValue("isOtpVerified", true);
           setIsOtpDialogOpen(false);
-          setDirection("left");
-          setStep((prev) => Math.min(prev + 1, 3) as 1 | 2 | 3);
+          void handleStartOrResumeDraftOnStep2();
         }}
       />
     </>
