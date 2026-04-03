@@ -6,8 +6,8 @@ import type {
   CompleteParentDraftRequest,
   CompleteParentDraftResponse,
   GetDraftByEmailResponse,
-  GetParentStudentsDashboardStatusResponse,
   GetLinkedStudentsResponse,
+  GetParentStudentsDashboardStatusResponse,
   LinkStudentRequest,
   LinkStudentResponse,
   ParentRegisterRequest,
@@ -78,10 +78,7 @@ class ParentApi {
    * Complete parent draft registration
    * POST /parent/draft/{draft_id}/complete
    */
-  async completeParentDraft(
-    draftId: string,
-    data: CompleteParentDraftRequest,
-  ) {
+  async completeParentDraft(draftId: string, data: CompleteParentDraftRequest) {
     return ILearnApi.post<CompleteParentDraftResponse>(
       `/parent/draft/${draftId}/complete`,
       data,

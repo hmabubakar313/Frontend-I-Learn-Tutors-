@@ -54,14 +54,8 @@ export const addChildToDraftSchema = z.object({
   email: z.string().email("form.invalid_email").optional().or(z.literal("")),
   password: z.string().optional().or(z.literal("")),
   // Files: optional, converted to base64 before sending
-  government_id: z
-    .instanceof(File)
-    .nullable()
-    .optional(),
-  profile_picture: z
-    .instanceof(File)
-    .nullable()
-    .optional(),
+  government_id: z.instanceof(File).nullable().optional(),
+  profile_picture: z.instanceof(File).nullable().optional(),
 });
 
 export type AddChildToDraftSchemaType = z.infer<typeof addChildToDraftSchema>;

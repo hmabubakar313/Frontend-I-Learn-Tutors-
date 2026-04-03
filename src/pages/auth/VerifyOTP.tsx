@@ -297,7 +297,8 @@ export default function VerifyOTP({
         )}
 
         <Alert sx={{ justifySelf: "center", my: 3 }} severity="info">
-          OTP has been sent to <strong>{email}</strong>. Please enter the 6-digit code to continue.
+          OTP has been sent to <strong>{email}</strong>. Please enter the
+          6-digit code to continue.
         </Alert>
 
         <Button

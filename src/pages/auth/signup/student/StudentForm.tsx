@@ -84,7 +84,8 @@ export default function StudentForm() {
   const { showSnackbar } = useSnackbar();
 
   const fetcher = useFetcher();
-  const { mutate: addChildToDraft, loading: addingChild } = useAddChildToDraft();
+  const { mutate: addChildToDraft, loading: addingChild } =
+    useAddChildToDraft();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
@@ -133,7 +134,8 @@ export default function StudentForm() {
   async function submitAsParentChildFlow() {
     if (!parentDraftId) {
       showSnackbar({
-        message: "Parent draft not found. Please restart parent registration step.",
+        message:
+          "Parent draft not found. Please restart parent registration step.",
         AlertProps: { severity: "error" },
       });
       return;
@@ -160,8 +162,12 @@ export default function StudentForm() {
         gender: values.gender as any,
         country: values.country as any,
         phoneData: values.phoneData as any,
-        accessibility_needs: (values.accessibility_needs || []).filter(Boolean) as string[],
-        learning_preferences: (values.learning_preferences || []).filter(Boolean) as string[],
+        accessibility_needs: (values.accessibility_needs || []).filter(
+          Boolean,
+        ) as string[],
+        learning_preferences: (values.learning_preferences || []).filter(
+          Boolean,
+        ) as string[],
         email: values.email,
         password: values.password,
         government_id: govIdUpload,
@@ -243,7 +249,7 @@ export default function StudentForm() {
 
     validateCurrentStep().then((isValid) => {
       if (!isParentChildFlow && isValid) {
-        if ( step === 1) {
+        if (step === 1) {
           const dob = signupForm.getValues("dob");
           const dobDate = dob ? new Date(dob) : null;
           if (dobDate && !Number.isNaN(dobDate.getTime())) {
@@ -251,7 +257,10 @@ export default function StudentForm() {
             const age =
               now.getFullYear() -
               dobDate.getFullYear() -
-              (now < new Date(now.getFullYear(), dobDate.getMonth(), dobDate.getDate()) ? 1 : 0);
+              (now <
+              new Date(now.getFullYear(), dobDate.getMonth(), dobDate.getDate())
+                ? 1
+                : 0);
 
             if (age < 16) {
               setShowUnderAgeDisclaimer(true);
@@ -285,7 +294,8 @@ export default function StudentForm() {
     },
   });
 
-  const isActionInProgress = isOTPLoading || fetcher.state == "submitting" || addingChild;
+  const isActionInProgress =
+    isOTPLoading || fetcher.state == "submitting" || addingChild;
   const isButtonDisabled = isActionInProgress || !isCurrentStepValid;
 
   return (
@@ -423,7 +433,8 @@ export default function StudentForm() {
         <DialogTitle>Parent Registration Required</DialogTitle>
         <DialogContent>
           <Typography>
-            Students under 16 years old must be registered by a parent or legal guardian.
+            Students under 16 years old must be registered by a parent or legal
+            guardian.
           </Typography>
         </DialogContent>
         <DialogActions>
