@@ -1,0 +1,15 @@
+{
+  "tabs.all": "Alle",
+  "tabs.pending": "Ausstehend",
+  "tabs.completed": "Abgeschlossen",
+  "button.ai_hint": "KI-Hinweis",
+  "button.upload": "Hochladen",
+  "key_stages": {
+    "stage_1": "Grundstufe 1",
+    "stage_2": "Grundstufe 2",
+    "stage_3": "Mittelstufe",
+    "stage_4": "Oberstufe",
+    "a_levels": "A-Levels",
+    "university": "Universität"
+  }
+}

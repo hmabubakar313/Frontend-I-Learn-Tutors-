@@ -1,0 +1,41 @@
+{
+    "title": "Bienvenido",
+    "subtitle": "Tu prueba gratuita de 3 días ha comenzado",
+    "trial_status": "Día {{current}}/{{total}}",
+    "trial_description": "Disfruta de acceso completo a hojas de trabajo de Early Years y ejemplos en otras categorías",
+    "button": {
+        "get_started": "Comenzar",
+        "active": "Activo",
+        "choose": "Elegir"
+    },
+    "plans": {
+        "Free": {
+            "title": "Gratis",
+            "description": "Prueba de 3 días",
+            "points": [
+                "30 hojas de trabajo por día",
+                "Juegos de Early Years desbloqueados",
+                "Rastreador de progreso básico"
+            ]
+        },
+        "Premium": {
+            "title": "Premium",
+            "description": "Popular",
+            "points": [
+                "30 hojas de trabajo/mes",
+                "200 monedas/mes",
+                "Soporte prioritario"
+            ]
+        },
+        "Yearly": {
+            "title": "Anual",
+            "description": "Mejor valor",
+            "points": [
+                "400 hojas de trabajo/año",
+                "500 monedas/mes"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/mes"
+}

@@ -1,0 +1,15 @@
+{
+  "tabs.all": "Todos",
+  "tabs.pending": "Pendiente",
+  "tabs.completed": "Completado",
+  "button.ai_hint": "Pista de IA",
+  "button.upload": "Subir",
+  "key_stages": {
+    "stage_1": "Clave Etapa 1",
+    "stage_2": "Clave Etapa 2",
+    "stage_3": "Clave Etapa 3",
+    "stage_4": "Clave Etapa 4",
+    "a_levels": "Niveles A",
+    "university": "Universidad"
+  }
+}

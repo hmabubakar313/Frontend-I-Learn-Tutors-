@@ -1,0 +1,19 @@
+{
+    "title": "Interaktive Lektion",
+    "lessons":{
+        "math_worksheet": "Mathematische Arbeitsblätter",
+        "math_worksheet_label":"Algebraübungsaufgaben",
+        "reading_materials": "Lesematerialien",
+        "reading_materials_label":"Umfassende Lesetexte",
+        "Chemistry_guide":"Chemie-Leitfaden",
+        "Chemistry_guide_label":"Chemische Konzepte erläutert",
+        "visual_learning":"Visuelles Lernen",
+        "visual_learning_label":"Diagramme & Infografiken",
+        "science_labs":"Wissenschaftliche Labore",
+        "science_labs_label":"Virtuelle Experimente",
+        "history":"Geschichte",
+        "history_label":"Zusammenfassungen der Weltgeschichte",
+        "microbial_worksheets":"Mikrobiologische Arbeitsblätter",
+        "microbial_worksheets_label":"Mikrobiologie-Übungen"
+    }
+}

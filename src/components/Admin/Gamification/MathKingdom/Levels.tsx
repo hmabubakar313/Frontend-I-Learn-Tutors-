@@ -18,7 +18,7 @@ const LevelsPage = ({ stage, setStage }: Props) => {
   const [loading, setLoading] = useState(true);
 
   const [creating, setCreating] = useState(false);
-  const [levelNo, setLevelNo] = useState<number>(1);
+  const [deleting, setDeleting] = useState(false);
 
   const getGameLevels = () => {
     setLoading(true);
@@ -37,16 +37,9 @@ const LevelsPage = ({ stage, setStage }: Props) => {
     getGameLevels();
   }, [stage, level]);
 
-  const addNewLevel = () => {
-    if (!levelNo) {
-      toast.error("Level number is Required!");
-      return;
-    }
-
+  const addOneLevel = () => {
     mathKingdomService
-      .addGameLevel(stage._id, {
-        level: levelNo,
-      })
+      .addOneLevel(stage._id)
       .then((data) => {
         toast.success(data.message);
         getGameLevels();
@@ -58,14 +51,18 @@ const LevelsPage = ({ stage, setStage }: Props) => {
       });
   };
 
-  const handleSetCreating = () => {
-    if (levels.length > 0) {
-      const maxLevel = [...levels].sort((a, b) => b.level - a.level)[0].level;
-      setLevelNo(maxLevel + 1);
-    } else {
-      setLevelNo(1);
-    }
-    setCreating(true);
+  const deleteOneLevel = () => {
+    mathKingdomService
+      .deleteOneLevel(stage._id)
+      .then((data) => {
+        toast.success(data.message);
+        getGameLevels();
+        setDeleting(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        toast.error(err.error || err.detail?.[0]?.msg);
+      });
   };
 
   if (level) {
@@ -84,12 +81,19 @@ const LevelsPage = ({ stage, setStage }: Props) => {
             <span className="text-blue-500">{stage.name}</span> Levels
           </h1>
         </div>
-        <div className="mt-4">
+        <div className="mt-4 flex gap-4 flex-wrap">
           <button
-            onClick={() => handleSetCreating()}
+            onClick={() => setCreating(true)}
             className="inline-flex items-center justify-center px-3 py-2 rounded bg-green-500 text-white whitespace-nowrap gap-2"
           >
-            <FaEdit size={18} /> <span>Add new Level</span>
+            <FaEdit size={18} /> <span>Add one Level</span>
+          </button>
+
+          <button
+            onClick={() => setDeleting(true)}
+            className="inline-flex items-center justify-center px-3 py-2 rounded bg-green-500 text-white whitespace-nowrap gap-2"
+          >
+            <FaEdit size={18} /> <span>Delete one Level</span>
           </button>
         </div>
         <div className="mt-4 w-full flex gap-4 flex-wrap">
@@ -131,20 +135,60 @@ const LevelsPage = ({ stage, setStage }: Props) => {
                   </button>
                 </div>
 
-                <div className="py-4">
-                  <div className="text-center">
-                    <label className="text-lg font-semibold">
-                      Level Number: {levelNo}
-                    </label>
+                <div className="py-4 text-center">
+                  <div className="mb-3 block font-medium text-xl">
+                    Are you sure?
+                  </div>
+                  <div className="block font-medium text-base">
+                    You want to add a new Level at the end?
                   </div>
                 </div>
 
                 <div className="flex justify-center sticky bottom-0 bg-white pt-4 border-t">
                   <button
-                    onClick={() => addNewLevel()}
+                    onClick={() => addOneLevel()}
                     className="bg-blue-600 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-semibold text-base sm:text-lg"
                   >
                     Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {deleting && (
+          <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-[5000] p-2 sm:p-4">
+            <div className="bg-white rounded-lg max-w-xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border-2 border-gray-200">
+              <div className="p-4 bg-white">
+                <div className="relative bg-white border-b">
+                  <h2 className="text-xl sm:text-2xl font-medium text-gray-900 pb-2 leading-tight text-center">
+                    Delete last Level
+                  </h2>
+                  <button
+                    onClick={() => setDeleting(false)}
+                    className="absolute top-0 right-0 hover:text-gray-600 bg-red-100 text-2xl sm:text-3xl font-bold p-2 text-red-500 hover:bg-red-200 rounded-full transition-colors flex-shrink-0"
+                  >
+                    <FiX size={22} className="text-red-500" />
+                  </button>
+                </div>
+
+                <div className="py-4 text-center">
+                  <div className="mb-3 block font-medium text-xl">
+                    Are you sure?
+                  </div>
+                  <div className="block font-medium text-base">
+                    You want to delete the last Level. All questions related to
+                    this level will be deleted. This process can't be undone.
+                  </div>
+                </div>
+
+                <div className="flex justify-center sticky bottom-0 bg-white pt-4 border-t">
+                  <button
+                    onClick={() => deleteOneLevel()}
+                    className="bg-blue-600 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-red-700 transition-colors font-semibold text-base sm:text-lg"
+                  >
+                    Confirm
                   </button>
                 </div>
               </div>

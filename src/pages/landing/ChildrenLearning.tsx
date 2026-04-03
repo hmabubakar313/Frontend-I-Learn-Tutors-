@@ -1,15 +1,17 @@
 import { useGSAP } from "@gsap/react";
 import { Box, Container } from "@mui/material";
 import gsap from "gsap";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Stage3Icon from "@/assets/icons/avatar/stage-3.svg?react";
 import Button from "@/components/new/Button";
+import ContactForm from "./ContactForm";
 import Typography from "./Typography";
 
 export default function ChildrenLearning() {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  const [openTalkAdvisorForm, setOpenTalkAdvisorForm] = useState(false);
 
   useGSAP(
     () => {
@@ -55,112 +57,121 @@ export default function ChildrenLearning() {
   );
 
   return (
-    <Box sx={{ pt: "60px", bgcolor: "#FFF8F6" }} ref={containerRef}>
-      <Container maxWidth="xl">
-        <Box
-          className="children-learning-card"
-          sx={{
-            bgcolor: "#FF9F01",
-            borderRadius: "60px",
-            py: "40px",
-            px: "10px",
-            border: "1px solid #E7E7E7",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            mb: { xs: "20px", md: 0 },
-          }}
-        >
-          <Box sx={{ maxWidth: "990px", width: "100%" }}>
-            <Typography
-              className="children-learning-title"
-              sx={{ color: "#fff" }}
-              fontSize={{ xs: 24, md: 44 }}
-              textAlign="center"
-            >
-              {t("landing:children-learning.title")}
-            </Typography>
-            <Typography
-              className="children-learning-description"
-              sx={{ color: "#fff" }}
-              fontSize={{ xs: 18, md: 24 }}
-              fontWeight={600}
-              textAlign="center"
-            >
-              {t("landing:children-learning.description")}
-            </Typography>
+    <>
+      <Box sx={{ pt: "60px", bgcolor: "#FFF8F6" }} ref={containerRef}>
+        <Container maxWidth="xl">
+          <Box
+            className="children-learning-card"
+            sx={{
+              bgcolor: "#FF9F01",
+              borderRadius: "60px",
+              py: "40px",
+              px: "10px",
+              border: "1px solid #E7E7E7",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              mb: { xs: "20px", md: 0 },
+            }}
+          >
+            <Box sx={{ maxWidth: "990px", width: "100%" }}>
+              <Typography
+                className="children-learning-title"
+                sx={{ color: "#fff" }}
+                fontSize={{ xs: 24, md: 44 }}
+                textAlign="center"
+              >
+                {t("landing:children-learning.title")}
+              </Typography>
+              <Typography
+                className="children-learning-description"
+                sx={{ color: "#fff" }}
+                fontSize={{ xs: 18, md: 24 }}
+                fontWeight={600}
+                textAlign="center"
+              >
+                {t("landing:children-learning.description")}
+              </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "17px",
-                mt: "40px",
-                flexDirection: { xs: "column", md: "row" },
-              }}
-            >
-              <Button
-                className="children-learning-btn"
-                label={t("landing:children-learning.button.start-trial")}
-                variant="contained"
+              <Box
                 sx={{
-                  maxWidth: { xs: "100%", md: 305 },
-                  fontSize: 20,
-                  fontWeight: 600,
-                  whiteSpace: "nowrap",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "17px",
+                  mt: "40px",
+                  flexDirection: { xs: "column", md: "row" },
                 }}
-                fullWidth
-              />
-              <Button
-                className="children-learning-btn"
-                label={t("landing:children-learning.button.talk-advisor")}
-                variant="contained"
-                sx={{
-                  maxWidth: { xs: "100%", md: 305 },
-                  fontSize: 20,
-                  fontWeight: 600,
-                  whiteSpace: "nowrap",
-                  bgcolor: "#A168BE",
-                }}
-                fullWidth
-              />
-            </Box>
+              >
+                <Button
+                  className="children-learning-btn"
+                  label={t("landing:children-learning.button.start-trial")}
+                  variant="contained"
+                  sx={{
+                    maxWidth: { xs: "100%", md: 305 },
+                    fontSize: 20,
+                    fontWeight: 600,
+                    whiteSpace: "nowrap",
+                  }}
+                  fullWidth
+                />
+                <Button
+                  className="children-learning-btn"
+                  label={t("landing:children-learning.button.talk-advisor")}
+                  variant="contained"
+                  onClick={() => setOpenTalkAdvisorForm(true)}
+                  sx={{
+                    maxWidth: { xs: "100%", md: 305 },
+                    fontSize: 20,
+                    fontWeight: 600,
+                    whiteSpace: "nowrap",
+                    bgcolor: "#A168BE",
+                    "&:hover": { bgcolor: "#8b52a1" },
+                  }}
+                  fullWidth
+                />
+              </Box>
 
-            <Typography
-              className="children-learning-subscription"
-              sx={{ color: "#fff" }}
-              fontSize={18}
-              fontWeight={600}
-              textAlign="center"
-              mt="20px"
-            >
-              {t("landing:children-learning.subscription.label")}
-            </Typography>
-            <Box
-              className="children-learning-icon"
-              sx={{
-                display: { xs: "flex", md: "none" },
-                justifyContent: "center",
-              }}
-            >
-              <Stage3Icon width={200} height={200} />
+              <Typography
+                className="children-learning-subscription"
+                sx={{ color: "#fff" }}
+                fontSize={18}
+                fontWeight={600}
+                textAlign="center"
+                mt="20px"
+              >
+                {t("landing:children-learning.subscription.label")}
+              </Typography>
+              <Box
+                className="children-learning-icon"
+                sx={{
+                  display: { xs: "flex", md: "none" },
+                  justifyContent: "center",
+                }}
+              >
+                <Stage3Icon width={200} height={200} />
+              </Box>
             </Box>
           </Box>
-        </Box>
 
-        <Box
-          className="children-learning-icon"
-          sx={{
-            display: { xs: "none", md: "flex" },
-            justifyContent: "flex-end",
-            mt: "-130px",
-            mb: "-30px",
-          }}
-        >
-          <Stage3Icon width={200} height={200} />
-        </Box>
-      </Container>
-    </Box>
+          <Box
+            className="children-learning-icon"
+            sx={{
+              display: { xs: "none", md: "flex" },
+              justifyContent: "flex-end",
+              mt: "-130px",
+              width: "fit-content",
+              ml: "auto",
+            }}
+          >
+            <Stage3Icon width={200} height={200} />
+          </Box>
+        </Container>
+      </Box>
+      <ContactForm
+        isOpen={openTalkAdvisorForm}
+        onClose={() => setOpenTalkAdvisorForm(false)}
+      />
+    </>
   );
 }

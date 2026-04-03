@@ -1,0 +1,23 @@
+{
+  "little_learners_title": "Kleine Lerner",
+  "tabs.all": "Alle",
+  "tabs.English": "Englisch",
+  "tabs.History": "Geschichte",
+  "tabs.Maths": "Mathematik",
+  "tabs.Science": "Naturwissenschaften",
+  "key_stages": {
+    "stage_1": "Schlüsselphase 1",
+    "stage_2": "Schlüsselphase 2",
+    "stage_3": "Schlüsselphase 3",
+    "stage_4": "Schlüsselphase 4",
+    "a_levels": "A-Level",
+    "university": "Universität"
+  },
+  "topics": {
+    "A_to_Z_Alphabets": "A bis Z Alphabet",
+    "Number_Tracing": "Zahlenverfolgung",
+    "Shape_Matching": "Formenvergleich",
+    "Puzzles_for_Kids": "Rätsel für Kinder"
+  },
+  "age": "Alter"
+}
