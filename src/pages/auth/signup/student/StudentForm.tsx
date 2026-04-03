@@ -255,10 +255,10 @@ export default function StudentForm() {
 
             if (age < 16) {
               setShowUnderAgeDisclaimer(true);
+              return;
             }
           }
         }
-        return;
       }
 
       setDirection("left");
