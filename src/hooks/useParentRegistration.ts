@@ -7,8 +7,8 @@ import type {
   CompleteParentDraftRequest,
   CompleteParentDraftResponse,
   GetDraftByEmailResponse,
-  GetParentStudentsDashboardStatusResponse,
   GetLinkedStudentsResponse,
+  GetParentStudentsDashboardStatusResponse,
   LinkStudentRequest,
   LinkStudentResponse,
   ParentRegisterRequest,
@@ -20,11 +20,7 @@ import type {
 } from "@/types/parent";
 
 function unwrapApiResponse<T>(response: T | { data: T }): T {
-  if (
-    typeof response === "object" &&
-    response !== null &&
-    "data" in response
-  ) {
+  if (typeof response === "object" && response !== null && "data" in response) {
     return (response as { data: T }).data;
   }
   return response as T;
@@ -208,10 +204,7 @@ export function useCompleteParentDraft() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const mutate = async (
-    draftId: string,
-    data: CompleteParentDraftRequest,
-  ) => {
+  const mutate = async (draftId: string, data: CompleteParentDraftRequest) => {
     setLoading(true);
     setError(null);
     try {
@@ -338,14 +331,16 @@ export function useGetLinkedStudents() {
 export function useGetParentStudentsDashboardStatus() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<GetParentStudentsDashboardStatusResponse | null>(null);
+  const [data, setData] =
+    useState<GetParentStudentsDashboardStatusResponse | null>(null);
 
   const query = useCallback(async (parentId: string) => {
     setLoading(true);
     setError(null);
     try {
       const response = await parentApi.getStudentsDashboardStatus(parentId);
-      const result = unwrapApiResponse<GetParentStudentsDashboardStatusResponse>(response);
+      const result =
+        unwrapApiResponse<GetParentStudentsDashboardStatusResponse>(response);
       setData(result);
       return result;
     } catch (err) {

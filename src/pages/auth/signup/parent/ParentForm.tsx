@@ -7,17 +7,17 @@ import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useMatch, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
-import { isRTL } from "@/utils/new";
 import { useToast } from "@/hooks/use-toast";
 import {
-  useCheckUserExists,
   fileToBase64Upload,
+  parseApiError,
+  useCheckUserExists,
   useCompleteParentDraft,
   useLinkStudent,
   useStartOrResumeDraft,
-  parseApiError,
 } from "@/hooks/useParentRegistration";
 import type { DraftExistingStudent, SelectOption } from "@/types/parent";
+import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../../VerifyOTP";
 import { signupPath } from "../path";
@@ -64,17 +64,36 @@ export default function ParentForm() {
   const [direction, setDirection] = useState<"left" | "right">("left");
   const [isOtpDialogOpen, setIsOtpDialogOpen] = useState(false);
   const [draftId, setDraftId] = useState<string | null>(null);
-  const [linkedStudents, setLinkedStudents] = useState<DraftExistingStudent[]>([]);
+  const [linkedStudents, setLinkedStudents] = useState<DraftExistingStudent[]>(
+    [],
+  );
   const [pendingLinkEmails, setPendingLinkEmails] = useState<string[]>([]);
 
   // ========== HOOKS ==========
-  const { mutate: startOrResumeDraft, loading: draftLoading, error: draftError } = useStartOrResumeDraft();
-  const { mutate: completeDraft, loading: completingDraft, error: completeError } = useCompleteParentDraft();
-  const { mutate: linkStudent, loading: linkingStudent, error: linkStudentError } = useLinkStudent();
-  const { mutate: checkUserExists, loading: checkingUser, error: checkUserError } = useCheckUserExists();
+  const {
+    mutate: startOrResumeDraft,
+    loading: draftLoading,
+    error: draftError,
+  } = useStartOrResumeDraft();
+  const {
+    mutate: completeDraft,
+    loading: completingDraft,
+    error: completeError,
+  } = useCompleteParentDraft();
+  const {
+    mutate: linkStudent,
+    loading: linkingStudent,
+    error: linkStudentError,
+  } = useLinkStudent();
+  const {
+    mutate: checkUserExists,
+    loading: checkingUser,
+    error: checkUserError,
+  } = useCheckUserExists();
 
   useEffect(() => {
-    const message = draftError || completeError || linkStudentError || checkUserError;
+    const message =
+      draftError || completeError || linkStudentError || checkUserError;
     if (!message) return;
 
     toast({
@@ -95,7 +114,9 @@ export default function ParentForm() {
     if (!state?.parentChildCreated || !state.childStudent) return;
 
     setLinkedStudents((prev) => {
-      if (prev.some((student) => student.user_id === state.childStudent?.user_id)) {
+      if (
+        prev.some((student) => student.user_id === state.childStudent?.user_id)
+      ) {
         return prev;
       }
       return [state.childStudent!, ...prev];
@@ -214,14 +235,17 @@ export default function ParentForm() {
       }
 
       if (formData.supporting_document) {
-        supportDocUpload = await fileToBase64Upload(formData.supporting_document);
+        supportDocUpload = await fileToBase64Upload(
+          formData.supporting_document,
+        );
       }
 
       const completionResult = await completeDraft(draftId, {
         parent_role: (formData.parent_role as any) || "other",
         government_id: govIdUpload as any,
         supporting_document: supportDocUpload as any,
-        confirm_legal_parent_or_guardian: formData.confirm_legal_parent_or_guardian === true,
+        confirm_legal_parent_or_guardian:
+          formData.confirm_legal_parent_or_guardian === true,
       });
 
       // Send link requests for existing student emails collected during step 2.
@@ -256,90 +280,110 @@ export default function ParentForm() {
         variant: "destructive",
       });
     }
-  }, [draftId, signupForm, completeDraft, pendingLinkEmails, linkStudent, toast, navigate]);
+  }, [
+    draftId,
+    signupForm,
+    completeDraft,
+    pendingLinkEmails,
+    linkStudent,
+    toast,
+    navigate,
+  ]);
 
-  const handleAddPendingEmail = useCallback(async (email: string) => {
-    if (!email) return;
+  const handleAddPendingEmail = useCallback(
+    async (email: string) => {
+      if (!email) return;
 
-    const normalizedEmail = email.trim().toLowerCase();
-    const parentEmail = signupForm.getValues("email")?.trim().toLowerCase();
+      const normalizedEmail = email.trim().toLowerCase();
+      const parentEmail = signupForm.getValues("email")?.trim().toLowerCase();
 
-    if (normalizedEmail === parentEmail) {
-      toast({
-        title: "Invalid Student Email",
-        description: "You cannot link your own parent email as a student.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (pendingLinkEmails.includes(normalizedEmail)) {
-      toast({
-        title: "Already Added",
-        description: "This student email is already queued.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (linkedStudents.some((student) => student.email?.toLowerCase() === normalizedEmail)) {
-      toast({
-        title: "Already Linked",
-        description: "This student is already linked in the current draft.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      const existsResult = await checkUserExists(normalizedEmail);
-
-      if (!existsResult.exists) {
+      if (normalizedEmail === parentEmail) {
         toast({
-          title: "Student Not Found",
-          description: "Only registered student emails can be added.",
+          title: "Invalid Student Email",
+          description: "You cannot link your own parent email as a student.",
           variant: "destructive",
         });
         return;
       }
 
-      if ((existsResult.user_type || "").toLowerCase() !== "student") {
+      if (pendingLinkEmails.includes(normalizedEmail)) {
         toast({
-          title: "Invalid User Type",
-          description: "Only registered student emails can be added.",
+          title: "Already Added",
+          description: "This student email is already queued.",
           variant: "destructive",
         });
         return;
       }
 
-      setPendingLinkEmails((prev) => [...prev, normalizedEmail]);
+      if (
+        linkedStudents.some(
+          (student) => student.email?.toLowerCase() === normalizedEmail,
+        )
+      ) {
+        toast({
+          title: "Already Linked",
+          description: "This student is already linked in the current draft.",
+          variant: "destructive",
+        });
+        return;
+      }
 
+      try {
+        const existsResult = await checkUserExists(normalizedEmail);
+
+        if (!existsResult.exists) {
+          toast({
+            title: "Student Not Found",
+            description: "Only registered student emails can be added.",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        if ((existsResult.user_type || "").toLowerCase() !== "student") {
+          toast({
+            title: "Invalid User Type",
+            description: "Only registered student emails can be added.",
+            variant: "destructive",
+          });
+          return;
+        }
+
+        setPendingLinkEmails((prev) => [...prev, normalizedEmail]);
+
+        toast({
+          title: "Student Added",
+          description:
+            "Student will get a verification link after parent registration is successfully submitted.",
+          variant: "default",
+        });
+      } catch (error) {
+        toast({
+          title: "Validation Failed",
+          description: parseApiError(error),
+          variant: "destructive",
+        });
+      }
+    },
+    [signupForm, pendingLinkEmails, linkedStudents, checkUserExists, toast],
+  );
+
+  const handleRemovePendingEmail = useCallback(
+    (email: string) => {
+      setPendingLinkEmails((prev) => prev.filter((item) => item !== email));
       toast({
-        title: "Student Added",
-        description:
-          "Student will get a verification link after parent registration is successfully submitted.",
+        title: "Removed",
+        description: "Student email removed from pending requests.",
         variant: "default",
       });
-    } catch (error) {
-      toast({
-        title: "Validation Failed",
-        description: parseApiError(error),
-        variant: "destructive",
-      });
-    }
-  }, [signupForm, pendingLinkEmails, linkedStudents, checkUserExists, toast]);
-
-  const handleRemovePendingEmail = useCallback((email: string) => {
-    setPendingLinkEmails((prev) => prev.filter((item) => item !== email));
-    toast({
-      title: "Removed",
-      description: "Student email removed from pending requests.",
-      variant: "default",
-    });
-  }, [toast]);
+    },
+    [toast],
+  );
 
   const handleChildRemoved = useCallback((studentUserId: string) => {
-    setLinkedStudents((prev) => prev.filter((student) => student.user_id !== studentUserId));
+    setLinkedStudents((prev) =>
+      prev.filter((student) => student.user_id !== studentUserId),
+    );
   }, []);
 
   function getSlideDirection(dir: "left" | "right") {
@@ -432,9 +476,7 @@ export default function ParentForm() {
       />
     ),
     3: <Verification signupForm={signupForm} />,
-    4: (
-      <ConfirmationAndAccess />
-    ),
+    4: <ConfirmationAndAccess />,
     5: <div>Parent Step 5</div>,
   };
 
@@ -486,7 +528,6 @@ export default function ParentForm() {
               <LanguageSwitcher />
             </Box>
             {step != 0 && <ProgressBar step={step} />}
-
           </Box>
 
           <Slide

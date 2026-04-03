@@ -1,3 +1,4 @@
+import { Delete as DeleteIcon } from "@mui/icons-material";
 import {
   Alert,
   Box,
@@ -15,15 +16,14 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { Delete as DeleteIcon } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 import Button from "@/components/new/Button";
 import { useToast } from "@/hooks/use-toast";
 import {
+  parseApiError,
   useGetParentStudentsDashboardStatus,
   useLinkStudent,
   useUnlinkStudent,
-  parseApiError,
 } from "@/hooks/useParentRegistration";
 
 interface LinkedStudentsProps {
@@ -37,7 +37,9 @@ interface LinkedStudentsProps {
  * - Link new student by email
  * - Unlink student with confirmation
  */
-export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProps) {
+export default function LinkedStudentsDashboard({
+  parentId,
+}: LinkedStudentsProps) {
   const { toast } = useToast();
 
   // State
@@ -51,10 +53,16 @@ export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProp
     data: studentsData,
     loading: fetching,
   } = useGetParentStudentsDashboardStatus();
-  const { mutate: linkStudent, loading: linking, error: linkError } =
-    useLinkStudent();
-  const { mutate: unlinkStudent, loading: unlinking, error: unlinkError } =
-    useUnlinkStudent();
+  const {
+    mutate: linkStudent,
+    loading: linking,
+    error: linkError,
+  } = useLinkStudent();
+  const {
+    mutate: unlinkStudent,
+    loading: unlinking,
+    error: unlinkError,
+  } = useUnlinkStudent();
 
   // Load students on mount
   useEffect(() => {
@@ -129,7 +137,14 @@ export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProp
   return (
     <Card>
       <CardContent>
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            mb: 3,
+          }}
+        >
           <Typography variant="h6">Linked Students</Typography>
           <Button
             label="Link New Student"
@@ -140,8 +155,16 @@ export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProp
         </Box>
 
         {/* Error Alerts */}
-        {linkError && <Alert severity="error" sx={{ mb: 2 }}>{linkError}</Alert>}
-        {unlinkError && <Alert severity="error" sx={{ mb: 2 }}>{unlinkError}</Alert>}
+        {linkError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {linkError}
+          </Alert>
+        )}
+        {unlinkError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {unlinkError}
+          </Alert>
+        )}
 
         {/* Loading State */}
         {fetching && (
@@ -188,11 +211,21 @@ export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProp
             }}
           >
             <Typography fontWeight={700}>Summary</Typography>
-            <Typography variant="body2">Total linked: {studentsData.summary.total_linked}</Typography>
-            <Typography variant="body2">Active accounts: {studentsData.summary.active_accounts}</Typography>
-            <Typography variant="body2">Trial accounts: {studentsData.summary.trial_accounts}</Typography>
-            <Typography variant="body2">Expired trials: {studentsData.summary.expired_trials}</Typography>
-            <Typography variant="body2">Managed accounts: {studentsData.summary.managed_accounts}</Typography>
+            <Typography variant="body2">
+              Total linked: {studentsData.summary.total_linked}
+            </Typography>
+            <Typography variant="body2">
+              Active accounts: {studentsData.summary.active_accounts}
+            </Typography>
+            <Typography variant="body2">
+              Trial accounts: {studentsData.summary.trial_accounts}
+            </Typography>
+            <Typography variant="body2">
+              Expired trials: {studentsData.summary.expired_trials}
+            </Typography>
+            <Typography variant="body2">
+              Managed accounts: {studentsData.summary.managed_accounts}
+            </Typography>
           </Box>
         )}
 
@@ -212,8 +245,8 @@ export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProp
         <DialogContent>
           <Box sx={{ pt: 2, display: "flex", flexDirection: "column", gap: 2 }}>
             <Typography variant="body2">
-              Enter the email address of the student you want to link to your account.
-              They will receive a verification email.
+              Enter the email address of the student you want to link to your
+              account. They will receive a verification email.
             </Typography>
             <TextField
               label="Student Email"
@@ -248,8 +281,9 @@ export default function LinkedStudentsDashboard({ parentId }: LinkedStudentsProp
         <DialogTitle>Unlink Student</DialogTitle>
         <DialogContent>
           <Typography>
-            Are you sure you want to unlink this student from your account? They will
-            no longer appear in your student list, but their account will remain active.
+            Are you sure you want to unlink this student from your account? They
+            will no longer appear in your student list, but their account will
+            remain active.
           </Typography>
         </DialogContent>
         <DialogActions>

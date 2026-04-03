@@ -1,15 +1,12 @@
-import {
-  Alert,
-  Box,
-  Card,
-  CircularProgress,
-  Typography,
-} from "@mui/material";
+import { Alert, Box, Card, CircularProgress, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "@/components/new/Button";
 import { useToast } from "@/hooks/use-toast";
-import { useVerifyStudentLink, parseApiError } from "@/hooks/useParentRegistration";
+import {
+  parseApiError,
+  useVerifyStudentLink,
+} from "@/hooks/useParentRegistration";
 
 /**
  * VerifyParentLink - Page for verifying parent-student link via email token
@@ -96,8 +93,8 @@ export default function VerifyParentLink() {
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <Alert severity="error">{error}</Alert>
             <Typography variant="body2">
-              This link may have expired or already been used. Please try linking again
-              from your parent dashboard.
+              This link may have expired or already been used. Please try
+              linking again from your parent dashboard.
             </Typography>
             <Button
               label="Go to Login"

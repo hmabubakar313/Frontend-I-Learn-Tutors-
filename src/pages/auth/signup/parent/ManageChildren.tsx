@@ -1,7 +1,6 @@
 import { Delete as DeleteIcon } from "@mui/icons-material";
 import {
   Box,
-  Button as MuiButton,
   Card,
   Dialog,
   DialogActions,
@@ -11,18 +10,19 @@ import {
   List,
   ListItem,
   ListItemText,
+  Button as MuiButton,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { signupPath } from "../path";
 import { useToast } from "@/hooks/use-toast";
 import {
   parseApiError,
   useRemoveChildFromDraft,
 } from "@/hooks/useParentRegistration";
 import type { DraftExistingStudent } from "@/types/parent";
+import { signupPath } from "../path";
 
 interface ManageChildrenProps {
   draftId: string | null;
@@ -39,8 +39,10 @@ export default function ManageChildren({
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const [childToDelete, setChildToDelete] = useState<DraftExistingStudent | null>(null);
-  const { mutate: removeChild, loading: removingChild } = useRemoveChildFromDraft();
+  const [childToDelete, setChildToDelete] =
+    useState<DraftExistingStudent | null>(null);
+  const { mutate: removeChild, loading: removingChild } =
+    useRemoveChildFromDraft();
 
   const handleStartFullChildSignup = () => {
     if (!draftId) {
@@ -52,12 +54,15 @@ export default function ManageChildren({
       return;
     }
 
-    navigate(`/${signupPath.main}/${signupPath.parent}/${signupPath.student}/create`, {
-      state: {
-        fromParentSignup: true,
-        draftId,
+    navigate(
+      `/${signupPath.main}/${signupPath.parent}/${signupPath.student}/create`,
+      {
+        state: {
+          fromParentSignup: true,
+          draftId,
+        },
       },
-    });
+    );
   };
 
   const handleConfirmRemove = async () => {
@@ -88,7 +93,9 @@ export default function ManageChildren({
           Register a New Child Student
         </Typography>
         <Typography variant="body2" color="#6C717A" mb={2}>
-          Complete the full student signup screen for your child. After submission, the child account will be linked automatically and you will return to parent registration.
+          Complete the full student signup screen for your child. After
+          submission, the child account will be linked automatically and you
+          will return to parent registration.
         </Typography>
         <MuiButton variant="contained" onClick={handleStartFullChildSignup}>
           Open Full Student Signup
@@ -105,7 +112,10 @@ export default function ManageChildren({
               <ListItem
                 key={student.user_id}
                 secondaryAction={
-                  <IconButton onClick={() => setChildToDelete(student)} disabled={removingChild}>
+                  <IconButton
+                    onClick={() => setChildToDelete(student)}
+                    disabled={removingChild}
+                  >
                     <DeleteIcon />
                   </IconButton>
                 }
@@ -124,14 +134,22 @@ export default function ManageChildren({
         <DialogTitle>Remove Child</DialogTitle>
         <DialogContent>
           <Typography>
-            Remove <strong>{childToDelete?.username}</strong> from this draft? Their account will remain active.
+            Remove <strong>{childToDelete?.username}</strong> from this draft?
+            Their account will remain active.
           </Typography>
         </DialogContent>
         <DialogActions>
-          <MuiButton onClick={() => setChildToDelete(null)} disabled={removingChild}>
+          <MuiButton
+            onClick={() => setChildToDelete(null)}
+            disabled={removingChild}
+          >
             Cancel
           </MuiButton>
-          <MuiButton onClick={handleConfirmRemove} color="error" disabled={removingChild}>
+          <MuiButton
+            onClick={handleConfirmRemove}
+            color="error"
+            disabled={removingChild}
+          >
             {removingChild ? "Removing..." : "Remove"}
           </MuiButton>
         </DialogActions>

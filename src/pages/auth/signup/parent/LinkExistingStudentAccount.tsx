@@ -99,7 +99,8 @@ export default function LinkExistingStudentAccount({
             fontSize={16}
             sx={(theme) => ({ color: theme.palette.primary.main })}
           >
-            ✓ Students will get the verification link after your registration is submitted successfully.
+            ✓ Students will get the verification link after your registration is
+            submitted successfully.
           </Typography>
           <Typography fontWeight={400} fontSize={14} color="#000000" mt={1}>
             <Trans

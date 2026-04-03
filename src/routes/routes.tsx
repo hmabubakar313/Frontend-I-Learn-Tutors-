@@ -215,10 +215,7 @@ const appRoutes = (
         path={appPath.PARENT.SCHEDULE}
         element={<div>Parent Schedule</div>}
       />
-      <Route
-        path={appPath.PARENT.CHAT}
-        element={<div>Parent Chat</div>}
-      />
+      <Route path={appPath.PARENT.CHAT} element={<div>Parent Chat</div>} />
       <Route
         path={appPath.PARENT.ACCOUNT_BILLING}
         element={<div>Parent Account Billing</div>}

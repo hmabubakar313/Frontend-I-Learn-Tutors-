@@ -54,7 +54,8 @@ export default function ConfirmationAndAccess() {
         Linked Students Visibility
       </Typography>
       <Typography fontSize={14} fontWeight={500} color="#6C717A">
-        Linked student account details are available on your Parent Dashboard after you log in.
+        Linked student account details are available on your Parent Dashboard
+        after you log in.
       </Typography>
     </Box>
   );

@@ -12,7 +12,8 @@ import type { TransitionProps } from "@mui/material/transitions";
 import { forwardRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import z from "zod";
+import z, { email } from "zod";
+import ILearnApi from "@/api/ILearnApi";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
 import {
@@ -21,8 +22,6 @@ import {
 } from "@/components/new/Form/commonSchema";
 import useSnackbar from "@/hooks/useSnackbar";
 import Typography from "./Typography";
-
-// import ControlledTextField from "@/components/ControlledTextField";
 
 interface ContactFormProps {
   isOpen: boolean;
@@ -64,10 +63,13 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
   const onSubmit = async (data: z.infer<typeof contactFormSchema>) => {
     try {
       setIsLoading(true);
-      console.log("Form submitted:", data);
 
-      // API Will implement here
-      await new Promise((resolve) => setTimeout(resolve, 3000));
+      await ILearnApi.post("emails/contact-support", {
+        name: data.username,
+        email: data.email,
+        message: data.message,
+      });
+
       reset();
       onClose();
       showSnackbar({
