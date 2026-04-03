@@ -153,6 +153,7 @@
     "required_profile_picture": "الصورة الشخصية مطلوبة",
     "required_signature": "التوقيع مطلوب",
     "invalid_signature": "تنسيق التوقيع غير صالح",
+    "required_confirm_password": "يرجى تأكيد كلمة المرور",
     "required_email": "البريد الإلكتروني مطلوب",
     "invalid_email": "بريد إلكتروني غير صالح",
     "username_too_short": "اسم المستخدم يجب ألا يقل عن 5 أحرف",

@@ -14,7 +14,7 @@ export const parentSignupSchema = z
     username: requiredUsernameSchema,
     email: requiredEmailSchema,
     password: passwordSchema,
-    confirm_password: z.string().min(1, "form.confirm_password.required"),
+    confirm_password: z.string().min(1, "form.required_confirm_password"),
     country: requiredCountrySchema,
     phoneData: requiredPhoneDataSchema,
     isOtpVerified: z.boolean().optional(),
