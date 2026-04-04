@@ -15,8 +15,6 @@ export default function TypingIndicator({ type }: { type: AIType }) {
       ? "ai_chatbot.career_ai.typing.label"
       : "ai_chatbot.emotion_ai.typing.label";
 
-  // const type =
-
   return (
     <Box
       sx={{

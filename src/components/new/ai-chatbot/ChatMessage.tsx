@@ -1,4 +1,13 @@
-import { Avatar, Box, IconButton, Typography, useTheme } from "@mui/material";
+import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
+import {
+  Avatar,
+  Box,
+  Fade,
+  IconButton,
+  Typography,
+  useTheme,
+} from "@mui/material";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import CopyIcon from "@/assets/icons/copy.svg?react";
@@ -18,9 +27,18 @@ export default function ChatMessage({
   const theme = useTheme();
   const { t } = useTranslation();
 
-  function copyTextToClipboard(message: string) {
-    navigator.clipboard.writeText(message);
-    alert("Copied to clipboard!");
+  const [isCopied, setIsCopied] = useState(false);
+
+  async function copyTextToClipboard(message: string) {
+    if (isCopied) return;
+
+    try {
+      await navigator.clipboard.writeText(message);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
   }
 
   return (
@@ -88,7 +106,42 @@ export default function ChatMessage({
               sx={{ p: 0 }}
               onClick={() => copyTextToClipboard(message)}
             >
-              <CopyIcon />
+              <Box
+                sx={{
+                  position: "relative",
+                  width: 24,
+                  height: 24,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {/* Copy Icon */}
+                <Fade in={!isCopied} timeout={200}>
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      display: "flex",
+                    }}
+                  >
+                    <CopyIcon />
+                  </Box>
+                </Fade>
+
+                {/* Check Icon */}
+                <Fade in={isCopied} timeout={200}>
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      display: "flex",
+                    }}
+                  >
+                    <DoneRoundedIcon
+                      sx={{ color: (theme) => theme.palette.primary.main }}
+                    />
+                  </Box>
+                </Fade>
+              </Box>
             </IconButton>
           </Box>
         )}

@@ -1,4 +1,3 @@
-import { useUser } from "@clerk/clerk-react";
 import {
   Box,
   DialogContent,
@@ -11,10 +10,11 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import crossIcon from "@/assets/icons/cross.png";
 import SendIcon from "@/assets/icons/sent.svg?react";
+import { useAuth } from "@/contexts/AuthContext";
 import getUserGreeting from "@/utils/new/getUserGreeting";
 import ChatMessage from "./ChatMessage";
 import { type AIType, chatbotConfig } from "./config";
@@ -32,13 +32,13 @@ type ChatMessageOptions = {
 };
 
 function mockMessages(type: AIType): ChatMessageOptions[] {
-  const { user } = useUser();
+  const { user } = useAuth();
   const { t } = useTranslation();
 
   const greeingKey = getUserGreeting();
 
   const message = t("greetings.hello_user", {
-    name: user?.firstName,
+    name: user?.name,
     greeting: t(greeingKey),
   });
 
@@ -63,7 +63,7 @@ export default function AIChatbot({
   type = "MEDDLE_AI",
 }: ChatbotModalProps) {
   const { icon: Icon, botName, subtitle, endpoint } = chatbotConfig[type];
-  const { user } = useUser();
+  const { user } = useAuth();
   const { t } = useTranslation();
 
   const listRef = useRef<HTMLUListElement>(null);
@@ -76,7 +76,7 @@ export default function AIChatbot({
     setMessages((prevMessages) => [...prevMessages, { sender: user, text }]);
   }
 
-  const handleSend = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSend = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     // get sent message
     const messageInput = document.getElementById(
@@ -94,7 +94,7 @@ export default function AIChatbot({
       setIsTyping(true);
 
       try {
-        const requestOptions = {
+        const requestOptions: RequestInit = {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -109,7 +109,8 @@ export default function AIChatbot({
         if (!response.ok) {
           throw new Error("Error fetching response");
         }
-        const data = await response.json();
+        const data: { response?: string; ai_response?: string } =
+          await response.json();
 
         addNewMessage(
           "bot",

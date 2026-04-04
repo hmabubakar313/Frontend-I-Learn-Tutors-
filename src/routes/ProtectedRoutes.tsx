@@ -46,7 +46,5 @@ function RenderProtectedContent({
     return <Navigate to="/dashboard" />;
   }
 
-  console.log("asdsdsdsa");
-
   return <Outlet />;
 }
