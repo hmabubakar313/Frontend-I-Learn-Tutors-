@@ -153,6 +153,7 @@
     "required_government_id": "Government ID is required",
     "required_profile_picture": "Profile picture is required",
     "required_signature": "Signature is required",
+    "required_confirm_password": "Please confirm your password",
     "invalid_signature": "Invalid signature format",
     "required_email": "Email is required",
     "invalid_email": "Invalid email",

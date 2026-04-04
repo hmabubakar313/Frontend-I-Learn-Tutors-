@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { type FieldPath, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useMatch, useNavigate } from "react-router-dom";
+import ILearnApi from "@/api/ILearnApi";
 import { LanguageSwitcher } from "@/app-layout/LanguageSwitcher";
 import Button from "@/components/new/Button";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +17,9 @@ import {
   useLinkStudent,
   useStartOrResumeDraft,
 } from "@/hooks/useParentRegistration";
+import useSnackbar from "@/hooks/useSnackbar";
 import type { DraftExistingStudent, SelectOption } from "@/types/parent";
+import type { OTPDTO } from "@/types/user";
 import { isRTL } from "@/utils/new";
 import AuthWrapper from "../../AuthWrapper";
 import VerifyOTP from "../../VerifyOTP";
@@ -57,8 +60,8 @@ export default function ParentForm() {
   const location = useLocation();
   const theme = useTheme();
   const { toast } = useToast();
+  const { showSnackbar } = useSnackbar();
 
-  // ========== STATE ==========
   const [step, setStep] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
   const [linkingStep, setLinkingStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<"left" | "right">("left");
@@ -68,8 +71,8 @@ export default function ParentForm() {
     [],
   );
   const [pendingLinkEmails, setPendingLinkEmails] = useState<string[]>([]);
+  const [isOTPLoading, setIsOTPLoading] = useState(false);
 
-  // ========== HOOKS ==========
   const {
     mutate: startOrResumeDraft,
     loading: draftLoading,
@@ -395,9 +398,51 @@ export default function ParentForm() {
     return signupForm.trigger(stepFields[step]);
   }
 
-  function handleNext() {
+  async function handleNext() {
     if (step == 1 && !signupForm.getValues("isOtpVerified")) {
-      setIsOtpDialogOpen(true);
+      try {
+        setIsOTPLoading(true);
+
+        const checkUserExist: {
+          success: boolean;
+          exists: boolean;
+          email: string;
+          user_type: string;
+          message: string;
+        } = await ILearnApi.get(
+          `auth/check-user-exists?email=${signupForm.getValues("email")}`,
+        );
+
+        if (checkUserExist.exists) {
+          throw new Error(t("auth:form_errors.email_exists"));
+        }
+
+        const response: OTPDTO = await ILearnApi.post("auth/send-otp", {
+          user_email: signupForm.getValues("email"),
+        });
+
+        if (
+          !response.success &&
+          response?.message.includes("Maximum OTP sends reached for today")
+        ) {
+          throw new Error(response.message);
+        }
+        setIsOtpDialogOpen(true);
+      } catch (error: unknown) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : typeof error === "string"
+              ? error
+              : "Failed to send OTP.";
+
+        showSnackbar({
+          message,
+          AlertProps: { severity: "error" },
+        });
+      } finally {
+        setIsOTPLoading(false);
+      }
       return;
     }
 
@@ -564,8 +609,13 @@ export default function ParentForm() {
               sx={{ height: "45px", maxWidth: 390 }}
               fullWidth
               onClick={handleNext}
-              disabled={!isCurrentStepValid || draftLoading || completingDraft}
-              isLoading={draftLoading || completingDraft}
+              disabled={
+                !isCurrentStepValid ||
+                draftLoading ||
+                completingDraft ||
+                isOTPLoading
+              }
+              isLoading={draftLoading || completingDraft || isOTPLoading}
             />
           </Box>
         )}

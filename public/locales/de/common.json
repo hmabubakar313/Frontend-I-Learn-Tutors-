@@ -154,6 +154,7 @@
     "required_profile_picture": "Profilbild ist erforderlich",
     "required_signature": "Unterschrift ist erforderlich",
     "invalid_signature": "Ungültiges Signaturformat",
+    "required_confirm_password": "Bitte bestätigen Sie Ihr Passwort",
     "required_email": "E-Mail ist erforderlich",
     "invalid_email": "Ungültige E-Mail",
     "username_too_short": "Benutzername muss mindestens 5 Zeichen lang sein",

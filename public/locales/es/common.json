@@ -154,6 +154,7 @@
     "required_profile_picture": "Se requiere foto de perfil",
     "required_signature": "Se requiere firma",
     "invalid_signature": "Formato de firma inválido",
+    "required_confirm_password": "Por favor confirma tu contraseña",
     "required_email": "Se requiere correo electrónico",
     "invalid_email": "Correo electrónico inválido",
     "username_too_short": "El nombre de usuario debe tener al menos 5 caracteres",
