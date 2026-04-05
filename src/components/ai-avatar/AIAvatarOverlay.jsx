@@ -1,7 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { RealtimeAiTutorApp } from './RealtimeAiTutorApp';
+
+/** Loaded only when the overlay opens so /video-complete does not pull Simli/TF.js/etc. on first paint. */
+const RealtimeAiTutorApp = lazy(() =>
+  import('./RealtimeAiTutorApp').then((mod) => ({ default: mod.RealtimeAiTutorApp })),
+);
 
 export const AIAvatarOverlay = ({ isOpen, onClose }) => {
     useEffect(() => {
@@ -28,7 +32,15 @@ export const AIAvatarOverlay = ({ isOpen, onClose }) => {
                 >
                     <X className="w-8 h-8" />
                 </Button>
-                <RealtimeAiTutorApp />
+                <Suspense
+                    fallback={
+                        <div className="flex h-[min(85vh,900px)] w-full max-w-6xl items-center justify-center rounded-xl bg-white text-gray-700 shadow-xl">
+                            <p className="text-sm">Loading AI tutor…</p>
+                        </div>
+                    }
+                >
+                    <RealtimeAiTutorApp />
+                </Suspense>
             </div>
         </div>
     );

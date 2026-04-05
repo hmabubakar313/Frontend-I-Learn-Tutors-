@@ -63,6 +63,17 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
+    // Pre-bundle AI tutor deps so dep-scan / lazy chunks resolve reliably after fresh clones
+    include: [
+      "next-themes",
+      "sonner",
+      "simli-client",
+      "katex",
+      "@radix-ui/react-scroll-area",
+      "@radix-ui/react-slider",
+      "@radix-ui/react-switch",
+      "@tensorflow/tfjs",
+    ],
     esbuildOptions: {
       loader: {
         ".js": "jsx",
