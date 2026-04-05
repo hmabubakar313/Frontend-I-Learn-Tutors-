@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { AvatarVideoCall } from './AvatarVideoCall';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { RealtimeAiTutorApp } from './RealtimeAiTutorApp';
 
 export const AIAvatarOverlay = ({ isOpen, onClose }) => {
     useEffect(() => {
@@ -19,7 +19,7 @@ export const AIAvatarOverlay = ({ isOpen, onClose }) => {
 
     return (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="relative w-full max-w-6xl">
+            <div className="relative flex w-full max-w-6xl justify-center">
                 <Button
                     variant="ghost"
                     size="icon"
@@ -28,7 +28,7 @@ export const AIAvatarOverlay = ({ isOpen, onClose }) => {
                 >
                     <X className="w-8 h-8" />
                 </Button>
-                <AvatarVideoCall />
+                <RealtimeAiTutorApp />
             </div>
         </div>
     );
