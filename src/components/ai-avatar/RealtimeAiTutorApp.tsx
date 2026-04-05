@@ -18,7 +18,7 @@ const queryClient = new QueryClient({
  */
 export function RealtimeAiTutorApp() {
   return (
-    <div className="realtime-ai-tutor-scope flex h-[min(85vh,900px)] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-border shadow-2xl">
+    <div className="realtime-ai-tutor-scope flex h-[95vh] w-full max-w-[98vw] flex-col overflow-hidden rounded-xl border border-border shadow-2xl">
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} forcedTheme="light">
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>

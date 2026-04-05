@@ -1178,7 +1178,15 @@ const CompleteWorkingVideoCall = () => {
               </button>
 
               <button
-                onClick={() => setShowAIAvatar(true)}
+                onClick={() => {
+                  if (navigator.mediaDevices?.getUserMedia) {
+                    void navigator.mediaDevices
+                      .getUserMedia({ audio: true })
+                      .then((s) => s.getTracks().forEach((t) => t.stop()))
+                      .catch(() => {});
+                  }
+                  setShowAIAvatar(true);
+                }}
                 disabled={isStarting}
                 style={{
                   padding: "15px 30px",

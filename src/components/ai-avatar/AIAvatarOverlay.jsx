@@ -23,7 +23,7 @@ export const AIAvatarOverlay = ({ isOpen, onClose }) => {
 
     return (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="relative flex w-full max-w-6xl justify-center">
+            <div className="relative flex w-full max-w-[98vw] justify-center">
                 <Button
                     variant="ghost"
                     size="icon"
@@ -34,7 +34,7 @@ export const AIAvatarOverlay = ({ isOpen, onClose }) => {
                 </Button>
                 <Suspense
                     fallback={
-                        <div className="flex h-[min(85vh,900px)] w-full max-w-6xl items-center justify-center rounded-xl bg-white text-gray-700 shadow-xl">
+                        <div className="flex h-[95vh] w-full max-w-[98vw] items-center justify-center rounded-xl bg-white text-gray-700 shadow-xl">
                             <p className="text-sm">Loading AI tutor…</p>
                         </div>
                     }

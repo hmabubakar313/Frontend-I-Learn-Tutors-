@@ -106,6 +106,7 @@
     "socket.io-client": "^4.8.1",
     "sonner": "^1.7.4",
     "stylis": "^4.3.6",
+    "supabase": "^2.84.10",
     "tailwind-merge": "^1.14.0",
     "vaul": "^0.9.9",
     "vite-plugin-svgr": "^4.5.0",
