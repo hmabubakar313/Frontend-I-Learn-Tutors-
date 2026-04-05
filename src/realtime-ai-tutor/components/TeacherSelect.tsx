@@ -3,19 +3,7 @@ import { TEACHERS, type Teacher } from "@rai/lib/teachers";
 import { BookOpen, GraduationCap, Globe, Mic, MicOff } from "lucide-react";
 import { useVoiceNavigation } from "@rai/hooks/useVoiceNavigation";
 
-import linaImg from "@rai/assets/teachers/lina.png";
-import zahraImg from "@rai/assets/teachers/zahra.png";
-import hankImg from "@rai/assets/teachers/hank.png";
-import markImg from "@rai/assets/teachers/mark.png";
-import kateImg from "@rai/assets/teachers/kate.png";
 
-const teacherImages: Record<string, string> = {
-  lina: linaImg,
-  zahra: zahraImg,
-  hank: hankImg,
-  mark: markImg,
-  kate: kateImg,
-};
 
 const TEACHER_DESCRIPTIONS: Record<string, string> = {
   lina: "Lina, for primary foundations",
@@ -27,19 +15,28 @@ const TEACHER_DESCRIPTIONS: Record<string, string> = {
 
 interface TeacherSelectProps {
   onSelect: (teacher: Teacher) => void;
+  /**
+   * Called synchronously on teacher card click (still inside the user gesture).
+   * Used to request mic permission before delayed navigation — required for voice in many browsers.
+   */
+  onMicUserGesture?: () => void;
 }
 
-const TeacherSelect = ({ onSelect }: TeacherSelectProps) => {
+const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [voiceHighlight, setVoiceHighlight] = useState<string | null>(null);
   const hasAnnouncedRef = useRef(false);
 
-  const handleSelect = useCallback((teacher: Teacher) => {
-    setSelected(teacher.id);
-    setTimeout(() => onSelect(teacher), 350);
-  }, [onSelect]);
+  const handleSelect = useCallback(
+    (teacher: Teacher) => {
+      onMicUserGesture?.();
+      setSelected(teacher.id);
+      setTimeout(() => onSelect(teacher), 350);
+    },
+    [onSelect, onMicUserGesture]
+  );
 
   const handleVoiceMatch = useCallback((keyword: string) => {
     const teacher = TEACHERS.find(
@@ -79,8 +76,8 @@ const TeacherSelect = ({ onSelect }: TeacherSelectProps) => {
   }, [voiceEnabled]);
 
   return (
-    <div className="h-screen bg-background flex flex-col items-center justify-center p-4 overflow-auto">
-      <div className="max-w-4xl w-full">
+    <div className="h-full bg-background flex flex-col items-center justify-center p-4 overflow-auto">
+      <div className="max-w-6xl w-full">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-2">
@@ -94,7 +91,12 @@ const TeacherSelect = ({ onSelect }: TeacherSelectProps) => {
           {isSupported && (
             <div className="mt-4 flex flex-col items-center gap-2">
               <button
-                onClick={() => setVoiceEnabled((v) => !v)}
+                onClick={() => {
+                  if (!voiceEnabled) {
+                    onMicUserGesture?.();
+                  }
+                  setVoiceEnabled((v) => !v);
+                }}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
                   ${voiceEnabled
                     ? "bg-primary text-primary-foreground shadow-md"
@@ -140,7 +142,7 @@ const TeacherSelect = ({ onSelect }: TeacherSelectProps) => {
                 {/* Avatar + Name */}
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden shadow-sm shrink-0">
-                    <img src={teacherImages[teacher.id]} alt={teacher.name} className="w-full h-full object-cover" />
+                    <img src={teacher.avatar} alt={teacher.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display font-bold text-lg text-foreground truncate">

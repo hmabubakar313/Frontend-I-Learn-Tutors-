@@ -1,3 +1,9 @@
+import linaImg from "@rai/assets/teachers/lina.png";
+import zahraImg from "@rai/assets/teachers/zahra.png";
+import hankImg from "@rai/assets/teachers/hank.png";
+import markImg from "@rai/assets/teachers/mark.png";
+import kateImg from "@rai/assets/teachers/kate.png";
+
 export type OpenAIVoice = "alloy" | "ash" | "ballad" | "coral" | "echo" | "fable" | "nova" | "onyx" | "sage" | "shimmer";
 
 export interface Teacher {
@@ -9,6 +15,7 @@ export interface Teacher {
   languages: string[];
   adultSupport: string[];
   emoji: string;
+  avatar: string;
   color: string; // tailwind gradient classes
   openaiVoice: OpenAIVoice;
   elevenLabsVoiceId: string;
@@ -134,6 +141,7 @@ export const TEACHERS: Teacher[] = [
     languages: ["English (Native, EAL, ESL)", "100+ languages"],
     adultSupport: ["Functional Skills English & Maths", "Basic Literacy & Confidence Building"],
     emoji: "👩‍🏫",
+    avatar: linaImg,
     color: "from-amber-400 to-orange-500",
     openaiVoice: "shimmer",
     elevenLabsVoiceId: "EXAVITQu4vr4xnSDxMaL",
@@ -153,6 +161,7 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     languages: ["Arabic (Beginner → Advanced)", "English (ESOL / IELTS)", "100+ languages"],
     adultSupport: ["Professional English", "Arabic for Work, Faith & Travel", "Communication Skills"],
     emoji: "👩‍💼",
+    avatar: zahraImg,
     color: "from-teal-400 to-emerald-500",
     openaiVoice: "nova",
     elevenLabsVoiceId: "Xb7hH8MSUJpSbSDYk0k2",
@@ -172,6 +181,7 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     languages: ["Maths & Science in 100+ languages"],
     adultSupport: ["Coding for Beginners", "Data & Technical Literacy", "STEM Career Foundations"],
     emoji: "👨‍🔬",
+    avatar: hankImg,
     color: "from-blue-400 to-indigo-500",
     openaiVoice: "echo",
     elevenLabsVoiceId: "JBFqnCBsd6RMkjVDRZzb",
@@ -191,6 +201,7 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     languages: ["Business learning in 100+ languages"],
     adultSupport: ["Entrepreneurship", "Digital Productivity (Excel, Docs, AI)", "Career Planning & Interview Skills"],
     emoji: "👨‍💼",
+    avatar: markImg,
     color: "from-violet-400 to-purple-500",
     openaiVoice: "onyx",
     elevenLabsVoiceId: "onwK4e9ZLuTAKqWW03F9",
@@ -210,6 +221,7 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     languages: ["Humanities & creative learning in 100+ languages"],
     adultSupport: ["Personal Development & Wellbeing", "Critical Thinking", "Lifelong Learning Skills"],
     emoji: "👩‍🎨",
+    avatar: kateImg,
     color: "from-rose-400 to-pink-500",
     openaiVoice: "alloy",
     elevenLabsVoiceId: "FGY2WhTYpPnrIDTdsKH5",

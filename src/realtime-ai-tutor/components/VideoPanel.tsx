@@ -10,6 +10,7 @@ import { type BSLSettingsState } from "@rai/components/BSLSettings";
 
 interface VideoPanelProps {
   userName: string;
+  userAvatar?: string;
   isSpeaking: boolean;
   isMuted: boolean;
   isCameraOn?: boolean;
@@ -26,6 +27,7 @@ interface VideoPanelProps {
 
 export const VideoPanel = ({ 
   userName, 
+  userAvatar,
   isSpeaking, 
   isMuted, 
   isCameraOn = true, 
@@ -218,8 +220,12 @@ export const VideoPanel = ({
         {(!hasVideo || !isCameraOn) && (
           <div className="flex flex-col items-center justify-center gap-4 p-4">
             {/* User avatar circle */}
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold">
-              {getInitials(userName)}
+            <div className="w-24 h-24 rounded-full overflow-hidden bg-slate-400 flex items-center justify-center text-white text-3xl font-bold shadow-xl border-4 border-white/20">
+              {userAvatar ? (
+                <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
+              ) : (
+                getInitials(userName)
+              )}
             </div>
             
             {/* Status message */}

@@ -16,6 +16,9 @@ interface TranscriptPanelProps {
   partialTranscript: string;
   isProcessing: boolean;
   teacherName?: string;
+  teacherAvatar?: string;
+  userName?: string;
+  userAvatar?: string;
   onUploadClick?: () => void;
   onShowWhiteboard?: (content: string) => void;
   onSendText?: (text: string) => void;
@@ -25,7 +28,19 @@ const formatTime = (date: Date) => {
   return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 };
 
-export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, teacherName = "Aria", onUploadClick, onShowWhiteboard, onSendText }: TranscriptPanelProps) => {
+const renderFormattedText = (text: string) => {
+  if (!text) return null;
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      const boldText = part.slice(2, -2);
+      return <strong key={i} className="font-bold">{boldText}</strong>;
+    }
+    return <span key={i}>{part}</span>;
+  });
+};
+
+export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, teacherName = "Aria", teacherAvatar, userName = "Subhan Asif", userAvatar, onUploadClick, onShowWhiteboard, onSendText }: TranscriptPanelProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [inputText, setInputText] = useState('');
 
@@ -39,8 +54,12 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
     <div className="panel-card flex flex-col h-full border border-border/50 overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b border-border/50 flex items-center gap-3 flex-shrink-0">
-        <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-2xl">
-          🤖
+        <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
+          {teacherAvatar ? (
+            <img src={teacherAvatar} alt={teacherName} className="w-full h-full object-cover" />
+          ) : (
+            <div className="w-full h-full bg-primary flex items-center justify-center text-2xl">🤖</div>
+          )}
         </div>
         <div>
           <h3 className="font-display font-bold text-lg">{teacherName}</h3>
@@ -57,13 +76,17 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
           >
             <div className="flex gap-3 max-w-[90%]">
               {message.role === "assistant" && (
-                <div className="w-10 h-10 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-lg">
-                  🤖
+                <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 shadow-sm border border-border/50">
+                  {teacherAvatar ? (
+                    <img src={teacherAvatar} alt={teacherName} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-primary flex items-center justify-center text-lg">🤖</div>
+                  )}
                 </div>
               )}
               <div className="flex flex-col gap-1">
                 <div className={`transcript-bubble ${message.role === "assistant" ? "transcript-bubble-ai" : "transcript-bubble-user"}`}>
-                  <p className="text-sm leading-relaxed">{message.content}</p>
+                  <div className="text-sm leading-relaxed">{renderFormattedText(message.content)}</div>
                   <div className="flex items-center justify-end gap-1 mt-2">
                     <span className="text-xs text-muted-foreground">{formatTime(message.timestamp)}</span>
                     <span className="text-xs text-status-speaking">✓✓</span>
@@ -102,12 +125,16 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
                 )}
               </div>
               {message.role === "user" && (
-                <div className="w-10 h-10 rounded-full bg-muted flex-shrink-0 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
-                    alt="User"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-10 h-10 rounded-full bg-slate-400 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-sm border border-border/50 text-white text-xs font-bold">
+                  {userAvatar ? (
+                    <img
+                      src={userAvatar}
+                      alt={userName}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    userName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
+                  )}
                 </div>
               )}
             </div>
@@ -121,12 +148,16 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
               <div className="transcript-bubble transcript-bubble-user opacity-70">
                 <p className="text-sm leading-relaxed italic">{partialTranscript}</p>
               </div>
-              <div className="w-10 h-10 rounded-full bg-muted flex-shrink-0 flex items-center justify-center overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
-                  alt="User"
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-10 h-10 rounded-full bg-slate-400 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-sm border border-border/50 text-white text-xs font-bold">
+                {userAvatar ? (
+                  <img
+                    src={userAvatar}
+                    alt={userName}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  userName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
+                )}
               </div>
             </div>
           </div>
@@ -136,8 +167,12 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
         {isProcessing && (
           <div className="flex justify-start">
             <div className="flex gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-lg">
-                🤖
+              <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 shadow-sm border border-border/50">
+                {teacherAvatar ? (
+                  <img src={teacherAvatar} alt={teacherName} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full bg-primary flex items-center justify-center text-lg">🤖</div>
+                )}
               </div>
               <div className="transcript-bubble transcript-bubble-ai">
                 <div className="flex gap-1">

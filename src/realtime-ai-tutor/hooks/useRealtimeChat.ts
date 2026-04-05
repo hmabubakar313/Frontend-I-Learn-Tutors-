@@ -1,4 +1,10 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import {
+  useState,
+  useCallback,
+  useRef,
+  useEffect,
+  type MutableRefObject,
+} from "react";
 import { AudioQueue } from "@rai/lib/audioUtils";
 import { PCMChunkBuffer } from "@rai/lib/pcmChunkBuffer";
 import { PCM16Resampler } from "@rai/lib/pcmResampler";
@@ -104,6 +110,8 @@ export interface UseRealtimeChatReturn {
   closeWhiteboard: () => void;
   processTranscript: (text: string) => void;
   setPartialTranscript: (text: string) => void;
+  /** Same as isSpeaking but updated synchronously in the TTS path (for speech-recognition gating). */
+  avatarSpeakingRef: MutableRefObject<boolean>;
 }
 
 export const useRealtimeChat = (
@@ -147,6 +155,7 @@ export const useRealtimeChat = (
   const audioQueueRef = useRef<AudioQueue | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const whiteboardAutoOpenTimeoutRef = useRef<number | null>(null);
+  const avatarSpeakingRef = useRef(false);
 
   useEffect(() => { messagesRef.current = messages; }, [messages]);
   useEffect(() => { teacherVoiceRef.current = teacherVoice; }, [teacherVoice]);
@@ -224,6 +233,7 @@ export const useRealtimeChat = (
           if (!playbackStarted) {
             playbackStarted = true;
             onPlaybackStart?.();
+            avatarSpeakingRef.current = true;
             setIsSpeaking(true);
             setStatus("speaking");
           }
@@ -257,6 +267,7 @@ export const useRealtimeChat = (
       simliChunkBufferRef.current.reset();
       return false;
     } finally {
+      avatarSpeakingRef.current = false;
       setIsSpeaking(false);
       setStatus("idle");
     }
@@ -481,6 +492,7 @@ export const useRealtimeChat = (
     setIsConnected(false);
     setIsRecording(false);
     setIsProcessing(false);
+    avatarSpeakingRef.current = false;
     setIsSpeaking(false);
     setStatus("idle");
   }, [clearWhiteboardAutoOpen]);
@@ -500,6 +512,7 @@ export const useRealtimeChat = (
     setIsConnected(false);
     setIsRecording(false);
     setIsProcessing(false);
+    avatarSpeakingRef.current = false;
     setIsSpeaking(false);
     setStatus("idle");
     setPartialTranscript("");
@@ -625,5 +638,6 @@ export const useRealtimeChat = (
     closeWhiteboard,
     processTranscript,
     setPartialTranscript,
+    avatarSpeakingRef,
   };
 };

@@ -14,6 +14,7 @@ import { useRealtimeChat } from "@rai/hooks/useRealtimeChat";
 import { useBrowserSpeechRecognition } from "@rai/hooks/useBrowserSpeechRecognition";
 import { useScreenShare } from "@rai/hooks/useScreenShare";
 import { toast } from "@rai/hooks/use-toast";
+import { transcribeAudioBlob } from "@rai/lib/transcribeAudio";
 
 const Index = () => {
   const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
@@ -46,26 +47,11 @@ const Index = () => {
     closeWhiteboard,
     processTranscript,
     setPartialTranscript,
+    avatarSpeakingRef,
   } = useRealtimeChat(selectedTeacher?.openaiVoice, selectedTeacher?.systemPrompt, selectedTeacher?.elevenLabsVoiceId);
 
-  const isSpeakingRef = useRef(false);
-  useEffect(() => { isSpeakingRef.current = isSpeaking; }, [isSpeaking]);
-
-  const speechRecognition = useBrowserSpeechRecognition({
-    onPartialTranscript: (data) => {
-      // Ignore transcripts while avatar is speaking (prevents feedback loop)
-      if (isSpeakingRef.current) return;
-      setPartialTranscript(data.text);
-    },
-    onCommittedTranscript: (data) => {
-      // Ignore transcripts while avatar is speaking (prevents feedback loop)
-      if (isSpeakingRef.current) return;
-      if (data.text?.trim()) {
-        setPartialTranscript("");
-        processTranscript(data.text);
-      }
-    },
-  });
+  /** Final STT results captured while the avatar TTS is playing (Web Speech often commits once; we must not drop them). */
+  const pendingUserSpeechRef = useRef<string | null>(null);
 
   const {
     isSharing,
@@ -75,7 +61,9 @@ const Index = () => {
   } = useScreenShare();
 
   const [isCameraOn, setIsCameraOn] = useState(true);
-  const [isMicOn, setIsMicOn] = useState(true);
+  const [isMicOn, setIsMicOn] = useState(false);
+  /** Browser Web Speech vs server ElevenLabs STT (used when Google speech is unreachable). */
+  const [sttMode, setSttMode] = useState<"browser" | "server">("browser");
   const [recordingTime, setRecordingTime] = useState(0);
   const [showFileUpload, setShowFileUpload] = useState(false);
   const [isAvatarReady, setIsAvatarReady] = useState(false);
@@ -95,7 +83,90 @@ const Index = () => {
   const lastBSLAssistantMessageIdRef = useRef<string | null>(null);
   const lastBSLContentLengthRef = useRef<number>(0);
   const hasShownConnectedToastRef = useRef(false);
+  /** User turned the mic off explicitly — do not auto-re-enable listening. */
+  const userDisabledMicRef = useRef(false);
+  /** True after we've observed avatar TTS start at least once this session (avoids auto-mic before greeting audio). */
+  const sawAvatarSpeechRef = useRef(false);
+  /** Prevents duplicate auto-start attempts. */
+  const autoListenStartedRef = useRef(false);
+  const recognitionControlRef = useRef<{ disconnect: () => void }>({
+    disconnect: () => {},
+  });
+  const serverRecorderRef = useRef<MediaRecorder | null>(null);
+  const serverStreamRef = useRef<MediaStream | null>(null);
+  const serverChunksRef = useRef<BlobPart[]>([]);
   const isCallActive = isConnecting || isConnected;
+
+  useEffect(() => {
+    if (isSpeaking) return;
+    const pending = pendingUserSpeechRef.current;
+    if (!pending?.trim()) return;
+    pendingUserSpeechRef.current = null;
+    setPartialTranscript("");
+    processTranscript(pending);
+  }, [isSpeaking, processTranscript, setPartialTranscript]);
+
+  /** Must run synchronously inside a click/tap — browsers tie mic permission to user gestures. */
+  const primeMicrophoneInUserGesture = useCallback(() => {
+    if (!navigator.mediaDevices?.getUserMedia) return;
+    void navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      stream.getTracks().forEach((t) => t.stop());
+    }).catch(() => {});
+  }, []);
+
+  const speechRecognition = useBrowserSpeechRecognition({
+    onPartialTranscript: (data) => {
+      if (avatarSpeakingRef.current) return;
+      setPartialTranscript(data.text);
+    },
+    onCommittedTranscript: (data) => {
+      if (!data.text?.trim()) return;
+      if (avatarSpeakingRef.current) {
+        pendingUserSpeechRef.current = data.text;
+        return;
+      }
+      setPartialTranscript("");
+      processTranscript(data.text);
+    },
+    onServiceError: (code) => {
+      stopRecording();
+      setIsMicOn(false);
+      autoListenStartedRef.current = false;
+      if (code === "network") {
+        setSttMode("server");
+        recognitionControlRef.current.disconnect();
+        toast({
+          title: "Voice input",
+          description:
+            "The browser speech service could not be reached (VPN, firewall, or school network). Tap the mic once to record your question, tap again to send it through our servers.",
+        });
+        return;
+      }
+      const hints: Record<string, string> = {
+        "not-allowed":
+          "Microphone access was blocked. Allow the microphone for this site (lock icon in the address bar), then tap the mic button again.",
+        "service-not-allowed":
+          "Speech recognition is not available (browser settings or policy). Use Chrome or Edge, or type in the chat box.",
+        "audio-capture":
+          "No audio from the microphone. Check the device and that another app is not using it exclusively.",
+        "not-found": "No microphone was found. Connect a mic or type your message instead.",
+      };
+      toast({
+        title: "Voice input",
+        description:
+          hints[code] || `Speech issue (${code}). Use the text box or try the mic button again.`,
+        variant: "destructive",
+      });
+    },
+  });
+
+  useEffect(() => {
+    recognitionControlRef.current = {
+      disconnect: () => {
+        speechRecognition.disconnect();
+      },
+    };
+  }, [speechRecognition]);
 
   // Only close when the dialog requests to close.
   // (Radix may call onOpenChange(true) in controlled mode in some cases;
@@ -112,23 +183,86 @@ const Index = () => {
     if (!selectedTeacher) return;
     hasShownConnectedToastRef.current = false;
     hasGreetedForSessionRef.current = false;
+    userDisabledMicRef.current = false;
+    sawAvatarSpeechRef.current = false;
+    autoListenStartedRef.current = false;
+    pendingUserSpeechRef.current = null;
+    setSttMode("browser");
     setIsAvatarReady(false);
     setAvatarFailed(false);
     setRecordingTime(0);
     connect();
-    return () => disconnect();
+    return () => {
+      const mr = serverRecorderRef.current;
+      if (mr && mr.state === "recording") {
+        mr.onstop = null;
+        mr.stop();
+      }
+      serverStreamRef.current?.getTracks().forEach((t) => t.stop());
+      serverRecorderRef.current = null;
+      serverStreamRef.current = null;
+      serverChunksRef.current = [];
+      disconnect();
+    };
   }, [connect, disconnect, selectedTeacher]);
 
-  // Prompt user to click microphone after connection is established
+  // Prompt once session is live (mic turns on automatically after the intro unless unsupported)
   useEffect(() => {
     if (isConnected && !isRecording && !hasShownConnectedToastRef.current) {
       hasShownConnectedToastRef.current = true;
       toast({
         title: "Connected!",
-        description: `Click the microphone button to start talking to ${selectedTeacher?.name || 'your teacher'}.`,
+        description: `Listening starts after ${selectedTeacher?.name || "your teacher"} finishes speaking. You can also use the mic button anytime.`,
       });
     }
   }, [isConnected, isRecording, selectedTeacher?.name]);
+
+  useEffect(() => {
+    if (isSpeaking) sawAvatarSpeechRef.current = true;
+  }, [isSpeaking]);
+
+  // Auto-start browser speech recognition after the greeting so users are not stuck behind a silent mic
+  useEffect(() => {
+    if (sttMode !== "browser") return;
+    if (!isConnected || !isAvatarReady || !speechRecognition.isSupported) return;
+    if (!hasGreetedForSessionRef.current || !sawAvatarSpeechRef.current) return;
+    if (isSpeaking || avatarSpeakingRef.current) return;
+    if (userDisabledMicRef.current || speechRecognition.isConnected || autoListenStartedRef.current) return;
+
+    autoListenStartedRef.current = true;
+    void (async () => {
+      try {
+        await speechRecognition.connect();
+        startRecording();
+        setIsMicOn(true);
+        toast({
+          title: "Listening",
+          description: `You can speak to ${selectedTeacher?.name || "your teacher"} now.`,
+        });
+      } catch (err) {
+        console.error("Auto STT error:", err);
+        autoListenStartedRef.current = false;
+        toast({
+          title: "Microphone",
+          description:
+            err instanceof Error
+              ? err.message
+              : "Could not start listening automatically. Click the microphone button.",
+          variant: "destructive",
+        });
+      }
+    })();
+  }, [
+    sttMode,
+    isConnected,
+    isAvatarReady,
+    isSpeaking,
+    speechRecognition.isSupported,
+    speechRecognition.isConnected,
+    speechRecognition.connect,
+    startRecording,
+    selectedTeacher?.name,
+  ]);
 
   // Recording timer
   useEffect(() => {
@@ -173,15 +307,19 @@ const Index = () => {
   // Send greeting only after isConnected is true (set by markConnected)
   const hasGreetedForSessionRef = useRef(false);
   useEffect(() => {
-    if (isAvatarReady && isConnected && !hasGreetedForSessionRef.current && selectedTeacher) {
-      hasGreetedForSessionRef.current = true;
-      sendGreeting(selectedTeacher.greeting);
-      toast({
-        title: "Avatar Ready",
-        description: "Your teacher is ready for conversation.",
-      });
-    }
-  }, [isAvatarReady, isConnected, sendGreeting]);
+    if (!isAvatarReady || !isConnected || !selectedTeacher) return;
+    if (hasGreetedForSessionRef.current) return;
+    hasGreetedForSessionRef.current = true;
+    sendGreeting(selectedTeacher.greeting);
+    toast({
+      title: "Avatar Ready",
+      description: "Your teacher is ready for conversation.",
+    });
+    const backup = window.setTimeout(() => {
+      if (!sawAvatarSpeechRef.current) sawAvatarSpeechRef.current = true;
+    }, 12000);
+    return () => clearTimeout(backup);
+  }, [isAvatarReady, isConnected, sendGreeting, selectedTeacher]);
 
   const handleMicPress = useCallback(() => {
     // Auto-listen mode is now always active after connection
@@ -213,7 +351,90 @@ const Index = () => {
       return;
     }
 
+    if (sttMode === "server") {
+      const rec = serverRecorderRef.current;
+      if (rec && rec.state === "recording") {
+        rec.stop();
+        return;
+      }
+
+      primeMicrophoneInUserGesture();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true },
+        });
+        serverStreamRef.current = stream;
+        serverChunksRef.current = [];
+        const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : MediaRecorder.isTypeSupported("audio/webm")
+            ? "audio/webm"
+            : "";
+        const mr = mime
+          ? new MediaRecorder(stream, { mimeType: mime })
+          : new MediaRecorder(stream);
+        serverRecorderRef.current = mr;
+        mr.ondataavailable = (e) => {
+          if (e.data.size) serverChunksRef.current.push(e.data);
+        };
+        mr.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          serverStreamRef.current = null;
+          serverRecorderRef.current = null;
+          const blob = new Blob(serverChunksRef.current, {
+            type: mr.mimeType || "audio/webm",
+          });
+          serverChunksRef.current = [];
+          stopRecording();
+          setIsMicOn(false);
+          if (blob.size < 800) {
+            toast({
+              title: "Too short",
+              description: "Speak a little longer, then tap the mic again to send.",
+            });
+            return;
+          }
+          try {
+            const text = await transcribeAudioBlob(blob);
+            if (text.trim()) {
+              processTranscript(text.trim());
+            } else {
+              toast({
+                title: "No speech detected",
+                description: "Try again or type your message.",
+              });
+            }
+          } catch (e) {
+            console.error(e);
+            toast({
+              title: "Transcription failed",
+              description:
+                e instanceof Error ? e.message : "Try again or use the text box.",
+              variant: "destructive",
+            });
+          }
+        };
+        mr.start();
+        startRecording();
+        setIsMicOn(true);
+        toast({
+          title: "Recording",
+          description: "Speak now. Tap the mic again when you are done.",
+        });
+      } catch (err) {
+        console.error("Server STT record error:", err);
+        toast({
+          title: "Microphone error",
+          description:
+            err instanceof Error ? err.message : "Could not access the microphone.",
+          variant: "destructive",
+        });
+      }
+      return;
+    }
+
     if (speechRecognition.isConnected) {
+      userDisabledMicRef.current = true;
       speechRecognition.disconnect();
       stopRecording();
       setIsMicOn(false);
@@ -224,9 +445,12 @@ const Index = () => {
           throw new Error("Speech recognition is not supported in this browser.");
         }
 
+        userDisabledMicRef.current = false;
+        primeMicrophoneInUserGesture();
         await speechRecognition.connect();
         startRecording();
         setIsMicOn(true);
+        autoListenStartedRef.current = true;
         toast({ title: "Microphone on", description: "Listening enabled." });
       } catch (err) {
         console.error("STT connect error:", err);
@@ -237,7 +461,16 @@ const Index = () => {
         });
       }
     }
-  }, [isAvatarReady, isConnected, speechRecognition, startRecording, stopRecording]);
+  }, [
+    sttMode,
+    isAvatarReady,
+    isConnected,
+    primeMicrophoneInUserGesture,
+    speechRecognition,
+    startRecording,
+    stopRecording,
+    processTranscript,
+  ]);
 
   const handleShare = async () => {
     if (isSharing) {
@@ -317,12 +550,22 @@ const Index = () => {
 
   const handleToggleCall = useCallback(() => {
     if (isCallActive) {
+      const mr = serverRecorderRef.current;
+      if (mr && mr.state === "recording") {
+        mr.onstop = null;
+        mr.stop();
+      }
+      serverStreamRef.current?.getTracks().forEach((t) => t.stop());
+      serverRecorderRef.current = null;
+      serverStreamRef.current = null;
+      serverChunksRef.current = [];
       if (speechRecognition.isConnected) speechRecognition.disconnect();
+      setSttMode("browser");
       disconnect();
       setIsAvatarReady(false);
       setAvatarFailed(false);
       setRecordingTime(0);
-      setIsMicOn(true);
+      setIsMicOn(false);
       hasGreetedForSessionRef.current = false;
       toast({
         title: "Call ended",
@@ -487,11 +730,16 @@ const Index = () => {
 
   // Show teacher selection if no teacher chosen yet
   if (!selectedTeacher) {
-    return <TeacherSelect onSelect={setSelectedTeacher} />;
+    return (
+      <TeacherSelect
+        onSelect={setSelectedTeacher}
+        onMicUserGesture={primeMicrophoneInUserGesture}
+      />
+    );
   }
 
   return (
-    <div className="h-screen bg-background flex flex-col overflow-hidden">
+    <div className="h-full bg-background flex flex-col overflow-hidden">
       {/* Go Back button */}
       <button
         onClick={handleGoBack}
@@ -502,7 +750,7 @@ const Index = () => {
       </button>
       {/* Main content area */}
       <div className="flex-1 p-4 lg:p-6 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 h-full max-w-[1800px] mx-auto overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 h-full w-full mx-auto overflow-hidden">
           {/* Avatar Panel - Left */}
           <div className="h-full min-h-0 overflow-hidden lg:col-span-4">
             <AvatarPanel
@@ -523,7 +771,7 @@ const Index = () => {
           {/* Video Panel - Center */}
           <div className="h-full min-h-0 overflow-hidden lg:col-span-4">
             <VideoPanel
-              userName="Jack Jackson"
+              userName="Subhan Asif"
               isSpeaking={isRecording}
               isMuted={!isMicOn}
               isCameraOn={isCameraOn}
@@ -545,6 +793,7 @@ const Index = () => {
               partialTranscript={partialTranscript}
               isProcessing={isProcessing}
               teacherName={selectedTeacher?.name}
+              teacherAvatar={selectedTeacher?.avatar}
               onUploadClick={() => setShowFileUpload(true)}
               onShowWhiteboard={openWhiteboard}
               onSendText={handleSendText}
@@ -555,7 +804,7 @@ const Index = () => {
 
       {/* File Upload Modal */}
       {showFileUpload && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setShowFileUpload(false)}>
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[10001]" onClick={() => setShowFileUpload(false)}>
           <div className="bg-card p-6 rounded-2xl shadow-xl max-w-md w-full mx-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-semibold mb-4">Upload a File</h3>
             <p className="text-sm text-muted-foreground mb-4">
@@ -636,7 +885,9 @@ const Index = () => {
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
               <line x1="12" x2="12" y1="19" y2="22"/>
             </svg>
-            Click the microphone to start talking
+            {sttMode === "server"
+              ? "Tap the mic to record, tap again to send"
+              : "Click the microphone to start talking"}
           </div>
         </div>
       )}

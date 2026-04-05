@@ -7,6 +7,8 @@ interface TranscriptPayload {
 interface UseBrowserSpeechRecognitionOptions {
   onPartialTranscript?: (data: TranscriptPayload) => void;
   onCommittedTranscript?: (data: TranscriptPayload) => void;
+  /** Fired for errors that usually need user action (permissions, network, mic hardware). */
+  onServiceError?: (error: string) => void;
   lang?: string;
 }
 
@@ -40,6 +42,7 @@ const getSpeechRecognitionConstructor = () => {
 export const useBrowserSpeechRecognition = ({
   onPartialTranscript,
   onCommittedTranscript,
+  onServiceError,
   lang = "en-US",
 }: UseBrowserSpeechRecognitionOptions): UseBrowserSpeechRecognitionReturn => {
   const [isSupported, setIsSupported] = useState(false);
@@ -49,6 +52,7 @@ export const useBrowserSpeechRecognition = ({
   const shouldListenRef = useRef(false);
   const onPartialTranscriptRef = useRef(onPartialTranscript);
   const onCommittedTranscriptRef = useRef(onCommittedTranscript);
+  const onServiceErrorRef = useRef(onServiceError);
 
   useEffect(() => {
     onPartialTranscriptRef.current = onPartialTranscript;
@@ -57,6 +61,10 @@ export const useBrowserSpeechRecognition = ({
   useEffect(() => {
     onCommittedTranscriptRef.current = onCommittedTranscript;
   }, [onCommittedTranscript]);
+
+  useEffect(() => {
+    onServiceErrorRef.current = onServiceError;
+  }, [onServiceError]);
 
   useEffect(() => {
     setIsSupported(!!getSpeechRecognitionConstructor());
@@ -96,8 +104,12 @@ export const useBrowserSpeechRecognition = ({
     if (recognitionRef.current && shouldListenRef.current) return;
 
     if (navigator.mediaDevices?.getUserMedia) {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.getTracks().forEach((track) => track.stop());
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+      } catch (e) {
+        console.warn("getUserMedia before SpeechRecognition failed (will still try STT):", e);
+      }
     }
 
     const recognition = new SpeechRecognition();
@@ -130,15 +142,22 @@ export const useBrowserSpeechRecognition = ({
     };
 
     recognition.onerror = (event: any) => {
-      console.error("Browser speech recognition error:", event?.error || event);
+      const code = String(event?.error || "");
+      console.error("Browser speech recognition error:", code || event);
 
-      if (event?.error === "aborted" || event?.error === "no-speech") {
+      if (code === "aborted" || code === "no-speech") {
         return;
       }
 
-      if (event?.error === "not-allowed" || event?.error === "service-not-allowed") {
+      if (code === "not-allowed" || code === "service-not-allowed") {
         shouldListenRef.current = false;
         setIsConnected(false);
+        onServiceErrorRef.current?.(code);
+        return;
+      }
+
+      if (code === "network" || code === "audio-capture" || code === "not-found") {
+        onServiceErrorRef.current?.(code);
       }
     };
 

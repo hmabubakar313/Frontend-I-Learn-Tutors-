@@ -391,9 +391,7 @@ export const AvatarPanel = ({
                 <>
                   <div className="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-white/30 border-t-white animate-spin" />
                   <p className="text-white/80 text-sm">Teacher is coming...</p>
-                  {phase !== "waiting" && (
-                    <p className="text-white/50 text-xs mt-1 capitalize">{phase}</p>
-                  )}
+
                 </>
               )}
             </div>

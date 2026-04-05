@@ -176,37 +176,41 @@ export function parseWhiteboardContent(content: string): ParsedWhiteboard {
     }
     
     // Problem section
-    if (line.match(/^###?\s*Problem/i)) {
+    const problemMatch = line.match(/^###?\s*Problem:?\s*(.*)/i);
+    if (problemMatch) {
       if (currentSection) sections.push(currentSection);
-      currentSection = { type: 'problem', content: '' };
+      currentSection = { type: 'problem', content: problemMatch[1] || '' };
       continue;
     }
     
     // Overview section
-    if (line.match(/^###?\s*Overview/i)) {
+    const overviewMatch = line.match(/^###?\s*Overview:?\s*(.*)/i);
+    if (overviewMatch) {
       if (currentSection) sections.push(currentSection);
-      currentSection = { type: 'overview', content: '' };
+      currentSection = { type: 'overview', content: overviewMatch[1] || '' };
       continue;
     }
     
-    // Key Points section
-    if (line.match(/^###?\s*Key\s*Points?/i)) {
+    const keyPointsMatch = line.match(/^###?\s*Key\s*(Points?|Study\s*Areas?):?\s*(.*)/i);
+    if (keyPointsMatch) {
       if (currentSection) sections.push(currentSection);
-      currentSection = { type: 'keypoints', content: '' };
+      currentSection = { type: 'keypoints', content: keyPointsMatch[2] || '' };
       continue;
     }
     
     // Tips / Strategy section
-    if (line.match(/^###?\s*(Tips?|Strategy)/i)) {
+    const tipsMatch = line.match(/^###?\s*(Tips?|Strategy):?\s*(.*)/i);
+    if (tipsMatch) {
       if (currentSection) sections.push(currentSection);
-      currentSection = { type: 'tips', content: '' };
+      currentSection = { type: 'tips', content: tipsMatch[2] || '' };
       continue;
     }
     
     // Summary section
-    if (line.match(/^###?\s*Summary/i)) {
+    const summaryMatch = line.match(/^###?\s*Summary:?\s*(.*)/i);
+    if (summaryMatch) {
       if (currentSection) sections.push(currentSection);
-      currentSection = { type: 'summary', content: '' };
+      currentSection = { type: 'summary', content: summaryMatch[1] || '' };
       continue;
     }
     
