@@ -3,7 +3,7 @@ module.exports = {
   darkMode: ["class"],
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
-    "./public/index.html"
+    "./public/index.html",
   ],
   prefix: "",
   theme: {
@@ -17,6 +17,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Nunito', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'],
+        display: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -53,6 +54,15 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        avatar: {
+          bg: "hsl(var(--avatar-bg))",
+          light: "hsl(var(--avatar-bg-light))",
+        },
+        status: {
+          listening: "hsl(var(--status-listening))",
+          speaking: "hsl(var(--status-speaking))",
+          error: "hsl(var(--status-error))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -68,6 +78,12 @@ module.exports = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+      },
+      boxShadow: {
+        card: "var(--shadow-card, 0 4px 20px -2px hsl(220 15% 20% / 0.06))",
+        button: "var(--shadow-button, 0 4px 14px hsl(145 70% 45% / 0.2))",
       },
       keyframes: {
         "accordion-down": {

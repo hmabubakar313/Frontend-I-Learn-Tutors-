@@ -54,6 +54,7 @@
 
 export const appPath = {
   LOGIN: "login",
+  AI_TUTOR: "/ai-tutor",
   PENDING_VERIFICATION: "pending-verification",
   FORGOT_PASSWORD: "/forgot-password",
   RESET_PASSWORD: "/reset-password",

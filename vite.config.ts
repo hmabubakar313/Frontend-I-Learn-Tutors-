@@ -1,6 +1,14 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 import react from "@vitejs/plugin-react";
 import { defineConfig, transformWithEsbuild } from "vite";
 import vitePluginSvgr from "vite-plugin-svgr";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const posix = (p: string) => p.replace(/\\/g, "/");
+const srcRoot = posix(path.resolve(__dirname, "src")) + "/";
 
 // `vite-tsconfig-paths` is a dev-time helper. Some PaaS/build environments
 // (or production-focused npm installs) may omit devDependencies, which would
@@ -49,10 +57,21 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@/": "/src/",
+      "@/": srcRoot,
     },
   },
   optimizeDeps: {
+    // Pre-bundle AI tutor deps so dep-scan / lazy chunks resolve reliably after fresh clones
+    include: [
+      "next-themes",
+      "sonner",
+      "simli-client",
+      "katex",
+      "@radix-ui/react-scroll-area",
+      "@radix-ui/react-slider",
+      "@radix-ui/react-switch",
+      "@tensorflow/tfjs",
+    ],
     esbuildOptions: {
       loader: {
         ".js": "jsx",

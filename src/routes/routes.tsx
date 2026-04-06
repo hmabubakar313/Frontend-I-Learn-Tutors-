@@ -165,6 +165,10 @@ const appRoutes = (
       />
       <Route path="/practice" element={<PracticeExercises />} />
       <Route path="/audio-setup" element={<AudioSetup />} />
+      <Route
+        path={appPath.AI_TUTOR}
+        lazy={() => import("@/pages/ai-tutor")}
+      />
       <Route path={appPath.STUDENT.MESSAGES} element={<div>Messages</div>} />
       <Route path="/donate" element={<CharityDonation onClose={() => {}} />} />
       <Route

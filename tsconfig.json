@@ -6,7 +6,8 @@
     "module": "esnext",
     "skipLibCheck": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@rai/*": ["./src/realtime-ai-tutor/*"]
     },
     /* Bundler mode */
     "allowJs": true,

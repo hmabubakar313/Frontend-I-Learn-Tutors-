@@ -77,6 +77,14 @@
     --sidebar-accent-foreground: 220 15% 30%;
     --sidebar-border: 220 10% 92%;
     --sidebar-ring: 145 70% 45%;
+
+    /* AI Tutor token fallbacks (overridden inside .ai-tutor-root) */
+    --avatar-bg: 40 100% 60%;
+    --avatar-bg-light: 45 100% 70%;
+    --status-listening: 210 100% 56%;
+    --status-speaking: 142 76% 36%;
+    --status-error: 0 84% 60%;
+    --shadow-button: 0 4px 14px hsl(145 70% 45% / 0.2);
   }
 
   .dark {
@@ -306,3 +314,147 @@
 .animation-delay-600 {
   animation-delay: 0.6s;
 }
+
+/* ─── Real-time AI Tutor – design tokens ─────────────────────────────────── */
+/* These variables are consumed by components inside src/realtime-ai-tutor/.  */
+/* They are namespaced to .ai-tutor-root so they only apply inside that page. */
+.ai-tutor-root {
+  /* Avatar background colours */
+  --avatar-bg: 40 100% 60%;
+  --avatar-bg-light: 45 100% 70%;
+
+  /* Status indicator colours */
+  --status-listening: 210 100% 56%;
+  --status-speaking: 142 76% 36%;
+  --status-error: 0 84% 60%;
+
+  /* Override card/background for the dark tutor theme */
+  --background: 210 40% 96%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 36 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 100% 56%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 40 100% 95%;
+  --accent-foreground: 36 100% 40%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 40% 88%;
+  --input: 214 32% 91%;
+  --ring: 36 100% 50%;
+  --radius: 1rem;
+  --shadow-card: 0 4px 20px -2px hsl(40 30% 50% / 0.15);
+  --shadow-button: 0 4px 12px -2px hsl(210 100% 56% / 0.3);
+}
+
+.ai-tutor-root {
+  /* Ensure the tutor fills the viewport fully */
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
+}
+
+/* AI Tutor component classes (scoped) */
+.ai-tutor-root .panel-card {
+  background-color: hsl(var(--card));
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.ai-tutor-root .avatar-panel {
+  background: linear-gradient(180deg, hsl(var(--avatar-bg)) 0%, hsl(var(--avatar-bg-light)) 100%);
+}
+
+.ai-tutor-root .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.ai-tutor-root .control-button {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background-color: hsl(var(--card));
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.ai-tutor-root .control-button:hover {
+  background-color: hsl(var(--muted));
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.ai-tutor-root .control-button-active {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  box-shadow: var(--shadow-button);
+}
+
+.ai-tutor-root .control-button-danger {
+  background-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+
+.ai-tutor-root .control-button-success {
+  background-color: hsl(var(--status-speaking));
+  color: hsl(var(--primary-foreground));
+}
+
+.ai-tutor-root .mic-button {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  box-shadow: var(--shadow-button);
+}
+
+.ai-tutor-root .mic-button:hover { transform: scale(1.05); }
+.ai-tutor-root .mic-button:active { transform: scale(0.95); }
+
+.ai-tutor-root .transcript-bubble {
+  padding: 1rem;
+  border-radius: 1rem;
+  max-width: 90%;
+}
+
+.ai-tutor-root .transcript-bubble-ai {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  border-top-left-radius: 0.125rem;
+}
+
+.ai-tutor-root .transcript-bubble-user {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-top-right-radius: 0.125rem;
+  margin-left: auto;
+  box-shadow: 0 2px 8px -2px hsl(0 0% 0% / 0.1);
+}
+
+.ai-tutor-root .waveform-bar {
+  width: 0.25rem;
+  background-color: rgba(255 255 255 / 0.8);
+  border-radius: 9999px;
+  transition: all 0.1s;
+}
+
