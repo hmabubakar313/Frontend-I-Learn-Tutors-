@@ -1,0 +1,11 @@
+{
+    "reading_title": "Чтение",
+    "topics": {
+        "history": "История",
+        "learn": "Изучать",
+        "science": "Наука",
+        "maths": "Математика"
+    },
+    "read_online": "Читать онлайн",
+    "practice": "Практика"
+}

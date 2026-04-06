@@ -1,0 +1,1933 @@
+{
+    "nav-items": {
+        "home": "首页",
+        "my-plans": "我的计划",
+        "donate": "捐赠",
+        "assignments": "作业",
+        "worksheets": "练习表"
+    },
+    "button.free_trial": "免费试用",
+    "button.sign_in": "登录",
+    "button.apply_as_tutor": "申请成为导师",
+    "hero": {
+        "subtitle": "英国课程专家 • 5-16岁",
+        "title": "转变学习方式，迈向<span>卓越</span>",
+        "description": "加入成千上万的学生，通过个性化辅导和智能学习支持实现他们的学业目标。"
+    },
+    "mission-highlights": {
+        "title": "支持全球弱势学生",
+        "description": "在 I Learn Tutor，我们相信每个孩子都应该获得优质教育——无论他们的背景如何。我们的项目将充满热情的导师与最需要学业支持的学生连接起来。",
+        "education_for_all.title": "全民教育",
+        "education_for_all.description": "通过在线学习机会弥合差距，确保没有学生掉队，无论他们身在何处或处境如何。",
+        "community_impact.title": "社区影响",
+        "community_impact.description": "与非政府组织合作，赋能弱势学习者，创造可持续的教育机会。",
+        "transparency.title": "透明度",
+        "transparency.description": "100%的赞助直接用于学习资源，承担全部责任并提供定期更新。"
+    },
+    "about": {
+        "title": "关于 I Learn Tutor",
+        "description": "I Learn Tutor 的创立使命是重新定义全球学生的学习方式。通过我们的互动在线平台，英国认证导师提供个性化课程、可衡量的进度跟踪和持续的学业支持。",
+        "qualified-tutors.title": "合格导师<br />",
+        "qualified-tutors.subtitle": "英国认证教育工作者",
+        "affordable-learning.title": "平价学习<br />",
+        "affordable-learning.subtitle": "人人可及的价格",
+        "proven-outcomes.title": " proven outcomes <br />",
+        "proven-outcomes.subtitle": "可衡量的学生成功",
+        "continuous-support.title": "持续支持<br />",
+        "continuous-support.subtitle": "随时提供帮助"
+    },
+    "learning-journey": {
+        "title": "您的孩子取得优异成绩所需的一切",
+        "subtitle": "全面的工具和支持，确保在学习之旅的每一步取得学业成功。",
+        "expert-tutors.title": "专家一对一导师",
+        "expert-tutors.description": "为每个学习者的独特需求和节奏设计的个性化课程。",
+        "achievement-tracking.title": "成就追踪",
+        "achievement-tracking.description": "通过详细的分析和报告实时查看进度。",
+        "video-sessions.title": "视频课程",
+        "video-sessions.description": "互动式课程，提高理解和参与度。",
+        "flexible-scheduling.title": "灵活安排",
+        "flexible-scheduling.description": "按照自己的节奏和时间表学习，将教育融入您的生活。",
+        "practice-resources.title": "练习资源",
+        "practice-resources.description": "无限练习表和按关键阶段划分的练习材料。",
+        "assessment-tools.title": "评估工具",
+        "assessment-tools.description": "定期测验，评估学习增长和理解程度。"
+    },
+    "national-curriculum": {
+        "title": "与英国国家课程对齐",
+        "description": "我们的平台为关键阶段1至GCSE的学生提供结构化的、与课程对齐的课程——确保学业连续性和进步。",
+        "key-stage-1.title": "关键阶段1",
+        "key-stage-1.description": "英语、数学、科学",
+        "key-stage-1.tag": "年龄5-7岁",
+        "key-stage-2.title": "关键阶段2",
+        "key-stage-2.description": "核心科目 + 计算机",
+        "key-stage-2.tag": "年龄7-11岁",
+        "key-stage-3.title": "关键阶段3",
+        "key-stage-3.description": "扩展课程",
+        "key-stage-3.tag": "年龄11-14岁",
+        "gcse.title": "GCSE",
+        "gcse.description": "考试准备",
+        "gcse.tag": "年龄14-17岁"
+    },
+    "practice-sessions": {
+        "title": "按关键阶段划分的练习课程和无限练习表",
+        "description": "随时随地逐步支持学生。",
+        "button.learn-more": "了解更多",
+        "button.explore-learning": "探索学习材料",
+        "key-stage-pratice.title": "关键阶段练习和历年试题",
+        "key-stage-pratice.description": "访问与英国课程标准对齐的全面练习材料。",
+        "worksheets-library.title": "可下载的练习表库",
+        "worksheets-library.description": "下载无限练习表，方便练习。",
+        "all-sessions.title": "所有课程包括",
+        "real-tutors.title": "真实导师和视频访问",
+        "performance-feedback.title": "表现反馈报告"
+    },
+    "education-summary": {
+        "title": "帮助弱势学生获得优质教育",
+        "description": "您上的每一节课都有助于资助非洲和亚洲弱势学生的教育项目。我们可以共同为所有人创造平等的学习机会。",
+        "button.donate": "立即捐赠",
+        "button.subscribe": "订阅Pro",
+        "direct-impact.title": "对学生产生直接影响",
+        "direct-impact.description": "100%的资金直接用于有需要的学生。",
+        "transparent.title": "透明报告",
+        "transparent.description": "定期更新学生进展和成果",
+        "measurable.title": "可衡量的成果",
+        "measurable.description": "追踪您贡献的真实影响"
+    },
+    "feedback": {
+        "title": "家长反馈",
+        "description": "来自世界各地家庭的真实反馈。"
+    },
+    "faq": {
+        "title": "常见问题",
+        "description": "查找关于我们平台及其运作方式的常见问题解答。",
+        "categories": [
+            {
+                "title": "一般问题",
+                "items": [
+                    {
+                        "question": "什么是 I Learn Tutors？",
+                        "answer": "I Learn Tutors 是一个先进的数字学习平台，旨在通过 AI 驱动的导师、互动练习表、游戏化学习、测验、引导式 AI 辅助、VR 教室和一对一辅导课程来支持学生。我们的使命是让每个学生都能获得高质量、有吸引力且个性化的教育。"
+                    },
+                    {
+                        "question": "谁可以使用 I Learn Tutors？",
+                        "answer": "I Learn Tutors 专为所有年龄和学习水平的学生设计，特别是那些按照英国课程（KS1、KS2、KS3、GCSE）学习的学生。该平台既支持独立学习者，也支持希望获得 guided tutoring 的学生。"
+                    },
+                    {
+                        "question": "该平台遵循什么课程？",
+                        "answer": "我们的核心学习结构遵循英国课程，包括：<ul><li>KS1</li><li>KS2</li><li>KS3</li><li>GCSE</li></ul>然而，我们的 AI 导师可以根据不同的学习风格和国际学生调整解释。"
+                    },
+                    {
+                        "question": "I Learn Tutors 在全球范围内可用吗？",
+                        "answer": "是的。只要拥有互联网连接，世界任何地方的学生都可以使用 I Learn Tutors。"
+                    }
+                ]
+            },
+            {
+                "title": "AI 导师和引导式 AI",
+                "items": [
+                    {
+                        "question": "什么是 AI 导师？",
+                        "answer": "AI 导师是智能助手，旨在帮助学生理解概念、解决问题，并实时指导他们完成练习。<br />他们可以：<ul><li>解释概念</li><li>提供提示</li><li>检查答案</li><li>帮助完成作业</li><li>回答学术问题</li></ul>"
+                    },
+                    {
+                        "question": "什么是引导式 AI？",
+                        "answer": "引导式 AI 是一种特殊的学习模式，AI 不仅给出答案，而且：<ul><li>提供逐步指导</li><li>给出提示</li><li>鼓励思考</li><li>帮助学生自己找到解决方案</li></ul>这种方法培养真正的理解，而不是死记硬背。"
+                    },
+                    {
+                        "question": "AI 可以完全解决我的作业吗？",
+                        "answer": "根据选择的模式：<ul><li>提示模式 – 仅给出提示</li><li>逐步引导模式 – 解释步骤但在最终答案前停止</li><li>学习模式 – 教授概念</li><li>解释模式 – 给出完整解释</li></ul>教师或家长可以选择首选的模式。"
+                    },
+                    {
+                        "question": "AI 支持多种语言吗？",
+                        "answer": "是的。学生可以用多种语言与 AI 交流，并且可以用学生偏好的语言提供回答。"
+                    }
+                ]
+            },
+            {
+                "title": "练习表、测验和作业",
+                "items": [
+                    {
+                        "question": "平台上的练习表是什么？",
+                        "answer": "练习表是互动的练习，旨在加强诸如以下科目的学习：<ul><li>数学</li><li>英语</li><li>科学</li></ul>它们帮助学生练习课程中教授的概念。"
+                    },
+                    {
+                        "question": "练习表会自动评分吗？",
+                        "answer": "是的。许多练习表包含自动评分和反馈，使学生能够立即理解自己的错误并改进。"
+                    },
+                    {
+                        "question": "教师可以分配练习表吗？",
+                        "answer": "是的。导师可以给学生分配练习表，跟踪他们的进度并查看他们的表现。"
+                    },
+                    {
+                        "question": "有哪些类型的测验可用？",
+                        "answer": "该平台提供：<ul><li>练习测验</li><li>计时测验</li><li>考试式评估</li><li>游戏化测验</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "游戏化和学习游戏",
+                "items": [
+                    {
+                        "question": "为什么平台包含学习游戏？",
+                        "answer": "游戏化帮助学生保持动力并提高参与度。教育游戏通过有趣、互动的挑战加强学习。"
+                    },
+                    {
+                        "question": "有哪些类型的学习游戏可用？",
+                        "answer": "示例包括：<ul><li>数学忍者</li><li>分数锻造</li><li>代数竞技场</li><li>逻辑推理挑战</li><li>问题解决冒险</li></ul>这些游戏旨在加强数学、逻辑和分析技能。"
+                    }
+                ]
+            },
+            {
+                "title": "VR 教室和沉浸式学习",
+                "items": [
+                    {
+                        "question": "什么是 VR 教室？",
+                        "answer": "VR 教室在虚拟空间中模拟真实的教室环境，学生可以在其中与教师、同学和教育内容互动。<br />功能包括：<ul><li>虚拟课桌和黑板</li><li>互动课程</li><li>实验室模拟</li><li>实时讨论</li><li>录制的讲座</li></ul>"
+                    },
+                    {
+                        "question": "学生可以在 VR 教室里互相交流吗？",
+                        "answer": "是的。学生可以像在真实教室环境中一样交流和协作。"
+                    },
+                    {
+                        "question": "真实导师会在 VR 教室里授课吗？",
+                        "answer": "是的。最初，课程可能包括 AI 主导或录制的课程，但实时导师也将在 VR 教室中主持课程。"
+                    }
+                ]
+            },
+            {
+                "title": "可访问性和特殊学生支持",
+                "items": [
+                    {
+                        "question": "I Learn Tutors 支持残疾学生吗？",
+                        "answer": "是的。可访问性是我们平台的核心原则。<br />我们支持有以下情况的学生：<ul><li>多动症</li><li>视力障碍</li><li>听力障碍</li><li>学习困难</li></ul>"
+                    },
+                    {
+                        "question": "你们如何支持视力障碍学生？",
+                        "answer": "功能包括：<ul><li>屏幕阅读器兼容性</li><li>可访问性 AI 辅助</li><li>简化的学习解释</li><li>语音交互</li><li>音频学习</li></ul>我们还在致力于与盲文设备和辅助技术的兼容性。"
+                    },
+                    {
+                        "question": "你们如何支持多动症学生？",
+                        "answer": "该平台包括：<ul><li>游戏化学习</li><li>短小的互动课程</li><li>视觉参与</li><li>引导式 AI 解释</li><li>适合专注的界面设计</li></ul>"
+                    },
+                    {
+                        "question": "你们如何支持聋哑学生？",
+                        "answer": "功能包括：<ul><li>文本型 AI 交流</li><li>视觉学习材料</li><li>带字幕的视频</li><li>互动图表</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "一对一辅导",
+                "items": [
+                    {
+                        "question": "学生可以上私人辅导课吗？",
+                        "answer": "是的。学生可以与导师预订一对一课程，进行个性化学习。"
+                    },
+                    {
+                        "question": "哪些科目有辅导？",
+                        "answer": "辅导适用于：<ul><li>数学</li><li>英语</li><li>科学</li><li>其他科目取决于导师的 availability</li></ul>"
+                    },
+                    {
+                        "question": "导师有资格吗？",
+                        "answer": "所有导师都经过 carefully vetted，以确保他们符合我们平台的标准。"
+                    }
+                ]
+            },
+            {
+                "title": "进度跟踪和报告",
+                "items": [
+                    {
+                        "question": "家长可以跟踪孩子的进度吗？",
+                        "answer": "是的。该平台提供详细的见解，包括：<ul><li>学习进度</li><li>测验表现</li><li>练习表完成情况</li><li>技能发展</li></ul>"
+                    },
+                    {
+                        "question": "学生会收到报告吗？",
+                        "answer": "是的。学生会收到进度报告，帮助识别优势和需要改进的领域。"
+                    }
+                ]
+            },
+            {
+                "title": "交流功能",
+                "items": [
+                    {
+                        "question": "学生可以与导师交流吗？",
+                        "answer": "是的。学生可以通过以下方式与导师交流：<ul><li>聊天</li><li>视频课程</li><li>课堂讨论</li></ul>"
+                    },
+                    {
+                        "question": "学生可以与其他学生协作吗？",
+                        "answer": "是的。协作可以通过以下方式进行：VR 教室、学习小组、互动活动。"
+                    }
+                ]
+            },
+            {
+                "title": "隐私与安全",
+                "items": [
+                    {
+                        "question": "学生数据安全吗？",
+                        "answer": "是的。我们优先考虑数据安全，并使用现代技术保护用户信息。"
+                    },
+                    {
+                        "question": "聊天和课程是否受到监控？",
+                        "answer": "为了确保安全的学习环境，某些活动可能会根据平台政策受到监控或审核。"
+                    }
+                ]
+            },
+            {
+                "title": "定价和套餐",
+                "items": [
+                    {
+                        "question": "有免费功能可用吗？",
+                        "answer": "是的。某些功能如有限的练习表、AI 访问和学习工具可能在免费套餐中可用。"
+                    },
+                    {
+                        "question": "付费套餐有哪些？",
+                        "answer": "付费套餐提供扩展访问，包括：<ul><li>扩展的 AI 辅导</li><li>更多练习表和测验</li><li>游戏化功能</li><li>VR 教室</li><li>私人辅导课程</li><li>学习分析</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "导师公平定价政策",
+                "items": [
+                    {
+                        "question": "什么是公平定价政策？",
+                        "answer": "我们的公平定价政策确保导师根据他们的经验、学科专业知识和学生需求获得公平的报酬。<br />该政策旨在：<ul><li>保持高质量的辅导</li><li>确保教育工作者获得公平的报酬</li><li>为学生提供负担得起的学习选择</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "I Learn Tutors 有何不同？",
+                "description": "I Learn Tutors 将多种先进技术结合在一个学习生态系统中：<ul><li>AI 驱动的导师</li><li>引导式 AI 学习</li><li>互动练习表</li><li>游戏化教育</li><li>VR 教室</li><li>个性化辅导</li><li>可访问性支持</li><li>全球数字学习环境</li></ul>我们的目标是创建一个全面的数字学校体验，适应每个学生的学习需求。"
+            },
+            {
+                "title": "技术支持",
+                "items": [
+                    {
+                        "question": "如果我遇到技术问题怎么办？",
+                        "answer": "如果您在使用平台时遇到问题，请通过平台的帮助部分联系我们的支持团队。"
+                    }
+                ]
+            },
+            {
+                "title": "联系方式",
+                "items": [
+                    {
+                        "question": "我如何联系 I Learn Tutors？",
+                        "answer": "您可以通过平台的联系部分或通过官方支持渠道与我们联系。"
+                    }
+                ]
+            },
+            {
+                "title": "法律和所有权声明",
+                "description": "2025 I Learn Tutors。保留所有权利。| 在英格兰和威尔士注册<br /><br />VLearn Tutors® Besiny's World of Adventures® <br /><br />完整所有权和权利声明：所有内容、角色、名称、标识、视频、动画、歌曲、学习材料和数字资产均为 I Learn Tutors® 和 Besiny's World of Adventures® 的专有财产。所有相关角色均由创始人创作并归其所有。<br /><br />严禁任何未经授权的使用、复制、分发或模仿。"
+            }
+        ]
+    },
+    "children-learning": {
+        "title": "准备好改变您孩子的学习方式了吗？",
+        "description": "加入成千上万的家长和学生，受益于专家辅导、结构化课程和全球支持。",
+        "button.start-trial": "开始试用",
+        "button.talk-advisor": "与顾问交谈",
+        "subscription.label": "无需信用卡 • 随时取消 • 7天免费试用"
+    },
+    "contact-form": {
+        "title": "与顾问交谈",
+        "description": "我们的团队随时帮助您为孩子找到最佳的学习解决方案。请填写下面的表格，我们将在24小时内回复您。",
+        "full-name.label": "全名",
+        "full-name.placeholder": "输入您的全名",
+        "email.label": "电子邮件地址",
+        "email.placeholder": "输入您的电子邮件地址",
+        "message.label": "留言",
+        "message.placeholder": "输入您的留言",
+        "message.required": "留言是必填项",
+        "message.too-short": "留言必须至少包含10个字符",
+        "button.send": "发送",
+        "button.cancel": "取消",
+        "success": "您的留言已成功发送！我们将在24小时内回复您。",
+        "error": "发送您的留言时出错。请稍后再试。"
+    },
+    "footer": {
+        "description": "通过优质教育和专家辅导赋能全球学生。",
+        "copyright.label": "I Learn Tutors® Besiny's World of Adventures® 完整所有权和权利声明：所有内容、角色、名称、标识、视频、动画、歌曲、学习材料和数字资产均为 I Learn Tutors® 和 Besiny's World of Adventures® 的专有财产。所有相关角色均由创始人创作并归其所有。严禁任何未经授权的使用、复制、分发或模仿。© I Learn Tutors® | © Besiny's World of Adventures® 保留所有权利。",
+        "platform": {
+            "title": "平台",
+            "find_expert_tutors": "寻找导师",
+            "ai_assistant": "AI 助手",
+            "study_materials": "学习材料",
+            "practice_tests": "练习测试"
+        },
+        "support": {
+            "title": "支持",
+            "safety": "安全",
+            "community": "社区",
+            "quality_standards": "质量标准",
+            "partnerships": "合作伙伴"
+        },
+        "quick-links": {
+            "title": "快速链接",
+            "home": "首页",
+            "about": "关于",
+            "curriculum": "课程",
+            "contact": "联系方式",
+            "work_with_us": "加入我们"
+        },
+        "legal-and-policies": {
+            "title": "法律与政策",
+            "safeguarding_policy": "保护政策",
+            "gdpr_privacy_policy": "GDPR 隐私政策",
+            "refund_policy": "退款政策",
+            "terms_and_conditions": "条款与条件"
+        },
+        "resources": {
+            "title": "资源",
+            "faqs": "常见问题",
+            "blog": "隐私政策",
+            "support": "服务条款",
+            "help_center": "帮助中心"
+        },
+        "contact-info": {
+            "title": "联系方式"
+        },
+        "about-i-learn-tutor": {
+            "title": "关于 I Learn Tutors",
+            "sections": [
+                {
+                    "title": "🎓 通过创新改变教育：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "我们的使命 -",
+                            "description": "I Learn Tutors 致力于释放每个学生的智力潜能，培养下一代创新者、企业家和学业成功者。"
+                        },
+                        {
+                            "title": "成立 -",
+                            "description": "2025 - 由教育者构建，为教育者和学生服务"
+                        },
+                        {
+                            "title": "愿景 -",
+                            "description": "创造一个无论身处何地或背景如何，每个人都能获得优质教育的世界"
+                        },
+                        {
+                            "title": "价值观 -",
+                            "description": "卓越、创新、包容、安全和学生成功"
+                        },
+                        {
+                            "title": "全球覆盖 -",
+                            "description": "目前服务于英国和摩洛哥（非斯）的学生，并计划扩展到加沙、非洲和其他教育支持至关重要的地区"
+                        },
+                        {
+                            "title": "国际使命 -",
+                            "description": "我们的实时导师正在全球范围内产生影响，改变生活，培养下一代领导者和企业家"
+                        }
+                    ]
+                },
+                {
+                    "title": "✨ 我们的与众不同之处",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "我们将实时专家辅导与尖端 AI 技术、强大的保护协议和对学生成功的真诚承诺相结合。"
+                },
+                {
+                    "title": "🌍 我们的影响",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#854D0E",
+                    "borderColor": "#EAB308",
+                    "description": "85% 的学生在 6 个月内至少提高了一个年级水平。已支持 500+ 名学生，拥有 50+ 经过验证的专家导师。"
+                }
+            ]
+        },
+        "contact-information": {
+            "title": "联系方式",
+            "sections": [
+                {
+                    "title": "📧 联系我们：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "总部 -",
+                            "description": "I Learn Tutors Education Ltd, 伦敦, 英国"
+                        },
+                        {
+                            "title": "一般咨询 -",
+                            "description": "info@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "合作伙伴咨询 -",
+                            "description": "partnerships@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "媒体和新闻 -",
+                            "description": "press@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "职业 -",
+                            "description": "- 请通过“加入我们”链接上传您的简历"
+                        }
+                    ]
+                },
+                {
+                    "title": "🕒 营业时间",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "周一至周六提供支持。辅导通过预订日历每周 7 天提供。"
+                }
+            ]
+        },
+        "help-center": {
+            "title": "全面帮助与支持",
+            "sections": [
+                {
+                    "title": "📞 在您需要时获得帮助：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "技术支持 -",
+                            "description": "tech@ilearn-tutor.com - 平台问题、登录问题"
+                        },
+                        {
+                            "title": "一般支持 -",
+                            "description": "support@ilearn-tutor.com - 账户帮助、一般咨询"
+                        },
+                        {
+                            "title": "账单支持 -",
+                            "description": "billing@ilearn-tutor.com - 付款问题、退款政策"
+                        },
+                        {
+                            "title": "法律团队 -",
+                            "description": "legal@ilearn-tutor.com - 服务条款、合同"
+                        },
+                        {
+                            "title": "紧急支持 -",
+                            "description": "safeguarding@ilearn-tutor.com - 24/7 可用"
+                        }
+                    ]
+                },
+                {
+                    "title": "⚡ 响应时间",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "技术问题：12 小时 | 一般咨询：24 小时 | 紧急情况：立即"
+                }
+            ]
+        },
+        "find-expert-tutors": {
+            "title": "寻找专家导师",
+            "sections": [
+                {
+                    "title": "🔍 如何找到完美的导师：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "按科目搜索",
+                            "description": "按数学、英语、科学等筛选导师"
+                        },
+                        {
+                            "title": "选择关键阶段",
+                            "description": "选择与您孩子水平相匹配的有经验的导师（KS1-4，A-Levels）"
+                        },
+                        {
+                            "title": "检查资质",
+                            "description": "所有导师都经过 Enhanced DBS 验证，资格经过核实"
+                        },
+                        {
+                            "title": "阅读评论",
+                            "description": "查看其他学生和家长的评分和反馈"
+                        },
+                        {
+                            "title": "预订试听课",
+                            "description": "从 £5 的试听课开始，确保合适"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚀 免费功能",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "通过我们的完整在线表格申请，必须提交资格证明和保护验证。"
+                }
+            ]
+        },
+        "ai-assistant": {
+            "title": "24/7 AI 学习助手",
+            "sections": [
+                {
+                    "title": "🤖 AI 助手能力：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "作业帮助",
+                            "description": "数学、科学和英语问题的逐步解释"
+                        },
+                        {
+                            "title": "概念澄清",
+                            "description": "对英国英语课程问题的即时回答"
+                        },
+                        {
+                            "title": "学习计划",
+                            "description": "基于考试日期的个性化复习时间表"
+                        },
+                        {
+                            "title": "练习问题",
+                            "description": "为任何科目生成无限的练习问题"
+                        },
+                        {
+                            "title": "语言支持",
+                            "description": "为国际学生提供 15 种语言版本"
+                        }
+                    ]
+                },
+                {
+                    "title": "🕒 随时可用",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "24/7 访问，无需安排，对紧急作业问题即时回答。"
+                }
+            ]
+        },
+        "study-materials": {
+            "title": "全面的学习资源",
+            "sections": [
+                {
+                    "title": "📚 可用的学习材料：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "互动练习表",
+                            "description": "与课程对齐的练习，自动评分"
+                        },
+                        {
+                            "title": "视频课程",
+                            "description": "涵盖关键主题的专业录音"
+                        },
+                        {
+                            "title": "复习指南",
+                            "description": "为考试准备提供简洁摘要"
+                        },
+                        {
+                            "title": "历年试题",
+                            "description": "带有评分方案的过往 GCSE 和 A-Level 考试"
+                        },
+                        {
+                            "title": "按科目指南",
+                            "description": "从 KS1 到 A-Levels 的全面覆盖"
+                        }
+                    ]
+                },
+                {
+                    "title": "🧩 覆盖所有科目",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "数学、英语、科学、语言、人文学科等。"
+                }
+            ]
+        },
+        "practice-tests": {
+            "title": "练习测试和评估",
+            "sections": [
+                {
+                    "title": "📝 考试准备工具：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "模拟考试",
+                            "description": "模拟真实考试条件的计时测试"
+                        },
+                        {
+                            "title": "按科目测试",
+                            "description": "针对课程特定领域的有针对性评估"
+                        },
+                        {
+                            "title": "进度跟踪",
+                            "description": "显示优势和需要改进领域的详细分析"
+                        },
+                        {
+                            "title": "即时反馈",
+                            "description": "立即获得结果，并解释错误答案"
+                        },
+                        {
+                            "title": "自适应测试",
+                            "description": "难度根据学生的表现进行调整"
+                        }
+                    ]
+                },
+                {
+                    "title": "🧪 考试准备就绪",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "自信地为 SATs、GCSE、A-Levels 和入学考试做准备。"
+                }
+            ]
+        },
+        "safety": {
+            "title": "学生安全协议",
+            "sections": [
+                {
+                    "title": "🛡️ 您孩子的安全是我们的首要任务：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Enhanced DBS 检查",
+                            "description": "所有导师都经过全面的背景调查"
+                        },
+                        {
+                            "title": "课程监控",
+                            "description": "出于安全目的记录所有视频课程"
+                        },
+                        {
+                            "title": "保护培训",
+                            "description": "每位导师都接受强制性的儿童保护培训"
+                        },
+                        {
+                            "title": "安全平台",
+                            "description": "所有通信均采用端到端加密"
+                        },
+                        {
+                            "title": "事件报告",
+                            "description": "24/7 报告系统，用于任何问题"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 紧急联系方式",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "对于紧急的保护问题，请联系 safeguarding@ilearn-tutor.com 或拨打 999。"
+                }
+            ]
+        },
+        "community": {
+            "title": "学习社区指南",
+            "sections": [
+                {
+                    "title": "👥 建立积极的学习环境：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "尊重和包容 -",
+                            "description": "我们欢迎来自所有背景和文化的学生"
+                        },
+                        {
+                            "title": "学业卓越 -",
+                            "description": "鼓励成长心态和持续改进"
+                        },
+                        {
+                            "title": "同伴支持 -",
+                            "description": "学生可以组成学习小组和协作学习课程"
+                        },
+                        {
+                            "title": "文化庆祝 -",
+                            "description": "为国际学生提供 15 种语言支持选项"
+                        },
+                        {
+                            "title": "创新焦点 -",
+                            "description": "培养学生为创业成功做好准备 - 培养未来的领导者和企业家"
+                        },
+                        {
+                            "title": "全球使命 -",
+                            "description": "目前在摩洛哥（非斯）活跃，扩展到加沙、非洲和其他贫困国家，我们的实时导师可以在那里改变生活"
+                        }
+                    ]
+                },
+                {
+                    "title": "🤝 社区价值观",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "卓越、包容、成长、创新和相互尊重"
+                },
+                {
+                    "title": "🌍 全球影响",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "从英国课堂到摩洛哥社区（非斯），很快到加沙和非洲 - 我们的实时导师正在全球范围内改变生活，培养下一代领导者和企业家。"
+                }
+            ]
+        },
+        "quality-standards": {
+            "title": "质量标准和认证",
+            "sections": [
+                {
+                    "title": "⭐ 在教育中保持卓越：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "导师标准 -",
+                            "description": "所有导师都拥有相关资格，并经过严格的审查，包括 Enhanced DBS 检查"
+                        },
+                        {
+                            "title": "课程对齐 -",
+                            "description": "所有内容都遵循关键阶段 1 到 A-Levels 的官方英国课程指南"
+                        },
+                        {
+                            "title": "安全合规 -",
+                            "description": "完全遵守英国保护法规和 GDPR 数据保护"
+                        },
+                        {
+                            "title": "质量保证 -",
+                            "description": "定期课程监控、反馈收集和持续改进过程"
+                        },
+                        {
+                            "title": "学术标准 -",
+                            "description": "持续提供高质量的教育内容和评估"
+                        }
+                    ]
+                },
+                {
+                    "title": "📜 认证",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "在 ICO (ZB908996) 注册，Enhanced DBS 验证，英国课程对齐，PCI DSS 支付安全。"
+                },
+                {
+                    "title": "📈 持续改进",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "我们根据学生反馈、教育研究和行业最佳实践定期审查和更新我们的实践。"
+                }
+            ]
+        },
+        "partnerships": {
+            "title": "合作伙伴机会",
+            "sections": [
+                {
+                    "title": "🤝 加入我们的教育网络：",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "学校合作伙伴",
+                            "description": "与 I Learn Tutors 合作，为您的学生提供额外支持"
+                        },
+                        {
+                            "title": "教育机构",
+                            "description": "与我们合作，扩大学习机会和资源"
+                        },
+                        {
+                            "title": "技术合作伙伴",
+                            "description": "集成创新的教育工具和平台"
+                        },
+                        {
+                            "title": "内容创作者",
+                            "description": "开发与课程对齐的材料和资源"
+                        },
+                        {
+                            "title": "企业合作伙伴",
+                            "description": "赞助奖学金和教育倡议"
+                        }
+                    ]
+                },
+                {
+                    "title": "🎁 合作伙伴福利",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "扩展覆盖范围、共享专业知识、更好的学生成果、共同成长的机会"
+                },
+                {
+                    "title": "🚀 开始",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "通过 partnerships@ilearn-tutor.com 联系我们的合作伙伴团队，探索合作机会。"
+                }
+            ]
+        },
+        "safeguarding-policy": {
+            "title": "保护政策",
+            "description": "I Learn Tutors 致力于保护并促进所有儿童和年轻人的福祉。我们认识到，无论年龄、残疾、性别、种族背景、宗教信仰、性取向或身份如何，所有儿童都有权受到保护，免受虐待。",
+            "sections": [
+                {
+                    "title": "🛡️ 导师申请和要求",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "I Learn Tutors 致力于保护并促进所有儿童和年轻人的福祉。我们认识到，无论年龄、残疾、性别、种族背景、宗教信仰、性取向或身份如何，所有儿童都有权受到保护，免受虐待。"
+                },
+                {
+                    "title": "🔍 保护措施",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "title": "Enhanced DBS 检查",
+                            "description": "适用于所有导师和员工"
+                        },
+                        {
+                            "title": "强制保护",
+                            "description": "对所有员工进行培训"
+                        },
+                        {
+                            "title": "定期监控",
+                            "description": "所有辅导课程"
+                        },
+                        {
+                            "title": "安全记录",
+                            "description": "所有视频互动"
+                        },
+                        {
+                            "title": "明确的报告",
+                            "description": "问题报告程序"
+                        },
+                        {
+                            "title": "定期审查",
+                            "description": "保护政策"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 报告问题",
+                    "description": "如果您有任何保护方面的担忧，请立即联系我们：",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "title": "紧急情况：",
+                            "description": "拨打 999"
+                        },
+                        {
+                            "title": "保护团队：",
+                            "description": "safeguarding@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "24/7 紧急热线：",
+                            "description": "通过平台消息提供"
+                        },
+                        {
+                            "title": "NSPCC 帮助热线：",
+                            "description": "0808 800 5000"
+                        }
+                    ]
+                },
+                {
+                    "title": "👥 儿童保护",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "鼓励家长",
+                            "description": "监督"
+                        },
+                        {
+                            "title": "适合年龄的内容",
+                            "description": "和沟通"
+                        },
+                        {
+                            "title": "始终保持专业",
+                            "description": "界限"
+                        },
+                        {
+                            "title": "零容忍",
+                            "description": "不当行为"
+                        },
+                        {
+                            "title": "24/7 事件",
+                            "description": "报告系统"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "description": "<strong>文件参考：</strong> MMSG-001 | <strong>最后更新：</strong> 2025年1月 | <strong>下次审查：</strong> 2026年1月。本政策符合英国政府指南，并遵循 NSPCC 和当地保护合作伙伴推荐的最佳实践。"
+                }
+            ]
+        },
+        "gdpr-privacy-policy": {
+            "title": "GDPR 隐私政策",
+            "sections": [
+                {
+                    "title": "🔒 数据保护承诺",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "I Learn Tutors 承诺根据通用数据保护条例 (GDPR) 和 2018 年英国数据保护法保护您的个人数据并尊重您的隐私。"
+                },
+                {
+                    "title": "📊 我们收集哪些数据：",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "personal-information": {
+                        "title": "个人信息：",
+                        "listItems": [
+                            {
+                                "description": "姓名、电子邮件地址、电话号码。"
+                            },
+                            {
+                                "description": "年龄和教育水平。"
+                            },
+                            {
+                                "description": "付款和账单信息。"
+                            },
+                            {
+                                "description": "沟通偏好。"
+                            }
+                        ]
+                    },
+                    "educational-data": {
+                        "title": "教育数据：",
+                        "listItems": [
+                            {
+                                "description": "学业进度和表现。"
+                            },
+                            {
+                                "description": "学习目标和目的。"
+                            },
+                            {
+                                "description": "出于保护目的的课程记录。"
+                            },
+                            {
+                                "description": "与导师的沟通。"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "title": "🔐 我们如何保护您的数据：",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "所有通信均采用端到端加密。"
+                        },
+                        {
+                            "description": "英国境内符合 ISO 27001 认证的安全数据中心。"
+                        },
+                        {
+                            "description": "定期安全审计和渗透测试。"
+                        },
+                        {
+                            "description": "对员工进行数据保护最佳实践培训。"
+                        },
+                        {
+                            "description": "仅根据知情需要限制访问。"
+                        }
+                    ]
+                },
+                {
+                    "title": "⚖️ 您在 GDPR 下的权利：",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "访问权：",
+                            "description": "请求获取您的个人数据副本。"
+                        },
+                        {
+                            "title": "更正权：",
+                            "description": "请求更正不准确的数据。"
+                        },
+                        {
+                            "title": "删除权：",
+                            "description": "请求删除您的数据。"
+                        },
+                        {
+                            "title": "可携带权：",
+                            "description": "以可用格式接收您的数据。"
+                        },
+                        {
+                            "title": "反对权：",
+                            "description": "反对处理您的数据。"
+                        },
+                        {
+                            "title": "限制权：",
+                            "description": "请求限制处理。"
+                        },
+                        {
+                            "title": "撤回同意的权利：",
+                            "description": "随时撤回您的同意。"
+                        },
+                        {
+                            "title": "投诉权",
+                            "description": "向 ICO 提出投诉。"
+                        }
+                    ]
+                },
+                {
+                    "title": "📞 联系我们的数据保护官：",
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#374151",
+                    "borderColor": "#000000",
+                    "listItems": [
+                        {
+                            "title": "电子邮件：",
+                            "description": "privacy@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "ICO 注册：",
+                            "description": "ZB908996"
+                        },
+                        {
+                            "title": "ICO 网站：",
+                            "description": "https://ico.org.uk"
+                        },
+                        {
+                            "description": "使用 I Learn Tutors 的服务即表示您承认并接受本退款政策。"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>政策参考：</strong> MMGDPR-001 | <strong>生效日期：</strong> 2025年1月 | <strong>下次审查：</strong> 2026年1月"
+                }
+            ]
+        },
+        "terms-and-conditions": {
+            "title": "条款与条件",
+            "sections": [
+                {
+                    "title": "📜 条款与条件",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "这些条款与条件管辖您对 I Learn Tutors 平台和服务的使用。访问我们的平台即表示您同意受这些条款的约束。"
+                },
+                {
+                    "title": "1. 平台服务：",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#1E40AF",
+                    "listItems": [
+                        {
+                            "description": "与合格导师的在线辅导服务。"
+                        },
+                        {
+                            "description": "AI 驱动的教育辅助。"
+                        },
+                        {
+                            "description": "学习材料和互动资源。"
+                        },
+                        {
+                            "description": "预订和课程管理平台。"
+                        },
+                        {
+                            "description": "进度跟踪和分析。"
+                        }
+                    ]
+                },
+                {
+                    "title": "2. 终止",
+                    "description": "任何一方可以终止服务：",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "如果违反条款，立即生效。"
+                        },
+                        {
+                            "description": "为方便起见，提前 30 天通知。"
+                        },
+                        {
+                            "description": "如果出现保护问题，自动终止。"
+                        },
+                        {
+                            "description": "终止后所有付款仍不予退还。"
+                        }
+                    ]
+                },
+                {
+                    "title": "3. 用户责任",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "students-parents": {
+                        "title": "学生/家长：",
+                        "listItems": [
+                            {
+                                "description": "提供准确的注册信息。"
+                            },
+                            {
+                                "description": "在课程期间保持适当的行为。"
+                            },
+                            {
+                                "description": "按时支付约定费用。"
+                            },
+                            {
+                                "description": "尊重导师的专业界限。"
+                            },
+                            {
+                                "description": "遵守平台的社区指南。"
+                            }
+                        ]
+                    },
+                    "tutors": {
+                        "title": "导师",
+                        "listItems": [
+                            {
+                                "description": "保持有效的 Enhanced DBS 认证。"
+                            },
+                            {
+                                "description": "提供准确的资格信息。"
+                            },
+                            {
+                                "description": "提供专业的辅导服务。"
+                            },
+                            {
+                                "description": "遵守保护协议。"
+                            },
+                            {
+                                "description": "尊重学生的隐私和保密性。"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "title": "4. 付款条款",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#6B21A8",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "description": "所有付款均通过 Stripe 安全处理。"
+                        },
+                        {
+                            "description": "试听课：30 分钟 £5（不可退款）。"
+                        },
+                        {
+                            "description": "常规课程按导师费率定价。"
+                        },
+                        {
+                            "description": "平台佣金：课程费用的 20%。"
+                        },
+                        {
+                            "description": "不退款政策适用于所有交易。"
+                        },
+                        {
+                            "description": "取消订阅仅阻止未来的费用。"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "title": "5. 责任限制",
+                    "listItems": [
+                        {
+                            "description": "因平台 proven negligence 造成的直接损害。"
+                        },
+                        {
+                            "description": "最高责任上限为过去 12 个月内支付的费用。"
+                        },
+                        {
+                            "description": "常规课程按导师费率定价。"
+                        },
+                        {
+                            "description": "对教育成果或学业成绩不承担任何责任。"
+                        },
+                        {
+                            "description": "对第三方技术问题不承担任何责任。"
+                        },
+                        {
+                            "description": "对互联网连接问题不承担任何责任。"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "title": "6. 适用法律",
+                    "description": "这些条款受英格兰法律管辖，并受英国法院的专属管辖权约束。任何争议将根据英国法律程序解决。"
+                },
+                {
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#CA8A04",
+                    "borderColor": "#EAB308",
+                    "title": "7. 知识产权",
+                    "listItems": [
+                        {
+                            "description": "I Learn Tutors 拥有所有平台技术和品牌。"
+                        },
+                        {
+                            "description": "学习材料仍为 I Learn Tutors 的财产。"
+                        },
+                        {
+                            "description": "用户保留对其个人内容的权利。"
+                        },
+                        {
+                            "description": "课程录音仅用于保护目的。"
+                        },
+                        {
+                            "description": "严禁未经授权分发平台内容。"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#374151",
+                    "borderColor": "#000000",
+                    "title": "📞 法律咨询：",
+                    "listItems": [
+                        {
+                            "title": "电子邮件：",
+                            "description": "legal@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "地址：",
+                            "description": "I Learn Tutors Education Ltd, 伦敦, 英国"
+                        },
+                        {
+                            "title": "ICO 注册：",
+                            "description": "ZB908996"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>文件参考：</strong> MMTC-001 | <strong>生效日期：</strong> 2025年1月 | <strong>版本：</strong> 1.0 这些条款可能会不时更新。持续使用即表示接受修订后的条款。"
+                }
+            ]
+        },
+        "refund-policy": {
+            "title": "退款政策",
+            "bgColor": "#F0FDF4",
+            "borderColor": "#15803D",
+            "textColor": "#166534",
+            "sections": [
+                {
+                    "title": "⚠️ 严格不退款政策",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "所有销售均为最终销售 - 概无例外"
+                },
+                {
+                    "title": "📋 重要条款：",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#3B82F6",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "description": "付款确认即表示接受本政策。"
+                        },
+                        {
+                            "description": "24 小时内取消课程 = 不予退款。"
+                        },
+                        {
+                            "description": "技术问题仅通过补课解决。"
+                        },
+                        {
+                            "description": "学生不满意不构成退款理由。"
+                        },
+                        {
+                            "description": "取消订阅仅阻止未来的费用。"
+                        },
+                        {
+                            "description": "有争议的付款受此不退款政策约束。"
+                        },
+                        {
+                            "description": "第三方支付处理商费用不可退还。"
+                        },
+                        {
+                            "description": "不可抗力情况不赋予退款权利。"
+                        }
+                    ]
+                },
+                {
+                    "title": "❌ 不退款适用于：",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "一对一辅导课程（包括试听课）。"
+                        },
+                        {
+                            "description": "小组辅导课程和研讨会。"
+                        },
+                        {
+                            "description": "订阅 AI 助手访问。"
+                        },
+                        {
+                            "description": "学习材料和数字资源。"
+                        },
+                        {
+                            "description": "平台访问和会员费。"
+                        },
+                        {
+                            "description": "预订和行政费用。"
+                        },
+                        {
+                            "description": "捐赠和慈善捐款。"
+                        },
+                        {
+                            "description": "订阅套餐和捆绑包。"
+                        }
+                    ]
+                },
+                {
+                    "title": "🔄 替代解决方案：",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "技术问题：",
+                            "description": "我们免费提供补课。"
+                        },
+                        {
+                            "title": "导师不匹配：",
+                            "description": "我们协助更换导师。"
+                        },
+                        {
+                            "title": "时间冲突：",
+                            "description": "提前 24 小时或更长时间通知可重新安排课程。"
+                        },
+                        {
+                            "title": "服务问题：",
+                            "description": "我们提供额外的支持和资源。"
+                        }
+                    ]
+                },
+                {
+                    "title": "💡 购买前：",
+                    "description": "我们强烈建议所有学生：",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#7E22CE",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "description": "在承诺常规课程之前预订 £5 的试听课。"
+                        },
+                        {
+                            "description": "仔细审查导师的资料和资格。"
+                        },
+                        {
+                            "description": "了解我们的教学方法和 approach。"
+                        },
+                        {
+                            "description": "如有任何问题，请联系我们的支持团队。"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#1F2937",
+                    "borderColor": "#000000",
+                    "title": "📞 对本政策有疑问：",
+                    "listItems": [
+                        {
+                            "title": "电子邮件：",
+                            "description": "billing@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "支持：",
+                            "description": "周一至周六提供政策澄清。"
+                        },
+                        {
+                            "description": "使用 I Learn Tutors 的服务即表示您承认并接受本退款政策。"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>政策参考：</strong> MMRF-001 | <strong>生效日期：</strong> 2025年1月 | <strong>法律管辖权：</strong> 英格兰和威尔士"
+                }
+            ]
+        },
+        "work-with-us": {
+            "title": "加入 I Learn Tutors - 导师条款与条件",
+            "sections": [
+                {
+                    "title": "📋 导师申请和要求",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#166534",
+                    "borderColor": "#15803D",
+                    "description": "通过我们的完整在线表格申请，必须提交资格证明和保护验证。"
+                },
+                {
+                    "title": "🎓 基本要求：",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#1E40AF",
+                    "listItems": [
+                        {
+                            "title": "Enhanced DBS 证书",
+                            "description": "必须上传"
+                        },
+                        {
+                            "title": "教学资格",
+                            "description": "学位 + 教学认证"
+                        },
+                        {
+                            "title": "保护培训",
+                            "description": "需要当前证书"
+                        },
+                        {
+                            "title": "专业推荐信",
+                            "description": "需要 2 封专业推荐信"
+                        },
+                        {
+                            "title": "身份验证",
+                            "description": "政府签发的身份证件 + 地址证明"
+                        }
+                    ]
+                },
+                {
+                    "title": "💰 佣金和支付结构",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#854D0E",
+                    "borderColor": "#EAB308",
+                    "sub_title": {
+                        "title": "⚠️ 自动扣除：",
+                        "description": "20% 的平台佣金自动从所有课程付款中扣除"
+                    },
+                    "payment-examples": {
+                        "title": "付款示例：",
+                        "listItems": [
+                            {
+                                "title": "GCSE 课程 (£25) → 您收到：",
+                                "price": "£20.00"
+                            },
+                            {
+                                "title": "A-Level 课程 (£35) → 您收到：",
+                                "price": "£28.00"
+                            },
+                            {
+                                "title": "高级课程 (£50) → 您收到：",
+                                "price": "£40.00"
+                            }
+                        ]
+                    },
+                    "description": "<italic>佣金涵盖平台维护、学生获取、支付处理和支持服务。</italic>"
+                },
+                {
+                    "title": "🔒 GDPR 和数据保护",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#991B1B",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "description": "所有个人数据均按照英国 GDPR 处理"
+                        },
+                        {
+                            "description": "学生数据不得在平台外共享"
+                        },
+                        {
+                            "description": "课程录音仅安全存储 30 天"
+                        },
+                        {
+                            "description": "合同终止时有权删除数据"
+                        },
+                        {
+                            "description": "72 小时内通知数据泄露"
+                        }
+                    ]
+                },
+                {
+                    "title": "🛡️ 保护责任",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#6B21A8",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "title": "强制报告",
+                            "description": "任何保护问题"
+                        },
+                        {
+                            "title": "专业界限",
+                            "description": "必须始终保持"
+                        },
+                        {
+                            "title": "无私人联系",
+                            "description": "在平台外与学生"
+                        },
+                        {
+                            "title": "保护培训",
+                            "description": "必须每年更新"
+                        },
+                        {
+                            "title": "背景调查",
+                            "description": "每 3 年更新一次"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 严格禁止联系政策",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#991B1B",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "不得分享电话号码",
+                            "description": "与本应用外的学生"
+                        },
+                        {
+                            "title": "不得分享电子邮件地址",
+                            "description": "与本应用外的学生"
+                        },
+                        {
+                            "title": "不得分享社交媒体",
+                            "description": "与学生联系方式"
+                        },
+                        {
+                            "title": "不得分享个人联系信息",
+                            "description": "任何形式"
+                        }
+                    ],
+                    "immediate-consequences": {
+                        "title": "⚠️ 立即后果 ⚠️",
+                        "label": "分享任何联系信息将导致：",
+                        "sub-title": "永久禁止使用此应用"
+                    },
+                    "communication-breaks-down": {
+                        "title": "即使平台上的通信中断：",
+                        "description": "如果分享了联系信息，账户将被暂停。概无例外。概无上诉。仅通过平台沟通。"
+                    }
+                },
+                {
+                    "title": "✅ 教学注意事项 - 专业行为准则",
+                    "bgColor": "#F5F5F5",
+                    "textColor": "#000000",
+                    "borderColor": "#000000",
+                    "do's": {
+                        "title": "✅ 应该做 - 要求的行为",
+                        "bgColor": "#DCFCE7",
+                        "textColor": "#166534",
+                        "listItems": [
+                            {
+                                "title": "准时开始课程",
+                                "description": "并做好准备"
+                            },
+                            {
+                                "title": "使用适当的语言",
+                                "description": "始终"
+                            },
+                            {
+                                "title": "保持专业的着装",
+                                "description": "和背景"
+                            },
+                            {
+                                "title": "仅关注教育内容"
+                            },
+                            {
+                                "title": "鼓励和激励学生",
+                                "description": "积极"
+                            },
+                            {
+                                "title": "记录课程进度",
+                                "description": "每节课后"
+                            },
+                            {
+                                "title": "立即报告技术问题",
+                                "description": ""
+                            },
+                            {
+                                "title": "尊重学生的学习节奏"
+                            },
+                            {
+                                "title": "仅使用 approved 教学材料"
+                            },
+                            {
+                                "title": "按计划时间结束课程"
+                            }
+                        ]
+                    },
+                    "dont's": {
+                        "title": "❌ 不应该做 - 禁止的行为",
+                        "bgColor": "#FEE2E2",
+                        "textColor": "#991B1B",
+                        "listItems": [
+                            {
+                                "title": "切勿与学生讨论个人生活",
+                                "description": ""
+                            },
+                            {
+                                "title": "切勿询问学业需求之外的个人问题",
+                                "description": ""
+                            },
+                            {
+                                "title": "切勿分享联系信息",
+                                "description": "(立即封禁)"
+                            },
+                            {
+                                "title": "切勿亲自会见学生"
+                            },
+                            {
+                                "title": "切勿使用不当语言或内容",
+                                "description": ""
+                            },
+                            {
+                                "title": "切勿讨论其他学生",
+                                "description": "或他们的进度"
+                            },
+                            {
+                                "title": "切勿推广外部服务",
+                                "description": "或辅导"
+                            },
+                            {
+                                "title": "切勿私下录制课程"
+                            },
+                            {
+                                "title": "切勿在摄像头关闭的情况下独处"
+                            },
+                            {
+                                "title": "切勿忽视保护问题"
+                            }
+                        ]
+                    },
+                    "best-practices": {
+                        "title": "🎯 课程最佳实践",
+                        "bgColor": "#FFFFFF",
+                        "textColor": "#000000",
+                        "listItems": [
+                            {
+                                "title": "课前",
+                                "listItems": [
+                                    {
+                                        "title": "审查学生的进度"
+                                    },
+                                    {
+                                        "title": "准备课程材料"
+                                    },
+                                    {
+                                        "title": "测试音频/视频"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "课程期间",
+                                "listItems": [
+                                    {
+                                        "title": "保持摄像头开启"
+                                    },
+                                    {
+                                        "title": "专注于学习"
+                                    },
+                                    {
+                                        "title": "保持专业性"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "课后",
+                                "listItems": [
+                                    {
+                                        "title": "完成课程笔记"
+                                    },
+                                    {
+                                        "title": "提交作业/任务"
+                                    },
+                                    {
+                                        "title": "报告任何问题"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "platform-monitoring": {
+                        "title": "🔍 平台监控",
+                        "bgColor": "#FFFFFF",
+                        "textColor": "#000000",
+                        "sub_title": {
+                            "title": "所有课程都受到监控和记录。",
+                            "description": "平台工作人员定期审查课程以检查质量和合规性。违反注意事项将导致立即调查和可能的账户暂停。"
+                        }
+                    }
+                },
+                {
+                    "title": "📝 条款与条件",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "title": "合同类型：",
+                            "description": "独立承包商 basis"
+                        },
+                        {
+                            "title": "取消课程：",
+                            "description": "需要提前 24 小时通知"
+                        },
+                        {
+                            "title": "质量标准：",
+                            "description": "需要最低 4.0/5.0 评分"
+                        },
+                        {
+                            "title": "平台合规：",
+                            "description": "必须仅使用 approved 教学材料"
+                        },
+                        {
+                            "title": "终止：",
+                            "description": "任何一方可提前 14 天通知终止"
+                        },
+                        {
+                            "title": "争议解决：",
+                            "description": "英国法律管辖所有协议"
+                        }
+                    ]
+                },
+                {
+                    "title": "💰 退款政策和导师责任",
+                    "bgColor": "#F5F5F5",
+                    "textColor": "#000000",
+                    "borderColor": "#000000",
+                    "late-arrival-policy": {
+                        "title": "🕐 迟到政策：",
+                        "listItems": [
+                            {
+                                "title": "如果迟到，必须通过应用向学生发送消息",
+                                "description": ""
+                            },
+                            {
+                                "title": "有沟通的迟到不予自动退款",
+                                "description": ""
+                            },
+                            {
+                                "title": "课程时长延长",
+                                "description": "以弥补损失的时间"
+                            },
+                            {
+                                "title": "需要专业礼貌",
+                                "description": "- 立即通知学生"
+                            }
+                        ]
+                    },
+                    "no-refund-policy": {
+                        "title": "🚫 严格不退款政策：",
+                        "listItems": [
+                            {
+                                "title": "平台不为个别迟到的课程提供退款",
+                                "description": ""
+                            },
+                            {
+                                "title": "学生必须直接与导师解决迟到问题",
+                                "description": ""
+                            },
+                            {
+                                "title": "应用对导师的 punctuality 或出勤不负责",
+                                "description": ""
+                            },
+                            {
+                                "title": "单次迟到",
+                                "description": "= 无退款资格"
+                            }
+                        ]
+                    },
+                    "constant-absence-consequences": {
+                        "title": "⚡ 持续缺席的后果：",
+                        "label": "如果导师无故缺席多次课程：",
+                        "listItems": [
+                            {
+                                "title": "从导师 future earnings 中扣除付款",
+                                "description": ""
+                            },
+                            {
+                                "title": "通过应用处理退款",
+                                "description": "给受影响的学生"
+                            },
+                            {
+                                "title": "平台协助退款",
+                                "description": "但资金来自导师"
+                            },
+                            {
+                                "title": "账户暂停",
+                                "description": "如果反复缺席"
+                            }
+                        ]
+                    },
+                    "commission-on-refunds": {
+                        "title": "💸 退款佣金：",
+                        "label": "⚠️ 重要：始终需要 20% 的佣金",
+                        "listItems": [
+                            {
+                                "title": "退款金额：",
+                                "description": "80% 退还给 student"
+                            },
+                            {
+                                "title": "平台佣金：",
+                                "description": "20% 留作处理费"
+                            },
+                            {
+                                "title": "导师总扣除额：",
+                                "description": "100% 的课程费用"
+                            },
+                            {
+                                "title": "示例：",
+                                "description": "£25 课程 = £20 退给学生 + £5 平台费"
+                            }
+                        ]
+                    },
+                    "refund-process": {
+                        "title": "🔄 退款流程：",
+                        "listItems": [
+                            {
+                                "title": "学生报告反复缺课",
+                                "description": ""
+                            },
+                            {
+                                "title": "平台调查课程出勤记录",
+                                "description": ""
+                            },
+                            {
+                                "title": "从导师账户扣除全部课程金额",
+                                "description": ""
+                            },
+                            {
+                                "title": "学生通过应用收到退款",
+                                "description": "(费用的 80%)"
+                            },
+                            {
+                                "title": "平台保留佣金",
+                                "description": "(处理费的 20%)"
+                            }
+                        ]
+                    },
+                    "key-responsibility": {
+                        "title": "⚠️ 关键责任 ⚠️",
+                        "description": "导师对课程退款承担 100% 的责任。平台佣金甚至适用于退款的课程。"
+                    }
+                }
+            ],
+            "ready-to-apply": {
+                "title": "📋 准备好申请了吗？",
+                "description": "完成申请，包括 DBS、资格和保护证书",
+                "button-text": "🚀 开始申请流程"
+            },
+            "confirm": {
+                "title": "申请即表示您确认：",
+                "description": "理解 20% 的佣金扣除，同意 GDPR 合规，承诺保护标准，接受 Enhanced DBS 要求，以及 <highlight>严格遵守禁止联系政策</highlight>（分享联系信息将导致永久封禁）。"
+            }
+        }
+    }
+}

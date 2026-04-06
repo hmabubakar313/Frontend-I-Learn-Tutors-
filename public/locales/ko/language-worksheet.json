@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "언어 워크시트",
+    "language_worksheet_data": {
+        "french": "프랑스어",
+        "spanish": "스페인어",
+        "english": "영어",
+        "arabic": "아랍어"
+    },
+    "language_workseet_button": {
+        "download": "다운로드",
+        "practice": "연습"
+    }
+}

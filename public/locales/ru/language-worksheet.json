@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "Языковые рабочие листы",
+    "language_worksheet_data": {
+        "french": "Французский",
+        "spanish": "Испанский",
+        "english": "Английский",
+        "arabic": "Арабский"
+    },
+    "language_workseet_button": {
+        "download": "Скачать",
+        "practice": "Практика"
+    }
+}

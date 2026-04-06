@@ -1,0 +1,41 @@
+{
+    "title": "Hoş Geldiniz",
+    "subtitle": "3 günlük ücretsiz denemeniz başladı",
+    "trial_status": "Gün {{current}}/{{total}}",
+    "trial_description": "Erken Yıllar ve diğer kategorilerdeki örnek çalışma kağıtlarına tam erişimin keyfini çıkarın",
+    "button": {
+        "get_started": "Başla",
+        "active": "Aktif",
+        "choose": "Seç"
+    },
+    "plans": {
+        "Free": {
+            "title": "Ücretsiz",
+            "description": "3 Günlük Deneme",
+            "points": [
+                "Günde 30 çalışma kağıdı",
+                "Erken Yıllar Oyunları Açıldı",
+                "Temel İlerleme Takipçisi"
+            ]
+        },
+        "Premium": {
+            "title": "Premium",
+            "description": "Popüler",
+            "points": [
+                "Ayda 30 çalışma kağıdı",
+                "Ayda 200 jeton",
+                "Öncelikli destek"
+            ]
+        },
+        "Yearly": {
+            "title": "Yıllık",
+            "description": "En İyi Değer",
+            "points": [
+                "Yılda 400 çalışma kağıdı",
+                "Ayda 500 jeton"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/ay"
+}

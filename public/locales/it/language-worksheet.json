@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "Schede di lavoro linguistiche",
+    "language_worksheet_data": {
+        "french": "Francese",
+        "spanish": "Spagnolo",
+        "english": "Inglese",
+        "arabic": "Arabo"
+    },
+    "language_workseet_button": {
+        "download": "Scarica",
+        "practice": "Pratica"
+    }
+}

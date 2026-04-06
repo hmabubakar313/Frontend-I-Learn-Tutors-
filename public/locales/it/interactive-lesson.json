@@ -1,0 +1,19 @@
+{
+    "title": "Lezione interattiva",
+    "lessons": {
+        "math_worksheet": "Fogli di lavoro di matematica",
+        "math_worksheet_label": "Problemi di algebra pratica",
+        "reading_materials": "Materiali di lettura",
+        "reading_materials_label": "Passaggi di lettura completi",
+        "Chemistry_guide": "Guida di chimica",
+        "Chemistry_guide_label": "Concetti di chimica spiegati",
+        "visual_learning": "Apprendimento visivo",
+        "visual_learning_label": "Diagrammi e infografiche",
+        "science_labs": "Laboratori scientifici",
+        "science_labs_label": "Esperimenti virtuali",
+        "history": "Storia",
+        "history_label": "Sintesi di storia mondiale",
+        "microbial_worksheets": "Fogli di lavoro sui microbi",
+        "microbial_worksheets_label": "Esercizi di microbiologia"
+    }
+}

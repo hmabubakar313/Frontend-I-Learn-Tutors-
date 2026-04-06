@@ -1,0 +1,11 @@
+{
+    "reading_title": "읽기",
+    "topics": {
+        "history": "역사",
+        "learn": "배우기",
+        "science": "과학",
+        "maths": "수학"
+    },
+    "read_online": "온라인으로 읽기",
+    "practice": "연습"
+}

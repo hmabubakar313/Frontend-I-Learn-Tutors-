@@ -1,0 +1,254 @@
+{
+    "step_1.label": "프로필",
+    "step_2.label": "교육 프로필 및 과목",
+    "step_3.label": "인증",
+    "step_4.label": "가능 시간",
+    "step_5.label": "계정 설정",
+    "button.next": "다음",
+    "button.submit": "무료 계정 만들기",
+    "week_days": {
+        "monday": "월요일",
+        "short_monday": "월",
+        "tuesday": "화요일",
+        "short_tuesday": "화",
+        "wednesday": "수요일",
+        "short_wednesday": "수",
+        "thursday": "목요일",
+        "short_thursday": "목",
+        "friday": "금요일",
+        "short_friday": "금",
+        "saturday": "토요일",
+        "short_saturday": "토",
+        "sunday": "일요일",
+        "short_sunday": "일",
+        "today": "오늘"
+    },
+    "form": {
+        "full_name.label": "전체 이름",
+        "full_name.placeholder": "전체 이름을 입력하세요",
+        "date_of_birth.label": "생년월일",
+        "date_of_birth.placeholder": "생년월일을 선택하세요",
+        "email.label": "이메일",
+        "email.placeholder": "이메일 주소를 입력하세요",
+        "gender.label": "성별",
+        "gender.placeholder": "성별을 선택하세요",
+        "phone_number.label": "전화번호",
+        "address_line1.label": "주소 1",
+        "address_line1.placeholder": "주소 1을 입력하세요",
+        "address_line2.label": "주소 2",
+        "address_line2.placeholder": "주소 2를 입력하세요 (선택 사항)",
+        "city.label": "도시",
+        "city.placeholder": "도시를 입력하세요",
+        "postal_code.label": "우편번호",
+        "postal_code.placeholder": "우편번호를 입력하세요",
+        "country.label": "국가",
+        "country.placeholder": "국가를 선택하세요",
+        "experience_years.label": "교육 경력 (년)",
+        "experience_years.placeholder": "0-1",
+        "bio.label": "간단한 소개 / 교육 철학",
+        "bio.placeholder": "작성",
+        "upload.cv.label": "이력서 업로드 (PDF/DOC)",
+        "upload.file.label": "파일 업로드",
+        "teaching_certificate.label": "교육 자격증 업로드 (선택 사항)",
+        "qualification.label": "최고 학력",
+        "qualification.placeholder": "최고 학력",
+        "other_certifications": {
+            "label": "기타 자격증",
+            "tesol": "TESOL 인증",
+            "child_psychology_basics": "아동 심리학 기초",
+            "online_teaching": "온라인 교육 인증",
+            "sen_training": "SEN 교육",
+            "dbs": "DBS 인증",
+            "safeguarding": "아동 보호 인증"
+        },
+        "age_group": {
+            "label": "가르칠 수 있는 연령대",
+            "preschool": "5-7세",
+            "primary": "8-12세",
+            "school": "13-16세",
+            "adult": "성인"
+        },
+        "teaching_subjects": {
+            "label": "가르칠 수 있는 과목",
+            "math": "수학",
+            "science": "과학",
+            "english": "영어",
+            "history": "역사",
+            "geography": "지리",
+            "physics": "물리학",
+            "chemistry": "화학",
+            "biology": "생물학",
+            "computer_science": "컴퓨터 과학",
+            "art": "미술",
+            "music": "음악",
+            "languages": "언어",
+            "sign_language": "수화",
+            "special_education": "특수 교육",
+            "test_preparation": "시험 준비",
+            "coding": "코딩",
+            "web_development": "웹 개발",
+            "graphic_design": "그래픽 디자인",
+            "psychology": "심리학",
+            "economics": "경제학",
+            "sociology": "사회학",
+            "law": "법학",
+            "philosophy": "철학",
+            "business_studies": "경영학"
+        },
+        "upload.government_id.label": "신분증 업로드",
+        "upload.dbs_check.label": "DBS / 신원 조회",
+        "dbs_issue_date.label": "DBS 발급일",
+        "certificate_number.label": "자격증 번호",
+        "certificate_number.placeholder": "CERT-AX92-5581",
+        "why_dbs_required.label": "DBS가 필요한 이유",
+        "why_dbs_required.placeholder": "작성",
+        "step.label": "단계",
+        "weekly_availability.label": "주간 가능 시간",
+        "custom_availability_note.label": "맞춤 가능 시간 (선택 사항)",
+        "custom_availability_note.placeholder": "작성",
+        "hourly_rate.label": "시간당 요금",
+        "hourly_rate.placeholder": "50",
+        "first_free_class.label": "첫 수업 무료 제공",
+        "first_free_class.description": "체험 수업으로 더 많은 학생을 유치하세요.",
+        "qualfication_options": {
+            "high_school": "고등학교",
+            "intermediate": "전문대 / 고등학교 졸업",
+            "diploma": "디플로마 / 자격증",
+            "bachelors": "학사 학위",
+            "masters": "석사 학위",
+            "mphil": "MPhil",
+            "phd": "박사 학위",
+            "certification": "전문 자격증"
+        },
+        "success.message": "튜터가 성공적으로 등록되었습니다"
+    },
+    "form_errors": {
+        "validation_error": "모든 필수 필드를 올바르게 입력하세요.",
+        "email_exists": "이 이메일은 이미 등록되어 있습니다. 다른 이메일을 사용하세요.",
+        "file_size_exceeded": "업로드된 파일이 10MB 크기 제한을 초과했습니다. 더 작은 파일을 업로드하세요.",
+        "server_error": "등록을 처리하는 중 오류가 발생했습니다. 나중에 다시 시도하세요.",
+        "minimum_5_characters": "최소 5자 이상 입력해야 합니다."
+    },
+    "policies": {
+        "payment_terms": {
+            "checkbox.label": "<0>결제 약관</0>에 동의하고 카드 승인을 확인합니다.",
+            "title": "이용약관",
+            "sections": [
+                {
+                    "title": "<strong>1. 제공 서비스</strong>",
+                    "description": "iLearn Tutors에서는 자녀의 학습 여정이 다음과 같이 지원됩니다:",
+                    "list": [
+                        "자격을 갖춘 교육자와의 일대일 온라인 튜터링",
+                        "스마트한 AI 기반 학업 지원",
+                        "엄선된 학습 자료 및 대화형 도구 이용",
+                        "학교 추적 및 관리 대시보드",
+                        "진행 보고서 및 성과 분석"
+                    ]
+                },
+                {
+                    "title": "<strong>2. 당사가 기대하는 사항</strong>",
+                    "description": "원활하고 지지적인 경험을 보장하기 위해:",
+                    "list": [
+                        "등록 시 정확한 정보 제공",
+                        "수업 중 존중하는 행동 장려",
+                        "서비스에 대한 적시 결제",
+                        "튜터와 학생 간의 전문적 경계 유지 지원",
+                        "플랫폼 지침 및 정책 준수"
+                    ]
+                },
+                {
+                    "title": "<strong>3. 결제 및 체험 수업</strong>",
+                    "description": "",
+                    "list": [
+                        "모든 결제는 Stripe를 통해 안전하게 처리됩니다",
+                        "체험 수업은 30분에 £5로 제공됩니다 (환불 불가)",
+                        "튜터의 성과가 기대에 미치지 못할 경우 환불이 고려될 수 있습니다"
+                    ]
+                },
+                {
+                    "title": "<strong>4. 플랫폼 수수료 및 구독</strong>",
+                    "description": "",
+                    "list": [
+                        "iLearn Tutors는 각 수업료의 20% 수수료를 유지합니다",
+                        "모든 거래는 환불 불가 정책의 적용을 받습니다",
+                        "구독 취소는 향후 청구를 중지하지만 과거 결제는 환불되지 않습니다"
+                    ]
+                },
+                {
+                    "title": "<strong>5. 지적 재산권 및 개인정보</strong>",
+                    "description": "",
+                    "list": [
+                        "모든 플랫폼 기술 및 브랜딩은 iLearn Tutors의 소유입니다",
+                        "학습 자료는 플랫폼의 소유입니다",
+                        "공유하는 개인 콘텐츠에 대한 권리는 귀하에게 있습니다",
+                        "수업 녹화물은 보호 목적으로만 사용됩니다",
+                        "허가 없이 플랫폼 콘텐츠를 공유하거나 배포하는 것은 허용되지 않습니다"
+                    ]
+                }
+            ]
+        },
+        "gdpr_and_safeguard": {
+            "title": "GDPR 및 아동 보호 동의",
+            "checkbox.label": "<0>GDPR 및 아동 보호 정책</0>에 동의합니다",
+            "sections": [
+                {
+                    "title": "<strong>1. 데이터 보호 (GDPR 준수)</strong>",
+                    "list": [
+                        "연락처, 수업 기록 및 진행 보고서를 포함한 귀하의 개인 데이터는 GDPR에 따라 안전하게 저장 및 처리됩니다.",
+                        "데이터는 교육 서비스 제공, 플랫폼 기능 개선 및 보호 보장에만 사용됩니다.",
+                        "귀하는 언제든지 데이터에 접근, 수정 또는 삭제를 요청할 권리가 있습니다.",
+                        "당사는 마케팅 목적으로 귀하의 데이터를 제3자에게 판매하거나 공유하지 않습니다."
+                    ]
+                },
+                {
+                    "title": "<strong>2. 아동 보호 약속</strong>",
+                    "list": [
+                        "모든 튜터는 검증을 거쳤으며 유효한 강화 DBS 자격증을 보유하고 있습니다.",
+                        "보호 및 품질 보증을 위해 수업이 녹화될 수 있습니다. 이러한 녹화물은 안전하게 저장되며 필요한 경우에만 접근됩니다.",
+                        "튜터는 전문적 경계를 유지하고 아동 보호 기준을 준수하도록 교육받습니다.",
+                        "보호 관련 우려 사항은 즉시 처리되며 서비스 중단 또는 종료로 이어질 수 있습니다."
+                    ]
+                },
+                {
+                    "title": "<strong>3. 부모의 책임</strong>",
+                    "list": [
+                        "부모/보호자는 수업 중 적절한 감독과 행동을 보장할 책임이 있습니다.",
+                        "튜터의 행동, 플랫폼 안전 또는 학생 복지와 관련된 우려 사항을 보고하는 데 동의합니다."
+                    ]
+                },
+                {
+                    "title": "<strong>4. 동의</strong>",
+                    "description": "아래 확인란을 선택하면 다음을 확인하는 것입니다:",
+                    "list": [
+                        "당사의 데이터 보호 및 아동 보호 정책을 이해하고 수락합니다.",
+                        "위에 명시된 목적을 위한 귀하의 데이터 및 수업 녹화물의 안전한 처리에 동의합니다."
+                    ]
+                }
+            ]
+        },
+        "upload_consent": {
+            "checkbox.label": "업로드된 모든 문서가 진본임을 확인합니다."
+        },
+        "button.confirm": "확인"
+    },
+    "success": {
+        "title": "등록 완료!",
+        "message": "I Learn Tutors에 오신 것을 환영합니다, {{username}}!",
+        "subtitle": "프로필은 24-48시간 내에 검토됩니다",
+        "pending_status": "⏳ 인증 대기 중",
+        "confirmation_sent.title": "확인 이메일 발송됨",
+        "confirmation_email_note": "<strong>{{email}}</strong>로 발송되었습니다. 받은편지함 또는 스팸 폴더를 확인하세요",
+        "confirmation_description": "당사 팀이 귀하의 인증을 승인할 때까지 계정에 임시로 제한된 액세스 권한이 있습니다. 계정이 완전히 활성화되면 이메일 알림을 받게 됩니다.",
+        "what_happens_next.title": "다음 절차",
+        "what_happens_next.point_1": "서류 검토: 당사 팀이 귀하의 서류와 자격을 검토합니다",
+        "what_happens_next.point_2": "자격 증명 확인: 귀하의 자격 증명과 경험을 확인합니다",
+        "what_happens_next.point_3": "서류 검토: 당사 팀이 귀하의 서류와 자격을 검토합니다",
+        "while_waiting.title": "대기 중에 할 수 있는 일",
+        "while_waiting.point_1": "확인 메시지가 있는지 이메일을 확인하세요",
+        "while_waiting.point_2": "튜터 가이드라인 및 모범 사례를 검토하세요",
+        "while_waiting.point_3": "교육 자료와 일정을 준비하세요",
+        "visit_help_center": "도움말 센터 방문",
+        "button.about_i_learn_tutors": "I Learn Tutors 소개",
+        "button.go_to_dashboard": "대시보드 보기"
+    }
+}

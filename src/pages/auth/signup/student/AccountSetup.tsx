@@ -1,4 +1,5 @@
 import { Grid } from "@mui/material";
+import { useEffect } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
@@ -10,8 +11,15 @@ export default function AccountSetup({
 }: {
   signupForm: UseFormReturn<StudentSignupFormType>;
 }) {
-  const { control } = signupForm;
+  const { control, watch, trigger } = signupForm;
   const { t } = useTranslation();
+
+  const password = watch("password");
+
+  useEffect(() => {
+    trigger("confirm_password");
+  }, [password]);
+
   return (
     <Grid container columnSpacing={1} rowSpacing={0.5} mt={4}>
       <Grid size={{ xs: 12, md: 6 }}>

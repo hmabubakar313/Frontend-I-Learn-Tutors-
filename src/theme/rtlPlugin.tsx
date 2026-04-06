@@ -16,7 +16,7 @@ const ltrCache = createCache({
 
 export function RtlProvider(props: { children: React.ReactNode }) {
   const { i18n } = useTranslation();
-  const isRtl = i18n.language == "ar";
+  const isRtl = i18n.language == "ar" || i18n.language == "ur";
 
   return (
     <CacheProvider value={isRtl ? rtlCache : ltrCache}>

@@ -1,0 +1,15 @@
+{
+    "tabs.all": "すべて",
+    "tabs.pending": "保留中",
+    "tabs.completed": "完了",
+    "button.ai_hint": "AIヒント",
+    "button.upload": "アップロード",
+    "key_stages": {
+        "stage_1": "キーステージ1",
+        "stage_2": "キーステージ2",
+        "stage_3": "キーステージ3",
+        "stage_4": "キーステージ4",
+        "a_levels": "Aレベル",
+        "university": "大学"
+    }
+}

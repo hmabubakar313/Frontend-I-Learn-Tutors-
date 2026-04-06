@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "Piccoli Studenti",
+    "tabs.all": "Tutto",
+    "tabs.English": "Inglese",
+    "tabs.History": "Storia",
+    "tabs.Maths": "Matematica",
+    "tabs.Science": "Scienze",
+    "key_stages": {
+        "stage_1": "Key Stage 1",
+        "stage_2": "Key Stage 2",
+        "stage_3": "Key Stage 3",
+        "stage_4": "Key Stage 4",
+        "a_levels": "A-Levels",
+        "university": "Università"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "Alfabeti dalla A alla Z",
+        "Number_Tracing": "Tracciare i numeri",
+        "Shape_Matching": "Abbinare le forme",
+        "Puzzles_for_Kids": "Puzzle per bambini"
+    },
+    "age": "Età"
+}

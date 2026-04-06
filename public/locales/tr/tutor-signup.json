@@ -1,0 +1,254 @@
+{
+    "step_1.label": "Profil",
+    "step_2.label": "Öğretim Profili ve Dersler",
+    "step_3.label": "Doğrulama",
+    "step_4.label": "Uygunluk",
+    "step_5.label": "Hesap Kurulumu",
+    "button.next": "İleri",
+    "button.submit": "Ücretsiz Hesap Oluştur",
+    "week_days": {
+        "monday": "Pazartesi",
+        "short_monday": "Pzt",
+        "tuesday": "Salı",
+        "short_tuesday": "Sal",
+        "wednesday": "Çarşamba",
+        "short_wednesday": "Çar",
+        "thursday": "Perşembe",
+        "short_thursday": "Per",
+        "friday": "Cuma",
+        "short_friday": "Cum",
+        "saturday": "Cumartesi",
+        "short_saturday": "Cmt",
+        "sunday": "Pazar",
+        "short_sunday": "Paz",
+        "today": "Bugün"
+    },
+    "form": {
+        "full_name.label": "Tam Ad",
+        "full_name.placeholder": "Tam adınızı girin",
+        "date_of_birth.label": "Doğum Tarihi",
+        "date_of_birth.placeholder": "Doğum tarihinizi seçin",
+        "email.label": "E-posta",
+        "email.placeholder": "E-posta adresinizi girin",
+        "gender.label": "Cinsiyet",
+        "gender.placeholder": "Cinsiyetinizi seçin",
+        "phone_number.label": "Telefon Numarası",
+        "address_line1.label": "Adres Satırı 1",
+        "address_line1.placeholder": "Adres satırı 1 girin",
+        "address_line2.label": "Adres Satırı 2",
+        "address_line2.placeholder": "Adres satırı 2 girin (isteğe bağlı)",
+        "city.label": "Şehir",
+        "city.placeholder": "Şehrinizi girin",
+        "postal_code.label": "Posta Kodu",
+        "postal_code.placeholder": "Posta kodunuzu girin",
+        "country.label": "Ülke",
+        "country.placeholder": "Ülkenizi seçin",
+        "experience_years.label": "Öğretim Deneyimi (Yıl)",
+        "experience_years.placeholder": "0-1",
+        "bio.label": "Kısa Biyografi / Öğretim Felsefesi",
+        "bio.placeholder": "Yaz",
+        "upload.cv.label": "CV Yükle (PDF/DOC)",
+        "upload.file.label": "Dosya Yükle",
+        "teaching_certificate.label": "Öğretim Sertifikası Yükle (isteğe bağlı)",
+        "qualification.label": "En Yüksek Yeterlilik",
+        "qualification.placeholder": "En yüksek yeterlilik",
+        "other_certifications": {
+            "label": "Diğer Sertifikalar",
+            "tesol": "TESOL Sertifikalı",
+            "child_psychology_basics": "Çocuk Psikolojisi Temelleri",
+            "online_teaching": "Çevrimiçi Öğretim Sertifikası",
+            "sen_training": "SEN Eğitimi",
+            "dbs": "DBS Sertifikalı",
+            "safeguarding": "Koruma Sertifikalı"
+        },
+        "age_group": {
+            "label": "Öğretebileceğiniz Yaş Grupları",
+            "preschool": "5-7 Yaş",
+            "primary": "8-12 Yaş",
+            "school": "13-16 Yaş",
+            "adult": "Yetişkinler"
+        },
+        "teaching_subjects": {
+            "label": "Öğretebileceğiniz Dersler",
+            "math": "Matematik",
+            "science": "Fen Bilimleri",
+            "english": "İngilizce",
+            "history": "Tarih",
+            "geography": "Coğrafya",
+            "physics": "Fizik",
+            "chemistry": "Kimya",
+            "biology": "Biyoloji",
+            "computer_science": "Bilgisayar Bilimi",
+            "art": "Sanat",
+            "music": "Müzik",
+            "languages": "Diller",
+            "sign_language": "İşaret Dili",
+            "special_education": "Özel Eğitim",
+            "test_preparation": "Sınav Hazırlığı",
+            "coding": "Kodlama",
+            "web_development": "Web Geliştirme",
+            "graphic_design": "Grafik Tasarım",
+            "psychology": "Psikoloji",
+            "economics": "Ekonomi",
+            "sociology": "Sosyoloji",
+            "law": "Hukuk",
+            "philosophy": "Felsefe",
+            "business_studies": "İşletme Çalışmaları"
+        },
+        "upload.government_id.label": "Resmi Kimlik Yükle",
+        "upload.dbs_check.label": "DBS / Geçmiş Kontrolü",
+        "dbs_issue_date.label": "DBS Düzenleme Tarihi",
+        "certificate_number.label": "Sertifika Numarası",
+        "certificate_number.placeholder": "CERT-AX92-5581",
+        "why_dbs_required.label": "DBS Neden Gereklidir",
+        "why_dbs_required.placeholder": "Yaz",
+        "step.label": "Adım",
+        "weekly_availability.label": "Haftalık Uygunluk",
+        "custom_availability_note.label": "Özel Uygunluk (isteğe bağlı)",
+        "custom_availability_note.placeholder": "Yaz",
+        "hourly_rate.label": "Saatlik Ücret",
+        "hourly_rate.placeholder": "50",
+        "first_free_class.label": "İlk Dersi Ücretsiz Ver",
+        "first_free_class.description": "Deneme dersi ile daha fazla öğrenci çekin.",
+        "qualfication_options": {
+            "high_school": "Lise",
+            "intermediate": "Lise Ara / Yüksek Orta",
+            "diploma": "Diploma / Sertifika",
+            "bachelors": "Lisans Derecesi",
+            "masters": "Yüksek Lisans Derecesi",
+            "mphil": "MPhil",
+            "phd": "Doktora / PhD",
+            "certification": "Profesyonel Sertifika"
+        },
+        "success.message": "Öğretmen Başarıyla Kaydedildi"
+    },
+    "form_errors": {
+        "validation_error": "Lütfen tüm zorunlu alanları doğru şekilde doldurun.",
+        "email_exists": "Bu e-posta zaten kayıtlı. Lütfen farklı bir e-posta kullanın.",
+        "file_size_exceeded": "Yüklenen dosya 10 MB boyut sınırını aşıyor. Lütfen daha küçük bir dosya yükleyin.",
+        "server_error": "Kaydınız işlenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+        "minimum_5_characters": "En az 5 karakter gereklidir."
+    },
+    "policies": {
+        "payment_terms": {
+            "checkbox.label": "<0>Ödeme koşulları</0> ve kart yetkilendirmesini onaylayın.",
+            "title": "Şartlar ve Koşullar",
+            "sections": [
+                {
+                    "title": "<strong>1. Ne Sunuyoruz</strong>",
+                    "description": "iLearn Tutors'ta çocuğunuzun öğrenme yolculuğu şu şekilde desteklenir:",
+                    "list": [
+                        "Nitelikli eğitmenlerle bire bir çevrimiçi ders",
+                        "Akıllı, yapay zeka destekli akademik yardım",
+                        "Düzenlenmiş çalışma materyallerine ve etkileşimli araçlara erişim",
+                        "Okul takip ve yönetim paneli",
+                        "İlerleme raporları ve performans analizleri"
+                    ]
+                },
+                {
+                    "title": "<strong>2. Sizden Beklediklerimiz</strong>",
+                    "description": "Sorunsuz ve destekleyici bir deneyim sağlamak için:",
+                    "list": [
+                        "Kayıt sırasında doğru bilgileri sağlayın",
+                        "Dersler sırasında saygılı davranışı teşvik edin",
+                        "Hizmetler için zamanında ödeme yapın",
+                        "Öğretmenler ve öğrenciler arasında profesyonel sınırların korunmasına yardımcı olun",
+                        "Platform yönergelerini ve politikalarını takip edin"
+                    ]
+                },
+                {
+                    "title": "<strong>3. Ödeme ve Deneme Dersleri</strong>",
+                    "description": "",
+                    "list": [
+                        "Tüm ödemeler Stripe üzerinden güvenli bir şekilde işlenir",
+                        "Deneme dersleri 30 dakika için £5 karşılığında sunulur (iade edilmez)",
+                        "Öğretmen performansı beklentilerin altında kalırsa iade değerlendirilebilir"
+                    ]
+                },
+                {
+                    "title": "<strong>4. Platform Ücretleri ve Abonelikler</strong>",
+                    "description": "",
+                    "list": [
+                        "iLearn Tutors her ders ücretinden %20 komisyon alır",
+                        "Tüm işlemler iade yapılmama politikasına tabidir",
+                        "Aboneliği iptal etmek gelecekteki ücretleri durdurur ancak geçmiş ödemeleri iade etmez"
+                    ]
+                },
+                {
+                    "title": "<strong>5. Fikri Mülkiyet ve Gizlilik</strong>",
+                    "description": "",
+                    "list": [
+                        "Tüm platform teknolojisi ve markalaşması iLearn Tutors'a aittir",
+                        "Çalışma materyalleri platforma aittir",
+                        "Paylaştığınız kişisel içerikler üzerindeki haklarınız saklıdır",
+                        "Ders kayıtları yalnızca koruma amaçlı kullanılır",
+                        "Platform içeriğini izinsiz paylaşmak veya dağıtmak yasaktır"
+                    ]
+                }
+            ]
+        },
+        "gdpr_and_safeguard": {
+            "title": "GDPR ve Koruma Onayı",
+            "checkbox.label": "<0>GDPR ve koruma politikalarını</0> kabul ediyorum",
+            "sections": [
+                {
+                    "title": "<strong>1. Veri Koruma (GDPR Uyumu)</strong>",
+                    "list": [
+                        "Kişisel verileriniz (iletişim bilgileri, ders geçmişi ve ilerleme raporları dahil) GDPR'ye uygun şekilde güvenli bir şekilde saklanır ve işlenir.",
+                        "Veriler yalnızca eğitim hizmetleri sunmak, platform işlevselliğini iyileştirmek ve korumayı sağlamak için kullanılır.",
+                        "Verilerinize istediğiniz zaman erişme, düzeltme veya silinmesini talep etme hakkına sahipsiniz.",
+                        "Verilerinizi pazarlama amaçlı olarak üçüncü taraflara satmıyoruz veya paylaşmıyoruz."
+                    ]
+                },
+                {
+                    "title": "<strong>2. Koruma Taahhütleri</strong>",
+                    "list": [
+                        "Tüm öğretmenler incelenir ve geçerli Gelişmiş DBS sertifikalarına sahiptir.",
+                        "Dersler koruma ve kalite güvencesi için kaydedilebilir. Bu kayıtlar güvenli bir şekilde saklanır ve yalnızca gerektiğinde erişilir.",
+                        "Öğretmenler profesyonel sınırları korumak ve çocuk koruma standartlarına uymak için eğitilir.",
+                        "Herhangi bir koruma endişesi derhal ele alınır ve hizmetin askıya alınmasına veya sonlandırılmasına yol açabilir."
+                    ]
+                },
+                {
+                    "title": "<strong>3. Ebeveyn Sorumluluğu</strong>",
+                    "list": [
+                        "Ebeveynler/veliler, dersler sırasında uygun gözetim ve davranışı sağlamaktan sorumludur.",
+                        "Öğretmen davranışı, platform güvenliği veya öğrenci refahı ile ilgili endişeleri bildirmeyi kabul edersiniz."
+                    ]
+                },
+                {
+                    "title": "<strong>4. Onay</strong>",
+                    "description": "Aşağıdaki kutuyu işaretleyerek şunları onaylarsınız:",
+                    "list": [
+                        "Veri koruma ve koruma politikalarımızı anlıyor ve kabul ediyorsunuz.",
+                        "Verilerinizin ve ders kayıtlarınızın yukarıda belirtilen amaçlar için güvenli bir şekilde işlenmesine onay veriyorsunuz."
+                    ]
+                }
+            ]
+        },
+        "upload_consent": {
+            "checkbox.label": "Yüklenen tüm belgelerin orijinal olduğunu onaylıyorum."
+        },
+        "button.confirm": "Onayla"
+    },
+    "success": {
+        "title": "Kayıt Tamamlandı!",
+        "message": "I Learn Tutors'a hoş geldiniz, {{username}}!",
+        "subtitle": "Profiliniz 24-48 saat içinde incelenecektir",
+        "pending_status": "⏳ Doğrulama Bekliyor",
+        "confirmation_sent.title": "Onay E-postası Gönderildi",
+        "confirmation_email_note": "<strong>{{email}}</strong> adresine. Lütfen Gelen Kutunuzu veya spam klasörünü kontrol edin",
+        "confirmation_description": "Ekibimiz doğrulamanızı onaylayana kadar hesabınıza geçici olarak sınırlı erişim sağlanır. Hesabınız tamamen etkinleştirildiğinde bir e-posta bildirimi alacaksınız.",
+        "what_happens_next.title": "Sırada Ne Var",
+        "what_happens_next.point_1": "Belge İncelemesi: Ekibimiz belgelerinizi ve yeterliliklerinizi inceleyecek",
+        "what_happens_next.point_2": "Kimlik Bilgisi Doğrulaması: Kimlik bilgilerinizi ve deneyimlerinizi doğrulayacağız",
+        "what_happens_next.point_3": "Belge İncelemesi: Ekibimiz belgelerinizi ve yeterliliklerinizi inceleyecek",
+        "while_waiting.title": "Beklerken",
+        "while_waiting.point_1": "Onay mesajı için e-postanızı kontrol edin",
+        "while_waiting.point_2": "Öğretmen yönergelerimizi ve en iyi uygulamalarımızı inceleyin",
+        "while_waiting.point_3": "Öğretim materyallerinizi ve programınızı hazırlayın",
+        "visit_help_center": "Yardım Merkezini Ziyaret Edin",
+        "button.about_i_learn_tutors": "I Learn Tutors Hakkında",
+        "button.go_to_dashboard": "Paneli Görüntüle"
+    }
+}

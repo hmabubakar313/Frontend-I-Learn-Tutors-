@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "リトルラーナーズ",
+    "tabs.all": "すべて",
+    "tabs.English": "英語",
+    "tabs.History": "歴史",
+    "tabs.Maths": "数学",
+    "tabs.Science": "理科",
+    "key_stages": {
+        "stage_1": "キーステージ1",
+        "stage_2": "キーステージ2",
+        "stage_3": "キーステージ3",
+        "stage_4": "キーステージ4",
+        "a_levels": "Aレベル",
+        "university": "大学"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "AからZのアルファベット",
+        "Number_Tracing": "数字のなぞり書き",
+        "Shape_Matching": "形合わせ",
+        "Puzzles_for_Kids": "子供向けパズル"
+    },
+    "age": "年齢"
+}

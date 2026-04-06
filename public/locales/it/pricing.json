@@ -1,0 +1,41 @@
+{
+    "title": "Benvenuto",
+    "subtitle": "La tua prova gratuita di 3 giorni è iniziata",
+    "trial_status": "Giorno {{current}}/{{total}}",
+    "trial_description": "Goditi l'accesso completo agli anni prescolari e ai fogli di lavoro di esempio in altre categorie",
+    "button": {
+        "get_started": "Inizia",
+        "active": "Attivo",
+        "choose": "Scegli"
+    },
+    "plans": {
+        "Free": {
+            "title": "Gratuito",
+            "description": "Prova di 3 giorni",
+            "points": [
+                "30 fogli di lavoro al giorno",
+                "Giochi per la prima infanzia sbloccati",
+                "Tracciamento progresso di base"
+            ]
+        },
+        "Premium": {
+            "title": "Premium",
+            "description": "Popolare",
+            "points": [
+                "30 fogli di lavoro/mese",
+                "200 monete/mese",
+                "Supporto prioritario"
+            ]
+        },
+        "Yearly": {
+            "title": "Annuale",
+            "description": "Miglior rapporto qualità-prezzo",
+            "points": [
+                "400 fogli di lavoro/anno",
+                "500 monete/mese"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/mese"
+}

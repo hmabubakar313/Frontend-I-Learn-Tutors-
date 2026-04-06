@@ -1,0 +1,15 @@
+{
+    "tabs.all": "सभी",
+    "tabs.pending": "लंबित",
+    "tabs.completed": "पूर्ण",
+    "button.ai_hint": "एआई संकेत",
+    "button.upload": "अपलोड करें",
+    "key_stages": {
+        "stage_1": "की स्टेज 1",
+        "stage_2": "की स्टेज 2",
+        "stage_3": "की स्टेज 3",
+        "stage_4": "की स्टेज 4",
+        "a_levels": "ए-लेवल",
+        "university": "विश्वविद्यालय"
+    }
+}

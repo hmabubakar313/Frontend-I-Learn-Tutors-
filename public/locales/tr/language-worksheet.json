@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "Dil Çalışma Kağıtları",
+    "language_worksheet_data": {
+        "french": "Fransızca",
+        "spanish": "İspanyolca",
+        "english": "İngilizce",
+        "arabic": "Arapça"
+    },
+    "language_workseet_button": {
+        "download": "İndir",
+        "practice": "Pratik Yap"
+    }
+}

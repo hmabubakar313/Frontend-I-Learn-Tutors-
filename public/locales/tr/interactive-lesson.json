@@ -1,0 +1,19 @@
+{
+    "title": "İnteraktif Ders",
+    "lessons": {
+        "math_worksheet": "Matematik Çalışma Kağıtları",
+        "math_worksheet_label": "Cebir pratik problemleri",
+        "reading_materials": "Okuma Materyalleri",
+        "reading_materials_label": "Kapsamlı okuma parçaları",
+        "Chemistry_guide": "Kimya Rehberi",
+        "Chemistry_guide_label": "Kimya kavramları açıklandı",
+        "visual_learning": "Görsel Öğrenme",
+        "visual_learning_label": "Diyagramlar ve İnfografikler",
+        "science_labs": "Bilim Laboratuvarları",
+        "science_labs_label": "Sanal deneyler",
+        "history": "Tarih",
+        "history_label": "Dünya tarihi özetleri",
+        "microbial_worksheets": "Mikrobiyal Çalışma Kağıtları",
+        "microbial_worksheets_label": "Mikrobiyoloji egzersizleri"
+    }
+}

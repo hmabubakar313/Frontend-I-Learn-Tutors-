@@ -2,6 +2,7 @@ import { createTheme } from "@mui/material";
 
 export function appTheme(language: string = "en") {
   const isArabic = language === "ar";
+  const isUrdu = language === "ur";
   return createTheme({
     breakpoints: {
       values: {
@@ -75,9 +76,10 @@ export function appTheme(language: string = "en") {
 
     typography: {
       fontSize: 12,
-      fontFamily: isArabic
-        ? "'Noto Sans Arabic', sans-serif"
-        : "'Poppins', sans-serif",
+      fontFamily:
+        isArabic || isUrdu
+          ? "'Noto Sans Arabic', sans-serif"
+          : "'Poppins', sans-serif",
     },
 
     components: {
@@ -89,9 +91,10 @@ export function appTheme(language: string = "en") {
           body: {
             backgroundColor: "#FAFAFB",
             boxSizing: "border-box",
-            fontFamily: isArabic
-              ? "'Tajawal', sans-serif"
-              : "'Poppins', sans-serif",
+            fontFamily:
+              isArabic || isUrdu
+                ? "'Tajawal', sans-serif"
+                : "'Poppins', sans-serif",
           },
         },
       },

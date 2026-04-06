@@ -19,7 +19,7 @@ export default function Typography(props: PropsWithChildren<TypographyProps>) {
       sx={{
         color: props.light ? "#767676" : "#0D1216",
         fontFamily:
-          i18n.language == "ar"
+          i18n.dir() == "rtl"
             ? "Noto Sans Arabic, sans-serif"
             : "Nunito, sans-serif",
         ...props.sx,

@@ -1,0 +1,254 @@
+{
+  "step_1.label": "个人资料",
+  "step_2.label": "教学资料与科目",
+  "step_3.label": "验证",
+  "step_4.label": "可用时间",
+  "step_5.label": "账户设置",
+  "button.next": "下一步",
+  "button.submit": "免费创建账户",
+  "week_days": {
+    "monday": "星期一",
+    "short_monday": "周一",
+    "tuesday": "星期二",
+    "short_tuesday": "周二",
+    "wednesday": "星期三",
+    "short_wednesday": "周三",
+    "thursday": "星期四",
+    "short_thursday": "周四",
+    "friday": "星期五",
+    "short_friday": "周五",
+    "saturday": "星期六",
+    "short_saturday": "周六",
+    "sunday": "星期日",
+    "short_sunday": "周日",
+    "today": "今天"
+  },
+  "form": {
+    "full_name.label": "全名",
+    "full_name.placeholder": "输入您的全名",
+    "date_of_birth.label": "出生日期",
+    "date_of_birth.placeholder": "选择您的出生日期",
+    "email.label": "电子邮件",
+    "email.placeholder": "输入您的电子邮件地址",
+    "gender.label": "性别",
+    "gender.placeholder": "选择您的性别",
+    "phone_number.label": "电话号码",
+    "address_line1.label": "地址第一行",
+    "address_line1.placeholder": "输入您的地址第一行",
+    "address_line2.label": "地址第二行",
+    "address_line2.placeholder": "输入您的地址第二行（可选）",
+    "city.label": "城市",
+    "city.placeholder": "输入您的城市",
+    "postal_code.label": "邮政编码",
+    "postal_code.placeholder": "输入您的邮政编码",
+    "country.label": "国家",
+    "country.placeholder": "选择您的国家",
+    "experience_years.label": "教学经验（年）",
+    "experience_years.placeholder": "0-1",
+    "bio.label": "简短简介 / 教学理念",
+    "bio.placeholder": "撰写",
+    "upload.cv.label": "上传简历（PDF/DOC）",
+    "upload.file.label": "上传文件",
+    "teaching_certificate.label": "上传教学证书（可选）",
+    "qualification.label": "最高学历",
+    "qualification.placeholder": "最高学历",
+    "other_certifications": {
+      "label": "其他证书",
+      "tesol": "TESOL 认证",
+      "child_psychology_basics": "儿童心理学基础",
+      "online_teaching": "在线教学认证",
+      "sen_training": "SEN 培训",
+      "dbs": "DBS 认证",
+      "safeguarding": "安全保护认证"
+    },
+    "age_group": {
+      "label": "您可以教学的年龄段",
+      "preschool": "5-7岁",
+      "primary": "8-12岁",
+      "school": "13-16岁",
+      "adult": "成人"
+    },
+    "teaching_subjects": {
+      "label": "您可以教授的科目",
+      "math": "数学",
+      "science": "科学",
+      "english": "英语",
+      "history": "历史",
+      "geography": "地理",
+      "physics": "物理",
+      "chemistry": "化学",
+      "biology": "生物",
+      "computer_science": "计算机科学",
+      "art": "艺术",
+      "music": "音乐",
+      "languages": "语言",
+      "sign_language": "手语",
+      "special_education": "特殊教育",
+      "test_preparation": "考试准备",
+      "coding": "编程",
+      "web_development": "网页开发",
+      "graphic_design": "平面设计",
+      "psychology": "心理学",
+      "economics": "经济学",
+      "sociology": "社会学",
+      "law": "法律",
+      "philosophy": "哲学",
+      "business_studies": "商业研究"
+    },
+    "upload.government_id.label": "上传政府身份证件",
+    "upload.dbs_check.label": "DBS / 背景调查",
+    "dbs_issue_date.label": "DBS 签发日期",
+    "certificate_number.label": "证书编号",
+    "certificate_number.placeholder": "CERT-AX92-5581",
+    "why_dbs_required.label": "为什么需要 DBS",
+    "why_dbs_required.placeholder": "撰写",
+    "step.label": "步骤",
+    "weekly_availability.label": "每周可用时间",
+    "custom_availability_note.label": "自定义可用时间（可选）",
+    "custom_availability_note.placeholder": "撰写",
+    "hourly_rate.label": "时薪",
+    "hourly_rate.placeholder": "50",
+    "first_free_class.label": "提供第一堂免费课",
+    "first_free_class.description": "通过试听课吸引更多学生。",
+    "qualfication_options": {
+      "high_school": "高中",
+      "intermediate": "中专 / 高中以上",
+      "diploma": "文凭 / 证书",
+      "bachelors": "学士学位",
+      "masters": "硕士学位",
+      "mphil": "研究硕士",
+      "phd": "博士",
+      "certification": "专业认证"
+    },
+    "success.message": "导师注册成功"
+  },
+  "form_errors": {
+    "validation_error": "请正确填写所有必填字段。",
+    "email_exists": "此电子邮件已注册。请使用其他电子邮件。",
+    "file_size_exceeded": "上传的文件超过 10 MB 大小限制。请上传较小的文件。",
+    "server_error": "处理您的注册时出错。请稍后重试。",
+    "minimum_5_characters": "至少需要 5 个字符"
+  },
+  "policies": {
+    "payment_terms": {
+      "checkbox.label": "<0>付款条款</0>并确认卡片授权。",
+      "title": "条款与条件",
+      "sections": [
+        {
+          "title": "<strong>1. 我们提供什么</strong>",
+          "description": "在 iLearn Tutors，您孩子的学习旅程通过以下方式获得支持：",
+          "list": [
+            "与合格教育者一对一在线辅导",
+            "智能、AI 驱动的学术辅助",
+            "访问精选的学习材料和互动工具",
+            "学校跟踪和管理仪表板",
+            "进度报告和绩效分析"
+          ]
+        },
+        {
+          "title": "<strong>2. 我们对您的期望</strong>",
+          "description": "为确保顺畅和支持性的体验：",
+          "list": [
+            "注册时提供准确的信息",
+            "在课程期间鼓励尊重行为",
+            "按时支付服务费用",
+            "帮助维护导师与学生之间的专业界限",
+            "遵守平台指南和政策"
+          ]
+        },
+        {
+          "title": "<strong>3. 付款与试听课</strong>",
+          "description": "",
+          "list": [
+            "所有付款均通过 Stripe 安全处理",
+            "试听课 30 分钟收费 5 英镑（不可退款）",
+            "如果导师表现未达到预期，可考虑退款"
+          ]
+        },
+        {
+          "title": "<strong>4. 平台费用与订阅</strong>",
+          "description": "",
+          "list": [
+            "iLearn Tutors 从每节课费用中保留 20% 的佣金",
+            "所有交易均受不退款政策约束",
+            "取消订阅将停止未来扣款，但不会退还过去的付款"
+          ]
+        },
+        {
+          "title": "<strong>5. 知识产权与隐私</strong>",
+          "description": "",
+          "list": [
+            "所有平台技术和品牌归 iLearn Tutors 所有",
+            "学习材料归平台所有",
+            "您保留您分享的任何个人内容的权利",
+            "课程录音仅用于保护目的",
+            "未经许可不得分享或分发平台内容"
+          ]
+        }
+      ]
+    },
+    "gdpr_and_safeguard": {
+      "title": "GDPR 与安全保护同意书",
+      "checkbox.label": "我同意 <0>GDPR 和安全保护政策</0>",
+      "sections": [
+        {
+          "title": "<strong>1. 数据保护（GDPR 合规）</strong>",
+          "list": [
+            "您的个人数据（包括联系方式、课程历史和进度报告）将根据 GDPR 安全存储和处理。",
+            "数据仅用于提供教育服务、改进平台功能和确保安全保护。",
+            "您有权随时访问、更正或请求删除您的数据。",
+            "我们不会出于营销目的出售或与第三方共享您的数据。"
+          ]
+        },
+        {
+          "title": "<strong>2. 安全保护承诺</strong>",
+          "list": [
+            "所有导师都经过审查并持有有效的增强型 DBS 证书。",
+            "课程可能会被录音以用于安全保护和质量保证。这些录音将安全存储，仅在必要时访问。",
+            "导师接受过维护专业界限和遵守儿童保护标准的培训。",
+            "任何安全保护问题将立即处理，并可能导致服务暂停或终止。"
+          ]
+        },
+        {
+          "title": "<strong>3. 家长责任</strong>",
+          "list": [
+            "家长/监护人负责确保课程期间的适当监督和行为。",
+            "您同意报告与导师行为、平台安全或学生福祉相关的任何问题。"
+          ]
+        },
+        {
+          "title": "<strong>4. 同意</strong>",
+          "description": "勾选下面的复选框，即表示您确认：",
+          "list": [
+            "您理解并接受我们的数据保护和安全保护政策。",
+            "您同意为上述目的安全处理您的数据和课程录音。"
+          ]
+        }
+      ]
+    },
+    "upload_consent": {
+      "checkbox.label": "我确认所有上传的文件都是真实的。"
+    },
+    "button.confirm": "确认"
+  },
+  "success": {
+    "title": "注册完成！",
+    "message": "欢迎来到 I Learn Tutors，{{username}}！",
+    "subtitle": "您的资料将在 24-48 小时内审核",
+    "pending_status": "⏳ 等待验证",
+    "confirmation_sent.title": "确认邮件已发送",
+    "confirmation_email_note": "至 <strong>{{email}}</strong>。请检查您的收件箱或垃圾邮件文件夹",
+    "confirmation_description": "在我们的团队批准您的验证之前，您的账户将受到临时限制访问。一旦您的账户完全激活，您将收到电子邮件通知。",
+    "what_happens_next.title": "接下来会发生什么",
+    "what_happens_next.point_1": "文件审核：我们的团队将审核您的文件和资质",
+    "what_happens_next.point_2": "证书验证：我们将验证您的证书和经验",
+    "what_happens_next.point_3": "文件审核：我们的团队将审核您的文件和资质",
+    "while_waiting.title": "在您等待期间",
+    "while_waiting.point_1": "检查您的电子邮件以获取确认消息",
+    "while_waiting.point_2": "查看我们的导师指南和最佳实践",
+    "while_waiting.point_3": "准备您的教学材料和日程安排",
+    "visit_help_center": "访问帮助中心",
+    "button.about_i_learn_tutors": "关于 I Learn Tutors",
+    "button.go_to_dashboard": "查看仪表板"
+  }
+}

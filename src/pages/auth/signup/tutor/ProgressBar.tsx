@@ -76,7 +76,7 @@ export default function ProgressBar({ step }: { step: number }) {
         variant="determinate"
         value={calculateProgressValue(step, steps.length)}
         sx={{
-          transform: i18n.language == "ar" ? "scaleX(-1)" : "none",
+          transform: i18n.dir() == "rtl" ? "scaleX(-1)" : "none",
         }}
       />
     </Box>

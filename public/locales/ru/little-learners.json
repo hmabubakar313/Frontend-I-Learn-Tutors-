@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "Маленькие ученики",
+    "tabs.all": "Все",
+    "tabs.English": "Английский",
+    "tabs.History": "История",
+    "tabs.Maths": "Математика",
+    "tabs.Science": "Наука",
+    "key_stages": {
+        "stage_1": "Key Stage 1",
+        "stage_2": "Key Stage 2",
+        "stage_3": "Key Stage 3",
+        "stage_4": "Key Stage 4",
+        "a_levels": "A-Levels",
+        "university": "Университет"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "Алфавит от А до Я",
+        "Number_Tracing": "Обведение цифр",
+        "Shape_Matching": "Соответствие форм",
+        "Puzzles_for_Kids": "Головоломки для детей"
+    },
+    "age": "Возраст"
+}

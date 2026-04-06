@@ -19,6 +19,8 @@ export interface TextFieldProps extends Omit<MUITextFieldProps, "error"> {
   label?: ReactNode;
   error?: InputFieldError;
   isRequired?: boolean;
+  onlyDigits?: boolean;
+  maxLength?: number;
   BoxSx?: SxProps;
   showErrorMessage?: boolean;
 }
@@ -64,6 +66,8 @@ export default function TextField({
   isRequired,
   BoxSx,
   showErrorMessage = true,
+  onlyDigits,
+  maxLength,
   ...props
 }: TextFieldProps) {
   const { t } = useTranslation();
@@ -117,6 +121,55 @@ export default function TextField({
             },
           },
         })}
+        slotProps={{
+          htmlInput: {
+            ...props.slotProps?.htmlInput,
+            ...(onlyDigits && {
+              inputMode: "numeric",
+              pattern: "[0-9]*",
+            }),
+            ...(maxLength && { maxLength }),
+          },
+        }}
+        onChange={(e) => {
+          let value = e.target.value;
+
+          // ✅ Allow only digits
+          if (onlyDigits) {
+            value = value.replace(/\D/g, "");
+          }
+
+          // ✅ Apply max length
+          if (maxLength) {
+            value = value.slice(0, maxLength);
+          }
+
+          // ✅ update input value (important for UI)
+          e.target.value = value;
+
+          // ✅ call original onChange (RHF)
+          props.onChange?.(e);
+        }}
+        onKeyDown={(e) => {
+          if (onlyDigits) {
+            const allowedKeys = [
+              "Backspace",
+              "Delete",
+              "ArrowLeft",
+              "ArrowRight",
+              "Tab",
+              "Control",
+              "Meta",
+              "a",
+            ];
+
+            if (!/[0-9]/.test(e.key) && !allowedKeys.includes(e.key)) {
+              e.preventDefault();
+            }
+          }
+
+          props.onKeyDown?.(e);
+        }}
       />
     </Box>
   );

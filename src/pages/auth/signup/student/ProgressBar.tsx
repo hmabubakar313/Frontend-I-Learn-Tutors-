@@ -62,7 +62,7 @@ export default function ProgressBar({ step }: { step: number }) {
         variant="determinate"
         value={(step / steps.length) * 100}
         sx={{
-          transform: i18n.language == "ar" ? "scaleX(-1)" : "none",
+          transform: i18n.dir() == "rtl" ? "scaleX(-1)" : "none",
         }}
       />
     </Box>

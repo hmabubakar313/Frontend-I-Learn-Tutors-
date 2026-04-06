@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "Küçük Öğrenciler",
+    "tabs.all": "Tümü",
+    "tabs.English": "İngilizce",
+    "tabs.History": "Tarih",
+    "tabs.Maths": "Matematik",
+    "tabs.Science": "Fen Bilimleri",
+    "key_stages": {
+        "stage_1": "Key Stage 1",
+        "stage_2": "Key Stage 2",
+        "stage_3": "Key Stage 3",
+        "stage_4": "Key Stage 4",
+        "a_levels": "A-Seviyesi",
+        "university": "Üniversite"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "A'dan Z'ye Alfabe",
+        "Number_Tracing": "Sayıları Yazma",
+        "Shape_Matching": "Şekil Eşleştirme",
+        "Puzzles_for_Kids": "Çocuklar İçin Bulmacalar"
+    },
+    "age": "Yaş"
+}

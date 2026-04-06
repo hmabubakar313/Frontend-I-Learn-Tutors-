@@ -1,0 +1,11 @@
+{
+    "reading_title": "読書",
+    "topics": {
+        "history": "歴史",
+        "learn": "学ぶ",
+        "science": "理科",
+        "maths": "数学"
+    },
+    "read_online": "オンラインで読む",
+    "practice": "練習"
+}

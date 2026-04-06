@@ -1,0 +1,11 @@
+{
+    "reading_title": "पढ़ना",
+    "topics": {
+        "history": "इतिहास",
+        "learn": "सीखें",
+        "science": "विज्ञान",
+        "maths": "गणित"
+    },
+    "read_online": "ऑनलाइन पढ़ें",
+    "practice": "अभ्यास करें"
+}
