@@ -92,8 +92,8 @@ export default function Availability({
                   TextFieldProps={{
                     fullWidth: true,
                     name: "hourly_rate",
-                    type: "number",
-                    inputMode: "numeric",
+                    onlyDigits: true,
+                    maxLength: 5,
                   }}
                 />
               </Box>

@@ -158,6 +158,9 @@ export default function TextField({
               "ArrowLeft",
               "ArrowRight",
               "Tab",
+              "Control",
+              "Meta",
+              "a",
             ];
 
             if (!/[0-9]/.test(e.key) && !allowedKeys.includes(e.key)) {
