@@ -127,7 +127,7 @@
         "email_exists": "Questa email è già registrata. Si prega di utilizzare un'email diversa.",
         "file_size_exceeded": "Il file caricato supera il limite di dimensione di 10MB. Caricare un file più piccolo.",
         "server_error": "Si è verificato un errore durante l'elaborazione della registrazione. Riprovare più tardi.",
-        "minimum_5_characters": "La stringa deve contenere almeno 5 caratteri"
+        "minimum_5_characters": "Sono richiesti almeno 5 caratteri"
     },
     "policies": {
         "payment_terms": {

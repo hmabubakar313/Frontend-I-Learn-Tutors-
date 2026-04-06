@@ -134,7 +134,7 @@
     "email_exists": "Este correo electrónico ya está registrado. Por favor usa un correo diferente.",
     "file_size_exceeded": "El archivo cargado excede el límite de 10MB. Por favor carga un archivo más pequeño.",
     "server_error": "Ocurrió un error al procesar tu registro. Por favor intenta más tarde.",
-    "minimum_5_characters": "La cadena debe tener al menos 5 caracteres"
+    "minimum_5_characters": "Se requieren al menos 5 caracteres."
   },
 
   "policies": {

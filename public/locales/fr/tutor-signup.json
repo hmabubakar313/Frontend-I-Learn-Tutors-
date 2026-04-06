@@ -127,7 +127,7 @@
         "email_exists": "Cet e-mail est déjà enregistré. Veuillez utiliser un e-mail différent.",
         "file_size_exceeded": "Le fichier téléchargé dépasse la limite de taille de 10 Mo. Veuillez télécharger un fichier plus petit.",
         "server_error": "Une erreur s'est produite lors du traitement de votre inscription. Veuillez réessayer plus tard.",
-        "minimum_5_characters": "La chaîne doit comporter au moins 5 caractères"
+        "minimum_5_characters": "5 caractères minimum requis"
     },
     "policies": {
         "payment_terms": {

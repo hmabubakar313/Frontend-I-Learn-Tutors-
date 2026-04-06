@@ -127,7 +127,7 @@
         "email_exists": "Bu e-posta zaten kayıtlı. Lütfen farklı bir e-posta kullanın.",
         "file_size_exceeded": "Yüklenen dosya 10 MB boyut sınırını aşıyor. Lütfen daha küçük bir dosya yükleyin.",
         "server_error": "Kaydınız işlenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
-        "minimum_5_characters": "Dize en az 5 karakter içermelidir"
+        "minimum_5_characters": "En az 5 karakter gereklidir."
     },
     "policies": {
         "payment_terms": {
