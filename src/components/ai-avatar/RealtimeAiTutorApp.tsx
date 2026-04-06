@@ -1,11 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
-import { TooltipProvider } from "@rai/components/ui/tooltip";
-import { Toaster } from "@rai/components/ui/toaster";
-import { Toaster as Sonner } from "@rai/components/ui/sonner";
-import Index from "@rai/pages/Index";
-
-import "@/realtime-ai-tutor/embed.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import Index from "@/pages/ai-tutor/AiTutorIndex";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -14,11 +12,11 @@ const queryClient = new QueryClient({
 });
 
 /**
- * Full Realtime AI Tutor session UI (from tutor/Realtime-Ai-Tutor), embedded in the main app modal.
+ * Full Realtime AI Tutor session UI, embedded in the main app modal.
  */
 export function RealtimeAiTutorApp() {
   return (
-    <div className="realtime-ai-tutor-scope flex h-[95vh] w-full max-w-[98vw] flex-col overflow-hidden rounded-xl border border-border shadow-2xl">
+    <div className="ai-tutor-root flex h-[95vh] w-full max-w-[98vw] flex-col overflow-hidden rounded-xl border border-border shadow-2xl">
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} forcedTheme="light">
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
