@@ -171,7 +171,7 @@
         "required_city": "La città è obbligatoria",
         "required_postal_code": "Il codice postale è obbligatorio",
         "required_experience_years": "Seleziona gli anni di esperienza di insegnamento",
-        "experience_years_must_be_positive": "Deve essere un numero positivo",
+        "experience_years_must_be_positive": "Deve essere compreso tra 1 e 99",
         "required_bio": "La bio deve essere lunga almeno 60 caratteri",
         "bio_too_long": "La bio deve essere lunga al massimo 1000 caratteri",
         "required_cv": "Carica il tuo CV",

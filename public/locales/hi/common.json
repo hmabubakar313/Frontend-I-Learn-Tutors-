@@ -171,7 +171,7 @@
         "required_city": "शहर आवश्यक है",
         "required_postal_code": "डाक कोड आवश्यक है",
         "required_experience_years": "शिक्षण अनुभव के वर्ष चुनें",
-        "experience_years_must_be_positive": "एक सकारात्मक संख्या होनी चाहिए",
+        "experience_years_must_be_positive": "संख्या 1 से 99 के बीच होनी चाहिए",
         "required_bio": "जीवनी कम से कम 60 वर्णों की होनी चाहिए",
         "bio_too_long": "जीवनी अधिकतम 1000 वर्णों की होनी चाहिए",
         "required_cv": "अपना सीवी अपलोड करें",

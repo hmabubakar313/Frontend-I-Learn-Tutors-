@@ -91,9 +91,10 @@ export function appTheme(language: string = "en") {
           body: {
             backgroundColor: "#FAFAFB",
             boxSizing: "border-box",
-            fontFamily: isArabic
-              ? "'Tajawal', sans-serif"
-              : "'Poppins', sans-serif",
+            fontFamily:
+              isArabic || isUrdu
+                ? "'Tajawal', sans-serif"
+                : "'Poppins', sans-serif",
           },
         },
       },

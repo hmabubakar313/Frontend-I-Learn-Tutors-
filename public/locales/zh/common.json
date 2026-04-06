@@ -171,7 +171,7 @@
         "required_city": "城市是必填项",
         "required_postal_code": "邮政编码是必填项",
         "required_experience_years": "选择教学经验年限",
-        "experience_years_must_be_positive": "必须是正数",
+        "experience_years_must_be_positive": "必须介于 1 到 99 之间",
         "required_bio": "个人简介至少需要 60 个字符",
         "bio_too_long": "个人简介最多 1000 个字符",
         "required_cv": "上传您的简历",

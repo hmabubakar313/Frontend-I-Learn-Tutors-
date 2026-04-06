@@ -172,7 +172,7 @@
     "required_city": "Stadt ist erforderlich",
     "required_postal_code": "Postleitzahl ist erforderlich",
     "required_experience_years": "Wählen Sie Jahre Unterrichtserfahrung",
-    "experience_years_must_be_positive": "Muss eine positive Zahl sein",
+    "experience_years_must_be_positive": "Muss zwischen 1 und 99 liegen.",
     "required_bio": "Bio muss mindestens 60 Zeichen lang sein",
     "bio_too_long": "Bio darf höchstens 1000 Zeichen lang sein",
     "required_cv": "Laden Sie Ihren Lebenslauf hoch",

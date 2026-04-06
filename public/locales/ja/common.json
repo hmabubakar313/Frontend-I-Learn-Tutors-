@@ -171,7 +171,7 @@
         "required_city": "市区町村は必須です",
         "required_postal_code": "郵便番号は必須です",
         "required_experience_years": "教職経験年数を選択してください",
-        "experience_years_must_be_positive": "正の数である必要があります",
+        "experience_years_must_be_positive": "1から99の間である必要があります",
         "required_bio": "自己紹介は少なくとも60文字必要です",
         "bio_too_long": "自己紹介は最大1000文字です",
         "required_cv": "履歴書をアップロードしてください",

@@ -171,7 +171,7 @@
         "required_city": "La ville est requise",
         "required_postal_code": "Le code postal est requis",
         "required_experience_years": "Sélectionnez les années d'expérience d'enseignement",
-        "experience_years_must_be_positive": "Doit être un nombre positif",
+        "experience_years_must_be_positive": "Doit être compris entre 1 et 99",
         "required_bio": "La bio doit comporter au moins 60 caractères",
         "bio_too_long": "La bio doit comporter au maximum 1000 caractères",
         "required_cv": "Téléchargez votre CV",

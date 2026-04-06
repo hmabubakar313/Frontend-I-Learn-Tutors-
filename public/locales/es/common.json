@@ -172,7 +172,7 @@
     "required_city": "Se requiere ciudad",
     "required_postal_code": "Se requiere código postal",
     "required_experience_years": "Selecciona años de experiencia docente",
-    "experience_years_must_be_positive": "Debe ser un número positivo",
+    "experience_years_must_be_positive": "Debe estar entre 1 y 99.",
     "required_bio": "La biografía debe tener al menos 60 caracteres",
     "bio_too_long": "La biografía debe tener como máximo 1000 caracteres",
     "required_cv": "Carga tu CV",

@@ -31,8 +31,8 @@ export default function TeachingAndProfile({
           TextFieldProps={{
             fullWidth: true,
             name: "experience_years",
-            inputMode: "numeric",
-            type: "number",
+            onlyDigits: true,
+            maxLength: 2,
           }}
         />
         <ControlledTextField

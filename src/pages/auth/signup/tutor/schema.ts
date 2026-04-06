@@ -50,7 +50,7 @@ export const tutorSignupSchema = z
     experience_years: z
       .string()
       .min(1, "form.required_experience_years")
-      .refine((val) => Number(val) >= 0, {
+      .refine((val) => Number(val) >= 1 && Number(val) <= 99, {
         message: "form.experience_years_must_be_positive",
       }),
     bio: z

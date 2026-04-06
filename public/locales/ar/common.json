@@ -171,7 +171,7 @@
     "required_city": "المدينة مطلوبة",
     "required_postal_code": "الرمز البريدي مطلوب",
     "required_experience_years": "اختر سنوات الخبرة في التدريس",
-    "experience_years_must_be_positive": "يجب أن يكون رقمًا موجبًا",
+    "experience_years_must_be_positive": "يجب أن يكون الرقم بين 1 و 99",
     "required_bio": "النبذة يجب أن تكون 60 حرفًا على الأقل",
     "bio_too_long": "النبذة يجب ألا تتجاوز 1000 حرف",
     "required_cv": "ارفع السيرة الذاتية",

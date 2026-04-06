@@ -171,7 +171,7 @@
         "required_city": "Şehir gerekli",
         "required_postal_code": "Posta Kodu gerekli",
         "required_experience_years": "Öğretim deneyimi yılını seçin",
-        "experience_years_must_be_positive": "Pozitif bir sayı olmalıdır",
+        "experience_years_must_be_positive": "1 ile 99 arasında olmalıdır.",
         "required_bio": "Biyografi en az 60 karakter uzunluğunda olmalıdır",
         "bio_too_long": "Biyografi en fazla 1000 karakter uzunluğunda olmalıdır",
         "required_cv": "Özgeçmişinizi yükleyin",

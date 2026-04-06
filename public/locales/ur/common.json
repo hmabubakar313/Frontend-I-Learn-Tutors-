@@ -171,7 +171,7 @@
     "required_city": "شہر درکار ہے",
     "required_postal_code": "پوسٹل کوڈ درکار ہے",
     "required_experience_years": "تدریسی تجربے کے سال منتخب کریں",
-    "experience_years_must_be_positive": "ایک مثبت عدد ہونا چاہیے",
+    "experience_years_must_be_positive": "1 سے 99 کے درمیان ہونا چاہیے۔",
     "required_bio": "سوانح عمری کم از کم 60 حروف کی ہونی چاہیے",
     "bio_too_long": "سوانح عمری زیادہ سے زیادہ 1000 حروف کی ہونی چاہیے",
     "required_cv": "اپنا CV اپ لوڈ کریں",

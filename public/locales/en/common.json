@@ -172,7 +172,7 @@
     "required_city": "City is required",
     "required_postal_code": "Postal Code is required",
     "required_experience_years": "Select years of teaching experience",
-    "experience_years_must_be_positive": "Must be a positive number",
+    "experience_years_must_be_positive": "Must be between 1 to 99",
     "required_bio": "Bio must be at least 60 characters long",
     "bio_too_long": "Bio must be at most 1000 characters long",
     "required_cv": "Upload your CV",
