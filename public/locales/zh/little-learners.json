@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "小小学习者",
+    "tabs.all": "全部",
+    "tabs.English": "英语",
+    "tabs.History": "历史",
+    "tabs.Maths": "数学",
+    "tabs.Science": "科学",
+    "key_stages": {
+        "stage_1": "关键阶段1",
+        "stage_2": "关键阶段2",
+        "stage_3": "关键阶段3",
+        "stage_4": "关键阶段4",
+        "a_levels": "A-Levels",
+        "university": "大学"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "A到Z字母表",
+        "Number_Tracing": "数字描红",
+        "Shape_Matching": "形状配对",
+        "Puzzles_for_Kids": "儿童拼图"
+    },
+    "age": "年龄"
+}

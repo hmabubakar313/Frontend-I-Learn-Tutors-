@@ -1,0 +1,15 @@
+{
+    "tabs.all": "Tümü",
+    "tabs.pending": "Beklemede",
+    "tabs.completed": "Tamamlandı",
+    "button.ai_hint": "Yapay Zeka İpucu",
+    "button.upload": "Yükle",
+    "key_stages": {
+        "stage_1": "Anahtar Aşama 1",
+        "stage_2": "Anahtar Aşama 2",
+        "stage_3": "Anahtar Aşama 3",
+        "stage_4": "Anahtar Aşama 4",
+        "a_levels": "A-Seviyesi",
+        "university": "Üniversite"
+    }
+}

@@ -1,0 +1,59 @@
+{
+    "page_title": "スーパーパワー",
+    "placeholder": "何か入力してください...",
+    "recent_chats": [
+        {
+            "chat": "運動なしでどうやってフィットネスを獲得するか？",
+            "time": "2分前"
+        },
+        {
+            "chat": "ラズベリーパイでFBIサーバーをハッキングする",
+            "time": "..."
+        },
+        {
+            "chat": "コンプサイ SICP チュートリアルコース",
+            "time": "2分前"
+        },
+        {
+            "chat": "プロキシ障害のトラブルシューティング",
+            "time": "2分前"
+        },
+        {
+            "chat": "9月が終わったら起こして",
+            "time": "2分前"
+        },
+        {
+            "chat": "オアシスのベストソング オールタイムトップ100",
+            "time": "2分前"
+        },
+        {
+            "chat": "SSL/TLSエラーを修正",
+            "time": "2分前"
+        }
+    ],
+    "dummy_chat": [
+        {
+            "message": "アンドロイドは電気羊の夢を見るか？はアメリカの作家フィリップ・K・ディックによる1968年のディストピアSF小説です...",
+            "list": [
+                "アンドロイドと人間：この小説は、人間とアンドロイドの不安定な共存を探求しています...",
+                "共感とアイデンティティ：アンドロイドと人間を区別するために、フォイクト・カンプフテストは感情的反応を測定します...",
+                "ステータスシンボル：大量絶滅により、本物の動物を所有することはステータスシンボルです..."
+            ],
+            "time": "12:25",
+            "isSeen": true
+        },
+        {
+            "message": "宿題について質問があります。",
+            "link": "https://www.externallink.com",
+            "link_title": "外部リンクタイトル",
+            "link_description": "外部リンクの説明",
+            "time": "01:25",
+            "isSeen": true
+        },
+        {
+            "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+            "time": "2:25",
+            "isSeen": false
+        }
+    ]
+}

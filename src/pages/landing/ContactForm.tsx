@@ -12,7 +12,7 @@ import type { TransitionProps } from "@mui/material/transitions";
 import { forwardRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import z, { email } from "zod";
+import z from "zod";
 import ILearnApi from "@/api/ILearnApi";
 import Button from "@/components/new/Button";
 import ControlledTextField from "@/components/new/Form/ControlledTextField";
@@ -156,7 +156,7 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
           </form>
         </Box>
       </DialogContent>
-      <DialogActions>
+      <DialogActions sx={{ gap: "10px" }}>
         <Button
           onClick={onClose}
           variant="outlined"

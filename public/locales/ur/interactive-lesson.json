@@ -1,0 +1,19 @@
+{
+    "title": "انٹرایکٹو سبق",
+    "lessons": {
+        "math_worksheet": "ریاضی کی ورک شیٹس",
+        "math_worksheet_label": "الجبرا کی مشقی مسائل",
+        "reading_materials": "پڑھنے کے مواد",
+        "reading_materials_label": "جامع پڑھنے کے حصئے",
+        "Chemistry_guide": "کیمسٹری گائیڈ",
+        "Chemistry_guide_label": "کیمسٹری کے تصورات کی وضاحت",
+        "visual_learning": "بصری تعلیم",
+        "visual_learning_label": "خاکے اور انفوگرافکس",
+        "science_labs": "سائنس لیبز",
+        "science_labs_label": "مجازی تجربات",
+        "history": "تاریخ",
+        "history_label": "عالمی تاریخ کے خلاصے",
+        "microbial_worksheets": "مائکروبیل ورک شیٹس",
+        "microbial_worksheets_label": "مائکروبیولوجی کی مشقیں"
+    }
+}

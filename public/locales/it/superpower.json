@@ -1,0 +1,59 @@
+{
+    "page_title": "Superpotere",
+    "placeholder": "Scrivi qualcosa...",
+    "recent_chats": [
+        {
+            "chat": "Come rimettersi in forma senza fare alcun esercizio?",
+            "time": "2 min fa"
+        },
+        {
+            "chat": "Hackerare il server dell'FBI con raspberry pi",
+            "time": "..."
+        },
+        {
+            "chat": "Corso tutorial Compsci SICP",
+            "time": "2m fa"
+        },
+        {
+            "chat": "Risoluzione dei problemi di errore del proxy",
+            "time": "2m fa"
+        },
+        {
+            "chat": "Svegliami quando settembre finisce",
+            "time": "2m fa"
+        },
+        {
+            "chat": "Migliori canzoni degli Oasis top 100 di tutti i tempi",
+            "time": "2m fa"
+        },
+        {
+            "chat": "Correggere errore SSL/TLS",
+            "time": "2m fa"
+        }
+    ],
+    "dummy_chat": [
+        {
+            "message": "Ma gli androidi sognano pecore elettriche? è un romanzo di fantascienza distopico del 1968 dello scrittore americano Philip K. Dick...",
+            "list": [
+                "Androidi e umani: Il romanzo esplora la difficile convivenza tra umani e androidi...",
+                "Empatia e identità: Per distinguere gli androidi dagli umani, il test Voigt-Kampff misura le risposte emotive...",
+                "Simboli di status: Possedere animali veri è un simbolo di status a causa delle estinzioni di massa..."
+            ],
+            "time": "12:25",
+            "isSeen": true
+        },
+        {
+            "message": "Ho una domanda sui miei compiti.",
+            "link": "https://www.externallink.com",
+            "link_title": "Titolo link esterno",
+            "link_description": "Descrizione link esterno",
+            "time": "01:25",
+            "isSeen": true
+        },
+        {
+            "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+            "time": "2:25",
+            "isSeen": false
+        }
+    ]
+}

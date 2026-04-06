@@ -9,7 +9,21 @@ i18n
   .use(initReactI18next)
   .init({
     fallbackLng: "en",
-    supportedLngs: ["en", "es", "ar", "fr", "de"],
+    supportedLngs: [
+      "en",
+      "es",
+      "ar",
+      "fr",
+      "de",
+      "it",
+      "ru",
+      "zh",
+      "ja",
+      "ko",
+      "hi",
+      "ur",
+      "tr",
+    ],
 
     ns: ["translation"],
 
@@ -19,6 +33,15 @@ i18n
       escapeValue: false,
     },
 
+    detection: {
+      order: [
+        "localStorage", // ✅ first check saved language
+        "navigator", // ✅ browser language
+        "htmlTag",
+      ],
+      caches: ["localStorage"], // ✅ save language
+    },
+
     // react-i18next options
     react: {
       useSuspense: true,
@@ -26,7 +49,7 @@ i18n
   });
 
 export function setDocumentDirection(lang: string) {
-  const dir = lang === "ar" ? "rtl" : "ltr";
+  const dir = lang == "ar" || lang == "ur" ? "rtl" : "ltr";
   document.documentElement.dir = dir;
   document.documentElement.lang = lang;
 }

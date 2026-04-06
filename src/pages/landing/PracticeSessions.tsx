@@ -1,3 +1,4 @@
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { Box, Container, Grid, Link } from "@mui/material";
 import gsap from "gsap";
@@ -12,7 +13,7 @@ import Typography from "./Typography";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function PracticeSessions() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isMobileScreen = useIsMobileScreen();
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -184,7 +185,14 @@ export default function PracticeSessions() {
                 }}
               >
                 {t("landing:practice-sessions.button.learn-more")}
-                <ArrowForwardRoundedIcon fontSize="medium" sx={{ ml: "4px" }} />
+                {i18n.dir() === "rtl" ? (
+                  <ArrowBackRoundedIcon fontSize="medium" sx={{ ml: "4px" }} />
+                ) : (
+                  <ArrowForwardRoundedIcon
+                    fontSize="medium"
+                    sx={{ ml: "4px" }}
+                  />
+                )}
               </Link>
             </Grid>
             <Grid
@@ -232,7 +240,14 @@ export default function PracticeSessions() {
                 }}
               >
                 {t("landing:practice-sessions.button.learn-more")}
-                <ArrowForwardRoundedIcon fontSize="medium" sx={{ ml: "4px" }} />
+                {i18n.dir() === "rtl" ? (
+                  <ArrowBackRoundedIcon fontSize="medium" sx={{ ml: "4px" }} />
+                ) : (
+                  <ArrowForwardRoundedIcon
+                    fontSize="medium"
+                    sx={{ ml: "4px" }}
+                  />
+                )}
               </Link>
             </Grid>
             <Grid

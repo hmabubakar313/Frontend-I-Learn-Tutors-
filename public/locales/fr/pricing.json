@@ -1,0 +1,41 @@
+{
+    "title": "Bienvenue",
+    "subtitle": "Votre essai gratuit de 3 jours a commencé",
+    "trial_status": "Jour {{current}}/{{total}}",
+    "trial_description": "Profitez d'un accès complet aux années préscolaires et aux fiches d'exercices gratuites dans d'autres catégories",
+    "button": {
+        "get_started": "Commencer",
+        "active": "Actif",
+        "choose": "Choisir"
+    },
+    "plans": {
+        "Free": {
+            "title": "Gratuit",
+            "description": "Essai de 3 jours",
+            "points": [
+                "30 fiches par jour",
+                "Jeux préscolaires débloqués",
+                "Suivi de progression de base"
+            ]
+        },
+        "Premium": {
+            "title": "Premium",
+            "description": "Populaire",
+            "points": [
+                "30 fiches/mois",
+                "200 pièces/mois",
+                "Support prioritaire"
+            ]
+        },
+        "Yearly": {
+            "title": "Annuel",
+            "description": "Meilleur rapport qualité-prix",
+            "points": [
+                "400 fiches/an",
+                "500 pièces/mois"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/mois"
+}

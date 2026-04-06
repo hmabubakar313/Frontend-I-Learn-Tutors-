@@ -1,0 +1,41 @@
+{
+    "title": "환영합니다",
+    "subtitle": "3일 무료 체험이 시작되었습니다",
+    "trial_status": "{{current}}/{{total}}일",
+    "trial_description": "유아기 및 기타 카테고리의 샘플 워크시트에 대한 전체 액세스를 즐기세요",
+    "button": {
+        "get_started": "시작하기",
+        "active": "활성",
+        "choose": "선택"
+    },
+    "plans": {
+        "Free": {
+            "title": "무료",
+            "description": "3일 체험",
+            "points": [
+                "하루 30개 워크시트",
+                "유아기 게임 잠금 해제",
+                "기본 진행 상황 추적기"
+            ]
+        },
+        "Premium": {
+            "title": "프리미엄",
+            "description": "인기",
+            "points": [
+                "월 30개 워크시트",
+                "월 200코인",
+                "우선 지원"
+            ]
+        },
+        "Yearly": {
+            "title": "연간",
+            "description": "최고의 가치",
+            "points": [
+                "연간 400개 워크시트",
+                "월 500코인"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/월"
+}

@@ -1,0 +1,19 @@
+{
+    "title": "인터랙티브 수업",
+    "lessons": {
+        "math_worksheet": "수학 워크시트",
+        "math_worksheet_label": "대수학 연습 문제",
+        "reading_materials": "읽기 자료",
+        "reading_materials_label": "종합 읽기 지문",
+        "Chemistry_guide": "화학 가이드",
+        "Chemistry_guide_label": "화학 개념 설명",
+        "visual_learning": "시각적 학습",
+        "visual_learning_label": "도표 및 인포그래픽",
+        "science_labs": "과학 실험실",
+        "science_labs_label": "가상 실험",
+        "history": "역사",
+        "history_label": "세계사 요약",
+        "microbial_worksheets": "미생물 워크시트",
+        "microbial_worksheets_label": "미생물학 연습"
+    }
+}

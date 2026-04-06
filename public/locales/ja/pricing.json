@@ -1,0 +1,41 @@
+{
+    "title": "ようこそ",
+    "subtitle": "3日間の無料トライアルが開始されました",
+    "trial_status": "{{current}}/{{total}}日目",
+    "trial_description": "幼児期およびその他のカテゴリのサンプルワークシートへのフルアクセスをお楽しみください",
+    "button": {
+        "get_started": "始める",
+        "active": "アクティブ",
+        "choose": "選択"
+    },
+    "plans": {
+        "Free": {
+            "title": "無料",
+            "description": "3日間トライアル",
+            "points": [
+                "1日あたり30枚のワークシート",
+                "幼児期ゲームがアンロック",
+                "基本的な進捗トラッカー"
+            ]
+        },
+        "Premium": {
+            "title": "プレミアム",
+            "description": "人気",
+            "points": [
+                "30枚のワークシート/月",
+                "200コイン/月",
+                "優先サポート"
+            ]
+        },
+        "Yearly": {
+            "title": "年間",
+            "description": "最高のお得感",
+            "points": [
+                "400枚のワークシート/年",
+                "500コイン/月"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/月"
+}

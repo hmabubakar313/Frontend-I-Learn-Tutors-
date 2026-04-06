@@ -1,0 +1,41 @@
+{
+    "title": "欢迎",
+    "subtitle": "您的3天免费试用已开始",
+    "trial_status": "第 {{current}}/{{total}} 天",
+    "trial_description": "享受早期阶段和其他类别示例练习册的完全访问权限",
+    "button": {
+        "get_started": "开始",
+        "active": "激活",
+        "choose": "选择"
+    },
+    "plans": {
+        "Free": {
+            "title": "免费",
+            "description": "3天试用",
+            "points": [
+                "每天30张练习册",
+                "解锁早期阶段游戏",
+                "基本进度追踪器"
+            ]
+        },
+        "Premium": {
+            "title": "高级版",
+            "description": "热门",
+            "points": [
+                "每月30张练习册",
+                "每月200个硬币",
+                "优先支持"
+            ]
+        },
+        "Yearly": {
+            "title": "年度版",
+            "description": "最佳价值",
+            "points": [
+                "每年400张练习册",
+                "每月500个硬币"
+            ]
+        }
+    },
+    "currency": "€",
+    "price_suffix": "/月"
+}

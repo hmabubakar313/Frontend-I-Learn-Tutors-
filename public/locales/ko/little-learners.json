@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "리틀 러너스",
+    "tabs.all": "전체",
+    "tabs.English": "영어",
+    "tabs.History": "역사",
+    "tabs.Maths": "수학",
+    "tabs.Science": "과학",
+    "key_stages": {
+        "stage_1": "키스테이지 1",
+        "stage_2": "키스테이지 2",
+        "stage_3": "키스테이지 3",
+        "stage_4": "키스테이지 4",
+        "a_levels": "A-레벨",
+        "university": "대학교"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "A부터 Z까지 알파벳",
+        "Number_Tracing": "숫자 따라쓰기",
+        "Shape_Matching": "모양 맞추기",
+        "Puzzles_for_Kids": "어린이 퍼즐"
+    },
+    "age": "나이"
+}

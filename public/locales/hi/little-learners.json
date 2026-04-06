@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "छोटे शिक्षार्थी",
+    "tabs.all": "सभी",
+    "tabs.English": "अंग्रेजी",
+    "tabs.History": "इतिहास",
+    "tabs.Maths": "गणित",
+    "tabs.Science": "विज्ञान",
+    "key_stages": {
+        "stage_1": "की स्टेज 1",
+        "stage_2": "की स्टेज 2",
+        "stage_3": "की स्टेज 3",
+        "stage_4": "की स्टेज 4",
+        "a_levels": "ए-लेवल",
+        "university": "विश्वविद्यालय"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "ए से ज़ेड तक अक्षर",
+        "Number_Tracing": "संख्या लिखने का अभ्यास",
+        "Shape_Matching": "आकार मिलान",
+        "Puzzles_for_Kids": "बच्चों के लिए पहेलियाँ"
+    },
+    "age": "आयु"
+}

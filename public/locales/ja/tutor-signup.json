@@ -1,0 +1,255 @@
+{
+    "step_1.label": "プロフィール",
+    "step_2.label": "教育プロフィールと科目",
+    "step_3.label": "確認",
+    "step_4.label": "可用性",
+    "step_5.label": "アカウント設定",
+    "button.next": "次へ",
+    "button.submit": "無料アカウントを作成",
+    "week_days": {
+        "monday": "月曜日",
+        "short_monday": "月",
+        "tuesday": "火曜日",
+        "short_tuesday": "火",
+        "wednesday": "水曜日",
+        "short_wednesday": "水",
+        "thursday": "木曜日",
+        "short_thursday": "木",
+        "friday": "金曜日",
+        "short_friday": "金",
+        "saturday": "土曜日",
+        "short_saturday": "土",
+        "sunday": "日曜日",
+        "short_sunday": "日",
+        "today": "今日"
+    },
+    "form": {
+        "full_name.label": "フルネーム",
+        "full_name.placeholder": "フルネームを入力してください",
+        "date_of_birth.label": "生年月日",
+        "date_of_birth.placeholder": "生年月日を選択してください",
+        "email.label": "メール",
+        "email.placeholder": "メールアドレスを入力してください",
+        "gender.label": "性別",
+        "gender.placeholder": "性別を選択してください",
+        "phone_number.label": "電話番号",
+        "address_line1.label": "住所1",
+        "address_line1.placeholder": "住所1を入力してください",
+        "address_line2.label": "住所2",
+        "address_line2.placeholder": "住所2を入力してください（任意）",
+        "city.label": "市区町村",
+        "city.placeholder": "市区町村を入力してください",
+        "postal_code.label": "郵便番号",
+        "postal_code.placeholder": "郵便番号を入力してください",
+        "country.label": "国",
+        "country.placeholder": "国を選択してください",
+        "experience_years.label": "教育経験（年数）",
+        "experience_years.placeholder": "0-1",
+        "bio.label": "略歴 / 教育理念",
+        "bio.placeholder": "記入",
+        "upload.cv.label": "履歴書をアップロード（PDF/DOC）",
+        "upload.file.label": "ファイルをアップロード",
+        "teaching_certificate.label": "教員証明書をアップロード（任意）",
+        "qualification.label": "最高資格",
+        "qualification.placeholder": "最高資格",
+        "other_certifications": {
+            "label": "その他の認定",
+            "tesol": "TESOL認定",
+            "child_psychology_basics": "児童心理学の基礎",
+            "online_teaching": "オンライン教育認定",
+            "sen_training": "SENトレーニング",
+            "dbs": "DBS認定",
+            "safeguarding": "セーフガーディング認定"
+        },
+        "age_group": {
+            "label": "教えられる年齢層",
+            "preschool": "5-7歳",
+            "primary": "8-12歳",
+            "school": "13-16歳",
+            "adult": "大人"
+        },
+        "teaching_subjects": {
+            "label": "教えられる科目",
+            "math": "数学",
+            "science": "理科",
+            "english": "英語",
+            "history": "歴史",
+            "geography": "地理",
+            "physics": "物理学",
+            "chemistry": "化学",
+            "biology": "生物学",
+            "computer_science": "コンピュータ科学",
+            "art": "美術",
+            "music": "音楽",
+            "languages": "言語",
+            "sign_language": "手話",
+            "special_education": "特別支援教育",
+            "test_preparation": "試験対策",
+            "coding": "コーディング",
+            "web_development": "ウェブ開発",
+            "graphic_design": "グラフィックデザイン",
+            "psychology": "心理学",
+            "economics": "経済学",
+            "sociology": "社会学",
+            "law": "法学",
+            "philosophy": "哲学",
+            "business_studies": "ビジネス研究"
+        },
+        "upload.government_id.label": "公的身分証明書をアップロード",
+        "upload.dbs_check.label": "DBS / 身元調査",
+        "dbs_issue_date.label": "DBS発行日",
+        "certificate_number.label": "証明書番号",
+        "certificate_number.placeholder": "CERT-AX92-5581",
+        "why_dbs_required.label": "DBSが必要な理由",
+        "why_dbs_required.placeholder": "記入",
+        "step.label": "ステップ",
+        "weekly_availability.label": "週間可用性",
+        "custom_availability_note.label": "カスタム可用性（任意）",
+        "custom_availability_note.placeholder": "記入",
+        "hourly_rate.label": "時間料金",
+        "hourly_rate.placeholder": "50",
+        "first_free_class.label": "最初のクラスを無料提供",
+        "first_free_class.description": "体験レッスンでより多くの生徒を引き付けましょう。",
+        "qualfication_options": {
+            "high_school": "高校",
+            "intermediate": "インターメディエイト / 高等中学",
+            "diploma": "ディプロマ / 証明書",
+            "bachelors": "学士号",
+            "masters": "修士号",
+            "mphil": "MPhil",
+            "phd": "博士号 / PhD",
+            "certification": "専門資格"
+        },
+        "success.message": "講師登録成功"
+    },
+    "form_errors": {
+        "validation_error": "すべての必須フィールドを正しく入力してください。",
+        "email_exists": "このメールアドレスは既に登録されています。別のメールアドレスを使用してください。",
+        "file_size_exceeded": "アップロードされたファイルが10MBのサイズ制限を超えています。小さいファイルをアップロードしてください。",
+        "server_error": "登録処理中にエラーが発生しました。後でもう一度お試しください。",
+        "minimum_5_characters": "文字列は少なくとも5文字である必要があります"
+    },
+    "policies": {
+        "payment_terms": {
+            "checkbox.label": "<0>支払い条件</0>を確認し、カード認証を確認します。",
+            "title": "利用規約",
+            "sections": [
+                {
+                    "title": "<strong>1. 提供内容</strong>",
+                    "description": "iLearn Tutorsでは、お子様の学習の旅を以下の方法でサポートします：",
+                    "list": [
+                        "資格のある教育者による一対一のオンラインチューター",
+                        "スマートなAI搭載学習サポート",
+                        "厳選された学習教材とインタラクティブツールへのアクセス",
+                        "学校追跡・管理ダッシュボード",
+                        "進捗レポートとパフォーマンス分析"
+                    ]
+                },
+                {
+                    "title": "<strong>2. お客様への期待</strong>",
+                    "description": "スムーズでサポートのある体験を確保するために：",
+                    "list": [
+                        "登録時に正確な情報を提供する",
+                        "セッション中は敬意ある行動を奨励する",
+                        "サービスに対して適時に支払いを行う",
+                        "講師と生徒の間の専門的な境界を維持する",
+                        "プラットフォームのガイドラインとポリシーに従う"
+                    ]
+                },
+                {
+                    "title": "<strong>3. 支払いと体験セッション</strong>",
+                    "description": "",
+                    "list": [
+                        "すべての支払いはStripeを通じて安全に処理されます",
+                        "体験セッションは30分£5で利用可能（返金不可）",
+                        "講師のパフォーマンスが期待に満たない場合、返金が検討される場合があります"
+                    ]
+                },
+                {
+                    "title": "<strong>4. プラットフォーム手数料とサブスクリプション</strong>",
+                    "description": "",
+                    "list": [
+                        "iLearn Tutorsは各セッション料金から20%の手数料を保持します",
+                        "すべての取引は返金不可ポリシーの対象となります",
+                        "サブスクリプションをキャンセルすると将来の請求は停止されますが、過去の支払いは返金されません"
+                    ]
+                },
+                {
+                    "title": "<strong>5. 知的財産とプライバシー</strong>",
+                    "description": "",
+                    "list": [
+                        "すべてのプラットフォーム技術とブランディングはiLearn Tutorsに帰属します",
+                        "学習教材はプラットフォームが所有します",
+                        "共有する個人コンテンツの権利はお客様に帰属します",
+                        "セッション録画はセーフガーディング目的のみに使用されます",
+                        "許可なくプラットフォームコンテンツを共有または配布することは許可されていません"
+                    ]
+                }
+            ]
+        },
+        "gdpr_and_safeguard": {
+            "title": "GDPRおよびセーフガーディング同意",
+            "checkbox.label": "<0>GDPRおよびセーフガーディングポリシー</0>に同意します",
+            "sections": [
+                {
+                    "title": "<strong>1. データ保護（GDPR準拠）</strong>",
+                    "list": [
+                        "連絡先詳細、セッション履歴、進捗レポートを含むお客様の個人データは、一般データ保護規則（GDPR）に従って安全に保存および処理されます。",
+                        "データは、教育サービスの提供、プラットフォーム機能の改善、セーフガーディングの確保のみに使用されます。",
+                        "お客様はいつでもデータへのアクセス、修正、削除要求を行う権利があります。",
+                        "当社はマーケティング目的でお客様のデータを第三者に販売または共有しません。"
+                    ]
+                },
+                {
+                    "title": "<strong>2. セーフガーディングの取り組み</strong>",
+                    "list": [
+                        "すべての講師は審査を受け、有効な拡張DBS認定を保持しています。",
+                        "セッションはセーフガーディングと品質保証のために録画される場合があります。これらの録画は安全に保存され、必要な場合にのみアクセスされます。",
+                        "講師は専門的な境界を維持し、児童保護基準を守るよう訓練されています。",
+                        "セーフガーディングに関する懸念は直ちに対処され、サービス停止または終了につながる可能性があります。"
+                    ]
+                },
+                {
+                    "title": "<strong>3. 親の責任</strong>",
+                    "list": [
+                        "親/保護者は、セッション中の適切な監督と行動を確保する責任があります。",
+                        "講師の行動、プラットフォームの安全性、または生徒の福祉に関する懸念を報告することに同意します。"
+                    ]
+                },
+                {
+                    "title": "<strong>4. 同意</strong>",
+                    "description": "以下のボックスにチェックを入れることで、以下を確認します：",
+                    "list": [
+                        "当社のデータ保護およびセーフガーディングポリシーを理解し、受け入れます。",
+                        "上記の目的のためにお客様のデータとセッション録画の安全な処理に同意します。"
+                    ]
+                }
+            ]
+        },
+        "upload_consent": {
+            "checkbox.label": "アップロードされたすべての書類が本物であることを確認します。"
+        },
+        "button.confirm": "確認"
+    },
+    "success": {
+        "title": "登録完了！",
+        "message": "I Learn Tutorsへようこそ、{{username}}！",
+        "subtitle": "プロフィールは24-48時間以内に審査されます",
+        "pending_status": "⏳ 確認待ち",
+        "confirmation_sent.title": "確認メール送信済み",
+        "confirmation_email_note": "<strong>{{email}}</strong>に送信しました。受信ボックスまたはスパムフォルダを確認してください",
+        "confirmation_description": "当社チームがお客様の確認を承認するまで、アカウントへのアクセスは一時的に制限されます。アカウントが完全にアクティブになると、メール通知が届きます。",
+        "what_happens_next.title": "次のステップ",
+        "what_happens_next.point_1": "書類審査：当社チームがお客様の書類と資格を審査します",
+        "what_happens_next.point_2": "資格証明書の確認：お客様の資格証明書と経験を確認します",
+        "what_happens_next.point_3": "書類審査：当社チームがお客様の書類と資格を審査します",
+        "while_waiting.title": "お待ちいただく間に",
+        "while_waiting.point_1": "確認メッセージのメールを確認してください",
+        "while_waiting.point_2": "講師ガイドラインとベストプラクティスを確認してください",
+        "while_waiting.point_3": "教材とスケジュールを準備してください",
+        "visit_help_center": "ヘルプセンターへ",
+        "button.about_i_learn_tutors": "I Learn Tutorsについて",
+        "button.go_to_dashboard": "ダッシュボードを見る"
+    }
+}
+

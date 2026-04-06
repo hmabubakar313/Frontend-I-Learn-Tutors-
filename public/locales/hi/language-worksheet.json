@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "भाषा कार्यपत्रिकाएँ",
+    "language_worksheet_data": {
+        "french": "फ्रेंच",
+        "spanish": "स्पेनिश",
+        "english": "अंग्रेजी",
+        "arabic": "अरबी"
+    },
+    "language_workseet_button": {
+        "download": "डाउनलोड करें",
+        "practice": "अभ्यास करें"
+    }
+}

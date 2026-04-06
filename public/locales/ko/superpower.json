@@ -1,0 +1,59 @@
+{
+    "page_title": "초능력",
+    "placeholder": "입력하세요...",
+    "recent_chats": [
+        {
+            "chat": "운동 없이 어떻게 건강해질 수 있을까?",
+            "time": "2분 전"
+        },
+        {
+            "chat": "라즈베리 파이로 FBI 서버 해킹하기",
+            "time": "..."
+        },
+        {
+            "chat": "컴프사이 SICP 튜토리얼 코스",
+            "time": "2분 전"
+        },
+        {
+            "chat": "프록시 오류 문제 해결",
+            "time": "2분 전"
+        },
+        {
+            "chat": "9월이 끝나면 나를 깨워줘",
+            "time": "2분 전"
+        },
+        {
+            "chat": "오아시스 최고의 노래 역대 톱 100",
+            "time": "2분 전"
+        },
+        {
+            "chat": "SSL/TLS 오류 수정",
+            "time": "2분 전"
+        }
+    ],
+    "dummy_chat": [
+        {
+            "message": "안드로이드는 전기 양의 꿈을 꾸는가?는 미국 작가 필립 K. 딕의 1968년 디스토피아 SF 소설입니다...",
+            "list": [
+                "안드로이드와 인간: 소설은 인간과 안드로이드의 불안정한 공존을 탐구합니다...",
+                "공감과 정체성: 안드로이드와 인간을 구별하기 위해 보이트-캄프 검사는 감정 반응을 측정합니다...",
+                "지위 상징: 대량 멸종으로 인해 실제 동물을 소유하는 것은 지위의 상징입니다..."
+            ],
+            "time": "12:25",
+            "isSeen": true
+        },
+        {
+            "message": "숙제에 대해 질문이 있습니다.",
+            "link": "https://www.externallink.com",
+            "link_title": "외부 링크 제목",
+            "link_description": "외부 링크 설명",
+            "time": "01:25",
+            "isSeen": true
+        },
+        {
+            "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+            "time": "2:25",
+            "isSeen": false
+        }
+    ]
+}

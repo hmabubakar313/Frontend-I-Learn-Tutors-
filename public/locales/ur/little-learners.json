@@ -1,0 +1,23 @@
+{
+    "little_learners_title": "چھوٹے سیکھنے والے",
+    "tabs.all": "سب",
+    "tabs.English": "انگریزی",
+    "tabs.History": "تاریخ",
+    "tabs.Maths": "ریاضی",
+    "tabs.Science": "سائنس",
+    "key_stages": {
+        "stage_1": "کی اسٹیج 1",
+        "stage_2": "کی اسٹیج 2",
+        "stage_3": "کی اسٹیج 3",
+        "stage_4": "کی اسٹیج 4",
+        "a_levels": "اے-لیول",
+        "university": "یونیورسٹی"
+    },
+    "topics": {
+        "A_to_Z_Alphabets": "A سے Z تک حروف تہجی",
+        "Number_Tracing": "اعداد کا سراغ لگانا",
+        "Shape_Matching": "شکلیں ملانا",
+        "Puzzles_for_Kids": "بچوں کے لیے پہیلیاں"
+    },
+    "age": "عمر"
+}

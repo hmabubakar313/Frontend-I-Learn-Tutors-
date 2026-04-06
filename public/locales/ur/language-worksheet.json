@@ -1,0 +1,13 @@
+{
+    "language_worksheet_title": "زبان کی ورک شیٹس",
+    "language_worksheet_data": {
+        "french": "فرانسیسی",
+        "spanish": "ہسپانوی",
+        "english": "انگریزی",
+        "arabic": "عربی"
+    },
+    "language_workseet_button": {
+        "download": "ڈاؤن لوڈ کریں",
+        "practice": "مشق کریں"
+    }
+}

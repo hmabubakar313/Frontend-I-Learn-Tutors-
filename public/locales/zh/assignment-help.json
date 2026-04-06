@@ -1,0 +1,15 @@
+{
+    "tabs.all": "全部",
+    "tabs.pending": "待处理",
+    "tabs.completed": "已完成",
+    "button.ai_hint": "AI 提示",
+    "button.upload": "上传",
+    "key_stages": {
+        "stage_1": "关键阶段 1",
+        "stage_2": "关键阶段 2",
+        "stage_3": "关键阶段 3",
+        "stage_4": "关键阶段 4",
+        "a_levels": "A-Levels",
+        "university": "大学"
+    }
+}

@@ -1,0 +1,59 @@
+{
+    "page_title": "Superpuissance",
+    "placeholder": "Tapez quelque chose...",
+    "recent_chats": [
+        {
+            "chat": "Comment se mettre en forme sans faire aucun exercice ?",
+            "time": "il y a 2 min"
+        },
+        {
+            "chat": "Pirater le serveur du FBI avec un raspberry pi",
+            "time": "..."
+        },
+        {
+            "chat": "Tutoriel du cours Compsci SICP",
+            "time": "il y a 2m"
+        },
+        {
+            "chat": "Dépannage d'échec de proxy",
+            "time": "il y a 2m"
+        },
+        {
+            "chat": "Réveille-moi quand septembre se termine",
+            "time": "il y a 2m"
+        },
+        {
+            "chat": "Meilleures chansons d'Oasis top 100 de tous les temps",
+            "time": "il y a 2m"
+        },
+        {
+            "chat": "Corriger l'erreur SSL/TLS",
+            "time": "il y a 2m"
+        }
+    ],
+    "dummy_chat": [
+        {
+            "message": "Les androïdes rêvent-ils de moutons électriques ? est un roman de science-fiction dystopique de 1968 de l'écrivain américain Philip K. Dick...",
+            "list": [
+                "Androïdes et humains : Le roman explore la coexistence difficile entre les humains et les androïdes...",
+                "Empathie et identité : Pour distinguer les androïdes des humains, le test Voigt-Kampff mesure les réponses émotionnelles...",
+                "Symboles de statut : Posséder de vrais animaux est un symbole de statut en raison des extinctions massives..."
+            ],
+            "time": "12:25",
+            "isSeen": true
+        },
+        {
+            "message": "J'ai une question sur mes devoirs.",
+            "link": "https://www.externallink.com",
+            "link_title": "Titre du lien externe",
+            "link_description": "Description du lien externe",
+            "time": "01:25",
+            "isSeen": true
+        },
+        {
+            "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+            "time": "2:25",
+            "isSeen": false
+        }
+    ]
+}

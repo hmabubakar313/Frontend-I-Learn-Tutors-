@@ -1,0 +1,19 @@
+{
+    "title": "Интерактивный урок",
+    "lessons": {
+        "math_worksheet": "Рабочие листы по математике",
+        "math_worksheet_label": "Задачи по алгебре для практики",
+        "reading_materials": "Материалы для чтения",
+        "reading_materials_label": "Полные тексты для чтения",
+        "Chemistry_guide": "Руководство по химии",
+        "Chemistry_guide_label": "Объяснение концепций химии",
+        "visual_learning": "Визуальное обучение",
+        "visual_learning_label": "Диаграммы и инфографика",
+        "science_labs": "Научные лаборатории",
+        "science_labs_label": "Виртуальные эксперименты",
+        "history": "История",
+        "history_label": "Краткое содержание всемирной истории",
+        "microbial_worksheets": "Рабочие листы по микробам",
+        "microbial_worksheets_label": "Упражнения по микробиологии"
+    }
+}

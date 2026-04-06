@@ -1,0 +1,11 @@
+{
+    "reading_title": "阅读",
+    "topics": {
+        "history": "历史",
+        "learn": "学习",
+        "science": "科学",
+        "maths": "数学"
+    },
+    "read_online": "在线阅读",
+    "practice": "练习"
+}

@@ -1,0 +1,59 @@
+{
+    "page_title": "超级力量",
+    "placeholder": "输入内容...",
+    "recent_chats": [
+        {
+            "chat": "如何不做任何健身运动就能保持健康？",
+            "time": "2分钟前"
+        },
+        {
+            "chat": "用树莓派入侵FBI服务器",
+            "time": "..."
+        },
+        {
+            "chat": "Compsci SICP 教程课程",
+            "time": "2分钟前"
+        },
+        {
+            "chat": "代理故障排除",
+            "time": "2分钟前"
+        },
+        {
+            "chat": "九月结束时叫醒我",
+            "time": "2分钟前"
+        },
+        {
+            "chat": "史上最佳绿洲乐队歌曲前100名",
+            "time": "2分钟前"
+        },
+        {
+            "chat": "修复SSL/TLS错误",
+            "time": "2分钟前"
+        }
+    ],
+    "dummy_chat": [
+        {
+            "message": "仿生人会梦见电子羊吗？是美国作家菲利普·K·迪克1968年创作的一部反乌托邦科幻小说...",
+            "list": [
+                "仿生人与人类：小说探讨了人类与仿生人之间不安的共存...",
+                "同理心与身份：为了区分仿生人和人类，沃伊特-坎普夫测试测量情感反应...",
+                "身份象征：由于大规模灭绝，拥有真正的动物是一种身份象征..."
+            ],
+            "time": "12:25",
+            "isSeen": true
+        },
+        {
+            "message": "我有一个关于作业的问题。",
+            "link": "https://www.externallink.com",
+            "link_title": "外部链接标题",
+            "link_description": "外部链接描述",
+            "time": "01:25",
+            "isSeen": true
+        },
+        {
+            "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+            "time": "2:25",
+            "isSeen": false
+        }
+    ]
+}

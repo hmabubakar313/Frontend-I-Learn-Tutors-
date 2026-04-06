@@ -1,0 +1,59 @@
+{
+    "page_title": "Süper Güç",
+    "placeholder": "Bir şey yazın...",
+    "recent_chats": [
+        {
+            "chat": "Hiç egzersiz yapmadan nasıl fit olunur?",
+            "time": "2 dk önce"
+        },
+        {
+            "chat": "Raspberry pi ile FBI sunucusunu hacklemek",
+            "time": "..."
+        },
+        {
+            "chat": "Compsci SICP Eğitim Kursu",
+            "time": "2 dk önce"
+        },
+        {
+            "chat": "Proxy hatası sorun giderme",
+            "time": "2 dk önce"
+        },
+        {
+            "chat": "Eylül bittiğinde beni uyandır",
+            "time": "2 dk önce"
+        },
+        {
+            "chat": "Tüm zamanların en iyi 100 Oasis şarkısı",
+            "time": "2 dk önce"
+        },
+        {
+            "chat": "SSL/TLS Hatasını Düzelt",
+            "time": "2 dk önce"
+        }
+    ],
+    "dummy_chat": [
+        {
+            "message": "Androidler Elektrikli Koyun Düşler mi? Amerikalı yazar Philip K. Dick'in 1968 tarihli distopik bir bilim kurgu romanıdır...",
+            "list": [
+                "Androidler ve İnsanlar: Roman, insanlar ve androidler arasındaki huzursuz birlikteliği araştırıyor...",
+                "Empati ve Kimlik: Androidleri insanlardan ayırt etmek için Voigt-Kampff Testi duygusal tepkileri ölçer...",
+                "Statü Sembolleri: Kitlesel yok oluşlar nedeniyle gerçek hayvanlara sahip olmak bir statü sembolüdür..."
+            ],
+            "time": "12:25",
+            "isSeen": true
+        },
+        {
+            "message": "Ödevim hakkında bir sorum var.",
+            "link": "https://www.externallink.com",
+            "link_title": "Harici Bağlantı Başlığı",
+            "link_description": "Harici Bağlantı açıklaması",
+            "time": "01:25",
+            "isSeen": true
+        },
+        {
+            "message": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur...",
+            "time": "2:25",
+            "isSeen": false
+        }
+    ]
+}

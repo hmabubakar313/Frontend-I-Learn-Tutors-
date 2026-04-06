@@ -1,0 +1,19 @@
+{
+    "title": "インタラクティブレッスン",
+    "lessons": {
+        "math_worksheet": "数学ワークシート",
+        "math_worksheet_label": "代数練習問題",
+        "reading_materials": "読解教材",
+        "reading_materials_label": "総合読解問題",
+        "Chemistry_guide": "化学ガイド",
+        "Chemistry_guide_label": "化学概念の説明",
+        "visual_learning": "視覚的学習",
+        "visual_learning_label": "図表とインフォグラフィック",
+        "science_labs": "科学実験室",
+        "science_labs_label": "バーチャル実験",
+        "history": "歴史",
+        "history_label": "世界史の要約",
+        "microbial_worksheets": "微生物ワークシート",
+        "microbial_worksheets_label": "微生物学演習"
+    }
+}

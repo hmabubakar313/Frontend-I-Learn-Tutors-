@@ -1,0 +1,19 @@
+{
+    "title": "Leçon interactive",
+    "lessons": {
+        "math_worksheet": "Fiches d'exercices de mathématiques",
+        "math_worksheet_label": "Problèmes d'algèbre pratique",
+        "reading_materials": "Matériel de lecture",
+        "reading_materials_label": "Passages de lecture complets",
+        "Chemistry_guide": "Guide de chimie",
+        "Chemistry_guide_label": "Concepts de chimie expliqués",
+        "visual_learning": "Apprentissage visuel",
+        "visual_learning_label": "Diagrammes et infographies",
+        "science_labs": "Laboratoires scientifiques",
+        "science_labs_label": "Expériences virtuelles",
+        "history": "Histoire",
+        "history_label": "Résumés d'histoire mondiale",
+        "microbial_worksheets": "Fiches d'exercices sur les microbes",
+        "microbial_worksheets_label": "Exercices de microbiologie"
+    }
+}

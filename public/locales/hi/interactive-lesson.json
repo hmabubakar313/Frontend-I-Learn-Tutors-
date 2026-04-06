@@ -1,0 +1,19 @@
+{
+    "title": "इंटरैक्टिव पाठ",
+    "lessons": {
+        "math_worksheet": "गणित वर्कशीट",
+        "math_worksheet_label": "बीजगणित अभ्यास समस्याएं",
+        "reading_materials": "पठन सामग्री",
+        "reading_materials_label": "व्यापक पठन अनुच्छेद",
+        "Chemistry_guide": "रसायन विज्ञान गाइड",
+        "Chemistry_guide_label": "रसायन विज्ञान अवधारणाएं समझाई गईं",
+        "visual_learning": "दृश्य शिक्षण",
+        "visual_learning_label": "आरेख और इन्फोग्राफिक्स",
+        "science_labs": "विज्ञान प्रयोगशालाएं",
+        "science_labs_label": "आभासी प्रयोग",
+        "history": "इतिहास",
+        "history_label": "विश्व इतिहास सारांश",
+        "microbial_worksheets": "सूक्ष्मजीव वर्कशीट",
+        "microbial_worksheets_label": "सूक्ष्म जीव विज्ञान अभ्यास"
+    }
+}

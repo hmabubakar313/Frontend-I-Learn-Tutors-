@@ -1,0 +1,15 @@
+{
+    "tabs.all": "Tout",
+    "tabs.pending": "En attente",
+    "tabs.completed": "Terminé",
+    "button.ai_hint": "Indice IA",
+    "button.upload": "Télécharger",
+    "key_stages": {
+        "stage_1": "Étape clé 1",
+        "stage_2": "Étape clé 2",
+        "stage_3": "Étape clé 3",
+        "stage_4": "Étape clé 4",
+        "a_levels": "A-Levels",
+        "university": "Université"
+    }
+}

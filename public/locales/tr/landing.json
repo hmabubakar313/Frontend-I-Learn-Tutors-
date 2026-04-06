@@ -1,0 +1,1933 @@
+{
+    "nav-items": {
+        "home": "Ana Sayfa",
+        "my-plans": "Planlarım",
+        "donate": "Bağış Yap",
+        "assignments": "Ödevler",
+        "worksheets": "Çalışma Kağıtları"
+    },
+    "button.free_trial": "Ücretsiz Deneme",
+    "button.sign_in": "Giriş Yap",
+    "button.apply_as_tutor": "Öğretmen Olarak Başvur",
+    "hero": {
+        "subtitle": "İngiliz müfredatı uzmanları • 5-16 Yaş",
+        "title": "Öğrenmeyi <span>mükemmelliğe</span> ulaşmak için dönüştürün",
+        "description": "Kişiselleştirilmiş özel ders ve akıllı öğrenme desteğiyle akademik hedeflerine ulaşan binlerce öğrenciye katılın."
+    },
+    "mission-highlights": {
+        "title": "Dünya çapında hassas öğrencilere destek",
+        "description": "I Learn Tutor'da her çocuğun, geçmişi ne olursa olsun, kaliteli eğitime hakkı olduğuna inanıyoruz. Programlarımız, tutkulu öğretmenleri akademik desteğe en çok ihtiyaç duyan öğrencilerle buluşturuyor.",
+        "education_for_all.title": "Herkes için eğitim",
+        "education_for_all.description": "Çevrimiçi öğrenime erişimle boşlukları kapatmak, hiçbir öğrencinin konumu veya durumu ne olursa olsun geride kalmamasını sağlamak.",
+        "community_impact.title": "Toplumsal etki",
+        "community_impact.description": "Dezavantajlı öğrencileri güçlendirmek ve sürdürülebilir eğitim fırsatları yaratmak için STK'larla ortaklık.",
+        "transparency.title": "Şeffaflık",
+        "transparency.description": "Sponsorlukların %100'ü doğrudan öğrenme kaynaklarına gider, tam hesap verebilirlik ve düzenli güncellemelerle."
+    },
+    "about": {
+        "title": "I Learn Tutor Hakkında",
+        "description": "I Learn Tutor, dünyanın dört bir yanındaki öğrenciler için öğrenmeyi yeniden tanımlama misyonuyla kuruldu. İnteraktif çevrimiçi platformumuz aracılığıyla, BK'da sertifikalı öğretmenler kişiselleştirilmiş dersler, ölçülebilir ilerleme takibi ve sürekli akademik destek sunar.",
+        "qualified-tutors.title": "Nitelikli öğretmenler <br />",
+        "qualified-tutors.subtitle": "BK'da sertifikalı eğitimciler",
+        "affordable-learning.title": "Uygun fiyatlı öğrenme <br />",
+        "affordable-learning.subtitle": "Herkes için erişilebilir fiyatlar",
+        "proven-outcomes.title": "Kanıtlanmış sonuçlar <br />",
+        "proven-outcomes.subtitle": "Ölçülebilir öğrenci başarısı",
+        "continuous-support.title": "Sürekli destek <br />",
+        "continuous-support.subtitle": "Her zaman yardıma hazır"
+    },
+    "learning-journey": {
+        "title": "Çocuğunuzun başarılı olması için ihtiyacı olan her şey",
+        "subtitle": "Öğrenme yolculuğunun her adımında akademik başarıyı garantilemek için kapsamlı araçlar ve destek.",
+        "expert-tutors.title": "1:1 Uzman öğretmenler",
+        "expert-tutors.description": "Her öğrencinin benzersiz ihtiyaçları ve hızı için tasarlanmış kişiselleştirilmiş dersler.",
+        "achievement-tracking.title": "Başarı takibi",
+        "achievement-tracking.description": "Detaylı analiz ve raporlarla ilerlemeyi gerçek zamanlı görün.",
+        "video-sessions.title": "Video oturumları",
+        "video-sessions.description": "Daha iyi anlama ve katılım için interaktif dersler.",
+        "flexible-scheduling.title": "Esnek planlama",
+        "flexible-scheduling.description": "Kendi hızınızda ve programınıza göre öğrenin, eğitimi hayatınıza entegre edin.",
+        "practice-resources.title": "Pratik kaynakları",
+        "practice-resources.description": "Sınırsız çalışma kağıtları ve her anahtar seviye için pratik materyalleri.",
+        "assessment-tools.title": "Değerlendirme araçları",
+        "assessment-tools.description": "Öğrenme büyümesini ve anlayışını ölçmek için düzenli testler."
+    },
+    "national-curriculum": {
+        "title": "İngiliz ulusal müfredatıyla uyumlu",
+        "description": "Platformumuz, Anahtar Seviye 1'den GCSE'ye kadar öğrenciler için yapılandırılmış, müfredata uygun dersler sunar — akademik tutarlılık ve ilerleme garantisi.",
+        "key-stage-1.title": "Anahtar Seviye 1",
+        "key-stage-1.description": "İngilizce, matematik, fen",
+        "key-stage-1.tag": "Yaş 05-07",
+        "key-stage-2.title": "Anahtar Seviye 2",
+        "key-stage-2.description": "Temel dersler + Bilişim",
+        "key-stage-2.tag": "Yaş 07-11",
+        "key-stage-3.title": "Anahtar Seviye 3",
+        "key-stage-3.description": "Genişletilmiş müfredat",
+        "key-stage-3.tag": "Yaş 11-14",
+        "gcse.title": "GCSE",
+        "gcse.description": "Sınav hazırlığı",
+        "gcse.tag": "Yaş 14-17"
+    },
+    "practice-sessions": {
+        "title": "Anahtar seviyeye göre pratik oturumları ve sınırsız çalışma kağıtları",
+        "description": "Öğrencileri adım adım destekleyin — istedikleri zaman, istedikleri yerde.",
+        "button.learn-more": "Daha fazla bilgi",
+        "button.explore-learning": "Öğrenme materyallerini keşfet",
+        "key-stage-pratice.title": "Anahtar seviye pratiği ve geçmiş sınavlar",
+        "key-stage-pratice.description": "İngiliz müfredat standartlarıyla uyumlu kapsamlı pratik materyallerine erişin.",
+        "worksheets-library.title": "İndirme erişimli çalışma kağıtları kütüphanesi",
+        "worksheets-library.description": "İstediğiniz zaman pratik yapmak için sınırsız çalışma kağıdı indirin.",
+        "all-sessions.title": "Tüm oturumlar şunları içerir",
+        "real-tutors.title": "Gerçek öğretmenler ve video erişimi",
+        "performance-feedback.title": "Performans geri bildirim raporları"
+    },
+    "education-summary": {
+        "title": "Hassas öğrencilerin kaliteli eğitime erişmesine yardımcı olun",
+        "description": "Aldığınız her ders, Afrika ve Asya'daki dezavantajlı öğrenciler için eğitim programlarını finanse etmeye yardımcı olur. Birlikte herkes için adil öğrenme fırsatları yaratabiliriz.",
+        "button.donate": "Şimdi bağış yap",
+        "button.subscribe": "Pro'ya abone ol",
+        "direct-impact.title": "Öğrenciler üzerinde doğrudan etki",
+        "direct-impact.description": "Fonların %100'ü doğrudan ihtiyaç sahibi öğrencilere gider.",
+        "transparent.title": "Şeffaf raporlar",
+        "transparent.description": "Öğrenci ilerlemesi ve sonuçları hakkında düzenli güncellemeler",
+        "measurable.title": "Ölçülebilir sonuçlar",
+        "measurable.description": "Katkınızın gerçek etkisini takip edin"
+    },
+    "feedback": {
+        "title": "Veliler ne diyor",
+        "description": "Dünyanın dört bir yanından ailelerin gerçek geri bildirimleri."
+    },
+    "faq": {
+        "title": "SSS",
+        "description": "Platformumuz ve nasıl çalıştığı hakkında sık sorulan sorulara yanıtlar bulun.",
+        "categories": [
+            {
+                "title": "Genel sorular",
+                "items": [
+                    {
+                        "question": "I Learn Tutors nedir?",
+                        "answer": "I Learn Tutors, öğrencileri yapay zeka destekli öğretmenler, interaktif çalışma kağıtları, oyunlaştırılmış öğrenme, testler, rehberli yapay zeka asistanlığı, sanal sınıflar ve bire bir özel ders oturumlarıyla desteklemek için tasarlanmış gelişmiş bir dijital öğrenme platformudur. Misyonumuz, yüksek kaliteli eğitimi her öğrenci için erişilebilir, ilgi çekici ve kişiselleştirilmiş hale getirmektir."
+                    },
+                    {
+                        "question": "I Learn Tutors'ı kimler kullanabilir?",
+                        "answer": "I Learn Tutors, özellikle İngiliz müfredatına (KS1, KS2, KS3, GCSE) göre öğrenim görenler olmak üzere, her yaştan ve her öğrenme seviyesinden öğrenci için tasarlanmıştır. Platform, hem bağımsız öğrenenleri hem de rehberli özel ders isteyen öğrencileri destekler."
+                    },
+                    {
+                        "question": "Platform hangi müfredatı takip ediyor?",
+                        "answer": "Ana öğrenme yapımız İngiliz müfredatını takip eder: <ul><li>KS1</li><li>KS2</li><li>KS3</li><li>GCSE</li></ul> Ancak yapay zeka öğretmenlerimiz, farklı öğrenme stillerine ve uluslararası öğrencilere uyum sağlayabilir."
+                    },
+                    {
+                        "question": "I Learn Tutors dünya çapında mevcut mu?",
+                        "answer": "Evet. Dünyanın her yerinden öğrenciler, internet bağlantıları olduğu sürece I Learn Tutors'ı kullanabilir."
+                    }
+                ]
+            },
+            {
+                "title": "Yapay zeka öğretmenleri ve rehberli yapay zeka",
+                "items": [
+                    {
+                        "question": "Yapay zeka öğretmenleri nedir?",
+                        "answer": "Yapay zeka öğretmenleri, öğrencilerin kavramları anlamalarına, problem çözmelerine ve alıştırmalarda gerçek zamanlı olarak onlara rehberlik etmelerine yardımcı olmak için tasarlanmış akıllı asistanlardır.<br />Şunları yapabilirler:<ul><li>Kavramları açıklamak</li><li>İpuçları vermek</li><li>Cevapları kontrol etmek</li><li>Ödevlerde yardımcı olmak</li><li>Akademik soruları yanıtlamak</li></ul>"
+                    },
+                    {
+                        "question": "Rehberli yapay zeka nedir?",
+                        "answer": "Rehberli yapay zeka, yapay zekanın sadece cevap vermediği, aynı zamanda:<ul><li>Adım adım rehberlik sağladığı</li><li>İpuçları verdiği</li><li>Düşünmeyi teşvik ettiği</li><li>Öğrencilerin çözümü kendi başlarına bulmalarına yardımcı olduğu</li></ul> özel bir öğrenme modudur. Bu yaklaşım, ezberden ziyade gerçek anlamayı teşvik eder."
+                    },
+                    {
+                        "question": "Yapay zeka ödevlerimi tamamen çözebilir mi?",
+                        "answer": "Seçilen moda bağlı olarak: <ul><li>İpucu modu – yalnızca ipuçları verir</li><li>Adım adım rehberli mod – adımları açıklar ancak nihai cevaptan önce durur</li><li>Öğrenme modu – kavramı öğretir</li><li>Açıklama modu – tam bir açıklama yapar</li></ul> Öğretmenler veya veliler tercih edilen modu seçebilir."
+                    },
+                    {
+                        "question": "Yapay zeka birden fazla dili destekliyor mu?",
+                        "answer": "Evet. Öğrenciler yapay zeka ile birden fazla dilde iletişim kurabilir ve yanıtlar öğrencinin tercih ettiği dilde sağlanabilir."
+                    }
+                ]
+            },
+            {
+                "title": "Çalışma kağıtları, testler ve ödevler",
+                "items": [
+                    {
+                        "question": "Platformdaki çalışma kağıtları nedir?",
+                        "answer": "Çalışma kağıtları, şu derslerde öğrenmeyi pekiştirmek için tasarlanmış interaktif pratik alıştırmalarıdır:<ul><li>Matematik</li><li>İngilizce</li><li>Fen bilimleri</li></ul> Öğrencilerin derslerde öğretilen kavramları pratik etmelerine yardımcı olurlar."
+                    },
+                    {
+                        "question": "Çalışma kağıtları otomatik olarak notlandırılıyor mu?",
+                        "answer": "Evet. Birçok çalışma kağıdı, otomatik notlandırma ve geri bildirim içerir, böylece öğrenciler hatalarını anında anlayabilir ve kendilerini geliştirebilir."
+                    },
+                    {
+                        "question": "Öğretmenler çalışma kağıtları atayabilir mi?",
+                        "answer": "Evet. Öğretmenler öğrencilere çalışma kağıtları atayabilir, ilerlemelerini takip edebilir ve performanslarını inceleyebilir."
+                    },
+                    {
+                        "question": "Ne tür testler mevcuttur?",
+                        "answer": "Platform şunları sunar:<ul><li>Pratik testleri</li><li>Süreli testler</li><li>Sınav tipi değerlendirmeler</li><li>Oyunlaştırılmış testler</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "Oyunlaştırma ve öğrenme oyunları",
+                "items": [
+                    {
+                        "question": "Platform neden öğrenme oyunları içeriyor?",
+                        "answer": "Oyunlaştırma, öğrencilerin motive kalmasına yardımcı olur ve katılımı artırır. Eğitici oyunlar, eğlenceli ve interaktif zorluklar yoluyla öğrenmeyi pekiştirir."
+                    },
+                    {
+                        "question": "Ne tür öğrenme oyunları mevcuttur?",
+                        "answer": "Örnekler şunları içerir:<ul><li>Matematik Ninja</li><li>Kesir Dövme</li><li>Cebir Arenası</li><li>Mantıksal akıl yürütme zorlukları</li><li>Problem çözme maceraları</li></ul> Bu oyunlar matematik, mantık ve analitik becerileri güçlendirmek için tasarlanmıştır."
+                    }
+                ]
+            },
+            {
+                "title": "Sanal gerçeklik sınıfları ve sürükleyici öğrenme",
+                "items": [
+                    {
+                        "question": "Sanal gerçeklik sınıfları nedir?",
+                        "answer": "Sanal gerçeklik sınıfları, öğrencilerin öğretmenler, sınıf arkadaşları ve eğitim içeriğiyle etkileşime girebileceği sanal bir alanda gerçek bir sınıf ortamını simüle eder. <br />Özellikler şunları içerir:<ul><li>Sanal sıralar ve tahtalar</li><li>İnteraktif dersler</li><li>Laboratuvar simülasyonları</li><li>Canlı tartışmalar</li><li>Kaydedilmiş konferanslar</li></ul>"
+                    },
+                    {
+                        "question": "Öğrenciler sanal gerçeklik sınıflarında birbirleriyle etkileşime girebilir mi?",
+                        "answer": "Evet. Öğrenciler gerçek bir sınıf ortamında olduğu gibi iletişim kurabilir ve işbirliği yapabilir."
+                    },
+                    {
+                        "question": "Sanal gerçeklik sınıflarında gerçek öğretmenler ders verecek mi?",
+                        "answer": "Evet. Başlangıçta dersler yapay zeka liderliğinde veya kaydedilmiş oturumları içerebilir, ancak canlı öğretmenler de sanal gerçeklik sınıflarında oturumlar yönetecektir."
+                    }
+                ]
+            },
+            {
+                "title": "Erişilebilirlik ve özel öğrenci desteği",
+                "items": [
+                    {
+                        "question": "I Learn Tutors engelli öğrencileri destekliyor mu?",
+                        "answer": "Evet. Erişilebilirlik platformumuzun temel ilkesidir.<br />Şu özelliklere sahip öğrencileri destekliyoruz:<ul><li>DEHB</li><li>Görme engelleri</li><li>İşitme engelleri</li><li>Öğrenme güçlükleri</li></ul>"
+                    },
+                    {
+                        "question": "Görme engelli öğrencileri nasıl destekliyorsunuz?",
+                        "answer": "Özellikler şunları içerir:<ul><li>Ekran okuyucu uyumluluğu</li><li>Erişilebilirlik yapay zeka asistanlığı</li><li>Basitleştirilmiş öğrenme açıklamaları</li><li>Sesli etkileşim</li><li>Sesli öğrenme</li></ul> Ayrıca Braille cihazları ve yardımcı teknolojilerle uyumluluk için çalışıyoruz."
+                    },
+                    {
+                        "question": "DEHB'li öğrencileri nasıl destekliyorsunuz?",
+                        "answer": "Platform şunları içerir:<ul><li>Oyunlaştırılmış öğrenme</li><li>Kısa interaktif dersler</li><li>Görsel katılım</li><li>Rehberli yapay zeka açıklamaları</li><li>Odaklanmaya uygun arayüz tasarımı</li></ul>"
+                    },
+                    {
+                        "question": "İşitme engelli öğrencileri nasıl destekliyorsunuz?",
+                        "answer": "Özellikler şunları içerir:<ul><li>Metin tabanlı yapay zeka iletişimi</li><li>Görsel öğrenme materyalleri</li><li>Altyazılı videolar</li><li>İnteraktif diyagramlar</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "Bire bir özel ders",
+                "items": [
+                    {
+                        "question": "Öğrenciler özel özel ders oturumları alabilir mi?",
+                        "answer": "Evet. Öğrenciler, kişiselleştirilmiş öğrenme için öğretmenlerle bire bir oturum rezervasyonu yapabilir."
+                    },
+                    {
+                        "question": "Özel ders için hangi dersler mevcuttur?",
+                        "answer": "Özel ders şu dersler için mevcuttur: <ul><li>Matematik</li><li>İngilizce</li><li>Fen bilimleri</li><li>Öğretmen müsaitliğine bağlı olarak diğer dersler</li></ul>"
+                    },
+                    {
+                        "question": "Öğretmenler nitelikli mi?",
+                        "answer": "Tüm öğretmenler, platform standartlarımızı karşıladıklarından emin olmak için titizlikle değerlendirilir."
+                    }
+                ]
+            },
+            {
+                "title": "İlerleme takibi ve raporlar",
+                "items": [
+                    {
+                        "question": "Veliler çocuklarının ilerlemesini takip edebilir mi?",
+                        "answer": "Evet. Platform şunları içeren detaylı bilgiler sağlar: <ul><li>Öğrenme ilerlemesi</li><li>Test performansı</li><li>Çalışma kağıdı tamamlama</li><li>Beceri gelişimi</li></ul>"
+                    },
+                    {
+                        "question": "Öğrenciler rapor alıyor mu?",
+                        "answer": "Evet. Öğrenciler, güçlü yönleri ve iyileştirilmesi gereken alanları belirlemeye yardımcı olan ilerleme raporları alır."
+                    }
+                ]
+            },
+            {
+                "title": "İletişim özellikleri",
+                "items": [
+                    {
+                        "question": "Öğrenciler öğretmenlerle iletişim kurabilir mi?",
+                        "answer": "Evet. Öğrenciler öğretmenlerle şu yollarla iletişim kurabilir:<ul><li>Sohbet</li><li>Video oturumları</li><li>Sınıf tartışmaları</li></ul>"
+                    },
+                    {
+                        "question": "Öğrenciler diğer öğrencilerle işbirliği yapabilir mi?",
+                        "answer": "Evet. İşbirliği şu yollarla mümkündür: sanal gerçeklik sınıfları, çalışma grupları, interaktif etkinlikler."
+                    }
+                ]
+            },
+            {
+                "title": "Gizlilik ve güvenlik",
+                "items": [
+                    {
+                        "question": "Öğrenci verileri güvende mi?",
+                        "answer": "Evet. Veri güvenliğine öncelik veriyoruz ve kullanıcı bilgilerini korumak için modern teknolojiler kullanıyoruz."
+                    },
+                    {
+                        "question": "Sohbetler ve oturumlar izleniyor mu?",
+                        "answer": "Güvenli bir öğrenme ortamı sağlamak için bazı etkinlikler, platform politikalarına uygun olarak izlenebilir veya denetlenebilir."
+                    }
+                ]
+            },
+            {
+                "title": "Fiyatlandırma ve paketler",
+                "items": [
+                    {
+                        "question": "Ücretsiz özellikler mevcut mu?",
+                        "answer": "Evet. Sınırlı çalışma kağıtları, yapay zeka erişimi ve öğrenme araçları gibi bazı özellikler ücretsiz pakette mevcut olabilir."
+                    },
+                    {
+                        "question": "Ücretli paketler nelerdir?",
+                        "answer": "Ücretli paketler, genişletilmiş erişim sunar: <ul><li>Kapsamlı yapay zeka özel dersi</li><li>Daha fazla çalışma kağıdı ve test</li><li>Oyunlaştırma özellikleri</li><li>Sanal gerçeklik sınıfları</li><li>Özel özel ders oturumları</li><li>Öğrenme analitiği</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "Öğretmenler için adil fiyatlandırma politikası",
+                "items": [
+                    {
+                        "question": "Adil fiyatlandırma politikası nedir?",
+                        "answer": "Adil fiyatlandırma politikamız, öğretmenlerin deneyimlerine, konu uzmanlıklarına ve öğrenci talebine göre adil bir şekilde ücretlendirilmesini sağlar.<br />Bu politika şunları amaçlar:<ul><li>Yüksek kaliteli özel dersi sürdürmek</li><li>Eğitimcilere adil ödeme sağlamak</li><li>Öğrenciler için uygun fiyatlı öğrenme seçenekleri sunmak</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "I Learn Tutors'ı farklı kılan nedir?",
+                "description": "I Learn Tutors, birden fazla ileri teknolojiyi tek bir öğrenme ekosisteminde birleştirir: <ul><li>Yapay zeka destekli öğretmenler</li><li>Rehberli yapay zeka öğrenimi</li><li>İnteraktif çalışma kağıtları</li><li>Oyunlaştırılmış eğitim</li><li>Sanal gerçeklik sınıfları</li><li>Kişiselleştirilmiş özel ders</li><li>Erişilebilirlik desteği</li><li>Küresel dijital öğrenme ortamı</li></ul> Amacımız, her öğrencinin öğrenme ihtiyaçlarına uyum sağlayan kapsamlı bir dijital okul deneyimi yaratmaktır."
+            },
+            {
+                "title": "Teknik destek",
+                "items": [
+                    {
+                        "question": "Teknik sorunlarla karşılaşırsam ne yapmalıyım?",
+                        "answer": "Platformu kullanırken sorun yaşarsanız, lütfen platformun yardım bölümü aracılığıyla destek ekibimizle iletişime geçin."
+                    }
+                ]
+            },
+            {
+                "title": "İletişim",
+                "items": [
+                    {
+                        "question": "I Learn Tutors ile nasıl iletişime geçebilirim?",
+                        "answer": "Platformun iletişim bölümü veya resmi destek kanalları aracılığıyla bize ulaşabilirsiniz."
+                    }
+                ]
+            },
+            {
+                "title": "Yasal ve mülkiyet bildirimi",
+                "description": "2025 I Learn Tutors. Tüm hakları saklıdır. | İngiltere ve Galler'de kayıtlı <br /><br />VLearn Tutors® Besiny's World of Adventures® <br /><br />Tam mülkiyet ve hak bildirimi: Tüm içerik, karakterler, isimler, logolar, videolar, animasyonlar, şarkılar, öğrenme materyalleri ve dijital varlıklar I Learn Tutors® ve Besiny's World of Adventures®'ın münhasır mülkiyetindedir. İlişkili tüm karakterler kurucu tarafından yaratılmış ve ona aittir.<br /><br />İzinsiz kullanım, çoğaltma, dağıtım veya taklit kesinlikle yasaktır."
+            }
+        ]
+    },
+    "children-learning": {
+        "title": "Çocuğunuzun öğrenmesini dönüştürmeye hazır mısınız?",
+        "description": "Uzman özel dersten, yapılandırılmış derslerden ve küresel destekten faydalanan binlerce veli ve öğrenciye katılın.",
+        "button.start-trial": "Denemeye başla",
+        "button.talk-advisor": "Danışmanla konuş",
+        "subscription.label": "Kredi kartı gerekmez • İstediğiniz zaman iptal • 7 günlük ücretsiz deneme"
+    },
+    "contact-form": {
+        "title": "Danışmanla konuş",
+        "description": "Ekibimiz, çocuğunuz için en iyi öğrenme çözümlerini bulmanıza yardımcı olmak için burada. Aşağıdaki formu doldurun, 24 saat içinde size dönüş yapacağız.",
+        "full-name.label": "Tam ad",
+        "full-name.placeholder": "Tam adınızı girin",
+        "email.label": "E-posta adresi",
+        "email.placeholder": "E-posta adresinizi girin",
+        "message.label": "Mesaj",
+        "message.placeholder": "Mesajınızı girin",
+        "message.required": "Mesaj gereklidir",
+        "message.too-short": "Mesaj en az 10 karakter olmalıdır",
+        "button.send": "Gönder",
+        "button.cancel": "İptal",
+        "success": "Mesajınız başarıyla gönderildi! 24 saat içinde size dönüş yapacağız.",
+        "error": "Mesajınız gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+    },
+    "footer": {
+        "description": "Kaliteli eğitim ve uzman özel ders ile dünyanın dört bir yanındaki öğrencileri güçlendirmek.",
+        "copyright.label": "I Learn Tutors® Besiny's World of Adventures® Tam mülkiyet ve hak bildirimi: Tüm içerik, karakterler, isimler, logolar, videolar, animasyonlar, şarkılar, öğrenme materyalleri ve dijital varlıklar I Learn Tutors® ve Besiny's World of Adventures®'ın münhasır mülkiyetindedir. İlişkili tüm karakterler kurucu tarafından yaratılmış ve ona aittir. İzinsiz kullanım, çoğaltma, dağıtım veya taklit kesinlikle yasaktır. © I Learn Tutors® | © Besiny's World of Adventures® Tüm hakları saklıdır.",
+        "platform": {
+            "title": "Platform",
+            "find_expert_tutors": "Öğretmen bul",
+            "ai_assistant": "Yapay zeka asistanı",
+            "study_materials": "Çalışma materyalleri",
+            "practice_tests": "Pratik testleri"
+        },
+        "support": {
+            "title": "Destek",
+            "safety": "Güvenlik",
+            "community": "Topluluk",
+            "quality_standards": "Kalite standartları",
+            "partnerships": "Ortaklıklar"
+        },
+        "quick-links": {
+            "title": "Hızlı bağlantılar",
+            "home": "Ana sayfa",
+            "about": "Hakkında",
+            "curriculum": "Müfredat",
+            "contact": "İletişim",
+            "work_with_us": "Bizimle çalışın"
+        },
+        "legal-and-policies": {
+            "title": "Yasal ve politikalar",
+            "safeguarding_policy": "Koruma politikası",
+            "gdpr_privacy_policy": "GDPR gizlilik politikası",
+            "refund_policy": "İade politikası",
+            "terms_and_conditions": "Hüküm ve koşullar"
+        },
+        "resources": {
+            "title": "Kaynaklar",
+            "faqs": "SSS",
+            "blog": "Gizlilik politikası",
+            "support": "Hizmet koşulları",
+            "help_center": "Yardım merkezi"
+        },
+        "contact-info": {
+            "title": "İletişim bilgileri"
+        },
+        "about-i-learn-tutor": {
+            "title": "I Learn Tutors Hakkında",
+            "sections": [
+                {
+                    "title": "🎓 Yenilik yoluyla eğitimi dönüştürmek:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Misyonumuz -",
+                            "description": "I Learn Tutors, her öğrencinin entelektüel potansiyelini açığa çıkarmaya ve gelecek nesil yenilikçileri, girişimcileri ve akademik başarı hikayelerini yetiştirmeye adanmıştır."
+                        },
+                        {
+                            "title": "Kuruluş -",
+                            "description": "2025 - Eğitimciler tarafından, eğitimciler ve öğrenciler için inşa edildi"
+                        },
+                        {
+                            "title": "Vizyon -",
+                            "description": "Kaliteli eğitimin, konum veya geçmiş ne olursa olsun herkes için erişilebilir olduğu bir dünya yaratmak"
+                        },
+                        {
+                            "title": "Değerler -",
+                            "description": "Mükemmellik, yenilik, kapsayıcılık, güvenlik ve öğrenci başarısı"
+                        },
+                        {
+                            "title": "Küresel erişim -",
+                            "description": "Şu anda BK ve Fas'ta (Fes) öğrencilere hizmet vermekte olup, Gazze, Afrika ve eğitim desteğinin kritik olduğu diğer bölgelere genişleme planları vardır"
+                        },
+                        {
+                            "title": "Uluslararası misyon -",
+                            "description": "Canlı öğretmenlerimiz dünya çapında fark yaratıyor, gelecek nesil liderleri ve girişimcileri yaratmak için hayatları değiştiriyor"
+                        }
+                    ]
+                },
+                {
+                    "title": "✨ Bizi farklı kılan",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Gerçek zamanlı uzman özel dersi, son teknoloji yapay zeka, gelişmiş koruma protokolleri ve öğrenci başarısına gerçek bir bağlılıkla birleştiriyoruz."
+                },
+                {
+                    "title": "🌍 Etkimiz",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#854D0E",
+                    "borderColor": "#EAB308",
+                    "description": "Öğrencilerin %85'i 6 ay içinde en az bir sınıf seviyesi yükseliyor. 50'den fazla doğrulanmış uzman öğretmenle 500+ öğrenci destekleniyor."
+                }
+            ]
+        },
+        "contact-information": {
+            "title": "İletişim bilgileri",
+            "sections": [
+                {
+                    "title": "📧 İletişime geçin:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Ana ofis -",
+                            "description": "I Learn Tutors Education Ltd, Londra, BK"
+                        },
+                        {
+                            "title": "Genel talepler -",
+                            "description": "info@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Ortaklık talepleri -",
+                            "description": "partnerships@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Medya ve basın -",
+                            "description": "press@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Kariyer -",
+                            "description": "- Özgeçmişinizi \"Bizimle çalışın\" bağlantısı üzerinden yükleyin"
+                        }
+                    ]
+                },
+                {
+                    "title": "🕒 Çalışma saatleri",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Destek Pazartesi'den Cumartesi'ye mevcuttur. Özel ders, rezervasyon takvimi aracılığıyla haftanın 7 günü mevcuttur."
+                }
+            ]
+        },
+        "help-center": {
+            "title": "Kapsamlı yardım ve destek",
+            "sections": [
+                {
+                    "title": "📞 İhtiyacınız olduğunda yardım alın:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Teknik destek -",
+                            "description": "tech@ilearn-tutor.com - Platform sorunları, oturum açma sorunları"
+                        },
+                        {
+                            "title": "Genel destek -",
+                            "description": "support@ilearn-tutor.com - Hesap yardımı, genel talepler"
+                        },
+                        {
+                            "title": "Fatura desteği -",
+                            "description": "billing@ilearn-tutor.com - Ödeme soruları, iade politikaları"
+                        },
+                        {
+                            "title": "Yasal ekibi -",
+                            "description": "legal@ilearn-tutor.com - Hizmet koşulları, sözleşmeler"
+                        },
+                        {
+                            "title": "Acil durum desteği -",
+                            "description": "safeguarding@ilearn-tutor.com - 7/24 mevcuttur"
+                        }
+                    ]
+                },
+                {
+                    "title": "⚡ Yanıt süreleri",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Teknik sorunlar: 12 saat | Genel talepler: 24 saat | Acil durum: Anında"
+                }
+            ]
+        },
+        "find-expert-tutors": {
+            "title": "Uzman öğretmenler bulun",
+            "sections": [
+                {
+                    "title": "🔍 Mükemmel öğretmeni nasıl bulursunuz:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Derse göre ara",
+                            "description": "Öğretmenleri matematik, ingilizce, fen vb. göre filtreleyin"
+                        },
+                        {
+                            "title": "Anahtar seviyeyi seçin",
+                            "description": "Çocuğunuzun seviyesinde (KS1-4, A-Levels) deneyimli öğretmenleri seçin"
+                        },
+                        {
+                            "title": "Yeterlilik rozetlerini kontrol edin",
+                            "description": "Tüm öğretmenler, doğrulanmış niteliklerle Gelişmiş DBS tarafından doğrulanmıştır"
+                        },
+                        {
+                            "title": "Yorumları okuyun",
+                            "description": "Diğer öğrencilerin ve velilerin puanlarını ve geri bildirimlerini görün"
+                        },
+                        {
+                            "title": "Deneme oturumu rezervasyonu yapın",
+                            "description": "Uyumu sağlamak için 5 £ karşılığında bir deneme oturumu ile başlayın"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚀 Ücretsiz özellikler",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Zorunlu nitelik yüklemesi ve koruma doğrulaması ile kapsamlı çevrimiçi formumuz aracılığıyla başvurun."
+                }
+            ]
+        },
+        "ai-assistant": {
+            "title": "7/24 yapay zeka öğrenme asistanı",
+            "sections": [
+                {
+                    "title": "🤖 Yapay zeka asistanı yetenekleri:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Ödev yardımı",
+                            "description": "Matematik, fen ve ingilizce problemleri için adım adım açıklamalar"
+                        },
+                        {
+                            "title": "Kavram açıklaması",
+                            "description": "İngiliz müfredatı sorularına anında yanıtlar"
+                        },
+                        {
+                            "title": "Çalışma planlaması",
+                            "description": "Sınav tarihlerine göre kişiselleştirilmiş tekrar takvimleri"
+                        },
+                        {
+                            "title": "Pratik soruları",
+                            "description": "Herhangi bir konu için sınırsız pratik problemi oluşturun"
+                        },
+                        {
+                            "title": "Dil desteği",
+                            "description": "Uluslararası öğrenciler için 15 dilde mevcuttur"
+                        }
+                    ]
+                },
+                {
+                    "title": "🕒 Her zaman mevcut",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "7/24 erişim, planlama gerektirmez, acil ödev soruları için anında yanıtlar."
+                }
+            ]
+        },
+        "study-materials": {
+            "title": "Kapsamlı çalışma kaynakları",
+            "sections": [
+                {
+                    "title": "📚 Mevcut çalışma materyalleri:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "İnteraktif çalışma kağıtları",
+                            "description": "Otomatik notlandırma ile müfredata uygun alıştırmalar"
+                        },
+                        {
+                            "title": "Video dersler",
+                            "description": "Anahtar konuları kapsayan profesyonel kayıtlar"
+                        },
+                        {
+                            "title": "Revizyon kılavuzları",
+                            "description": "Sınav hazırlığı için öz özetler"
+                        },
+                        {
+                            "title": "Geçmiş sınav kağıtları",
+                            "description": "Notlandırma şemalarıyla birlikte geçmiş GCSE ve A-Level sınavları"
+                        },
+                        {
+                            "title": "Ders bazlı kılavuzlar",
+                            "description": "KS1'den A-Levels'e kapsamlı kapsam"
+                        }
+                    ]
+                },
+                {
+                    "title": "🧩 Tüm dersler kapsanmıştır",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Matematik, ingilizce, fen, diller, beşeri bilimler ve daha fazlası."
+                }
+            ]
+        },
+        "practice-tests": {
+            "title": "Pratik testleri ve değerlendirmeler",
+            "sections": [
+                {
+                    "title": "📝 Sınav hazırlık araçları:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Deneme sınavları",
+                            "description": "Gerçek sınav koşullarını simüle eden süreli testler"
+                        },
+                        {
+                            "title": "Ders bazlı testler",
+                            "description": "Müfredatın belirli alanlarına yönelik hedefli değerlendirmeler"
+                        },
+                        {
+                            "title": "İlerleme takibi",
+                            "description": "Güçlü yönleri ve iyileştirilmesi gereken alanları gösteren detaylı analizler"
+                        },
+                        {
+                            "title": "Anında geri bildirim",
+                            "description": "Yanlış cevaplar için açıklamalarla birlikte anında sonuçlar"
+                        },
+                        {
+                            "title": "Uyarlanabilir testler",
+                            "description": "Zorluk, öğrencinin performansına göre ayarlanır"
+                        }
+                    ]
+                },
+                {
+                    "title": "🧪 Sınava hazır",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "SATs, GCSE, A-Levels ve giriş sınavlarına güvenle hazırlanın."
+                }
+            ]
+        },
+        "safety": {
+            "title": "Öğrenci güvenliği protokolleri",
+            "sections": [
+                {
+                    "title": "🛡️ Çocuğunuzun güvenliği önceliğimizdir:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Gelişmiş DBS kontrolleri",
+                            "description": "Tüm öğretmenler kapsamlı geçmiş kontrolünden geçer"
+                        },
+                        {
+                            "title": "Oturum izleme",
+                            "description": "Tüm video oturumları güvenlik amacıyla kaydedilir"
+                        },
+                        {
+                            "title": "Koruma eğitimi",
+                            "description": "Her öğretmen zorunlu çocuk koruma eğitimi alır"
+                        },
+                        {
+                            "title": "Güvenli platform",
+                            "description": "Tüm iletişim için uçtan uca şifreleme"
+                        },
+                        {
+                            "title": "Olay bildirimi",
+                            "description": "Herhangi bir endişe için 7/24 bildirim sistemi"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 Acil durum iletişimi",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Acil koruma endişeleri için safeguarding@ilearn-tutor.com adresine e-posta gönderin veya 999'u arayın."
+                }
+            ]
+        },
+        "community": {
+            "title": "Öğrenme topluluğu yönergeleri",
+            "sections": [
+                {
+                    "title": "👥 Olumlu bir öğrenme ortamı inşa etmek:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Saygı ve kapsayıcılık -",
+                            "description": "Her kökenden ve kültürden öğrenciyi ağırlıyoruz"
+                        },
+                        {
+                            "title": "Akademik mükemmellik -",
+                            "description": "Büyüme zihniyetini ve sürekli iyileştirmeyi teşvik etmek"
+                        },
+                        {
+                            "title": "Akran desteği -",
+                            "description": "Öğrenciler çalışma grupları ve işbirlikçi öğrenme oturumları oluşturabilir"
+                        },
+                        {
+                            "title": "Kültürel kutlama -",
+                            "description": "Uluslararası öğrenciler için 15 dil desteği seçeneği"
+                        },
+                        {
+                            "title": "Yenilik odağı -",
+                            "description": "Öğrencileri girişimci başarıya hazırlamak - yarının liderlerini ve girişimcilerini yaratmak"
+                        },
+                        {
+                            "title": "Küresel misyon -",
+                            "description": "Şu anda Fas'ta (Fes) aktif, Gazze, Afrika ve canlı öğretmenlerimizin hayatları dönüştürebileceği diğer dezavantajlı ülkelere genişleme"
+                        }
+                    ]
+                },
+                {
+                    "title": "🤝 Topluluk değerleri",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Mükemmellik, kapsayıcılık, büyüme, yenilik ve karşılıklı saygı"
+                },
+                {
+                    "title": "🌍 Küresel etki",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "İngiliz sınıflarından Fas topluluklarına (Fes) ve yakında Gazze ve Afrika'ya - canlı öğretmenlerimiz, gelecek nesil liderleri ve girişimcileri yetiştirmek için dünya çapında hayatları değiştiriyor."
+                }
+            ]
+        },
+        "quality-standards": {
+            "title": "Kalite standartları ve akreditasyon",
+            "sections": [
+                {
+                    "title": "⭐ Eğitimde mükemmelliği sürdürmek:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Öğretmen standartları -",
+                            "description": "Tüm öğretmenler ilgili niteliklere sahiptir ve Gelişmiş DBS kontrolleri dahil olmak üzere titiz doğrulamadan geçer"
+                        },
+                        {
+                            "title": "Müfredat uyumu -",
+                            "description": "Tüm içerik, Anahtar Seviye 1'den A-Levels'e kadar resmi İngiliz müfredatı yönergelerini takip eder"
+                        },
+                        {
+                            "title": "Güvenlik uyumu -",
+                            "description": "İngiliz koruma düzenlemeleri ve GDPR veri korumasına tam uyum"
+                        },
+                        {
+                            "title": "Kalite güvencesi -",
+                            "description": "Oturumların düzenli izlenmesi, geri bildirim toplanması ve sürekli iyileştirme süreçleri"
+                        },
+                        {
+                            "title": "Akademik standartlar -",
+                            "description": "Tutarlı yüksek kaliteli eğitim içeriği ve değerlendirmeleri sunumu"
+                        }
+                    ]
+                },
+                {
+                    "title": "📜 Sertifikalar",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "ICO'ya kayıtlı (ZB908996), Gelişmiş DBS doğrulanmış, İngiliz müfredatına uygun, PCI DSS ödeme güvenliği."
+                },
+                {
+                    "title": "📈 Sürekli iyileştirme",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "Öğrenci geri bildirimleri, eğitim araştırmaları ve sektörün en iyi uygulamalarına dayanarak uygulamalarımızı düzenli olarak gözden geçirir ve güncelleriz."
+                }
+            ]
+        },
+        "partnerships": {
+            "title": "Ortaklık fırsatları",
+            "sections": [
+                {
+                    "title": "🤝 Eğitim ağımıza katılın:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Okul ortaklıkları",
+                            "description": "I Learn Tutors ile işbirliği yaparak öğrencilerinize ek destek sağlayın"
+                        },
+                        {
+                            "title": "Eğitim kurumları",
+                            "description": "Öğrenme fırsatlarını ve kaynaklarını genişletmek için bizimle ortaklık yapın"
+                        },
+                        {
+                            "title": "Teknoloji ortakları",
+                            "description": "Yenilikçi eğitim araçlarını ve platformlarını entegre edin"
+                        },
+                        {
+                            "title": "İçerik oluşturucular",
+                            "description": "Müfredata uygun materyaller ve kaynaklar geliştirin"
+                        },
+                        {
+                            "title": "Kurumsal ortaklıklar",
+                            "description": "Bursları ve eğitim girişimlerini destekleyin"
+                        }
+                    ]
+                },
+                {
+                    "title": "🎁 Ortaklık avantajları",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Genişletilmiş erişim, paylaşılan uzmanlık, daha iyi öğrenci sonuçları, karşılıklı büyüme fırsatları"
+                },
+                {
+                    "title": "🚀 Başlarken",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "İşbirliği fırsatlarını keşfetmek için ortaklık ekibimizle partnerships@ilearn-tutor.com adresinden iletişime geçin."
+                }
+            ]
+        },
+        "safeguarding-policy": {
+            "title": "Koruma politikası",
+            "description": "I Learn Tutors, tüm çocukların ve gençlerin refahını korumaya ve teşvik etmeye kendini adamıştır. Yaşı, engeli, cinsiyeti, ırksal mirası, dini inancı, cinsel yönelimi veya kimliği ne olursa olsun tüm çocukların istismara karşı korunma hakkına sahip olduğunu kabul ediyoruz.",
+            "sections": [
+                {
+                    "title": "🛡️ Öğretmen başvurusu ve gereklilikleri",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "I Learn Tutors, tüm çocukların ve gençlerin refahını korumaya ve teşvik etmeye kendini adamıştır. Yaşı, engeli, cinsiyeti, ırksal mirası, dini inancı, cinsel yönelimi veya kimliği ne olursa olsun tüm çocukların istismara karşı korunma hakkına sahip olduğunu kabul ediyoruz."
+                },
+                {
+                    "title": "🔍 Koruma önlemleri",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "title": "Gelişmiş DBS kontrolleri",
+                            "description": "tüm öğretmenler ve personel için"
+                        },
+                        {
+                            "title": "Zorunlu koruma",
+                            "description": "tüm personel için eğitim"
+                        },
+                        {
+                            "title": "Düzenli izleme",
+                            "description": "tüm özel ders oturumlarının"
+                        },
+                        {
+                            "title": "Güvenli kayıt",
+                            "description": "tüm video etkileşimlerinin"
+                        },
+                        {
+                            "title": "Net bildirim prosedürleri",
+                            "description": "endişeler için"
+                        },
+                        {
+                            "title": "Düzenli gözden geçirme",
+                            "description": "koruma politikalarının"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 Endişeleri bildirme",
+                    "description": "Koruma ile ilgili endişeleriniz varsa, lütfen hemen bizimle iletişime geçin:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "title": "Acil durum:",
+                            "description": "999'u arayın"
+                        },
+                        {
+                            "title": "Koruma ekibi:",
+                            "description": "safeguarding@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "7/24 acil hattı:",
+                            "description": "Platform mesajlaşma yoluyla mevcuttur"
+                        },
+                        {
+                            "title": "NSPCC yardım hattı:",
+                            "description": "0808 800 5000"
+                        }
+                    ]
+                },
+                {
+                    "title": "👥 Çocuk koruma",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "Ebeveyn gözetimi",
+                            "description": "teşvik edilir"
+                        },
+                        {
+                            "title": "Yaşa uygun içerik",
+                            "description": "ve iletişim"
+                        },
+                        {
+                            "title": "Profesyonel sınırlar",
+                            "description": "her zaman korunur"
+                        },
+                        {
+                            "title": "Sıfır tolerans",
+                            "description": "uygunsuz davranış için"
+                        },
+                        {
+                            "title": "7/24 olay bildirim sistemi",
+                            "description": ""
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "description": "<strong>Doküman referansı:</strong> MMSG-001 | <strong>Son güncelleme:</strong> Ocak 2025 | <strong>Sonraki revizyon:</strong> Ocak 2026. Bu politika, İngiliz hükümeti yönergelerine uygundur ve NSPCC ile yerel koruma ortaklıkları tarafından önerilen en iyi uygulamaları takip eder."
+                }
+            ]
+        },
+        "gdpr-privacy-policy": {
+            "title": "GDPR gizlilik politikası",
+            "sections": [
+                {
+                    "title": "🔒 Veri koruma taahhüdü",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "I Learn Tutors, kişisel verilerinizi korumayı ve Genel Veri Koruma Yönetmeliği (GDPR) ile 2018 İngiliz Veri Koruma Yasası'na uygun olarak gizliliğinize saygı göstermeyi taahhüt eder."
+                },
+                {
+                    "title": "📊 Hangi verileri topluyoruz:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "personal-information": {
+                        "title": "Kişisel bilgiler:",
+                        "listItems": [
+                            {
+                                "description": "Ad, e-posta adresi, telefon numarası."
+                            },
+                            {
+                                "description": "Yaş ve eğitim seviyesi."
+                            },
+                            {
+                                "description": "Ödeme ve fatura bilgileri."
+                            },
+                            {
+                                "description": "İletişim tercihleri."
+                            }
+                        ]
+                    },
+                    "educational-data": {
+                        "title": "Eğitim verileri:",
+                        "listItems": [
+                            {
+                                "description": "Akademik ilerleme ve performans."
+                            },
+                            {
+                                "description": "Öğrenme hedefleri ve amaçları."
+                            },
+                            {
+                                "description": "Koruma amacıyla oturum kayıtları."
+                            },
+                            {
+                                "description": "Öğretmenlerle iletişim."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "title": "🔐 Verilerinizi nasıl koruyoruz:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "Tüm iletişim için uçtan uca şifreleme."
+                        },
+                        {
+                            "description": "BK'da ISO 27001 sertifikalı güvenli veri merkezleri."
+                        },
+                        {
+                            "description": "Düzenli güvenlik denetimleri ve sızma testleri."
+                        },
+                        {
+                            "description": "Personelin veri koruma en iyi uygulamaları konusunda eğitimi."
+                        },
+                        {
+                            "description": "Yalnızca bilmesi gereken esasına göre sınırlı erişim."
+                        }
+                    ]
+                },
+                {
+                    "title": "⚖️ GDPR kapsamındaki haklarınız:",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "Erişim hakkı:",
+                            "description": "Kişisel verilerinizin kopyalarını talep etmek."
+                        },
+                        {
+                            "title": "Düzeltme hakkı:",
+                            "description": "Yanlış verilerin düzeltilmesini talep etmek."
+                        },
+                        {
+                            "title": "Silinme hakkı:",
+                            "description": "Verilerinizin silinmesini talep etmek."
+                        },
+                        {
+                            "title": "Veri taşınabilirliği hakkı:",
+                            "description": "Verilerinizi kullanılabilir bir formatta almak."
+                        },
+                        {
+                            "title": "İtiraz hakkı:",
+                            "description": "Verilerinizin işlenmesine itiraz etmek."
+                        },
+                        {
+                            "title": "İşlemin sınırlandırılması hakkı:",
+                            "description": "İşlemin sınırlandırılmasını talep etmek."
+                        },
+                        {
+                            "title": "Rızayı geri çekme hakkı:",
+                            "description": "Rızanızı istediğiniz zaman geri çekmek."
+                        },
+                        {
+                            "title": "Şikayet etme hakkı",
+                            "description": "ICO'ya şikayette bulunmak."
+                        }
+                    ]
+                },
+                {
+                    "title": "📞 Veri koruma sorumlumuzla iletişime geçin:",
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#374151",
+                    "borderColor": "#000000",
+                    "listItems": [
+                        {
+                            "title": "E-posta:",
+                            "description": "privacy@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "ICO kaydı:",
+                            "description": "ZB908996"
+                        },
+                        {
+                            "title": "ICO web sitesi:",
+                            "description": "https://ico.org.uk"
+                        },
+                        {
+                            "description": "I Learn Tutors hizmetlerini kullanarak, bu iade politikasını kabul etmiş olursunuz."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>Politika referansı:</strong> MMGDPR-001 | <strong>Yürürlük tarihi:</strong> Ocak 2025 | <strong>Sonraki revizyon:</strong> Ocak 2026"
+                }
+            ]
+        },
+        "terms-and-conditions": {
+            "title": "Hüküm ve koşullar",
+            "sections": [
+                {
+                    "title": "📜 Hüküm ve koşullar",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "Bu hüküm ve koşullar, I Learn Tutors platformunu ve hizmetlerini kullanımınızı düzenler. Platformumuza erişerek, bu koşullara bağlı olmayı kabul edersiniz."
+                },
+                {
+                    "title": "1. Platform hizmetleri:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#1E40AF",
+                    "listItems": [
+                        {
+                            "description": "Nitelikli öğretmenlerle çevrimiçi özel ders hizmetleri."
+                        },
+                        {
+                            "description": "Yapay zeka destekli eğitim yardımı."
+                        },
+                        {
+                            "description": "Çalışma materyalleri ve interaktif kaynaklar."
+                        },
+                        {
+                            "description": "Oturum rezervasyonu ve yönetim platformu."
+                        },
+                        {
+                            "description": "İlerleme takibi ve analitik."
+                        }
+                    ]
+                },
+                {
+                    "title": "2. Fesih",
+                    "description": "Her bir taraf hizmetleri feshedebilir:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "Koşulların ihlali durumunda derhal etkili olmak üzere."
+                        },
+                        {
+                            "description": "Kişisel uygunluk için 30 gün önceden bildirimle."
+                        },
+                        {
+                            "description": "Koruma sorunları durumunda otomatik fesih."
+                        },
+                        {
+                            "description": "Fesih durumunda tüm ödemeler iade edilmez."
+                        }
+                    ]
+                },
+                {
+                    "title": "3. Kullanıcı sorumlulukları",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "students-parents": {
+                        "title": "Öğrenciler/veliler:",
+                        "listItems": [
+                            {
+                                "description": "Doğru kayıt bilgileri sağlamak."
+                            },
+                            {
+                                "description": "Oturumlar sırasında uygun davranışı sürdürmek."
+                            },
+                            {
+                                "description": "Kararlaştırıldığı gibi ücretleri zamanında ödemek."
+                            },
+                            {
+                                "description": "Öğretmenlerin profesyonel sınırlarına saygı göstermek."
+                            },
+                            {
+                                "description": "Platform topluluk yönergelerini takip etmek."
+                            }
+                        ]
+                    },
+                    "tutors": {
+                        "title": "Öğretmenler",
+                        "listItems": [
+                            {
+                                "description": "Geçerli Gelişmiş DBS sertifikasını korumak."
+                            },
+                            {
+                                "description": "Doğru nitelik bilgileri sağlamak."
+                            },
+                            {
+                                "description": "Profesyonel özel ders hizmetleri sunmak."
+                            },
+                            {
+                                "description": "Koruma protokollerini takip etmek."
+                            },
+                            {
+                                "description": "Öğrenci gizliliğine ve mahremiyetine saygı göstermek."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "title": "4. Ödeme koşulları",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#6B21A8",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "description": "Tüm ödemeler Stripe aracılığıyla güvenli bir şekilde işlenir."
+                        },
+                        {
+                            "description": "Deneme oturumları: 30 dakika için 5 £ (iade edilmez)."
+                        },
+                        {
+                            "description": "Normal oturumlar öğretmen ücretlerine göre fiyatlandırılır."
+                        },
+                        {
+                            "description": "Platform komisyonu: Oturum ücretinin %20'si."
+                        },
+                        {
+                            "description": "İade yapılmama politikası tüm işlemler için geçerlidir."
+                        },
+                        {
+                            "description": "Abonelik iptalleri yalnızca gelecekteki ücretleri engeller."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "title": "5. Sorumluluk sınırlaması",
+                    "listItems": [
+                        {
+                            "description": "Kanıtlanmış platform ihmalinden kaynaklanan doğrudan zararlar."
+                        },
+                        {
+                            "description": "Azami sorumluluk, önceki 12 ayda ödenen ücretlerle sınırlıdır."
+                        },
+                        {
+                            "description": "Normal oturumlar öğretmen ücretlerine göre fiyatlandırılır."
+                        },
+                        {
+                            "description": "Eğitim sonuçları veya akademik başarı için sorumluluk yoktur."
+                        },
+                        {
+                            "description": "Üçüncü taraf teknik sorunları için sorumluluk yoktur."
+                        },
+                        {
+                            "description": "İnternet bağlantısı sorunları için sorumluluk yoktur."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "title": "6. Uygulanacak hukuk",
+                    "description": "Bu koşullar İngiliz hukukuna tabidir ve İngiliz mahkemelerinin münhasır yetkisine tabidir. Her türlü uyuşmazlık, İngiliz yasal prosedürlerine uygun olarak çözülecektir."
+                },
+                {
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#CA8A04",
+                    "borderColor": "#EAB308",
+                    "title": "7. Fikri mülkiyet",
+                    "listItems": [
+                        {
+                            "description": "I Learn Tutors, tüm platform teknolojisine ve markasına sahiptir."
+                        },
+                        {
+                            "description": "Çalışma materyalleri I Learn Tutors'ın mülkiyetinde kalır."
+                        },
+                        {
+                            "description": "Kullanıcılar, kişisel içerikleri üzerinde haklarını saklı tutar."
+                        },
+                        {
+                            "description": "Oturum kayıtları yalnızca koruma amaçlı kullanılır."
+                        },
+                        {
+                            "description": "Platform içeriğinin izinsiz dağıtımı yasaktır."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#374151",
+                    "borderColor": "#000000",
+                    "title": "📞 Yasal talepler:",
+                    "listItems": [
+                        {
+                            "title": "E-posta:",
+                            "description": "legal@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Adres:",
+                            "description": "I Learn Tutors Education Ltd, Londra, BK"
+                        },
+                        {
+                            "title": "ICO kaydı:",
+                            "description": "ZB908996"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>Doküman referansı:</strong> MMTC-001 | <strong>Yürürlük tarihi:</strong> Ocak 2025 | <strong>Sürüm:</strong> 1.0 Bu koşullar periyodik olarak güncellenebilir. Kullanıma devam etmek, revize edilmiş koşulların kabulü anlamına gelir."
+                }
+            ]
+        },
+        "refund-policy": {
+            "title": "İade politikası",
+            "bgColor": "#F0FDF4",
+            "borderColor": "#15803D",
+            "textColor": "#166534",
+            "sections": [
+                {
+                    "title": "⚠️ Katı iade yapılmama politikası",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "TÜM SATIŞLAR NİHAİDİR - HİÇBİR İSTİSNA YOKTUR"
+                },
+                {
+                    "title": "📋 Önemli koşullar:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#3B82F6",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "description": "Ödeme onayı, bu politikanın kabulü anlamına gelir."
+                        },
+                        {
+                            "description": "24 saat içinde oturum iptali = iade yok."
+                        },
+                        {
+                            "description": "Teknik sorunlar yalnızca telafi oturumlarıyla çözülür."
+                        },
+                        {
+                            "description": "Öğrenci memnuniyetsizliği iade hakkı vermez."
+                        },
+                        {
+                            "description": "Abonelik iptalleri yalnızca gelecekteki ücretleri engeller."
+                        },
+                        {
+                            "description": "İtiraz edilen ödemeler bu iade yapılmama politikasına tabidir."
+                        },
+                        {
+                            "description": "Üçüncü taraf ödeme işlemci ücretleri iade edilmez."
+                        },
+                        {
+                            "description": "Mücbir sebep halleri iade hakkı vermez."
+                        }
+                    ]
+                },
+                {
+                    "title": "❌ İade uygulanmayan durumlar:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "Bire bir özel ders oturumları (deneme oturumları dahil)."
+                        },
+                        {
+                            "description": "Grup özel ders oturumları ve atölyeler."
+                        },
+                        {
+                            "description": "Yapay zeka asistanına abonelik erişimi."
+                        },
+                        {
+                            "description": "Çalışma materyalleri ve dijital kaynaklar."
+                        },
+                        {
+                            "description": "Platform erişim ve üyelik ücretleri."
+                        },
+                        {
+                            "description": "Rezervasyon ve idari ücretler."
+                        },
+                        {
+                            "description": "Bağışlar ve yardım katkıları."
+                        },
+                        {
+                            "description": "Abonelik paketleri ve demetler."
+                        }
+                    ]
+                },
+                {
+                    "title": "🔄 Alternatif çözümler:",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "Teknik sorunlar:",
+                            "description": "Ek ücret olmadan telafi oturumları sağlıyoruz."
+                        },
+                        {
+                            "title": "Öğretmen uyumsuzluğu:",
+                            "description": "Başka bir öğretmene geçişi kolaylaştırıyoruz."
+                        },
+                        {
+                            "title": "Program çakışmaları:",
+                            "description": "Oturumlar 24 saat veya daha fazla önceden bildirimle yeniden planlanabilir."
+                        },
+                        {
+                            "title": "Hizmet sorunları:",
+                            "description": "Ek destek ve kaynaklar sunuyoruz."
+                        }
+                    ]
+                },
+                {
+                    "title": "💡 Satın almadan önce:",
+                    "description": "Tüm öğrencileri şiddetle teşvik ediyoruz:",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#7E22CE",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "description": "Normal oturumlara başlamadan önce 5 £ karşılığında bir deneme oturumu rezervasyonu yapmak."
+                        },
+                        {
+                            "description": "Öğretmen profillerini ve niteliklerini dikkatlice incelemek."
+                        },
+                        {
+                            "description": "Öğretim metodolojimizi ve yaklaşımımızı anlamak."
+                        },
+                        {
+                            "description": "Herhangi bir soru için destek ekibimizle iletişime geçmek."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#1F2937",
+                    "borderColor": "#000000",
+                    "title": "📞 Bu politika hakkında sorular:",
+                    "listItems": [
+                        {
+                            "title": "E-posta:",
+                            "description": "billing@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Destek:",
+                            "description": "Politika açıklamaları için Pazartesi'den Cumartesi'ye mevcuttur."
+                        },
+                        {
+                            "description": "I Learn Tutors hizmetlerini kullanarak, bu iade politikasını kabul etmiş olursunuz."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>Politika referansı:</strong> MMRF-001 | <strong>Yürürlük tarihi:</strong> Ocak 2025 | <strong>Yasal yetki:</strong> İngiltere ve Galler"
+                }
+            ]
+        },
+        "work-with-us": {
+            "title": "ILearn Tutors'a katılın - Öğretmenler için hüküm ve koşullar",
+            "sections": [
+                {
+                    "title": "📋 Öğretmen başvurusu ve gereklilikleri",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#166534",
+                    "borderColor": "#15803D",
+                    "description": "Zorunlu nitelik yüklemesi ve koruma doğrulaması ile kapsamlı çevrimiçi formumuz aracılığıyla başvurun."
+                },
+                {
+                    "title": "🎓 Temel gereklilikler:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#1E40AF",
+                    "listItems": [
+                        {
+                            "title": "Gelişmiş DBS sertifikası",
+                            "description": " Yükleme zorunludur"
+                        },
+                        {
+                            "title": "Öğretim nitelikleri",
+                            "description": "Diploma + öğretim sertifikası"
+                        },
+                        {
+                            "title": "Koruma eğitimi",
+                            "description": "Geçerli sertifika gereklidir"
+                        },
+                        {
+                            "title": "Profesyonel referanslar",
+                            "description": "2 profesyonel referans zorunludur"
+                        },
+                        {
+                            "title": "Kimlik doğrulaması",
+                            "description": "Resmi kimlik + adres kanıtı"
+                        }
+                    ]
+                },
+                {
+                    "title": "💰 Komisyon ve ödeme yapısı",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#854D0E",
+                    "borderColor": "#EAB308",
+                    "sub_title": {
+                        "title": "⚠️ OTOMATİK KESİNTİLER:",
+                        "description": "Tüm oturum ödemelerinden %20 platform komisyonu otomatik olarak düşülür"
+                    },
+                    "payment-examples": {
+                        "title": "Ödeme örnekleri:",
+                        "listItems": [
+                            {
+                                "title": "GCSE oturumu (25 £) → Siz alırsınız:",
+                                "price": "£20.00"
+                            },
+                            {
+                                "title": "A-Level oturumu (35 £) → Siz alırsınız:",
+                                "price": "£28.00"
+                            },
+                            {
+                                "title": "Premium oturum (50 £) → Siz alırsınız:",
+                                "price": "£40.00"
+                            }
+                        ]
+                    },
+                    "description": "<italic>Komisyon, platform bakımı, öğrenci edinimi, ödeme işleme ve destek hizmetlerini kapsar.</italic>"
+                },
+                {
+                    "title": "🔒 GDPR ve veri koruma",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#991B1B",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "description": "Tüm kişisel veriler İngiliz GDPR'sine uygun olarak işlenir"
+                        },
+                        {
+                            "description": "Öğrenci verileri asla platform dışında paylaşılmamalıdır"
+                        },
+                        {
+                            "description": "Oturum kayıtları yalnızca 30 gün boyunca güvenli bir şekilde saklanır"
+                        },
+                        {
+                            "description": "Sözleşme feshi durumunda veri silme hakkı"
+                        },
+                        {
+                            "description": "72 saat içinde veri ihlali bildirimi"
+                        }
+                    ]
+                },
+                {
+                    "title": "🛡️ Koruma sorumlulukları",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#6B21A8",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "title": "Zorunlu bildirim",
+                            "description": "herhangi bir koruma endişesinin"
+                        },
+                        {
+                            "title": "Profesyonel sınırlar",
+                            "description": "her zaman korunmalıdır"
+                        },
+                        {
+                            "title": "Özel iletişim yok ",
+                            "description": "öğrencilerle platform dışında"
+                        },
+                        {
+                            "title": "Koruma eğitimi ",
+                            "description": "yıllık olarak yenilenmelidir"
+                        },
+                        {
+                            "title": "Geçmiş kontrolleri ",
+                            "description": "3 yılda bir güncellenir"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 KATI TEMAS YASAĞI POLİTİKASI",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#991B1B",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "TELEFON NUMARASI YOK",
+                            "description": "bu uygulama dışında öğrencilerle paylaşılacak"
+                        },
+                        {
+                            "title": "E-POSTA ADRESİ YOK",
+                            "description": "bu uygulama dışında öğrencilerle paylaşılacak"
+                        },
+                        {
+                            "title": "SOSYAL MEDYA YOK",
+                            "description": "öğrencilerle paylaşılacak bağlantılar"
+                        },
+                        {
+                            "title": "KİŞİSEL İLETİŞİM BİLGİSİ YOK",
+                            "description": "herhangi bir biçimde"
+                        }
+                    ],
+                    "immediate-consequences": {
+                        "title": "⚠️ ANLIK SONUÇLAR ⚠️",
+                        "label": "Herhangi bir iletişim bilgisi paylaşımı şunlara yol açar:",
+                        "sub-title": "bu uygulamayı kullanmaktan SÜRESİZ YASAKLAMA"
+                    },
+                    "communication-breaks-down": {
+                        "title": "Platformda iletişim çökse bile:",
+                        "description": "İletişim bilgileri paylaşılırsa hesap DURDURULACAKTIR. İstisna yok. İtiraz yok. Yalnızca platform üzerinden iletişim."
+                    }
+                },
+                {
+                    "title": "✅ ÖĞRETİMDE YAPILACAKLAR VE YAPILMAYACAKLAR - PROFESYONEL DAVRANIŞ KILAVUZU",
+                    "bgColor": "#F5F5F5",
+                    "textColor": "#000000",
+                    "borderColor": "#000000",
+                    "do's": {
+                        "title": "✅ YAPILACAKLAR - GEREKLİ DAVRANIŞ",
+                        "bgColor": "#DCFCE7",
+                        "textColor": "#166534",
+                        "listItems": [
+                            {
+                                "title": "Oturumlara zamanında başlayın",
+                                "description": "ve hazırlıklı olun"
+                            },
+                            {
+                                "title": "Uygun dil kullanın",
+                                "description": "her zaman"
+                            },
+                            {
+                                "title": "Profesyonel kıyafet",
+                                "description": "ve arka plan koruyun"
+                            },
+                            {
+                                "title": "Yalnızca eğitim içeriğine odaklanın"
+                            },
+                            {
+                                "title": "Öğrencileri olumlu şekilde",
+                                "description": "teşvik edin ve motive edin"
+                            },
+                            {
+                                "title": "Her dersten sonra oturum ilerlemesini",
+                                "description": "belgeleyin"
+                            },
+                            {
+                                "title": "Teknik sorunları",
+                                "description": "derhal bildirin"
+                            },
+                            {
+                                "title": "Öğrencinin öğrenme hızına saygı gösterin"
+                            },
+                            {
+                                "title": "Yalnızca onaylı öğretim materyallerini kullanın"
+                            },
+                            {
+                                "title": "Oturumları planlanan saatte bitirin"
+                            }
+                        ]
+                    },
+                    "dont's": {
+                        "title": "❌ YAPILMAYACAKLAR - YASAK DAVRANIŞ",
+                        "bgColor": "#FEE2E2",
+                        "textColor": "#991B1B",
+                        "listItems": [
+                            {
+                                "title": "Öğrencilerle ASLA kişisel hayat hakkında konuşmayın",
+                                "description": ""
+                            },
+                            {
+                                "title": "ASLA akademik ihtiyaçların ötesinde kişisel sorular sormayın",
+                                "description": ""
+                            },
+                            {
+                                "title": "ASLA iletişim bilgilerini paylaşmayın",
+                                "description": "(anında yasaklama)"
+                            },
+                            {
+                                "title": "ASLA öğrencilerle yüz yüze görüşmeyin"
+                            },
+                            {
+                                "title": "ASLA uygunsuz dil veya içerik kullanmayın",
+                                "description": ""
+                            },
+                            {
+                                "title": "ASLA diğer öğrencileri veya onların ilerlemesini tartışmayın",
+                                "description": ""
+                            },
+                            {
+                                "title": "ASLA harici hizmetleri veya özel dersi tanıtmayın",
+                                "description": ""
+                            },
+                            {
+                                "title": "ASLA oturumları özel olarak kaydetmeyin"
+                            },
+                            {
+                                "title": "ASLA kamera kapalıyken yalnız kalmayın"
+                            },
+                            {
+                                "title": "ASLA koruma sorunlarını görmezden gelmeyin"
+                            }
+                        ]
+                    },
+                    "best-practices": {
+                        "title": "🎯 OTURUM EN İYİ UYGULAMALARI",
+                        "bgColor": "#FFFFFF",
+                        "textColor": "#000000",
+                        "listItems": [
+                            {
+                                "title": "Oturumdan önce",
+                                "listItems": [
+                                    {
+                                        "title": "Öğrencinin ilerlemesini inceleyin"
+                                    },
+                                    {
+                                        "title": "Ders materyallerini hazırlayın"
+                                    },
+                                    {
+                                        "title": "Ses/videoyu test edin"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Oturum sırasında",
+                                "listItems": [
+                                    {
+                                        "title": "Kameraları açık tutun"
+                                    },
+                                    {
+                                        "title": "Öğrenmeye odaklanın"
+                                    },
+                                    {
+                                        "title": "Profesyonelliği koruyun"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Oturumdan sonra",
+                                "listItems": [
+                                    {
+                                        "title": "Oturum notlarını tamamlayın"
+                                    },
+                                    {
+                                        "title": "Ödevleri/görevleri teslim edin"
+                                    },
+                                    {
+                                        "title": "Herhangi bir endişeyi bildirin"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "platform-monitoring": {
+                        "title": "🔍 PLATFORM İZLEME",
+                        "bgColor": "#FFFFFF",
+                        "textColor": "#000000",
+                        "sub_title": {
+                            "title": "Tüm oturumlar izlenir ve kaydedilir.",
+                            "description": " Platform personeli, kalite ve uyumluluk için oturumları düzenli olarak inceler. Yapılacaklar ve yapılmayacaklar ihlalleri derhal soruşturmaya ve olası hesap askıya alınmasına yol açacaktır."
+                        }
+                    }
+                },
+                {
+                    "title": "📝 Hüküm ve koşullar",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "title": "Sözleşme türü:",
+                            "description": "Bağımsız yüklenici esası"
+                        },
+                        {
+                            "title": "Oturum iptali:",
+                            "description": "24 saat önceden bildirim gereklidir"
+                        },
+                        {
+                            "title": "Kalite standartları:",
+                            "description": "Minimum 4,0/5,0 puan gereklidir"
+                        },
+                        {
+                            "title": "Platform uyumu:",
+                            "description": "Yalnızca onaylı öğretim materyallerini kullanmalıdır"
+                        },
+                        {
+                            "title": "Fesih:",
+                            "description": "Her bir taraf 14 gün önceden bildirimle feshedebilir"
+                        },
+                        {
+                            "title": "Uyuşmazlık çözümü:",
+                            "description": "İngiliz hukuku tüm anlaşmaları yönetir"
+                        }
+                    ]
+                },
+                {
+                    "title": "💰 İADE POLİTİKASI VE ÖĞRETMEN SORUMLULUĞU",
+                    "bgColor": "#F5F5F5",
+                    "textColor": "#000000",
+                    "borderColor": "#000000",
+                    "late-arrival-policy": {
+                        "title": "🕐 Geç kalma politikası:",
+                        "listItems": [
+                            {
+                                "title": "Geç kalındığında öğrencilere uygulama üzerinden mesaj gönderilmelidir",
+                                "description": ""
+                            },
+                            {
+                                "title": "İletişim kurulan gecikmeler için otomatik iade yoktur",
+                                "description": ""
+                            },
+                            {
+                                "title": "Kaybedilen dakikaları telafi etmek için oturum süresi uzatılır",
+                                "description": ""
+                            },
+                            {
+                                "title": "Profesyonel nezaket gereklidir",
+                                "description": "- öğrencileri derhal bilgilendirin"
+                            }
+                        ]
+                    },
+                    "no-refund-policy": {
+                        "title": "🚫 KATI İADE YAPILMAMA POLİTİKASI:",
+                        "listItems": [
+                            {
+                                "title": "Platform, geç kalınan bireysel oturumlar için İADE SUNMAZ",
+                                "description": ""
+                            },
+                            {
+                                "title": "Öğrenciler, geç kalma sorunlarını doğrudan öğretmenlerle çözmelidir",
+                                "description": ""
+                            },
+                            {
+                                "title": "Uygulama, öğretmenlerin dakikliğinden veya devamlılığından sorumlu değildir",
+                                "description": ""
+                            },
+                            {
+                                "title": "Tek seferlik gecikme",
+                                "description": "= İade uygunluğu yoktur"
+                            }
+                        ]
+                    },
+                    "constant-absence-consequences": {
+                        "title": "⚡ SÜREKLİ DEVAMSIZLIĞIN SONUÇLARI:",
+                        "label": "Öğretmen birden fazla oturumu habersiz kaçırırsa:",
+                        "listItems": [
+                            {
+                                "title": "Ödeme kesintisi",
+                                "description": "öğretmenin gelecekteki kazançlarından"
+                            },
+                            {
+                                "title": "İade, uygulama üzerinden işlenir",
+                                "description": "ilgili öğrencilere"
+                            },
+                            {
+                                "title": "Platform iadeyi kolaylaştırır",
+                                "description": "ancak para öğretmenden gelir"
+                            },
+                            {
+                                "title": "Hesap askıya alınması",
+                                "description": "tekrarlanan devamsızlıklarda"
+                            }
+                        ]
+                    },
+                    "commission-on-refunds": {
+                        "title": "💸 İADELERDE KOMİSYON:",
+                        "label": "⚠️ ÖNEMLİ: %20 komisyon her zaman gereklidir",
+                        "listItems": [
+                            {
+                                "title": "İade tutarı:",
+                                "description": "%80 öğrenciye iade edilir"
+                            },
+                            {
+                                "title": "Platform komisyonu:",
+                                "description": "%20 işlem için alıkonur"
+                            },
+                            {
+                                "title": "Öğretmenden toplam kesinti:",
+                                "description": "Oturum ücretinin %100'ü"
+                            },
+                            {
+                                "title": "Örnek:",
+                                "description": "25 £'luk oturum = öğrenciye 20 £ iade + 5 £ platform ücreti"
+                            }
+                        ]
+                    },
+                    "refund-process": {
+                        "title": "🔄 İADE SÜRECİ:",
+                        "listItems": [
+                            {
+                                "title": "Öğrenci raporlar",
+                                "description": "tekrarlanan kaçırılan oturumları"
+                            },
+                            {
+                                "title": "Platform soruşturur",
+                                "description": "oturum katılım kayıtlarını"
+                            },
+                            {
+                                "title": "Öğretmen hesabı borçlandırılır",
+                                "description": "oturumun tam tutarı kadar"
+                            },
+                            {
+                                "title": "Öğrenci iade alır",
+                                "description": "uygulama üzerinden (ücretin %80'i)"
+                            },
+                            {
+                                "title": "Platform komisyonu alıkoyar",
+                                "description": "(%20 işlem için)"
+                            }
+                        ]
+                    },
+                    "key-responsibility": {
+                        "title": "⚠️ ANAHTAR SORUMLULUK ⚠️",
+                        "description": "Öğretmenler, oturum iadelerinden %100 sorumludur. Platform komisyonu, iade edilen oturumlar için bile geçerlidir."
+                    }
+                }
+            ],
+            "ready-to-apply": {
+                "title": "📋 Başvurmaya hazır mısınız?",
+                "description": "DBS, nitelikler ve koruma sertifikaları ile başvuruyu tamamlayın",
+                "button-text": "🚀 Başvuru sürecini başlat"
+            },
+            "confirm": {
+                "title": "Başvurarak şunları onaylarsınız:",
+                "description": "%20 komisyon kesintisini anlama, GDPR uyumunu kabul etme, koruma standartlarına bağlılık, Gelişmiş DBS gerekliliğini kabul etme ve <highlight>TEMAS YASAĞI POLİTİKASINA KESİN UYUM</highlight> (iletişim bilgisi paylaşımı süresiz yasaklamaya yol açar)."
+            }
+        }
+    }
+}

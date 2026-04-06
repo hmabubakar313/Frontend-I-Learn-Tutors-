@@ -1,0 +1,11 @@
+{
+    "reading_title": "Okuma",
+    "topics": {
+        "history": "Tarih",
+        "learn": "Öğren",
+        "science": "Fen Bilimleri",
+        "maths": "Matematik"
+    },
+    "read_online": "Çevrimiçi Oku",
+    "practice": "Pratik Yap"
+}

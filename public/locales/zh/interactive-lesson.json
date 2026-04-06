@@ -1,0 +1,19 @@
+{
+    "title": "互动课程",
+    "lessons": {
+        "math_worksheet": "数学练习表",
+        "math_worksheet_label": "代数练习题",
+        "reading_materials": "阅读材料",
+        "reading_materials_label": "综合阅读文章",
+        "Chemistry_guide": "化学指南",
+        "Chemistry_guide_label": "化学概念解释",
+        "visual_learning": "视觉学习",
+        "visual_learning_label": "图表和信息图",
+        "science_labs": "科学实验室",
+        "science_labs_label": "虚拟实验",
+        "history": "历史",
+        "history_label": "世界历史概要",
+        "microbial_worksheets": "微生物练习表",
+        "microbial_worksheets_label": "微生物学练习"
+    }
+}

@@ -1,0 +1,1930 @@
+{
+    "nav-items": {
+        "home": "Home",
+        "my-plans": "I miei piani",
+        "donate": "Dona",
+        "assignments": "Compiti",
+        "worksheets": "Fogli di lavoro"
+    },
+    "button.free_trial": "Prova gratuita",
+    "button.sign_in": "Accedi",
+    "button.apply_as_tutor": "Candidati come tutor",
+    "hero": {
+        "subtitle": "Specialisti del curriculum britannico • Età 5-16",
+        "title": "Trasforma l'apprendimento per raggiungere <span>l'eccellenza</span>",
+        "description": "Unisciti a migliaia di studenti che raggiungono i loro obiettivi accademici con tutoraggio personalizzato e supporto intelligente all'apprendimento."
+    },
+    "mission-highlights": {
+        "title": "Supporto agli studenti vulnerabili in tutto il mondo",
+        "description": "Presso I Learn Tutor, crediamo che ogni bambino meriti un'istruzione di qualità — indipendentemente dal suo background. I nostri programmi collegano tutor appassionati con gli studenti che hanno più bisogno di supporto accademico.",
+        "education_for_all.title": "Istruzione per tutti",
+        "education_for_all.description": "Colmare le lacune attraverso l'accesso all'apprendimento online, assicurando che nessuno studente venga lasciato indietro indipendentemente dalla posizione o dalle circostanze.",
+        "community_impact.title": "Impatto sulla comunità",
+        "community_impact.description": "Collaborazione con ONG per responsabilizzare gli studenti svantaggiati e creare opportunità educative durature.",
+        "transparency.title": "Trasparenza",
+        "transparency.description": "Il 100% delle sponsorizzazioni va direttamente alle risorse di apprendimento, con piena responsabilità e aggiornamenti regolari."
+    },
+    "about": {
+        "title": "Informazioni su I Learn Tutor",
+        "description": "I Learn Tutor è stato fondato con la missione di ridefinire l'apprendimento per gli studenti di tutto il mondo. Attraverso la nostra piattaforma interattiva online, tutor certificati nel Regno Unito forniscono lezioni personalizzate, monitoraggio misurabile dei progressi e supporto accademico continuo.",
+        "qualified-tutors.title": "Tutor qualificati <br />",
+        "qualified-tutors.subtitle": "Educatori certificati nel Regno Unito",
+        "affordable-learning.title": "Apprendimento <br /> accessibile",
+        "affordable-learning.subtitle": "Prezzi accessibili per tutti",
+        "proven-outcomes.title": "Risultati <br /> comprovati",
+        "proven-outcomes.subtitle": "Successo misurabile degli studenti",
+        "continuous-support.title": "Supporto <br /> continuo",
+        "continuous-support.subtitle": "Sempre qui per aiutare"
+    },
+    "learning-journey": {
+        "title": "Tutto ciò di cui tuo figlio ha bisogno per eccellere",
+        "subtitle": "Strumenti e supporto completi per garantire il successo accademico in ogni fase del percorso di apprendimento.",
+        "expert-tutors.title": "Tutor esperti 1:1",
+        "expert-tutors.description": "Lezioni personalizzate progettate per le esigenze e il ritmo unici di ogni studente.",
+        "achievement-tracking.title": "Monitoraggio dei risultati",
+        "achievement-tracking.description": "Visualizza i progressi in tempo reale con analisi dettagliate e report.",
+        "video-sessions.title": "Sessioni video",
+        "video-sessions.description": "Lezioni interattive per una migliore comprensione e coinvolgimento.",
+        "flexible-scheduling.title": "Pianificazione flessibile",
+        "flexible-scheduling.description": "Impara al tuo ritmo e orario, adattando l'istruzione alla tua vita.",
+        "practice-resources.title": "Risorse di pratica",
+        "practice-resources.description": "Fogli di lavoro illimitati e materiali di pratica per fase chiave.",
+        "assessment-tools.title": "Strumenti di valutazione",
+        "assessment-tools.description": "Quiz regolari per valutare la crescita dell'apprendimento e la comprensione."
+    },
+    "national-curriculum": {
+        "title": "Allineato con il curriculum nazionale del Regno Unito",
+        "description": "La nostra piattaforma fornisce lezioni strutturate e allineate al curriculum per studenti dalla fase chiave 1 al GCSE — garantendo coerenza accademica e progressi.",
+        "key-stage-1.title": "Fase chiave 1",
+        "key-stage-1.description": "Inglese, matematica, scienze",
+        "key-stage-1.tag": "Età 05-07",
+        "key-stage-2.title": "Fase chiave 2",
+        "key-stage-2.description": "Materie fondamentali + Informatica",
+        "key-stage-2.tag": "Età 07-11",
+        "key-stage-3.title": "Fase chiave 3",
+        "key-stage-3.description": "Curriculum esteso",
+        "key-stage-3.tag": "Età 11-14",
+        "gcse.title": "GCSE",
+        "gcse.description": "Preparazione agli esami",
+        "gcse.tag": "Età 14-17"
+    },
+    "practice-sessions": {
+        "title": "Sessioni di pratica per fasi chiave e fogli di lavoro illimitati",
+        "description": "Supportare gli studenti passo dopo passo — sempre e ovunque.",
+        "button.learn-more": "Scopri di più",
+        "button.explore-learning": "Esplora il materiale didattico",
+        "key-stage-pratice.title": "Pratica per fasi chiave e prove d'esame passate",
+        "key-stage-pratice.description": "Accedi a materiali di pratica completi allineati con gli standard del curriculum britannico.",
+        "worksheets-library.title": "Biblioteca di fogli di lavoro con accesso al download",
+        "worksheets-library.description": "Scarica fogli di lavoro illimitati per esercitarti a tuo piacimento.",
+        "all-sessions.title": "Tutte le sessioni includono",
+        "real-tutors.title": "Tutor reali e accesso video",
+        "performance-feedback.title": "Report di feedback sulle prestazioni"
+    },
+    "education-summary": {
+        "title": "Aiuta gli studenti vulnerabili ad accedere a un'istruzione di qualità",
+        "description": "Ogni lezione che segui aiuta a finanziare programmi educativi per studenti svantaggiati in Africa e Asia. Insieme, possiamo creare pari opportunità di apprendimento per tutti.",
+        "button.donate": "Dona ora",
+        "button.subscribe": "Abbonati a Pro",
+        "direct-impact.title": "Impatto diretto sugli studenti",
+        "direct-impact.description": "Il 100% dei fondi va direttamente agli studenti bisognosi.",
+        "transparent.title": "Report trasparenti",
+        "transparent.description": "Aggiornamenti regolari sui progressi e i risultati degli studenti",
+        "measurable.title": "Risultati misurabili",
+        "measurable.description": "Traccia l'impatto reale del tuo contributo"
+    },
+    "feedback": {
+        "title": "Cosa dicono i genitori",
+        "description": "Feedback reali da famiglie di tutto il mondo."
+    },
+    "faq": {
+        "title": "FAQ",
+        "description": "Trova le risposte alle domande comuni sulla nostra piattaforma e su come funziona.",
+        "categories": [
+            {
+                "title": "Domande generali",
+                "items": [
+                    {
+                        "question": "Cos'è I Learn Tutors?",
+                        "answer": "I Learn Tutors è una piattaforma di apprendimento digitale avanzata progettata per supportare gli studenti attraverso tutor basati su IA, fogli di lavoro interattivi, apprendimento gamificato, quiz, assistenza IA guidata, aule VR e sessioni di tutoraggio individuali. La nostra missione è rendere l'istruzione di alta qualità accessibile, coinvolgente e personalizzata per ogni studente."
+                    },
+                    {
+                        "question": "Chi può usare I Learn Tutors?",
+                        "answer": "I Learn Tutors è progettato per studenti di tutte le età e livelli di apprendimento, specialmente quelli che studiano secondo il curriculum britannico (KS1, KS2, KS3, GCSE). La piattaforma supporta sia gli studenti indipendenti che quelli che desiderano un tutoraggio guidato."
+                    },
+                    {
+                        "question": "Quale curriculum segue la piattaforma?",
+                        "answer": "La nostra struttura di apprendimento primaria segue il curriculum britannico, incluso: <ul><li>KS1</li><li>KS2</li><li>KS3</li><li>GCSE</li></ul> Tuttavia, i nostri tutor IA possono adattare le spiegazioni a diversi stili di apprendimento e studenti internazionali."
+                    },
+                    {
+                        "question": "I Learn Tutors è disponibile in tutto il mondo?",
+                        "answer": "Sì. Studenti da qualsiasi parte del mondo possono utilizzare I Learn Tutors purché abbiano una connessione Internet."
+                    }
+                ]
+            },
+            {
+                "title": "Tutor IA e IA guidata",
+                "items": [
+                    {
+                        "question": "Cosa sono i tutor IA?",
+                        "answer": "I tutor IA sono assistenti intelligenti progettati per aiutare gli studenti a comprendere i concetti, risolvere problemi e guidarli attraverso gli esercizi in tempo reale.<br />Possono:<ul><li>Spiegare concetti</li><li>Fornire suggerimenti</li><li>Controllare le risposte</li><li>Aiutare con i compiti</li><li>Rispondere a domande accademiche</li></ul>"
+                    },
+                    {
+                        "question": "Cos'è l'IA guidata?",
+                        "answer": "L'IA guidata è una modalità di apprendimento speciale in cui l'IA non si limita a fornire risposte, ma:<ul><li>Fornisce una guida passo dopo passo</li><li>Dà suggerimenti</li><li>Incoraggia il pensiero</li><li>Aiuta gli studenti a raggiungere la soluzione da soli</li></ul> Questo approccio promuove una vera comprensione piuttosto che la memorizzazione."
+                    },
+                    {
+                        "question": "L'IA può risolvere completamente i miei compiti?",
+                        "answer": "A seconda della modalità selezionata: <ul><li>Modalità suggerimento – fornisce solo suggerimenti</li><li>Modalità guidata passo-passo – spiega i passaggi ma si ferma prima della risposta finale</li><li>Modalità apprendimento – insegna il concetto</li><li>Modalità spiegazione – fornisce una spiegazione completa</li></ul> Insegnanti o genitori possono scegliere la modalità preferita."
+                    },
+                    {
+                        "question": "L'IA supporta più lingue?",
+                        "answer": "Sì. Gli studenti possono comunicare con l'IA in più lingue e le risposte possono essere fornite nella lingua preferita dello studente."
+                    }
+                ]
+            },
+            {
+                "title": "Fogli di lavoro, quiz e compiti",
+                "items": [
+                    {
+                        "question": "Cosa sono i fogli di lavoro sulla piattaforma?",
+                        "answer": "I fogli di lavoro sono esercizi di pratica interattivi progettati per rafforzare l'apprendimento in materie come:<ul><li>Matematica</li><li>Inglese</li><li>Scienze</li></ul> Aiutano gli studenti a praticare i concetti insegnati nelle lezioni."
+                    },
+                    {
+                        "question": "I fogli di lavoro vengono valutati automaticamente?",
+                        "answer": "Sì. Molti fogli di lavoro includono valutazione automatica e feedback, consentendo agli studenti di comprendere immediatamente gli errori e migliorare."
+                    },
+                    {
+                        "question": "Gli insegnanti possono assegnare fogli di lavoro?",
+                        "answer": "Sì. I tutor possono assegnare fogli di lavoro agli studenti, monitorare i loro progressi e rivedere le prestazioni."
+                    },
+                    {
+                        "question": "Quali tipi di quiz sono disponibili?",
+                        "answer": "La piattaforma fornisce:<ul><li>Quiz di pratica</li><li>Quiz a tempo</li><li>Valutazioni in stile esame</li><li>Quiz gamificati</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "Gamification e giochi educativi",
+                "items": [
+                    {
+                        "question": "Perché la piattaforma include giochi educativi?",
+                        "answer": "La gamification aiuta gli studenti a rimanere motivati e migliora il coinvolgimento. I giochi educativi rafforzano l'apprendimento attraverso sfide divertenti e interattive."
+                    },
+                    {
+                        "question": "Quali tipi di giochi educativi sono disponibili?",
+                        "answer": "Gli esempi includono:<ul><li>Math Ninja</li><li>Fraction Forge</li><li>Algebra Arena</li><li>Sfide di ragionamento logico</li><li>Avventure di problem-solving</li></ul> Questi giochi sono progettati per rafforzare le competenze matematiche, logiche e analitiche."
+                    }
+                ]
+            },
+            {
+                "title": "Aule VR e apprendimento immersivo",
+                "items": [
+                    {
+                        "question": "Cosa sono le aule VR?",
+                        "answer": "Le aule VR simulano un ambiente scolastico reale in uno spazio virtuale, dove gli studenti possono interagire con insegnanti, compagni di classe e contenuti educativi. <br />Le funzionalità includono:<ul><li>Banchi e lavagne virtuali</li><li>Lezioni interattive</li><li>Simulazioni di laboratorio</li><li>Discussioni dal vivo</li><li>Lezioni registrate</li></ul>"
+                    },
+                    {
+                        "question": "Gli studenti possono interagire tra loro nelle aule VR?",
+                        "answer": "Sì. Gli studenti possono comunicare e collaborare proprio come in un ambiente scolastico reale."
+                    },
+                    {
+                        "question": "Tutor reali insegneranno nelle aule VR?",
+                        "answer": "Sì. Inizialmente, le lezioni possono includere sessioni guidate da IA o registrate, ma anche tutor dal vivo condurranno sessioni nelle aule VR."
+                    }
+                ]
+            },
+            {
+                "title": "Accessibilità e supporto per studenti speciali",
+                "items": [
+                    {
+                        "question": "I Learn Tutors supporta gli studenti con disabilità?",
+                        "answer": "Sì. L'accessibilità è un principio fondamentale della nostra piattaforma.<br />Supportiamo studenti con:<ul><li>ADHD</li><li>Disabilità visive</li><li>Disabilità uditive</li><li>Difficoltà di apprendimento</li></ul>"
+                    },
+                    {
+                        "question": "Come supportate gli studenti con disabilità visive?",
+                        "answer": "Le funzionalità includono:<ul><li>Compatibilità con lettori di schermo</li><li>Assistenza IA per l'accessibilità</li><li>Spiegazioni di apprendimento semplificate</li><li>Interazione vocale</li><li>Apprendimento basato sull'audio</li></ul> Stiamo anche lavorando per la compatibilità con dispositivi Braille e tecnologie assistive."
+                    },
+                    {
+                        "question": "Come supportate gli studenti con ADHD?",
+                        "answer": "La piattaforma include:<ul><li>Apprendimento gamificato</li><li>Lezioni interattive brevi</li><li>Coinvolgimento visivo</li><li>Spiegazioni IA guidate</li><li>Design dell'interfaccia favorevole alla concentrazione</li></ul>"
+                    },
+                    {
+                        "question": "Come supportate gli studenti sordi?",
+                        "answer": "Le funzionalità includono:<ul><li>Comunicazione IA basata su testo</li><li>Materiali di apprendimento visivi</li><li>Video sottotitolati</li><li>Diagrammi interattivi</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "Tutoraggio individuale",
+                "items": [
+                    {
+                        "question": "Gli studenti possono avere sessioni di tutoraggio private?",
+                        "answer": "Sì. Gli studenti possono prenotare sessioni individuali con tutor per un apprendimento personalizzato."
+                    },
+                    {
+                        "question": "Quali materie sono disponibili per il tutoraggio?",
+                        "answer": "Il tutoraggio è disponibile per: <ul><li>Matematica</li><li>Inglese</li><li>Scienze</li><li>Altre materie a seconda della disponibilità dei tutor</li></ul>"
+                    },
+                    {
+                        "question": "I tutor sono qualificati?",
+                        "answer": "Tutti i tutor sono accuratamente valutati per garantire che soddisfino gli standard della nostra piattaforma."
+                    }
+                ]
+            },
+            {
+                "title": "Monitoraggio dei progressi e report",
+                "items": [
+                    {
+                        "question": "I genitori possono monitorare i progressi dei loro figli?",
+                        "answer": "Sì. La piattaforma fornisce approfondimenti dettagliati tra cui: <ul><li>Progressi nell'apprendimento</li><li>Prestazioni nei quiz</li><li>Completamento dei fogli di lavoro</li><li>Sviluppo delle competenze</li></ul>"
+                    },
+                    {
+                        "question": "Gli studenti ricevono report?",
+                        "answer": "Sì. Gli studenti ricevono report di progresso che aiutano a identificare i punti di forza e le aree che necessitano di miglioramento."
+                    }
+                ]
+            },
+            {
+                "title": "Funzionalità di comunicazione",
+                "items": [
+                    {
+                        "question": "Gli studenti possono comunicare con i tutor?",
+                        "answer": "Sì. Gli studenti possono comunicare con i tutor tramite:<ul><li>Chat</li><li>Sessioni video</li><li>Discussioni in aula</li></ul>"
+                    },
+                    {
+                        "question": "Gli studenti possono collaborare con altri studenti?",
+                        "answer": "Sì. La collaborazione è possibile attraverso: aule VR, gruppi di studio, attività interattive."
+                    }
+                ]
+            },
+            {
+                "title": "Privacy e sicurezza",
+                "items": [
+                    {
+                        "question": "I dati degli studenti sono sicuri?",
+                        "answer": "Sì. Diamo priorità alla sicurezza dei dati e utilizziamo tecnologie moderne per proteggere le informazioni degli utenti."
+                    },
+                    {
+                        "question": "Le chat e le sessioni sono monitorate?",
+                        "answer": "Per garantire un ambiente di apprendimento sicuro, alcune attività possono essere monitorate o moderate secondo le politiche della piattaforma."
+                    }
+                ]
+            },
+            {
+                "title": "Prezzi e piani",
+                "items": [
+                    {
+                        "question": "Sono disponibili funzionalità gratuite?",
+                        "answer": "Sì. Alcune funzionalità come fogli di lavoro limitati, accesso all'IA e strumenti di apprendimento possono essere disponibili nel piano gratuito."
+                    },
+                    {
+                        "question": "Quali sono i piani a pagamento?",
+                        "answer": "I piani a pagamento forniscono un accesso esteso tra cui: <ul><li>Tutoraggio IA esteso</li><li>Più fogli di lavoro e quiz</li><li>Funzionalità di gamification</li><li>Aule VR</li><li>Sessioni di tutoraggio privato</li><li>Analisi dell'apprendimento</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "Politica delle tariffe eque per i tutor",
+                "items": [
+                    {
+                        "question": "Cos'è la politica delle tariffe eque?",
+                        "answer": "La nostra politica delle tariffe eque garantisce che i tutor ricevano un compenso equo in base alla loro esperienza, competenza nella materia e domanda degli studenti.<br />Questa politica mira a:<ul><li>Mantenere un tutoraggio di alta qualità</li><li>Garantire un pagamento equo agli educatori</li><li>Fornire opzioni di apprendimento accessibili per gli studenti</li></ul>"
+                    }
+                ]
+            },
+            {
+                "title": "In cosa è diverso I Learn Tutors?",
+                "description": "I Learn Tutors combina diverse tecnologie avanzate in un unico ecosistema di apprendimento: <ul><li>Tutor basati su IA</li><li>Apprendimento IA guidato</li><li>Fogli di lavoro interattivi</li><li>Istruzione gamificata</li><li>Aule VR</li><li>Tutoraggio personalizzato</li><li>Supporto all'accessibilità</li><li>Ambiente di apprendimento digitale globale</li></ul> Il nostro obiettivo è creare un'esperienza scolastica digitale completa che si adatti alle esigenze di apprendimento di ogni studente."
+            },
+            {
+                "title": "Supporto tecnico",
+                "items": [
+                    {
+                        "question": "Cosa succede se riscontro problemi tecnici?",
+                        "answer": "Se incontri problemi durante l'utilizzo della piattaforma, contatta il nostro team di supporto tramite la sezione di aiuto della piattaforma."
+                    }
+                ]
+            },
+            {
+                "title": "Contatti",
+                "items": [
+                    {
+                        "question": "Come posso contattare I Learn Tutors?",
+                        "answer": "Puoi contattarci tramite la sezione contatti della piattaforma o tramite i canali di supporto ufficiali."
+                    }
+                ]
+            },
+            {
+                "title": "Avviso legale e di proprietà",
+                "description": "2025 I Learn Tutors. Tutti i diritti riservati. | Registrato in Inghilterra e Galles <br /><br />VLearn Tutors® Besiny's World of Adventures® <br /><br />Avviso completo di proprietà e diritti: Tutti i contenuti, personaggi, nomi, loghi, video, animazioni, canzoni, materiali didattici e risorse digitali sono di proprietà esclusiva di I Learn Tutors® e Besiny's World of Adventures®. Tutti i personaggi associati sono creati e posseduti dal fondatore.<br /><br />L'uso, la riproduzione, la distribuzione o l'imitazione non autorizzati sono severamente vietati."
+            }
+        ]
+    },
+    "children-learning": {
+        "title": "Pronto a trasformare l'apprendimento di tuo figlio?",
+        "description": "Unisciti a migliaia di genitori e studenti che beneficiano di tutoraggio esperto, lezioni strutturate e supporto globale.",
+        "button.start-trial": "Inizia la prova",
+        "button.talk-advisor": "Parla con un consulente",
+        "subscription.label": "Nessuna carta di credito richiesta • Cancella in qualsiasi momento • Prova gratuita di 7 giorni"
+    },
+    "contact-form": {
+        "title": "Parla con un consulente",
+        "description": "Il nostro team è qui per aiutarti a trovare le migliori soluzioni di apprendimento per tuo figlio. Compila il modulo qui sotto e ti risponderemo entro 24 ore.",
+        "full-name.label": "Nome completo",
+        "full-name.placeholder": "Inserisci il tuo nome completo",
+        "email.label": "Indirizzo email",
+        "email.placeholder": "Inserisci il tuo indirizzo email",
+        "message.label": "Messaggio",
+        "message.placeholder": "Inserisci il tuo messaggio",
+        "message.required": "Il messaggio è obbligatorio",
+        "message.too-short": "Il messaggio deve contenere almeno 10 caratteri",
+        "button.send": "Invia",
+        "button.cancel": "Annulla",
+        "success": "Il tuo messaggio è stato inviato con successo! Ti risponderemo entro 24 ore.",
+        "error": "Si è verificato un errore durante l'invio del messaggio. Riprova più tardi."
+    },
+    "footer": {
+        "description": "Responsabilizzare gli studenti di tutto il mondo con un'istruzione di qualità e un tutoraggio esperto.",
+        "copyright.label": "I Learn Tutors® Besiny's World of Adventures® Avviso completo di proprietà e diritti: Tutti i contenuti, personaggi, nomi, loghi, video, animazioni, canzoni, materiali didattici e risorse digitali sono di proprietà esclusiva di I Learn Tutors® e Besiny's World of Adventures®. Tutti i personaggi associati sono creati e posseduti dal fondatore. L'uso, la riproduzione, la distribuzione o l'imitazione non autorizzati sono severamente vietati. © I Learn Tutors® | © Besiny's World of Adventures® Tutti i diritti riservati.",
+        "platform": {
+            "title": "Piattaforma",
+            "find_expert_tutors": "Trova tutor",
+            "ai_assistant": "Assistente IA",
+            "study_materials": "Materiali di studio",
+            "practice_tests": "Test di pratica"
+        },
+        "support": {
+            "title": "Supporto",
+            "safety": "Sicurezza",
+            "community": "Comunità",
+            "quality_standards": "Standard di qualità",
+            "partnerships": "Collaborazioni"
+        },
+        "quick-links": {
+            "title": "Link rapidi",
+            "home": "Home",
+            "about": "Chi siamo",
+            "curriculum": "Curriculum",
+            "contact": "Contatti",
+            "work_with_us": "Lavora con noi"
+        },
+        "legal-and-policies": {
+            "title": "legale e politiche",
+            "safeguarding_policy": "Politica di salvaguardia",
+            "gdpr_privacy_policy": "Politica sulla privacy GDPR",
+            "refund_policy": "Politica di rimborso",
+            "terms_and_conditions": "Termini e condizioni"
+        },
+        "resources": {
+            "title": "Risorse",
+            "faqs": "FAQ",
+            "blog": "Politica sulla privacy",
+            "support": "Termini di servizio",
+            "help_center": "Centro assistenza"
+        },
+        "contact-info": {
+            "title": "Informazioni di contatto"
+        },
+        "about-i-learn-tutor": {
+            "title": "Informazioni su I Learn Tutors",
+            "sections": [
+                {
+                    "title": "🎓 Trasformare l'istruzione attraverso l'innovazione:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "La nostra missione -",
+                            "description": "I Learn Tutors è dedicata a liberare il potenziale intellettuale di ogni studente e a coltivare la prossima generazione di innovatori, imprenditori e successi accademici."
+                        },
+                        {
+                            "title": "Fondazione -",
+                            "description": "2025 - Costruita da educatori, per educatori e studenti"
+                        },
+                        {
+                            "title": "Visione -",
+                            "description": "Creare un mondo in cui un'istruzione di qualità sia accessibile a tutti, indipendentemente dalla posizione o dal background"
+                        },
+                        {
+                            "title": "Valori -",
+                            "description": "Eccellenza, innovazione, inclusività, sicurezza e successo degli studenti"
+                        },
+                        {
+                            "title": "Portata globale -",
+                            "description": "Attualmente al servizio di studenti nel Regno Unito e in Marocco (Fez), con piani di espansione a Gaza, Africa e altre regioni dove il supporto educativo è criticamente necessario"
+                        },
+                        {
+                            "title": "Missione internazionale -",
+                            "description": "I nostri tutor dal vivo stanno facendo la differenza in tutto il mondo, cambiando vite per creare la prossima generazione di leader e imprenditori"
+                        }
+                    ]
+                },
+                {
+                    "title": "✨ Cosa ci rende diversi",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Combiniamo il tutoraggio esperto in tempo reale con la tecnologia IA all'avanguardia, protocolli di salvaguardia avanzati e un genuino impegno per il successo degli studenti."
+                },
+                {
+                    "title": "🌍 Il nostro impatto",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#854D0E",
+                    "borderColor": "#EAB308",
+                    "description": "L'85% degli studenti migliora di almeno un livello di voto entro 6 mesi. Oltre 500+ studenti supportati con 50+ tutor esperti verificati."
+                }
+            ]
+        },
+        "contact-information": {
+            "title": "Informazioni di contatto",
+            "sections": [
+                {
+                    "title": "📧 Mettiti in contatto:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Ufficio principale -",
+                            "description": "I Learn Tutors Education Ltd, Londra, Regno Unito"
+                        },
+                        {
+                            "title": "Richiedi informazioni generali -",
+                            "description": "info@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Richiedi informazioni sulle collaborazioni -",
+                            "description": "partnerships@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Media e stampa -",
+                            "description": "press@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Carriere -",
+                            "description": "- Carica CV tramite il link \"Lavora con noi\""
+                        }
+                    ]
+                },
+                {
+                    "title": "🕒 Orari di ufficio",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Supporto disponibile dal lunedì al sabato. Tutoraggio disponibile 7 giorni su 7 tramite il calendario di prenotazione."
+                }
+            ]
+        },
+        "help-center": {
+            "title": "Supporto e assistenza completi",
+            "sections": [
+                {
+                    "title": "📞 Ottieni aiuto quando ne hai bisogno:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Supporto tecnico -",
+                            "description": "tech@ilearn-tutor.com - Problemi della piattaforma, problemi di accesso"
+                        },
+                        {
+                            "title": "Supporto generale -",
+                            "description": "support@ilearn-tutor.com - Assistenza account, richieste generali"
+                        },
+                        {
+                            "title": "Supporto fatturazione -",
+                            "description": "billing@ilearn-tutor.com - Domande sui pagamenti, politiche di rimborso"
+                        },
+                        {
+                            "title": "Team legale -",
+                            "description": "legal@ilearn-tutor.com - Termini di servizio, contratti"
+                        },
+                        {
+                            "title": "Supporto di emergenza -",
+                            "description": "safeguarding@ilearn-tutor.com - Disponibile 24/7"
+                        }
+                    ]
+                },
+                {
+                    "title": "⚡ Tempi di risposta",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Problemi tecnici: 12 ore | Richieste generali: 24 ore | Emergenza: Immediato"
+                }
+            ]
+        },
+        "find-expert-tutors": {
+            "title": "Trova tutor esperti",
+            "sections": [
+                {
+                    "title": "🔍 Come trovare il tutor perfetto:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Cerca per materia",
+                            "description": "Filtra i tutor per matematica, inglese, scienze e altro"
+                        },
+                        {
+                            "title": "Seleziona la fase chiave",
+                            "description": "Scegli tutor esperti con il livello di tuo figlio (KS1-4, A-Levels)"
+                        },
+                        {
+                            "title": "Controlla le credenziali",
+                            "description": "Tutti i tutor sono controllati con Enhanced DBS e hanno qualifiche verificate"
+                        },
+                        {
+                            "title": "Leggi le recensioni",
+                            "description": "Vedi valutazioni e feedback di altri studenti e genitori"
+                        },
+                        {
+                            "title": "Prenota una sessione di prova",
+                            "description": "Inizia con una sessione di prova da £5 per assicurarti che sia adatto"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚀 Funzionalità gratuite",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Candidati tramite il nostro modulo online completo con invio obbligatorio delle qualifiche e verifica di salvaguardia."
+                }
+            ]
+        },
+        "ai-assistant": {
+            "title": "Assistente all'apprendimento IA 24/7",
+            "sections": [
+                {
+                    "title": "🤖 Capacità dell'assistente IA:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Aiuto compiti",
+                            "description": "Spiegazioni passo dopo passo per problemi di matematica, scienze e inglese"
+                        },
+                        {
+                            "title": "Chiarimento dei concetti",
+                            "description": "Risposte immediate alle domande sul curriculum in inglese britannico"
+                        },
+                        {
+                            "title": "Pianificazione dello studio",
+                            "description": "Programmi di revisione personalizzati in base alle date degli esami"
+                        },
+                        {
+                            "title": "Domande di pratica",
+                            "description": "Genera problemi di pratica illimitati per qualsiasi argomento"
+                        },
+                        {
+                            "title": "Supporto linguistico",
+                            "description": "Disponibile in 15 lingue per studenti internazionali"
+                        }
+                    ]
+                },
+                {
+                    "title": "🕒 Sempre disponibile",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Accesso 24/7, nessuna pianificazione richiesta, risposte immediate per domande urgenti sui compiti"
+                }
+            ]
+        },
+        "study-materials": {
+            "title": "Risorse di studio complete",
+            "sections": [
+                {
+                    "title": "📚 Materiali di studio disponibili:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Fogli di lavoro interattivi",
+                            "description": "Esercizi allineati al curriculum con valutazione automatica"
+                        },
+                        {
+                            "title": "Lezioni video",
+                            "description": "Registrazioni professionali che coprono argomenti chiave"
+                        },
+                        {
+                            "title": "Guide di revisione",
+                            "description": "Sintesi concise per la preparazione agli esami"
+                        },
+                        {
+                            "title": "Prove d'esame passate",
+                            "description": "Prove d'esame GCSE e A-Level passate con schemi di valutazione"
+                        },
+                        {
+                            "title": "Guide per materia",
+                            "description": "Copertura completa da KS1 a A-Level"
+                        }
+                    ]
+                },
+                {
+                    "title": "🧩 Tutte le materie coperte",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Matematica, inglese, scienze, lingue, materie umanistiche e altro"
+                }
+            ]
+        },
+        "practice-tests": {
+            "title": "Test di pratica e valutazioni",
+            "sections": [
+                {
+                    "title": "📝 Strumenti di preparazione agli esami:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Esami simulati",
+                            "description": "Test a tempo che simulano le condizioni reali dell'esame"
+                        },
+                        {
+                            "title": "Test per argomento",
+                            "description": "Valutazioni mirate su aree specifiche del curriculum"
+                        },
+                        {
+                            "title": "Monitoraggio dei progressi",
+                            "description": "Analisi dettagliate che mostrano punti di forza e aree di miglioramento"
+                        },
+                        {
+                            "title": "Feedback immediato",
+                            "description": "Risultati immediati con spiegazioni per risposte errate"
+                        },
+                        {
+                            "title": "Test adattivo",
+                            "description": "La difficoltà si adatta in base alle prestazioni dello studente"
+                        }
+                    ]
+                },
+                {
+                    "title": "🧪 Pronto per l'esame",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "description": "Preparati con fiducia per SAT, GCSE, A-Level ed esami di ammissione"
+                }
+            ]
+        },
+        "safety": {
+            "title": "Protocolli di sicurezza degli studenti",
+            "sections": [
+                {
+                    "title": "🛡️ La sicurezza di tuo figlio è la nostra priorità:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Controlli Enhanced DBS",
+                            "description": "Tutti i tutor sono sottoposti a controlli approfonditi dei precedenti"
+                        },
+                        {
+                            "title": "Monitoraggio delle sessioni",
+                            "description": "Tutte le sessioni video sono registrate per motivi di sicurezza"
+                        },
+                        {
+                            "title": "Formazione sulla salvaguardia",
+                            "description": "Ogni tutor completa una formazione obbligatoria sulla protezione dei minori"
+                        },
+                        {
+                            "title": "Piattaforma sicura",
+                            "description": "Crittografia end-to-end per tutte le comunicazioni"
+                        },
+                        {
+                            "title": "Segnalazione incidenti",
+                            "description": "Sistema di segnalazione 24/7 per qualsiasi preoccupazione"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 Contatto di emergenza",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Per preoccupazioni immediate di salvaguardia, contatta safeguarding@ilearn-tutor.com o chiama il 999"
+                }
+            ]
+        },
+        "community": {
+            "title": "Linee guida della comunità di apprendimento",
+            "sections": [
+                {
+                    "title": "👥 Costruire un ambiente di apprendimento positivo:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Rispetto e inclusione -",
+                            "description": "Accogliamo studenti di ogni provenienza e cultura"
+                        },
+                        {
+                            "title": "Eccellenza accademica -",
+                            "description": "Incoraggiare una mentalità di crescita e il miglioramento continuo"
+                        },
+                        {
+                            "title": "Supporto tra pari -",
+                            "description": "Gli studenti possono formare gruppi di studio e sessioni di apprendimento collaborativo"
+                        },
+                        {
+                            "title": "Celebrazione culturale -",
+                            "description": "15 opzioni di supporto linguistico per studenti internazionali"
+                        },
+                        {
+                            "title": "Focus sull'innovazione -",
+                            "description": "Preparare gli studenti al successo imprenditoriale - creare i leader e gli imprenditori di domani"
+                        },
+                        {
+                            "title": "Missione globale -",
+                            "description": "Attualmente attivo in Marocco (Fez), in espansione a Gaza, Africa e altri paesi disagiati dove i nostri tutor dal vivo possono trasformare vite"
+                        }
+                    ]
+                },
+                {
+                    "title": "🤝 Valori della comunità",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Eccellenza, inclusività, crescita, innovazione e rispetto reciproco"
+                },
+                {
+                    "title": "🌍 Impatto globale",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "Dalle aule del Regno Unito alle comunità del Marocco (Fez), e presto Gaza e Africa - i nostri tutor dal vivo stanno cambiando vite a livello globale per sviluppare la prossima generazione di leader e imprenditori."
+                }
+            ]
+        },
+        "quality-standards": {
+            "title": "Standard di qualità e accreditamento",
+            "sections": [
+                {
+                    "title": "⭐ Mantenere l'eccellenza nell'istruzione:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Standard dei tutor -",
+                            "description": "Tutti i tutor possiedono qualifiche pertinenti e sono sottoposti a controlli rigorosi, inclusi i controlli Enhanced DBS"
+                        },
+                        {
+                            "title": "Allineamento del curriculum -",
+                            "description": "Tutti i contenuti seguono le linee guida ufficiali del curriculum britannico dalla fase chiave 1 agli A-Level"
+                        },
+                        {
+                            "title": "Conformità alla sicurezza -",
+                            "description": "Piena aderenza alle normative britanniche di salvaguardia e alla protezione dei dati GDPR"
+                        },
+                        {
+                            "title": "Garanzia di qualità -",
+                            "description": "Monitoraggio regolare delle sessioni, raccolta di feedback e processi di miglioramento continuo"
+                        },
+                        {
+                            "title": "Standard accademici -",
+                            "description": "Erogazione coerente di contenuti educativi e valutazioni di alta qualità"
+                        }
+                    ]
+                },
+                {
+                    "title": "📜 Certificazioni",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Registrato ICO (ZB908996), Verified Enhanced DBS, Conforme al curriculum britannico, Sicurezza dei pagamenti PCI DSS"
+                },
+                {
+                    "title": "📈 Miglioramento continuo",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "Rivediamo e aggiorniamo regolarmente le nostre pratiche in base al feedback degli studenti, alla ricerca educativa e alle migliori pratiche del settore."
+                }
+            ]
+        },
+        "partnerships": {
+            "title": "Opportunità di collaborazione",
+            "sections": [
+                {
+                    "title": "🤝 Unisciti alla nostra rete educativa:",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "listItems": [
+                        {
+                            "title": "Collaborazioni scolastiche",
+                            "description": "Collabora con I Learn Tutors per fornire supporto aggiuntivo ai tuoi studenti"
+                        },
+                        {
+                            "title": "Organizzazioni educative",
+                            "description": "Collabora con noi per espandere le opportunità e le risorse di apprendimento"
+                        },
+                        {
+                            "title": "Partner tecnologici",
+                            "description": "Integra strumenti e piattaforme educativi innovativi"
+                        },
+                        {
+                            "title": "Creatori di contenuti",
+                            "description": "Sviluppa materiali e risorse allineati al curriculum"
+                        },
+                        {
+                            "title": "Collaborazioni aziendali",
+                            "description": "Sponsorizza borse di studio per studenti e iniziative educative"
+                        }
+                    ]
+                },
+                {
+                    "title": "🎁 Benefici della collaborazione",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "description": "Portata ampliata, competenze condivise, migliori risultati per gli studenti, opportunità di crescita reciproca"
+                },
+                {
+                    "title": "🚀 Inizia",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "description": "Contatta il nostro team di collaborazioni all'indirizzo partnerships@ilearn-tutor.com per esplorare le opportunità di collaborazione"
+                }
+            ]
+        },
+        "safeguarding-policy": {
+            "title": "Politica di salvaguardia",
+            "description": "I Learn Tutors si impegna a salvaguardare e promuovere il benessere di tutti i bambini e giovani. Riconosciamo che tutti i bambini, indipendentemente da età, disabilità, genere, eredità razziale, credo religioso, orientamento sessuale o identità, hanno diritto alla protezione dagli abusi.",
+            "sections": [
+                {
+                    "title": "🛡️ Candidatura e requisiti dei tutor",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "I Learn Tutors si impegna a salvaguardare e promuovere il benessere di tutti i bambini e giovani. Riconosciamo che tutti i bambini, indipendentemente da età, disabilità, genere, eredità razziale, credo religioso, orientamento sessuale o identità, hanno diritto alla protezione dagli abusi."
+                },
+                {
+                    "title": "🔍 Misure di salvaguardia",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "title": "Controlli Enhanced DBS",
+                            "description": "per tutti i tutor e il personale"
+                        },
+                        {
+                            "title": "Salvaguardia obbligatoria",
+                            "description": "formazione per tutto il personale"
+                        },
+                        {
+                            "title": "Monitoraggio regolare",
+                            "description": "di tutte le sessioni di tutoraggio"
+                        },
+                        {
+                            "title": "Registrazione sicura",
+                            "description": "di tutte le interazioni video"
+                        },
+                        {
+                            "title": "Procedure di segnalazione",
+                            "description": "chiare per le preoccupazioni"
+                        },
+                        {
+                            "title": "Revisione regolare",
+                            "description": "delle politiche di salvaguardia"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 Segnalare preoccupazioni",
+                    "description": "Se hai dubbi sulla salvaguardia, contattaci immediatamente:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "title": "Emergenza:",
+                            "description": "Chiama il 999"
+                        },
+                        {
+                            "title": "Team di salvaguardia:",
+                            "description": "safeguarding@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Linea diretta 24/7:",
+                            "description": "Disponibile tramite messaggistica della piattaforma"
+                        },
+                        {
+                            "title": "Linea di assistenza NSPCC:",
+                            "description": "0808 800 5000"
+                        }
+                    ]
+                },
+                {
+                    "title": "👥 Protezione dei minori",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "Supervisione genitore/tutore",
+                            "description": "incoraggiata"
+                        },
+                        {
+                            "title": "Contenuti adatti all'età",
+                            "description": "e comunicazione"
+                        },
+                        {
+                            "title": "Limiti professionali",
+                            "description": "mantenuti in ogni momento"
+                        },
+                        {
+                            "title": "Tolleranza zero",
+                            "description": "per comportamenti inappropriati"
+                        },
+                        {
+                            "title": "Sistema di segnalazione",
+                            "description": "incidenti 24/7"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "description": "<strong>Riferimento del documento:</strong> MMSG-001 | <strong>Ultimo aggiornamento:</strong> Gennaio 2025 | <strong>Prossima revisione:</strong> Gennaio 2026 Questa politica è in linea con le linee guida del governo del Regno Unito e segue le migliori pratiche raccomandate da NSPCC e dalle collaborazioni locali per la salvaguardia."
+                }
+            ]
+        },
+        "gdpr-privacy-policy": {
+            "title": "Politica sulla privacy GDPR",
+            "sections": [
+                {
+                    "title": "🔒 Impegno per la protezione dei dati",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "I Learn Tutors si impegna a proteggere i tuoi dati personali e a rispettare la tua privacy in conformità con il Regolamento generale sulla protezione dei dati (GDPR) e il Data Protection Act 2018 del Regno Unito."
+                },
+                {
+                    "title": "📊 Quali dati raccogliamo:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "personal-information": {
+                        "title": "Informazioni personali:",
+                        "listItems": [
+                            {
+                                "description": "Nome, indirizzo email, numero di telefono."
+                            },
+                            {
+                                "description": "Età e livello di istruzione."
+                            },
+                            {
+                                "description": "Informazioni di pagamento e fatturazione."
+                            },
+                            {
+                                "description": "Preferenze di comunicazione."
+                            }
+                        ]
+                    },
+                    "educational-data": {
+                        "title": "Dati educativi:",
+                        "listItems": [
+                            {
+                                "description": "Progressi e prestazioni accademiche."
+                            },
+                            {
+                                "description": "Obiettivi e traguardi di apprendimento."
+                            },
+                            {
+                                "description": "Registrazioni delle sessioni per la salvaguardia."
+                            },
+                            {
+                                "description": "Comunicazione con i tutor."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "title": "🔐 Come proteggiamo i tuoi dati:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "Crittografia end-to-end per tutte le comunicazioni."
+                        },
+                        {
+                            "description": "Centri dati sicuri nel Regno Unito con certificazione ISO 27001."
+                        },
+                        {
+                            "description": "Audit di sicurezza regolari e test di penetrazione."
+                        },
+                        {
+                            "description": "Formazione del personale sulle migliori pratiche di protezione dei dati."
+                        },
+                        {
+                            "description": "Accesso limitato solo su base necessaria."
+                        }
+                    ]
+                },
+                {
+                    "title": "⚖️ I tuoi diritti ai sensi del GDPR:",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "Diritto di accesso:",
+                            "description": "Richiedere copie dei tuoi dati personali."
+                        },
+                        {
+                            "title": "Diritto di rettifica:",
+                            "description": "Richiedere la correzione di dati inesatti."
+                        },
+                        {
+                            "title": "Diritto alla cancellazione:",
+                            "description": "Richiedere la cancellazione dei tuoi dati."
+                        },
+                        {
+                            "title": "Diritto alla portabilità:",
+                            "description": "Ricevere i tuoi dati in un formato utilizzabile."
+                        },
+                        {
+                            "title": "Diritto di opposizione:",
+                            "description": "Opporsi al trattamento dei tuoi dati."
+                        },
+                        {
+                            "title": "Diritto di limitazione:",
+                            "description": "Richiedere che il trattamento sia limitato."
+                        },
+                        {
+                            "title": "Diritto di revocare il consenso:",
+                            "description": "Revocare il consenso in qualsiasi momento."
+                        },
+                        {
+                            "title": "Diritto di reclamo",
+                            "description": "Presentare reclami all'ICO."
+                        }
+                    ]
+                },
+                {
+                    "title": "📞 Contatta il nostro responsabile della protezione dei dati:",
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#374151",
+                    "borderColor": "#000000",
+                    "listItems": [
+                        {
+                            "title": "Email:",
+                            "description": "privacy@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Registrazione ICO:",
+                            "description": "ZB908996"
+                        },
+                        {
+                            "title": "Sito web ICO:",
+                            "description": "https://ico.org.uk"
+                        },
+                        {
+                            "description": "Utilizzando i servizi di I Learn Tutors, riconosci e accetti questa politica di rimborso."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>Riferimento della politica:</strong> MMGDPR-001 | <strong>Data di entrata in vigore:</strong> Gennaio 2025 | <strong>Prossima revisione:</strong> Gennaio 2026"
+                }
+            ]
+        },
+        "terms-and-conditions": {
+            "title": "Termini e condizioni",
+            "sections": [
+                {
+                    "title": "📜 Termini e condizioni",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "Questi termini e condizioni regolano l'uso della piattaforma e dei servizi di I Learn Tutors. Accedendo alla nostra piattaforma, accetti di essere vincolato da questi termini."
+                },
+                {
+                    "title": "1. Servizi della piattaforma:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#1E40AF",
+                    "listItems": [
+                        {
+                            "description": "Servizi di tutoraggio online con tutor qualificati."
+                        },
+                        {
+                            "description": "Assistenza educativa basata sull'IA."
+                        },
+                        {
+                            "description": "Materiali di studio e risorse interattive."
+                        },
+                        {
+                            "description": "Piattaforma di prenotazione e gestione delle sessioni."
+                        },
+                        {
+                            "description": "Monitoraggio dei progressi e analisi."
+                        }
+                    ]
+                },
+                {
+                    "title": "2. Risoluzione",
+                    "description": "Entrambe le parti possono risolvere i servizi:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "Con effetto immediato in caso di violazione dei termini."
+                        },
+                        {
+                            "description": "Con preavviso di 30 giorni per convenienza."
+                        },
+                        {
+                            "description": "Risoluzione automatica per problemi di salvaguardia."
+                        },
+                        {
+                            "description": "Tutti i pagamenti rimangono non rimborsabili in caso di risoluzione."
+                        }
+                    ]
+                },
+                {
+                    "title": "3. Responsabilità dell'utente",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "students-parents": {
+                        "title": "Studenti/genitori:",
+                        "listItems": [
+                            {
+                                "description": "Fornire informazioni di registrazione accurate."
+                            },
+                            {
+                                "description": "Mantenere un comportamento appropriato durante le sessioni."
+                            },
+                            {
+                                "description": "Pagare le tariffe in tempo come concordato."
+                            },
+                            {
+                                "description": "Rispettare i limiti professionali dei tutor."
+                            },
+                            {
+                                "description": "Seguire le linee guida della comunità della piattaforma."
+                            }
+                        ]
+                    },
+                    "tutors": {
+                        "title": "Tutor",
+                        "listItems": [
+                            {
+                                "description": "Mantenere una certificazione Enhanced DBS valida."
+                            },
+                            {
+                                "description": "Fornire informazioni accurate sulle qualifiche."
+                            },
+                            {
+                                "description": "Fornire servizi di tutoraggio professionali."
+                            },
+                            {
+                                "description": "Seguire i protocolli di salvaguardia."
+                            },
+                            {
+                                "description": "Rispettare la privacy e la riservatezza degli studenti."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "title": "4. Termini di pagamento",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#6B21A8",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "description": "Tutti i pagamenti sono elaborati in modo sicuro tramite Stripe."
+                        },
+                        {
+                            "description": "Sessioni di prova: £5 per 30 minuti (non rimborsabili)."
+                        },
+                        {
+                            "description": "Sessioni regolari prezzate in base alle tariffe dei tutor."
+                        },
+                        {
+                            "description": "Commissione della piattaforma: 20% delle tariffe delle sessioni."
+                        },
+                        {
+                            "description": "La politica di non rimborso si applica a tutte le transazioni."
+                        },
+                        {
+                            "description": "Le cancellazioni degli abbonamenti impediscono solo gli addebiti futuri."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "title": "5. Limitazione di responsabilità",
+                    "listItems": [
+                        {
+                            "description": "Danni diretti derivanti da negligenza comprovata della piattaforma."
+                        },
+                        {
+                            "description": "Responsabilità massima limitata alle tariffe pagate nei 12 mesi precedenti."
+                        },
+                        {
+                            "description": "Nessuna responsabilità per risultati educativi o accademici."
+                        },
+                        {
+                            "description": "Nessuna responsabilità per problemi tecnici di terze parti."
+                        },
+                        {
+                            "description": "Nessuna responsabilità per problemi di connettività Internet."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#3B82F6",
+                    "title": "6. Legge applicabile",
+                    "description": "Questi termini sono regolati dalla legge inglese e sono soggetti alla giurisdizione esclusiva dei tribunali inglesi. Eventuali controversie saranno risolte attraverso le procedure legali del Regno Unito."
+                },
+                {
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#CA8A04",
+                    "borderColor": "#EAB308",
+                    "title": "7. Proprietà intellettuale",
+                    "listItems": [
+                        {
+                            "description": "I Learn Tutors possiede tutta la tecnologia e il branding della piattaforma."
+                        },
+                        {
+                            "description": "I materiali di studio rimangono di proprietà di I Learn Tutors."
+                        },
+                        {
+                            "description": "Gli utenti mantengono i diritti sui propri contenuti personali."
+                        },
+                        {
+                            "description": "Le registrazioni delle sessioni sono utilizzate solo per scopi di salvaguardia."
+                        },
+                        {
+                            "description": "Nessuna distribuzione non autorizzata dei contenuti della piattaforma."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#374151",
+                    "borderColor": "#000000",
+                    "title": "📞 Richieste legali:",
+                    "listItems": [
+                        {
+                            "title": "Email:",
+                            "description": "legal@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Indirizzo:",
+                            "description": "I Learn Tutors Education Ltd, Londra, Regno Unito"
+                        },
+                        {
+                            "title": "Registrazione ICO:",
+                            "description": "ZB908996"
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>Riferimento del documento:</strong> MMTC-001 | <strong>Data di entrata in vigore:</strong> Gennaio 2025 | <strong>Versione:</strong> 1.0 Questi termini possono essere aggiornati periodicamente. L'uso continuato costituisce accettazione dei termini rivisti."
+                }
+            ]
+        },
+        "refund-policy": {
+            "title": "Politica di rimborso",
+            "bgColor": "#F0FDF4",
+            "borderColor": "#15803D",
+            "textColor": "#166534",
+            "sections": [
+                {
+                    "title": "⚠️ Politica di severo non rimborso",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#15803D",
+                    "borderColor": "#15803D",
+                    "description": "TUTTE LE VENDITE SONO FINALI - NESSUNA ECCEZIONE"
+                },
+                {
+                    "title": "📋 Condizioni importanti:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#3B82F6",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "description": "La conferma del pagamento costituisce accettazione di questa politica."
+                        },
+                        {
+                            "description": "Cancellazioni della sessione entro 24 ore = nessun rimborso."
+                        },
+                        {
+                            "description": "I problemi tecnici vengono risolti solo tramite sessioni di recupero."
+                        },
+                        {
+                            "description": "L'insoddisfazione dello studente non dà diritto a rimborsi."
+                        },
+                        {
+                            "description": "Le cancellazioni degli abbonamenti impediscono solo gli addebiti futuri."
+                        },
+                        {
+                            "description": "I pagamenti contestati sono soggetti a questa politica di non rimborso."
+                        },
+                        {
+                            "description": "Le commissioni dei processori di pagamento di terze parti non sono rimborsabili."
+                        },
+                        {
+                            "description": "Gli eventi di forza maggiore non danno diritto a rimborsi."
+                        }
+                    ]
+                },
+                {
+                    "title": "❌ Nessun rimborso si applica a:",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#A16207",
+                    "borderColor": "#EAB308",
+                    "listItems": [
+                        {
+                            "description": "Sessioni di tutoraggio individuali (incluse le sessioni di prova)."
+                        },
+                        {
+                            "description": "Sessioni di tutoraggio di gruppo e workshop."
+                        },
+                        {
+                            "description": "Accesso all'assistente IA in abbonamento."
+                        },
+                        {
+                            "description": "Materiali di studio e risorse digitali."
+                        },
+                        {
+                            "description": "Commissioni di accesso alla piattaforma e di iscrizione."
+                        },
+                        {
+                            "description": "Commissioni di prenotazione e amministrative."
+                        },
+                        {
+                            "description": "Donazioni e contributi di beneficenza."
+                        },
+                        {
+                            "description": "Pacchetti abbonamento e bundle."
+                        }
+                    ]
+                },
+                {
+                    "title": "🔄 Soluzioni alternative:",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#B91C1C",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "Problemi tecnici:",
+                            "description": "Forniamo sessioni di recupero senza costi aggiuntivi."
+                        },
+                        {
+                            "title": "Disallineamento del tutor:",
+                            "description": "Forniamo la possibilità di passare a un tutor diverso."
+                        },
+                        {
+                            "title": "Conflitti di pianificazione:",
+                            "description": "Le sessioni possono essere riprogrammate con preavviso di 24+ ore."
+                        },
+                        {
+                            "title": "Problemi di servizio:",
+                            "description": "Offriamo supporto e risorse aggiuntive"
+                        }
+                    ]
+                },
+                {
+                    "title": "💡 Prima dell'acquisto:",
+                    "description": "Incoraggiamo vivamente tutti gli studenti a:",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#7E22CE",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "description": "Prenotare una sessione di prova da £5 prima di impegnarsi in sessioni regolari."
+                        },
+                        {
+                            "description": "Rivedere attentamente i profili e le qualifiche dei tutor."
+                        },
+                        {
+                            "description": "Comprendere la nostra metodologia di insegnamento e approccio."
+                        },
+                        {
+                            "description": "Contattare il nostro team di supporto per qualsiasi domanda."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#F9FAFB",
+                    "textColor": "#1F2937",
+                    "borderColor": "#000000",
+                    "title": "📞 Domande su questa politica:",
+                    "listItems": [
+                        {
+                            "title": "Email:",
+                            "description": "billing@ilearn-tutor.com"
+                        },
+                        {
+                            "title": "Supporto:",
+                            "description": "Disponibile dal lunedì al sabato per chiarimenti sulla politica"
+                        },
+                        {
+                            "description": "Utilizzando i servizi di I Learn Tutors, riconosci e accetti questa politica di rimborso."
+                        }
+                    ]
+                },
+                {
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "description": "<strong>Riferimento della politica:</strong> MMRF-001 | <strong>Data di entrata in vigore:</strong> Gennaio 2025 | <strong>Giurisdizione legale:</strong> Inghilterra e Galles"
+                }
+            ]
+        },
+        "work-with-us": {
+            "title": "Unisciti a ILearn Tutors - Termini e condizioni per i tutor",
+            "sections": [
+                {
+                    "title": "📋 Candidatura e requisiti dei tutor",
+                    "bgColor": "#F0FDF4",
+                    "textColor": "#166534",
+                    "borderColor": "#15803D",
+                    "description": "Candidati tramite il nostro modulo online completo con invio obbligatorio delle qualifiche e verifica di salvaguardia."
+                },
+                {
+                    "title": "🎓 Requisiti essenziali:",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E40AF",
+                    "borderColor": "#1E40AF",
+                    "listItems": [
+                        {
+                            "title": "Certificato Enhanced DBS",
+                            "description": " Caricamento obbligatorio richiesto"
+                        },
+                        {
+                            "title": "Qualifiche di insegnamento",
+                            "description": "Laurea + certificazione di insegnamento"
+                        },
+                        {
+                            "title": "Formazione sulla salvaguardia",
+                            "description": "Certificato attuale richiesto"
+                        },
+                        {
+                            "title": "Referenze professionali",
+                            "description": "2 referenze lavorative obbligatorie"
+                        },
+                        {
+                            "title": "Verifica dell'identità",
+                            "description": "Documento d'identità governativo + prova di residenza"
+                        }
+                    ]
+                },
+                {
+                    "title": "💰 Commissione e struttura dei pagamenti",
+                    "bgColor": "#FEFCE8",
+                    "textColor": "#854D0E",
+                    "borderColor": "#EAB308",
+                    "sub_title": {
+                        "title": "⚠️ DETRAZIONI AUTOMATICHE:",
+                        "description": "Il 20% di commissione della piattaforma viene automaticamente detratto da tutti i pagamenti delle sessioni"
+                    },
+                    "payment-examples": {
+                        "title": "Esempi di pagamento:",
+                        "listItems": [
+                            {
+                                "title": "Sessione GCSE (£25) → Ricevi:",
+                                "price": "£20.00"
+                            },
+                            {
+                                "title": "Sessione A-Level (£35) → Ricevi:",
+                                "price": "£28.00"
+                            },
+                            {
+                                "title": "Sessione Premium (£50) → Ricevi:",
+                                "price": "£40.00"
+                            }
+                        ]
+                    },
+                    "description": "<italic>La commissione copre la manutenzione della piattaforma, l'acquisizione di studenti, l'elaborazione dei pagamenti e i servizi di supporto.</italic>"
+                },
+                {
+                    "title": "🔒 GDPR e protezione dei dati",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#991B1B",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "description": "Tutti i dati personali sono trattati in conformità con il GDPR del Regno Unito"
+                        },
+                        {
+                            "description": "I dati degli studenti non devono mai essere condivisi al di fuori della piattaforma"
+                        },
+                        {
+                            "description": "Le registrazioni delle sessioni sono conservate in modo sicuro per soli 30 giorni"
+                        },
+                        {
+                            "description": "Diritto alla cancellazione dei dati alla risoluzione del contratto"
+                        },
+                        {
+                            "description": "Notifica di violazione dei dati entro 72 ore"
+                        }
+                    ]
+                },
+                {
+                    "title": "🛡️ Responsabilità di salvaguardia",
+                    "bgColor": "#FAF5FF",
+                    "textColor": "#6B21A8",
+                    "borderColor": "#7E22CE",
+                    "listItems": [
+                        {
+                            "title": "Segnalazione obbligatoria",
+                            "description": "di qualsiasi preoccupazione di salvaguardia"
+                        },
+                        {
+                            "title": "Limiti professionali",
+                            "description": "devono essere mantenuti in ogni momento"
+                        },
+                        {
+                            "title": "Nessun contatto privato",
+                            "description": "con gli studenti al di fuori della piattaforma"
+                        },
+                        {
+                            "title": "Formazione sulla salvaguardia",
+                            "description": "deve essere rinnovata annualmente"
+                        },
+                        {
+                            "title": "Controlli dei precedenti",
+                            "description": "aggiornati ogni 3 anni"
+                        }
+                    ]
+                },
+                {
+                    "title": "🚨 POLITICA DI SEVERO NESSUN CONTATTO",
+                    "bgColor": "#FEF2F2",
+                    "textColor": "#991B1B",
+                    "borderColor": "#EF4444",
+                    "listItems": [
+                        {
+                            "title": "NESSUN NUMERO DI TELEFONO",
+                            "description": "da condividere con gli studenti al di fuori di questa app"
+                        },
+                        {
+                            "title": "NESSUN INDIRIZZO EMAIL",
+                            "description": "da condividere con gli studenti al di fuori di questa app"
+                        },
+                        {
+                            "title": "NESSUN SOCIAL MEDIA",
+                            "description": "contatti da condividere con gli studenti"
+                        },
+                        {
+                            "title": "NESSUN CONTATTO PERSONALE",
+                            "description": "dettagli di qualsiasi forma"
+                        }
+                    ],
+                    "immediate-consequences": {
+                        "title": "⚠️ CONSEGUENZE IMMEDIATE ⚠️",
+                        "label": "Condividere QUALSIASI informazione di contatto comporterà:",
+                        "sub-title": "BAN PERMANENTE dall'uso di questa app"
+                    },
+                    "communication-breaks-down": {
+                        "title": "Anche se la comunicazione si interrompe sulla piattaforma:",
+                        "description": "L'account verrà SOSPESO fino a nuovo avviso se vengono condivisi QUALSIASI dettaglio di contatto. Nessuna eccezione. Nessun appello. Solo comunicazione tramite piattaforma."
+                    }
+                },
+                {
+                    "title": "✅ COSA FARE E NON FARE NELL'INSEGNAMENTO - GUIDA ALLA CONDOTTA PROFESSIONALE",
+                    "bgColor": "#F5F5F5",
+                    "textColor": "#000000",
+                    "borderColor": "#000000",
+                    "do's": {
+                        "title": "✅ COSA FARE - COMPORTAMENTO RICHIESTO",
+                        "bgColor": "#DCFCE7",
+                        "textColor": "#166534",
+                        "listItems": [
+                            {
+                                "title": "Iniziare le sessioni in orario",
+                                "description": "e preparati"
+                            },
+                            {
+                                "title": "Usare un linguaggio appropriato",
+                                "description": "in ogni momento"
+                            },
+                            {
+                                "title": "Mantenere un abbigliamento professionale",
+                                "description": "e uno sfondo adeguato"
+                            },
+                            {
+                                "title": "Concentrarsi esclusivamente sul contenuto educativo"
+                            },
+                            {
+                                "title": "Incoraggiare e motivare gli studenti",
+                                "description": "positivamente"
+                            },
+                            {
+                                "title": "Documentare i progressi della sessione",
+                                "description": "dopo ogni lezione"
+                            },
+                            {
+                                "title": "Segnalare i problemi tecnici",
+                                "description": "immediatamente"
+                            },
+                            {
+                                "title": "Rispettare il ritmo di apprendimento dello studente"
+                            },
+                            {
+                                "title": "Utilizzare solo materiali didattici approvati"
+                            },
+                            {
+                                "title": "Terminare le sessioni all'orario previsto"
+                            }
+                        ]
+                    },
+                    "dont's": {
+                        "title": "❌ COSA NON FARE - COMPORTAMENTO VIETATO",
+                        "bgColor": "#FEE2E2",
+                        "textColor": "#991B1B",
+                        "listItems": [
+                            {
+                                "title": "MAI discutere della vita personale",
+                                "description": "con gli studenti"
+                            },
+                            {
+                                "title": "MAI fare domande personali",
+                                "description": "al di là delle necessità accademiche"
+                            },
+                            {
+                                "title": "MAI condividere informazioni di contatto",
+                                "description": "(ban immediato)"
+                            },
+                            {
+                                "title": "MAI incontrare gli studenti di persona"
+                            },
+                            {
+                                "title": "MAI usare linguaggio o contenuti inappropriati",
+                                "description": ""
+                            },
+                            {
+                                "title": "MAI discutere di altri studenti",
+                                "description": "o dei loro progressi"
+                            },
+                            {
+                                "title": "MAI promuovere servizi esterni",
+                                "description": "o tutoraggio"
+                            },
+                            {
+                                "title": "MAI registrare le sessioni privatamente"
+                            },
+                            {
+                                "title": "MAI stare da solo con la fotocamera spenta"
+                            },
+                            {
+                                "title": "MAI ignorare le preoccupazioni di salvaguardia"
+                            }
+                        ]
+                    },
+                    "best-practices": {
+                        "title": "🎯 MIGLIORI PRATICHE DELLA SESSIONE",
+                        "bgColor": "#FFFFFF",
+                        "textColor": "#000000",
+                        "listItems": [
+                            {
+                                "title": "Prima della sessione",
+                                "listItems": [
+                                    {
+                                        "title": "Rivedere i progressi dello studente"
+                                    },
+                                    {
+                                        "title": "Preparare i materiali della lezione"
+                                    },
+                                    {
+                                        "title": "Testare audio/video"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Durante la sessione",
+                                "listItems": [
+                                    {
+                                        "title": "Mantenere le fotocamere accese"
+                                    },
+                                    {
+                                        "title": "Rimanere concentrati sull'apprendimento"
+                                    },
+                                    {
+                                        "title": "Mantenere la professionalità"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Dopo la sessione",
+                                "listItems": [
+                                    {
+                                        "title": "Completare le note della sessione"
+                                    },
+                                    {
+                                        "title": "Inviare compiti/attività"
+                                    },
+                                    {
+                                        "title": "Segnalare qualsiasi preoccupazione"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "platform-monitoring": {
+                        "title": "🔍 MONITORAGGIO DELLA PIATTAFORMA",
+                        "bgColor": "#FFFFFF",
+                        "textColor": "#000000",
+                        "sub_title": {
+                            "title": "Tutte le sessioni sono monitorate e registrate.",
+                            "description": " Il personale della piattaforma rivede regolarmente le sessioni per qualità e conformità. Le violazioni delle cose da fare e non fare comporteranno un'indagine immediata e la potenziale sospensione dell'account."
+                        }
+                    }
+                },
+                {
+                    "title": "📝 Termini e condizioni",
+                    "bgColor": "#EFF6FF",
+                    "textColor": "#1E3A8A",
+                    "borderColor": "#3B82F6",
+                    "listItems": [
+                        {
+                            "title": "Tipo di contratto:",
+                            "description": "Base di collaboratore autonomo"
+                        },
+                        {
+                            "title": "Cancellazione della sessione:",
+                            "description": "Preavviso di 24 ore richiesto"
+                        },
+                        {
+                            "title": "Standard di qualità:",
+                            "description": "Valutazione minima di 4.0/5.0 richiesta"
+                        },
+                        {
+                            "title": "Conformità alla piattaforma:",
+                            "description": "Deve utilizzare solo materiali didattici approvati"
+                        },
+                        {
+                            "title": "Risoluzione:",
+                            "description": "Entrambe le parti possono risolvere con 14 giorni di preavviso"
+                        },
+                        {
+                            "title": "Risoluzione delle controversie:",
+                            "description": "La legge del Regno Unito regola tutti gli accordi"
+                        }
+                    ]
+                },
+                {
+                    "title": "💰 POLITICA DI RIMBORSO E RESPONSABILITÀ DEL TUTOR",
+                    "bgColor": "#F5F5F5",
+                    "textColor": "#000000",
+                    "borderColor": "#000000",
+                    "late-arrival-policy": {
+                        "title": "🕐 Politica sui ritardi:",
+                        "listItems": [
+                            {
+                                "title": "DEVE inviare un messaggio agli studenti tramite l'app",
+                                "description": "se in ritardo"
+                            },
+                            {
+                                "title": "Nessun rimborso automatico",
+                                "description": "per ritardi con comunicazione"
+                            },
+                            {
+                                "title": "Il tempo della sessione viene esteso",
+                                "description": "per compensare i minuti persi"
+                            },
+                            {
+                                "title": "Cortesia professionale richiesta",
+                                "description": "- informare immediatamente gli studenti"
+                            }
+                        ]
+                    },
+                    "no-refund-policy": {
+                        "title": "🚫 POLITICA DI SEVERO NESSUN RIMBORSO:",
+                        "listItems": [
+                            {
+                                "title": "La piattaforma NON fornisce rimborsi",
+                                "description": "per singole sessioni in ritardo"
+                            },
+                            {
+                                "title": "Gli studenti devono risolvere",
+                                "description": "i problemi di ritardo direttamente con i tutor"
+                            },
+                            {
+                                "title": "L'app non è responsabile",
+                                "description": "della puntualità o della presenza dei tutor"
+                            },
+                            {
+                                "title": "Ritardo occasionale",
+                                "description": "= Nessuna idoneità al rimborso"
+                            }
+                        ]
+                    },
+                    "constant-absence-consequences": {
+                        "title": "⚡ CONSEGUENZE DELL'ASSENZA COSTANTE:",
+                        "label": "Se il tutor salta più sessioni senza preavviso:",
+                        "listItems": [
+                            {
+                                "title": "Detrazione del pagamento",
+                                "description": "dai guadagni futuri del tutor"
+                            },
+                            {
+                                "title": "Rimborso elaborato tramite l'app",
+                                "description": "agli studenti interessati"
+                            },
+                            {
+                                "title": "La piattaforma facilita il rimborso",
+                                "description": "ma i soldi provengono dal tutor"
+                            },
+                            {
+                                "title": "Sospensione dell'account",
+                                "description": "per assenze ripetute"
+                            }
+                        ]
+                    },
+                    "commission-on-refunds": {
+                        "title": "💸 COMMISSIONE SUI RIMBORSI:",
+                        "label": "⚠️ IMPORTANTE: Il 20% di commissione è ancora richiesto",
+                        "listItems": [
+                            {
+                                "title": "Importo del rimborso:",
+                                "description": "80% restituito allo studente"
+                            },
+                            {
+                                "title": "Commissione della piattaforma:",
+                                "description": "20% trattenuto per l'elaborazione"
+                            },
+                            {
+                                "title": "Detrazione totale dal tutor:",
+                                "description": "100% della tariffa della sessione"
+                            },
+                            {
+                                "title": "Esempio:",
+                                "description": "Sessione da £25 = £20 di rimborso allo studente + £5 di commissione della piattaforma"
+                            }
+                        ]
+                    },
+                    "refund-process": {
+                        "title": "🔄 PROCESSO DI RIMBORSO:",
+                        "listItems": [
+                            {
+                                "title": "Lo studente segnala",
+                                "description": "sessioni saltate ripetutamente"
+                            },
+                            {
+                                "title": "La piattaforma indaga",
+                                "description": "sui registri di presenza alle sessioni"
+                            },
+                            {
+                                "title": "L'account del tutor viene addebitato",
+                                "description": "dell'importo totale della sessione"
+                            },
+                            {
+                                "title": "Lo studente riceve il rimborso",
+                                "description": "tramite l'app (80% della tariffa)"
+                            },
+                            {
+                                "title": "La piattaforma trattiene la commissione",
+                                "description": "(20% per l'elaborazione)"
+                            }
+                        ]
+                    },
+                    "key-responsibility": {
+                        "title": "⚠️ RESPONSABILITÀ CHIAVE ⚠️",
+                        "description": "I tutor sono responsabili al 100% dei rimborsi delle sessioni. La commissione della piattaforma si applica anche alle sessioni rimborsate."
+                    }
+                }
+            ],
+            "ready-to-apply": {
+                "title": "📋 Pronto per candidarti?",
+                "description": "Completa la candidatura con DBS, qualifiche e certificati di salvaguardia",
+                "button-text": "🚀 Avvia il processo di candidatura"
+            },
+            "confirm": {
+                "title": "Candidandoti, confermi:",
+                "description": "Comprensione della detrazione della commissione del 20%, accordo alla conformità GDPR, impegno agli standard di salvaguardia, accettazione del requisito Enhanced DBS, e <highlight>STRETTA ADESIONE ALLA POLITICA DI NESSUN CONTATTO</highlight> (condividere qualsiasi dettaglio di contatto = ban permanente)."
+            }
+        }
+    }
+}

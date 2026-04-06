@@ -1,0 +1,15 @@
+{
+    "tabs.all": "تمام",
+    "tabs.pending": "زیر التواء",
+    "tabs.completed": "مکمل",
+    "button.ai_hint": "AI اشارہ",
+    "button.upload": "اپ لوڈ کریں",
+    "key_stages": {
+        "stage_1": "کی اسٹیج 1",
+        "stage_2": "کی اسٹیج 2",
+        "stage_3": "کی اسٹیج 3",
+        "stage_4": "کی اسٹیج 4",
+        "a_levels": "اے-لیول",
+        "university": "یونیورسٹی"
+    }
+}
