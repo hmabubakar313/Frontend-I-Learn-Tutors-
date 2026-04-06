@@ -1,4 +1,5 @@
 import { Box, Grid, Typography } from "@mui/material";
+import { useEffect } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import ControlledAutocomplete from "@/components/new/Form/ControlledAutocomplete";
@@ -12,9 +13,16 @@ export default function Profile({
 }: {
   signupForm: UseFormReturn<ParentSignupFormType>;
 }) {
-  const { control } = signupForm;
-
+  const { control, watch, trigger } = signupForm;
   const { t } = useTranslation();
+
+  const password = watch("password");
+
+  useEffect(() => {
+    if (password) {
+      trigger("confirm_password");
+    }
+  }, [password]);
 
   return (
     <Box>
