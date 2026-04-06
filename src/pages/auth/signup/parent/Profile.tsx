@@ -58,7 +58,7 @@ export default function Profile({
             label={t("parent-signup:form.password.label")}
             control={control}
             name="password"
-            placeholder="**************"
+            placeholder="********"
             isRequired
             TextFieldProps={{
               fullWidth: true,
@@ -72,7 +72,7 @@ export default function Profile({
             label={t("parent-signup:form.confirm_password.label")}
             control={control}
             name="confirm_password"
-            placeholder="**************"
+            placeholder="********"
             isRequired
             TextFieldProps={{
               fullWidth: true,
