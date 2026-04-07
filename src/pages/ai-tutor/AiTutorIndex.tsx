@@ -70,6 +70,9 @@ const Index = () => {
   const [isBSLEnabled, setIsBSLEnabled] = useState(false);
   const [isBSLLoading, setIsBSLLoading] = useState(false);
   const [bslResponseText, setBslResponseText] = useState('');
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const prevMessageCountRef = useRef(0);
   const [bslSettings, setBslSettings] = useState<BSLSettingsState>({
     speed: 1,
     position: 'bottom-left',
@@ -728,6 +731,23 @@ const Index = () => {
     sendPlainText(text);
   }, [isConnected, sendPlainText]);
 
+  // Track new messages to increment unread count when chat is closed
+  useEffect(() => {
+    if (messages.length > prevMessageCountRef.current) {
+      if (!isChatOpen) {
+        setUnreadCount((c) => c + (messages.length - prevMessageCountRef.current));
+      }
+      prevMessageCountRef.current = messages.length;
+    }
+  }, [messages.length, isChatOpen]);
+
+  const handleToggleChat = useCallback(() => {
+    setIsChatOpen((prev) => {
+      if (!prev) setUnreadCount(0); // clear badge when opening
+      return !prev;
+    });
+  }, []);
+
   // Show teacher selection if no teacher chosen yet
   if (!selectedTeacher) {
     return (
@@ -748,10 +768,11 @@ const Index = () => {
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         Change Teacher
       </button>
+
       {/* Main content area */}
-      <div className="flex-1 p-4 lg:p-6 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 h-full w-full mx-auto overflow-hidden">
-          {/* Avatar Panel - Left */}
+      <div className="flex-1 px-3 pt-1 pb-2 lg:p-6 overflow-hidden">
+        {/* ── Desktop layout: 3-column grid ── */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-6 h-full w-full mx-auto overflow-hidden">
           <div className="h-full min-h-0 overflow-hidden lg:col-span-4">
             <AvatarPanel
               faceId={selectedTeacher.faceId}
@@ -767,8 +788,6 @@ const Index = () => {
               onAvatarFailed={handleAvatarFailed}
             />
           </div>
-
-          {/* Video Panel - Center */}
           <div className="h-full min-h-0 overflow-hidden lg:col-span-4">
             <VideoPanel
               userName="Subhan Asif"
@@ -785,8 +804,6 @@ const Index = () => {
               onEmotionChange={(emotion) => setStudentEmotion(emotion)}
             />
           </div>
-
-          {/* Transcript Panel */}
           <div className="h-full min-h-0 overflow-hidden lg:col-span-4">
             <TranscriptPanel
               messages={messages}
@@ -796,6 +813,88 @@ const Index = () => {
               teacherAvatar={selectedTeacher?.avatar}
               onUploadClick={() => setShowFileUpload(true)}
               onShowWhiteboard={openWhiteboard}
+              onSendText={handleSendText}
+            />
+          </div>
+        </div>
+
+        {/* ── Mobile layout: Avatar on top, Video below ── */}
+        <div className="flex lg:hidden flex-col gap-3 h-full overflow-hidden">
+          {/* Avatar panel — rounded card */}
+          <div className="flex-[55] min-h-0 rounded-2xl overflow-hidden shadow-md">
+            <AvatarPanel
+              faceId={selectedTeacher.faceId}
+              teacherName={selectedTeacher.name}
+              status={status}
+              isRecording={isRecording}
+              onMicPress={handleMicPress}
+              onMicRelease={handleMicRelease}
+              audioLevel={audioLevel}
+              isConnected={isCallActive}
+              isReconnecting={isReconnecting}
+              onSimliReady={handleSimliReady}
+              onAvatarFailed={handleAvatarFailed}
+            />
+          </div>
+          {/* Video panel — rounded card */}
+          <div className="flex-[45] min-h-0 rounded-2xl overflow-hidden shadow-md">
+            <VideoPanel
+              userName="Subhan Asif"
+              isSpeaking={isRecording}
+              isMuted={!isMicOn}
+              isCameraOn={isCameraOn}
+              onBSLInput={handleBSLInput}
+              teacherName={selectedTeacher.name}
+              isBSLEnabled={isBSLEnabled}
+              bslText={bslResponseText}
+              bslSettings={bslSettings}
+              onBSLSettingsChange={setBslSettings}
+              onBSLClose={handleBSLClose}
+              onEmotionChange={(emotion) => setStudentEmotion(emotion)}
+            />
+          </div>
+        </div>
+      </div>
+
+
+      {/* ── Mobile Chat Drawer ── */}
+      <div
+        className={`lg:hidden fixed inset-x-0 bottom-0 z-[9999] transition-transform duration-300 ease-in-out ${
+          isChatOpen ? "translate-y-0" : "translate-y-full"
+        }`}
+        style={{ top: '15%' }}
+      >
+        {/* Backdrop tap-to-close */}
+        {isChatOpen && (
+          <div
+            className="absolute inset-0 -top-screen"
+            style={{ top: '-100vh' }}
+            onClick={handleToggleChat}
+          />
+        )}
+        <div className="relative bg-card rounded-t-2xl shadow-2xl flex flex-col h-full pt-2">
+          {/* Drag handle */}
+          <div className="w-10 h-1 bg-muted rounded-full mx-auto mb-2" />
+          {/* Header */}
+          <div className="flex items-center justify-between px-4 pb-2 border-b border-border">
+            <span className="font-semibold text-sm">Chat with {selectedTeacher.name}</span>
+            <button
+              onClick={handleToggleChat}
+              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors text-muted-foreground"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          {/* Transcript panel fills remaining space */}
+          <div className="flex-1 min-h-0 overflow-hidden">
+            <TranscriptPanel
+              messages={messages}
+              partialTranscript={partialTranscript}
+              isProcessing={isProcessing}
+              teacherName={selectedTeacher?.name}
+              teacherAvatar={selectedTeacher?.avatar}
+              onUploadClick={() => { handleToggleChat(); setShowFileUpload(true); }}
+              onShowWhiteboard={(content) => { handleToggleChat(); openWhiteboard(); void content; }}
               onSendText={handleSendText}
             />
           </div>
@@ -844,6 +943,9 @@ const Index = () => {
         onCaptureScreen={handleCaptureScreen}
         onToggleCall={handleToggleCall}
         onToggleBSL={handleToggleBSL}
+        onToggleChat={handleToggleChat}
+        isChatOpen={isChatOpen}
+        unreadCount={unreadCount}
       />
 
       {/* Screen sharing indicator */}

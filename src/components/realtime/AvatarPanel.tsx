@@ -406,7 +406,7 @@ export const AvatarPanel = ({
             <h2 className="text-2xl font-display font-bold text-white drop-shadow-md">{teacherName}</h2>
             <div className={`status-badge ${
               isListening
-                ? "status-listening"
+                ? "bg-white text-gray-800"
                 : status === "speaking"
                 ? "status-speaking"
                 : "bg-white/20 text-white backdrop-blur-sm"
