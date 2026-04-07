@@ -17,6 +17,17 @@ RUN npm ci --include=dev
 RUN npm i --no-save vite-tsconfig-paths@^6.0.3
 
 COPY . .
+
+# Declare build-time arguments for Vite env vars.
+# Railway (and other CI/CD platforms) must pass these as Build Args, NOT just
+# runtime env vars, because Vite bakes them into the JS bundle at build time.
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_PUBLISHABLE_KEY
+
+# Make them available to the RUN command
+ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
+ENV VITE_SUPABASE_PUBLISHABLE_KEY=$VITE_SUPABASE_PUBLISHABLE_KEY
+
 RUN npm run build
 
 
