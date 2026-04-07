@@ -11,7 +11,6 @@ import { PCM16Resampler } from "@/lib/pcmResampler";
 import { toast } from "@/hooks/use-toast";
 import { extractWhiteboardContent, removeWhiteboardMarkers, parseWhiteboardContent } from "@/lib/whiteboardParser";
 
-const SIMLI_PCM_SAMPLE_RATE = 16000;
 const SIMLI_PCM_SAMPLES_PER_CHUNK = 3000;
 const SIMLI_PCM_CHUNK_BYTES = SIMLI_PCM_SAMPLES_PER_CHUNK * 2;
 const MAX_HISTORY_MESSAGES = 8;
@@ -206,6 +205,11 @@ export const useRealtimeChat = (
       if (!res.ok) {
         const errorText = await res.text();
         console.error("TTS error:", res.status, errorText);
+        toast({
+          title: "Voice synthesis error",
+          description: `The avatar couldn't speak (Error ${res.status}). Check if the ElevenLabs Edge Function is deployed and configured.`,
+          variant: "destructive",
+        });
         return false;
       }
 
@@ -226,6 +230,15 @@ export const useRealtimeChat = (
       resamplerRef.current.reset();
       simliChunkBufferRef.current.reset();
       audioQueueRef.current?.clear();
+
+      // Snapshot the Simli handler at the START of the stream so we use
+      // a consistent reference throughout — avoids any mid-stream ref changes.
+      const simliSend = simliSendAudioRef.current;
+      const simliFlusher = simliClearBufferRef.current;
+      console.log("[streamTTS] Simli handler available:", !!simliSend);
+
+      if (!simliSend && simliFlusher) simliFlusher();
+
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -236,13 +249,14 @@ export const useRealtimeChat = (
             avatarSpeakingRef.current = true;
             setIsSpeaking(true);
             setStatus("speaking");
+            console.log("[streamTTS] Playback started. Routing to:", simliSend ? "Simli Avatar 👄" : "Background Audio 🔊");
           }
-          if (simliSendAudioRef.current) {
+          if (simliSend) {
             const resampledChunk = resamplerRef.current.process(value);
             if (resampledChunk.length > 0) {
               const framedChunks = simliChunkBufferRef.current.push(resampledChunk);
               for (const framedChunk of framedChunks) {
-                simliSendAudioRef.current(framedChunk);
+                simliSend(framedChunk);
               }
             }
           } else if (audioQueueRef.current) {
@@ -251,10 +265,10 @@ export const useRealtimeChat = (
         }
       }
 
-      if (simliSendAudioRef.current) {
+      if (simliSend) {
         const trailingChunks = simliChunkBufferRef.current.flush(true);
         for (const trailingChunk of trailingChunks) {
-          simliSendAudioRef.current(trailingChunk);
+          simliSend(trailingChunk);
         }
       }
 
@@ -319,7 +333,7 @@ export const useRealtimeChat = (
     }, delay);
   }, [clearWhiteboardAutoOpen]);
 
-  const processWithLLMRef = useRef<(parts: any[], display: string, skip?: boolean) => Promise<void>>();
+  const processWithLLMRef = useRef<((parts: any[], display: string, skip?: boolean) => Promise<void>) | undefined>(undefined);
 
   const processWithLLM = useCallback(async (
     userParts: any[],
@@ -529,6 +543,8 @@ export const useRealtimeChat = (
       audioContextRef.current = null;
     }
     simliClearBufferRef.current?.();
+    simliSendAudioRef.current = null;
+    simliClearBufferRef.current = null;
     audioQueueRef.current = null;
     resamplerRef.current.reset();
     simliChunkBufferRef.current.reset();
