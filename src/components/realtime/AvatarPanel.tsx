@@ -104,7 +104,8 @@ export const AvatarPanel = ({
   /* state */
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [phase, setPhase] = useState<InitPhase>("waiting");
+  // phase is written by setPhase throughout the init flow (internal tracking only)
+  const [/* phase */, setPhase] = useState<InitPhase>("waiting");
   const [retryTrigger, setRetryTrigger] = useState(0);
 
   /* manual retry handler */
@@ -129,7 +130,8 @@ export const AvatarPanel = ({
       (d: Uint8Array) => { if (clientRef.current === c) c.sendAudioData(d); },
       () => { if (clientRef.current === c) c.ClearBuffer(); },
     );
-  }, [isReady]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isReady]); // onReadyRef is stable (a ref), onSimliReady changes don't need to re-run this
 
   /* ---------------------------------------------------------------- */
   /*  Main init / teardown effect                                      */
@@ -315,7 +317,7 @@ export const AvatarPanel = ({
         .then(() => {
           if (!settled && !stale()) console.log("[AvatarPanel] client.start() resolved ✔");
         })
-        .catch((e) => {
+        .catch((e: any) => {
           if (settled || stale()) return;
           settled = true;
           fail(e instanceof Error ? e.message : "Avatar connection failed");
