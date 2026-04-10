@@ -77,9 +77,12 @@ export class PCM16Resampler {
       const fraction = this.readPosition - inputIndex;
       const currentSample = this.sampleBuffer[inputIndex] ?? 0;
       const nextSample = this.sampleBuffer[inputIndex + 1] ?? currentSample;
-      const interpolatedSample = currentSample + (nextSample - currentSample) * fraction;
+      const interpolatedSample =
+        currentSample + (nextSample - currentSample) * fraction;
 
-      outputSamples.push(Math.max(-32768, Math.min(32767, Math.round(interpolatedSample))));
+      outputSamples.push(
+        Math.max(-32768, Math.min(32767, Math.round(interpolatedSample))),
+      );
       this.readPosition += this.sourceStep;
     }
 

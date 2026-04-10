@@ -56,53 +56,51 @@ export default function Login() {
   useActionSnacbar({
     actionData,
     onSuccess: () => {
-      if (actionData?.user?.user_type == "student") {
-        if (actionData.user.verification_status == "pending_verification") {
-          navigate(appPath.PENDING_VERIFICATION, {
-            state: {
-              type: "student-register-success",
-              user: {
-                username: actionData.user.name,
-              },
-            },
-            replace: true,
-          });
-          return;
-        }
+      const user = actionData?.user;
+      if (!user) return;
+
+      const handleSignIn = (redirectPath: string) => {
         signIn(
           actionData.access_token,
-          actionData.user as UserProfileDTO,
+          user as UserProfileDTO,
           actionData.token_type,
         );
-        navigate("/dashboard", { replace: true });
-      } else if (
-        actionData?.user?.user_type == "tutor" &&
-        "status" in actionData.user &&
-        actionData.user.status == "pending_verification"
-      ) {
+        navigate(redirectPath, { replace: true });
+      };
+
+      const goToPending = (type: string) => {
         navigate(appPath.PENDING_VERIFICATION, {
           state: {
-            type: "tutor-register-success",
+            type,
             user: {
-              username: actionData.user.name,
+              username: user.name,
             },
           },
           replace: true,
         });
-      } else if (actionData?.user?.user_type == "admin") {
-        signIn(
-          actionData.access_token,
-          actionData.user as UserProfileDTO,
-          actionData.token_type,
-        );
-        navigate("/dashboard", { replace: true });
-      } else if (actionData?.user?.user_type == "parent") {
-        signIn(
-          actionData.access_token,
-          actionData.user as UserProfileDTO,
-          actionData.token_type,
-        );
-        navigate(appPath.PARENT.DASHBOARD, { replace: true });
+      };
+
+      switch (user.user_type) {
+        case "student":
+          if (user.verification_status === "pending_verification") {
+            return goToPending("student-register-success");
+          }
+          return handleSignIn("/dashboard");
+
+        case "tutor":
+          if ("status" in user && user.status === "pending_verification") {
+            return goToPending("tutor-register-success");
+          }
+          return handleSignIn("/dashboard");
+
+        case "admin":
+          return handleSignIn("/dashboard");
+
+        case "parent":
+          return handleSignIn(appPath.PARENT.DASHBOARD);
+
+        default:
+          return;
       }
     },
     showNotificationOnSuccess: false,

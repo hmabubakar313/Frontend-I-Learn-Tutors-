@@ -1,19 +1,18 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AvatarPanel from "@/components/realtime/AvatarPanel";
-import VideoPanel from "@/components/realtime/VideoPanel";
-import { type Emotion } from "@/hooks/useEmotionDetection";
-import TranscriptPanel from "@/components/realtime/TranscriptPanel";
+import type { BSLSettingsState } from "@/components/realtime/BSLSettings";
 import ControlBar from "@/components/realtime/ControlBar";
 import FileUpload from "@/components/realtime/FileUpload";
-import WhiteboardModal from "@/components/realtime/WhiteboardModal";
 import TeacherSelect from "@/components/realtime/TeacherSelect";
-import { type BSLSettingsState } from "@/components/realtime/BSLSettings";
-import { type Teacher } from "@/lib/teachers";
-
-import { useRealtimeChat } from "@/hooks/useRealtimeChat";
-import { useBrowserSpeechRecognition } from "@/hooks/useBrowserSpeechRecognition";
-import { useScreenShare } from "@/hooks/useScreenShare";
+import TranscriptPanel from "@/components/realtime/TranscriptPanel";
+import VideoPanel from "@/components/realtime/VideoPanel";
+import WhiteboardModal from "@/components/realtime/WhiteboardModal";
 import { toast } from "@/hooks/use-toast";
+import { useBrowserSpeechRecognition } from "@/hooks/useBrowserSpeechRecognition";
+import type { Emotion } from "@/hooks/useEmotionDetection";
+import { useRealtimeChat } from "@/hooks/useRealtimeChat";
+import { useScreenShare } from "@/hooks/useScreenShare";
+import type { Teacher } from "@/lib/teachers";
 import { transcribeAudioBlob } from "@/lib/transcribeAudio";
 
 const Index = () => {
@@ -48,17 +47,17 @@ const Index = () => {
     processTranscript,
     setPartialTranscript,
     avatarSpeakingRef,
-  } = useRealtimeChat(selectedTeacher?.openaiVoice, selectedTeacher?.systemPrompt, selectedTeacher?.elevenLabsVoiceId);
+  } = useRealtimeChat(
+    selectedTeacher?.openaiVoice,
+    selectedTeacher?.systemPrompt,
+    selectedTeacher?.elevenLabsVoiceId,
+  );
 
   /** Final STT results captured while the avatar TTS is playing (Web Speech often commits once; we must not drop them). */
   const pendingUserSpeechRef = useRef<string | null>(null);
 
-  const {
-    isSharing,
-    startScreenShare,
-    stopScreenShare,
-    captureScreenshot,
-  } = useScreenShare();
+  const { isSharing, startScreenShare, stopScreenShare, captureScreenshot } =
+    useScreenShare();
 
   const [isCameraOn, setIsCameraOn] = useState(true);
   const [isMicOn, setIsMicOn] = useState(false);
@@ -69,13 +68,13 @@ const Index = () => {
   const [isAvatarReady, setIsAvatarReady] = useState(false);
   const [isBSLEnabled, setIsBSLEnabled] = useState(false);
   const [isBSLLoading, setIsBSLLoading] = useState(false);
-  const [bslResponseText, setBslResponseText] = useState('');
+  const [bslResponseText, setBslResponseText] = useState("");
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const prevMessageCountRef = useRef(0);
   const [bslSettings, setBslSettings] = useState<BSLSettingsState>({
     speed: 1,
-    position: 'bottom-left',
+    position: "bottom-left",
     isCompact: false,
     autoPlay: true,
   });
@@ -112,9 +111,12 @@ const Index = () => {
   /** Must run synchronously inside a click/tap — browsers tie mic permission to user gestures. */
   const primeMicrophoneInUserGesture = useCallback(() => {
     if (!navigator.mediaDevices?.getUserMedia) return;
-    void navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
-      stream.getTracks().forEach((t) => t.stop());
-    }).catch(() => {});
+    void navigator.mediaDevices
+      .getUserMedia({ audio: true })
+      .then((stream) => {
+        stream.getTracks().forEach((t) => t.stop());
+      })
+      .catch(() => {});
   }, []);
 
   const speechRecognition = useBrowserSpeechRecognition({
@@ -152,12 +154,14 @@ const Index = () => {
           "Speech recognition is not available (browser settings or policy). Use Chrome or Edge, or type in the chat box.",
         "audio-capture":
           "No audio from the microphone. Check the device and that another app is not using it exclusively.",
-        "not-found": "No microphone was found. Connect a mic or type your message instead.",
+        "not-found":
+          "No microphone was found. Connect a mic or type your message instead.",
       };
       toast({
         title: "Voice input",
         description:
-          hints[code] || `Speech issue (${code}). Use the text box or try the mic button again.`,
+          hints[code] ||
+          `Speech issue (${code}). Use the text box or try the mic button again.`,
         variant: "destructive",
       });
     },
@@ -178,7 +182,7 @@ const Index = () => {
     (open: boolean) => {
       if (!open) closeWhiteboard();
     },
-    [closeWhiteboard]
+    [closeWhiteboard],
   );
 
   // Auto-connect after teacher is selected
@@ -227,10 +231,16 @@ const Index = () => {
   // Auto-start browser speech recognition after the greeting so users are not stuck behind a silent mic
   useEffect(() => {
     if (sttMode !== "browser") return;
-    if (!isConnected || !isAvatarReady || !speechRecognition.isSupported) return;
+    if (!isConnected || !isAvatarReady || !speechRecognition.isSupported)
+      return;
     if (!hasGreetedForSessionRef.current || !sawAvatarSpeechRef.current) return;
     if (isSpeaking || avatarSpeakingRef.current) return;
-    if (userDisabledMicRef.current || speechRecognition.isConnected || autoListenStartedRef.current) return;
+    if (
+      userDisabledMicRef.current ||
+      speechRecognition.isConnected ||
+      autoListenStartedRef.current
+    )
+      return;
 
     autoListenStartedRef.current = true;
     void (async () => {
@@ -292,7 +302,7 @@ const Index = () => {
       // markConnected + sendGreeting happen in a useEffect below
       // to avoid race between state update and ref check
     },
-    [setSimliAudioHandler]
+    [setSimliAudioHandler],
   );
 
   const handleAvatarFailed = useCallback((error: string) => {
@@ -393,7 +403,8 @@ const Index = () => {
           if (blob.size < 800) {
             toast({
               title: "Too short",
-              description: "Speak a little longer, then tap the mic again to send.",
+              description:
+                "Speak a little longer, then tap the mic again to send.",
             });
             return;
           }
@@ -412,7 +423,9 @@ const Index = () => {
             toast({
               title: "Transcription failed",
               description:
-                e instanceof Error ? e.message : "Try again or use the text box.",
+                e instanceof Error
+                  ? e.message
+                  : "Try again or use the text box.",
               variant: "destructive",
             });
           }
@@ -429,7 +442,9 @@ const Index = () => {
         toast({
           title: "Microphone error",
           description:
-            err instanceof Error ? err.message : "Could not access the microphone.",
+            err instanceof Error
+              ? err.message
+              : "Could not access the microphone.",
           variant: "destructive",
         });
       }
@@ -445,7 +460,9 @@ const Index = () => {
     } else {
       try {
         if (!speechRecognition.isSupported) {
-          throw new Error("Speech recognition is not supported in this browser.");
+          throw new Error(
+            "Speech recognition is not supported in this browser.",
+          );
         }
 
         userDisabledMicRef.current = false;
@@ -459,7 +476,10 @@ const Index = () => {
         console.error("STT connect error:", err);
         toast({
           title: "Microphone error",
-          description: err instanceof Error ? err.message : "Could not start speech recognition. Please try again.",
+          description:
+            err instanceof Error
+              ? err.message
+              : "Could not start speech recognition. Please try again.",
           variant: "destructive",
         });
       }
@@ -485,16 +505,15 @@ const Index = () => {
       stopScreenShare();
       toast({
         title: "Screen sharing stopped",
-        description: `${selectedTeacher?.name || 'Your teacher'} can no longer see your screen.`,
+        description: `${selectedTeacher?.name || "Your teacher"} can no longer see your screen.`,
       });
     } else {
       try {
         await startScreenShare();
         toast({
           title: "Screen sharing started",
-          description: `${selectedTeacher?.name || 'Your teacher'} can now see your screen. Just ask about what's on screen!`,
+          description: `${selectedTeacher?.name || "Your teacher"} can now see your screen. Just ask about what's on screen!`,
         });
-        
       } catch (error) {
         toast({
           title: "Screen sharing failed",
@@ -510,7 +529,7 @@ const Index = () => {
     if (!isSharing) {
       toast({
         title: "No screen shared",
-        description: `Start screen sharing first to let ${selectedTeacher?.name || 'your teacher'} see your screen.`,
+        description: `Start screen sharing first to let ${selectedTeacher?.name || "your teacher"} see your screen.`,
         variant: "destructive",
       });
       return;
@@ -518,38 +537,57 @@ const Index = () => {
 
     const screenshot = await captureScreenshot();
     if (screenshot) {
-      sendImage(screenshot, "image/jpeg", "Look at my screen and help me with what you see. If there's a problem or question visible, help me solve it.");
+      sendImage(
+        screenshot,
+        "image/jpeg",
+        "Look at my screen and help me with what you see. If there's a problem or question visible, help me solve it.",
+      );
       toast({
         title: "Screen captured",
-        description: `${selectedTeacher?.name || 'Your teacher'} is analyzing your screen...`,
+        description: `${selectedTeacher?.name || "Your teacher"} is analyzing your screen...`,
       });
     }
   }, [isSharing, captureScreenshot, sendImage]);
 
   // Handle file upload
-  const handleFileProcessed = useCallback((file: { name: string; type: string; content?: string; base64?: string }) => {
-    if (file.type.startsWith("image/") && file.base64) {
-      sendImage(file.base64, file.type, `I've uploaded an image called "${file.name}". Please analyze it and help me with any questions.`);
-      toast({
-        title: "Image uploaded",
-        description: `${selectedTeacher?.name || 'Your teacher'} is analyzing ${file.name}...`,
-      });
-    } else if (file.content) {
-      sendTextContent(file.content, file.name);
-      toast({
-        title: "File uploaded",
-        description: `${selectedTeacher?.name || 'Your teacher'} is reading ${file.name}...`,
-      });
-    } else if (file.base64) {
-      // PDF - tell user it's uploaded but we can describe what kind of help they need
-      sendTextContent(`[PDF file uploaded: ${file.name}] Please ask me about what you need help with from this document.`, file.name);
-      toast({
-        title: "PDF uploaded",
-        description: `Ask ${selectedTeacher?.name || 'your teacher'} about the contents of your PDF.`,
-      });
-    }
-    setShowFileUpload(false);
-  }, [sendImage, sendTextContent]);
+  const handleFileProcessed = useCallback(
+    (file: {
+      name: string;
+      type: string;
+      content?: string;
+      base64?: string;
+    }) => {
+      if (file.type.startsWith("image/") && file.base64) {
+        sendImage(
+          file.base64,
+          file.type,
+          `I've uploaded an image called "${file.name}". Please analyze it and help me with any questions.`,
+        );
+        toast({
+          title: "Image uploaded",
+          description: `${selectedTeacher?.name || "Your teacher"} is analyzing ${file.name}...`,
+        });
+      } else if (file.content) {
+        sendTextContent(file.content, file.name);
+        toast({
+          title: "File uploaded",
+          description: `${selectedTeacher?.name || "Your teacher"} is reading ${file.name}...`,
+        });
+      } else if (file.base64) {
+        // PDF - tell user it's uploaded but we can describe what kind of help they need
+        sendTextContent(
+          `[PDF file uploaded: ${file.name}] Please ask me about what you need help with from this document.`,
+          file.name,
+        );
+        toast({
+          title: "PDF uploaded",
+          description: `Ask ${selectedTeacher?.name || "your teacher"} about the contents of your PDF.`,
+        });
+      }
+      setShowFileUpload(false);
+    },
+    [sendImage, sendTextContent],
+  );
 
   const handleToggleCall = useCallback(() => {
     if (isCallActive) {
@@ -642,15 +680,19 @@ const Index = () => {
   // Global keyboard shortcut: Ctrl+Shift+S / Cmd+Shift+S for instant capture
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 's') {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.shiftKey &&
+        e.key.toLowerCase() === "s"
+      ) {
         e.preventDefault();
         if (isSharing) {
           handleCaptureScreen();
         }
       }
     };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
   }, [isSharing, handleCaptureScreen]);
 
   // Update BSL response text continuously during streaming.
@@ -659,11 +701,14 @@ const Index = () => {
   useEffect(() => {
     if (!isBSLEnabled) return;
 
-    const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
+    const lastAssistant = [...messages]
+      .reverse()
+      .find((m) => m.role === "assistant");
     if (!lastAssistant) return;
 
-    const isNewMessage = lastBSLAssistantMessageIdRef.current !== lastAssistant.id;
-    
+    const isNewMessage =
+      lastBSLAssistantMessageIdRef.current !== lastAssistant.id;
+
     if (isNewMessage) {
       // New message started - reset tracking and start fresh
       lastBSLAssistantMessageIdRef.current = lastAssistant.id;
@@ -680,14 +725,17 @@ const Index = () => {
   }, [messages, isBSLEnabled]);
 
   // Handle BSL input from camera (sign language to text) — use plain text path
-  const handleBSLInput = useCallback((text: string) => {
-    if (!isConnected || !text.trim()) return;
-    sendPlainText(text);
-    toast({
-      title: "BSL Input Sent",
-      description: `Sent: "${text}"`,
-    });
-  }, [isConnected, sendPlainText]);
+  const handleBSLInput = useCallback(
+    (text: string) => {
+      if (!isConnected || !text.trim()) return;
+      sendPlainText(text);
+      toast({
+        title: "BSL Input Sent",
+        description: `Sent: "${text}"`,
+      });
+    },
+    [isConnected, sendPlainText],
+  );
 
   // Handle BSL close from overlay
   const handleBSLClose = useCallback(() => {
@@ -712,11 +760,15 @@ const Index = () => {
 
     const emotionMessages: Record<string, string> = {
       sad: "[System: The student appears to be feeling sad. Please gently check in on them and offer encouragement.]",
-      angry: "[System: The student appears frustrated or angry. Please be patient and offer to help with what's troubling them.]",
+      angry:
+        "[System: The student appears frustrated or angry. Please be patient and offer to help with what's troubling them.]",
       fear: "[System: The student appears anxious or fearful. Please reassure them and make the environment feel safe.]",
-      happy: "[System: The student appears happy! Keep up the positive energy.]",
-      surprise: "[System: The student appears surprised. Check if they need clarification on something.]",
-      disgust: "[System: The student appears uncomfortable. Please check if everything is okay.]",
+      happy:
+        "[System: The student appears happy! Keep up the positive energy.]",
+      surprise:
+        "[System: The student appears surprised. Check if they need clarification on something.]",
+      disgust:
+        "[System: The student appears uncomfortable. Please check if everything is okay.]",
     };
 
     const msg = emotionMessages[studentEmotion];
@@ -726,16 +778,21 @@ const Index = () => {
   }, [studentEmotion, isConnected, sendPlainText]);
 
   // Handle text message from TranscriptPanel — use plain text path (not file upload)
-  const handleSendText = useCallback((text: string) => {
-    if (!isConnected || !text.trim()) return;
-    sendPlainText(text);
-  }, [isConnected, sendPlainText]);
+  const handleSendText = useCallback(
+    (text: string) => {
+      if (!isConnected || !text.trim()) return;
+      sendPlainText(text);
+    },
+    [isConnected, sendPlainText],
+  );
 
   // Track new messages to increment unread count when chat is closed
   useEffect(() => {
     if (messages.length > prevMessageCountRef.current) {
       if (!isChatOpen) {
-        setUnreadCount((c) => c + (messages.length - prevMessageCountRef.current));
+        setUnreadCount(
+          (c) => c + (messages.length - prevMessageCountRef.current),
+        );
       }
       prevMessageCountRef.current = messages.length;
     }
@@ -765,7 +822,19 @@ const Index = () => {
         onClick={handleGoBack}
         className="fixed top-4 left-4 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card text-muted-foreground hover:text-foreground text-sm font-medium shadow-md hover:shadow-lg transition-all"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
         Change Teacher
       </button>
 
@@ -856,19 +925,18 @@ const Index = () => {
         </div>
       </div>
 
-
       {/* ── Mobile Chat Drawer ── */}
       <div
         className={`lg:hidden fixed inset-x-0 bottom-0 z-[9999] transition-transform duration-300 ease-in-out ${
           isChatOpen ? "translate-y-0" : "translate-y-full"
         }`}
-        style={{ top: '15%' }}
+        style={{ top: "15%" }}
       >
         {/* Backdrop tap-to-close */}
         {isChatOpen && (
           <div
             className="absolute inset-0 -top-screen"
-            style={{ top: '-100vh' }}
+            style={{ top: "-100vh" }}
             onClick={handleToggleChat}
           />
         )}
@@ -877,12 +945,27 @@ const Index = () => {
           <div className="w-10 h-1 bg-muted rounded-full mx-auto mb-2" />
           {/* Header */}
           <div className="flex items-center justify-between px-4 pb-2 border-b border-border">
-            <span className="font-semibold text-sm">Chat with {selectedTeacher.name}</span>
+            <span className="font-semibold text-sm">
+              Chat with {selectedTeacher.name}
+            </span>
             <button
               onClick={handleToggleChat}
               className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors text-muted-foreground"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
             </button>
           </div>
           {/* Transcript panel fills remaining space */}
@@ -893,8 +976,15 @@ const Index = () => {
               isProcessing={isProcessing}
               teacherName={selectedTeacher?.name}
               teacherAvatar={selectedTeacher?.avatar}
-              onUploadClick={() => { handleToggleChat(); setShowFileUpload(true); }}
-              onShowWhiteboard={(content) => { handleToggleChat(); openWhiteboard(); void content; }}
+              onUploadClick={() => {
+                handleToggleChat();
+                setShowFileUpload(true);
+              }}
+              onShowWhiteboard={(content) => {
+                handleToggleChat();
+                openWhiteboard();
+                void content;
+              }}
               onSendText={handleSendText}
             />
           </div>
@@ -903,13 +993,23 @@ const Index = () => {
 
       {/* File Upload Modal */}
       {showFileUpload && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[10001]" onClick={() => setShowFileUpload(false)}>
-          <div className="bg-card p-6 rounded-2xl shadow-xl max-w-md w-full mx-4" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-[10001]"
+          onClick={() => setShowFileUpload(false)}
+        >
+          <div
+            className="bg-card p-6 rounded-2xl shadow-xl max-w-md w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h3 className="text-lg font-semibold mb-4">Upload a File</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Upload images, PDFs, or text files for {selectedTeacher?.name || 'your teacher'} to analyze.
+              Upload images, PDFs, or text files for{" "}
+              {selectedTeacher?.name || "your teacher"} to analyze.
             </p>
-            <FileUpload onFileProcessed={handleFileProcessed} disabled={!isConnected} />
+            <FileUpload
+              onFileProcessed={handleFileProcessed}
+              disabled={!isConnected}
+            />
             <button
               onClick={() => setShowFileUpload(false)}
               className="mt-4 w-full py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -953,28 +1053,39 @@ const Index = () => {
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
           <div className="px-4 py-2 bg-destructive/90 text-destructive-foreground rounded-full text-sm font-medium flex items-center gap-2 animate-pulse">
             <div className="w-2 h-2 rounded-full bg-white" />
-            Screen sharing active — auto-capturing every 15s (⌘/Ctrl+Shift+S for instant)
+            Screen sharing active — auto-capturing every 15s (⌘/Ctrl+Shift+S for
+            instant)
           </div>
         </div>
       )}
 
       {/* Connection status */}
       <div className="fixed bottom-24 left-6">
-        <div className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 ${
-          isReconnecting
-            ? "bg-yellow-500/20 text-yellow-600"
-            : isConnected 
-              ? "bg-status-speaking/20 text-status-speaking" 
-              : "bg-muted text-muted-foreground"
-        }`}>
-          <div className={`w-2 h-2 rounded-full ${
-            isReconnecting 
-              ? "bg-yellow-500 animate-pulse" 
-              : isConnected 
-                ? "bg-status-speaking" 
-                : "bg-muted-foreground"
-          }`} />
-          {isReconnecting ? "Reconnecting..." : isConnected ? "Connected" : isConnecting ? "Connecting..." : "Connecting..."}
+        <div
+          className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 ${
+            isReconnecting
+              ? "bg-yellow-500/20 text-yellow-600"
+              : isConnected
+                ? "bg-status-speaking/20 text-status-speaking"
+                : "bg-muted text-muted-foreground"
+          }`}
+        >
+          <div
+            className={`w-2 h-2 rounded-full ${
+              isReconnecting
+                ? "bg-yellow-500 animate-pulse"
+                : isConnected
+                  ? "bg-status-speaking"
+                  : "bg-muted-foreground"
+            }`}
+          />
+          {isReconnecting
+            ? "Reconnecting..."
+            : isConnected
+              ? "Connected"
+              : isConnecting
+                ? "Connecting..."
+                : "Connecting..."}
         </div>
       </div>
 
@@ -982,10 +1093,20 @@ const Index = () => {
       {isConnected && isAvatarReady && !isRecording && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 animate-pulse">
           <div className="px-4 py-2 bg-primary/90 text-primary-foreground rounded-full text-sm font-medium flex items-center gap-2 shadow-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-              <line x1="12" x2="12" y1="19" y2="22"/>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
             </svg>
             {sttMode === "server"
               ? "Tap the mic to record, tap again to send"

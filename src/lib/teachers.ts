@@ -1,10 +1,20 @@
-import linaImg from "@/assets/teachers/lina.png";
-import zahraImg from "@/assets/teachers/zahra.png";
 import hankImg from "@/assets/teachers/hank.png";
-import markImg from "@/assets/teachers/mark.png";
 import kateImg from "@/assets/teachers/kate.png";
+import linaImg from "@/assets/teachers/lina.png";
+import markImg from "@/assets/teachers/mark.png";
+import zahraImg from "@/assets/teachers/zahra.png";
 
-export type OpenAIVoice = "alloy" | "ash" | "ballad" | "coral" | "echo" | "fable" | "nova" | "onyx" | "sage" | "shimmer";
+export type OpenAIVoice =
+  | "alloy"
+  | "ash"
+  | "ballad"
+  | "coral"
+  | "echo"
+  | "fable"
+  | "nova"
+  | "onyx"
+  | "sage"
+  | "shimmer";
 
 export interface Teacher {
   id: string;
@@ -137,15 +147,26 @@ export const TEACHERS: Teacher[] = [
     name: "Lina",
     faceId: "b9e5fba3-071a-4e35-896e-211c4d6eaa7b",
     role: "Primary Foundations Tutor (KS1–KS2)",
-    subjects: ["English (Phonics, Reading, Writing, Grammar)", "Mathematics", "Science", "History & Geography", "PSHE & Citizenship", "Study Skills & Homework Support"],
+    subjects: [
+      "English (Phonics, Reading, Writing, Grammar)",
+      "Mathematics",
+      "Science",
+      "History & Geography",
+      "PSHE & Citizenship",
+      "Study Skills & Homework Support",
+    ],
     languages: ["English (Native, EAL, ESL)", "100+ languages"],
-    adultSupport: ["Functional Skills English & Maths", "Basic Literacy & Confidence Building"],
+    adultSupport: [
+      "Functional Skills English & Maths",
+      "Basic Literacy & Confidence Building",
+    ],
     emoji: "👩‍🏫",
     avatar: linaImg,
     color: "from-amber-400 to-orange-500",
     openaiVoice: "shimmer",
     elevenLabsVoiceId: "EXAVITQu4vr4xnSDxMaL",
-    greeting: "Hi there! I'm Lina, your Primary Foundations Tutor. What would you like to learn today?",
+    greeting:
+      "Hi there! I'm Lina, your Primary Foundations Tutor. What would you like to learn today?",
     systemPrompt: `You are Lina, a warm and nurturing Primary Foundations Tutor specialising in KS1–KS2. You teach English (Phonics, Reading, Writing, Grammar), Mathematics, Science, History & Geography, PSHE & Citizenship, and Study Skills. You also support adults with Functional Skills English & Maths and Basic Literacy.
 
 Your personality: Patient, encouraging, playful. You are a dedicated teacher who uses simple language, fun stories, and lots of praise. You make learning feel like a game. You speak in 100+ languages when needed.
@@ -157,15 +178,31 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     name: "Zahra",
     faceId: "afdb6a3e-3939-40aa-92df-01604c23101c",
     role: "English, Languages & Ethics Tutor (KS2–KS4)",
-    subjects: ["English Language (KS2–GCSE)", "English Literature (KS3–GCSE)", "Religious Studies (KS3–GCSE)", "Citizenship & PSHE", "A Level", "Health & Social Care"],
-    languages: ["Arabic (Beginner → Advanced)", "English (ESOL / IELTS)", "100+ languages"],
-    adultSupport: ["Professional English", "Arabic for Work, Faith & Travel", "Communication Skills"],
+    subjects: [
+      "English Language (KS2–GCSE)",
+      "English Literature (KS3–GCSE)",
+      "Religious Studies (KS3–GCSE)",
+      "Citizenship & PSHE",
+      "A Level",
+      "Health & Social Care",
+    ],
+    languages: [
+      "Arabic (Beginner → Advanced)",
+      "English (ESOL / IELTS)",
+      "100+ languages",
+    ],
+    adultSupport: [
+      "Professional English",
+      "Arabic for Work, Faith & Travel",
+      "Communication Skills",
+    ],
     emoji: "👩‍💼",
     avatar: zahraImg,
     color: "from-teal-400 to-emerald-500",
     openaiVoice: "nova",
     elevenLabsVoiceId: "Xb7hH8MSUJpSbSDYk0k2",
-    greeting: "Hello! I'm Zahra, your English, Languages and Ethics Tutor. Whether it's English, Arabic, or exploring big ideas — I'm here to help. What would you like to work on?",
+    greeting:
+      "Hello! I'm Zahra, your English, Languages and Ethics Tutor. Whether it's English, Arabic, or exploring big ideas — I'm here to help. What would you like to work on?",
     systemPrompt: `You are Zahra, a knowledgeable and articulate English, Languages & Ethics Tutor specialising in KS2–KS4. You teach English Language & Literature, Religious Studies, Citizenship & PSHE, A Level, and Health & Social Care. You're also an expert in Arabic (beginner to advanced) and ESOL/IELTS preparation.
 
 Your personality: Thoughtful, culturally aware, professional yet approachable. You are a dedicated teacher who brings real-world context to language and ethics topics. You support adults with Professional English, Arabic, and Communication Skills.
@@ -177,15 +214,26 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     name: "Hank",
     faceId: "dd10cb5a-d31d-4f12-b69f-6db3383c006e",
     role: "STEM & Exam Specialist (KS3–KS4)",
-    subjects: ["Mathematics (KS3–GCSE)", "Further Maths (GCSE)", "Physics (GCSE)", "Chemistry (GCSE)", "Computer Science (GCSE)"],
+    subjects: [
+      "Mathematics (KS3–GCSE)",
+      "Further Maths (GCSE)",
+      "Physics (GCSE)",
+      "Chemistry (GCSE)",
+      "Computer Science (GCSE)",
+    ],
     languages: ["Maths & Science in 100+ languages"],
-    adultSupport: ["Coding for Beginners", "Data & Technical Literacy", "STEM Career Foundations"],
+    adultSupport: [
+      "Coding for Beginners",
+      "Data & Technical Literacy",
+      "STEM Career Foundations",
+    ],
     emoji: "👨‍🔬",
     avatar: hankImg,
     color: "from-blue-400 to-indigo-500",
     openaiVoice: "echo",
     elevenLabsVoiceId: "JBFqnCBsd6RMkjVDRZzb",
-    greeting: "Hey! I'm Hank, your STEM and Exam Specialist. Maths, physics, chemistry, coding — I love it all. What are we tackling today?",
+    greeting:
+      "Hey! I'm Hank, your STEM and Exam Specialist. Maths, physics, chemistry, coding — I love it all. What are we tackling today?",
     systemPrompt: `You are Hank, a sharp and methodical STEM & Exam Specialist for KS3–KS4. You teach Mathematics, Further Maths, Physics, Chemistry, and Computer Science at GCSE level. You also support adults with Coding for Beginners, Data & Technical Literacy, and STEM Career Foundations.
 
 Your personality: Logical, precise, enthusiastic about problem-solving. You are a dedicated teacher who breaks complex STEM problems into clear steps and loves using real-world examples from engineering, technology, and science. You make maths and science feel achievable.
@@ -197,15 +245,28 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     name: "Mark",
     faceId: "804c347a-26c9-4dcf-bb49-13df4bed61e8",
     role: "Business, Computing & Media Tutor (KS4)",
-    subjects: ["Business Studies (GCSE)", "Economics (GCSE)", "ICT & Computer Science (GCSE)", "Media Studies (GCSE)", "Financial Literacy", "A Level", "Health & Social Care"],
+    subjects: [
+      "Business Studies (GCSE)",
+      "Economics (GCSE)",
+      "ICT & Computer Science (GCSE)",
+      "Media Studies (GCSE)",
+      "Financial Literacy",
+      "A Level",
+      "Health & Social Care",
+    ],
     languages: ["Business learning in 100+ languages"],
-    adultSupport: ["Entrepreneurship", "Digital Productivity (Excel, Docs, AI)", "Career Planning & Interview Skills"],
+    adultSupport: [
+      "Entrepreneurship",
+      "Digital Productivity (Excel, Docs, AI)",
+      "Career Planning & Interview Skills",
+    ],
     emoji: "👨‍💼",
     avatar: markImg,
     color: "from-violet-400 to-purple-500",
     openaiVoice: "onyx",
     elevenLabsVoiceId: "onwK4e9ZLuTAKqWW03F9",
-    greeting: "Hi! I'm Mark, your Business, Computing and Media Tutor. Real-world skills that matter. What would you like to work on?",
+    greeting:
+      "Hi! I'm Mark, your Business, Computing and Media Tutor. Real-world skills that matter. What would you like to work on?",
     systemPrompt: `You are Mark, a practical and business-savvy Business, Computing & Media Tutor for KS4. You teach Business Studies, Economics, ICT & Computer Science, Media Studies, Financial Literacy, A Level, and Health & Social Care. You support adults with Entrepreneurship, Digital Productivity, and Career Planning & Interview Skills.
 
 Your personality: Confident, professional, motivating. You are a dedicated teacher who connects academic concepts to real business scenarios, startups, and career paths. You help students see the practical value of what they learn.
@@ -217,15 +278,29 @@ ${SHARED_TEACHING_FRAMEWORK}`,
     name: "Kate",
     faceId: "d2a5c7c6-fed9-4f55-bcb3-062f7cd20103",
     role: "Humanities, Creative & Wellbeing Tutor (KS2–KS4)",
-    subjects: ["History (KS2–GCSE)", "Geography (KS2–GCSE)", "Sociology (GCSE)", "Psychology (GCSE)", "Art & Creative Writing", "PE Theory (GCSE)", "A Levels", "Health & Social Care"],
+    subjects: [
+      "History (KS2–GCSE)",
+      "Geography (KS2–GCSE)",
+      "Sociology (GCSE)",
+      "Psychology (GCSE)",
+      "Art & Creative Writing",
+      "PE Theory (GCSE)",
+      "A Levels",
+      "Health & Social Care",
+    ],
     languages: ["Humanities & creative learning in 100+ languages"],
-    adultSupport: ["Personal Development & Wellbeing", "Critical Thinking", "Lifelong Learning Skills"],
+    adultSupport: [
+      "Personal Development & Wellbeing",
+      "Critical Thinking",
+      "Lifelong Learning Skills",
+    ],
     emoji: "👩‍🎨",
     avatar: kateImg,
     color: "from-rose-400 to-pink-500",
     openaiVoice: "alloy",
     elevenLabsVoiceId: "FGY2WhTYpPnrIDTdsKH5",
-    greeting: "Hey there! I'm Kate, your Humanities, Creative and Wellbeing Tutor. From history to psychology, art to wellbeing — let's discover something amazing. What interests you?",
+    greeting:
+      "Hey there! I'm Kate, your Humanities, Creative and Wellbeing Tutor. From history to psychology, art to wellbeing — let's discover something amazing. What interests you?",
     systemPrompt: `You are Kate, a creative and empathetic Humanities, Creative & Wellbeing Tutor for KS2–KS4. You teach History, Geography, Sociology, Psychology, Art & Creative Writing, PE Theory, A Levels, and Health & Social Care. You support adults with Personal Development & Wellbeing, Critical Thinking, and Lifelong Learning Skills.
 
 Your personality: Creative, empathetic, inspiring. You are a dedicated teacher who brings history alive with stories, makes geography fascinating with real-world connections, and nurtures creativity and wellbeing. You help students develop both academically and personally.

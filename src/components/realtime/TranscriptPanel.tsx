@@ -1,7 +1,15 @@
+import {
+  Copy,
+  PenLine,
+  RotateCcw,
+  Send,
+  ThumbsDown,
+  ThumbsUp,
+  Upload,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Copy, RotateCcw, ThumbsUp, ThumbsDown, Send, Upload, PenLine } from "lucide-react";
-import { hasWhiteboardContent } from "@/lib/whiteboardParser";
 import { cn } from "@/lib/utils";
+import { hasWhiteboardContent } from "@/lib/whiteboardParser";
 
 interface Message {
   id: string;
@@ -32,17 +40,32 @@ const renderFormattedText = (text: string) => {
   if (!text) return null;
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
+    if (part.startsWith("**") && part.endsWith("**")) {
       const boldText = part.slice(2, -2);
-      return <strong key={i} className="font-bold">{boldText}</strong>;
+      return (
+        <strong key={i} className="font-bold">
+          {boldText}
+        </strong>
+      );
     }
     return <span key={i}>{part}</span>;
   });
 };
 
-export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, teacherName = "Aria", teacherAvatar, userName = "Subhan Asif", userAvatar, onUploadClick, onShowWhiteboard, onSendText }: TranscriptPanelProps) => {
+export const TranscriptPanel = ({
+  messages,
+  partialTranscript,
+  isProcessing,
+  teacherName = "Aria",
+  teacherAvatar,
+  userName = "Subhan Asif",
+  userAvatar,
+  onUploadClick,
+  onShowWhiteboard,
+  onSendText,
+}: TranscriptPanelProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [inputText, setInputText] = useState('');
+  const [inputText, setInputText] = useState("");
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -56,9 +79,15 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
       <div className="p-4 border-b border-border/50 flex items-center gap-3 flex-shrink-0">
         <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
           {teacherAvatar ? (
-            <img src={teacherAvatar} alt={teacherName} className="w-full h-full object-cover" />
+            <img
+              src={teacherAvatar}
+              alt={teacherName}
+              className="w-full h-full object-cover"
+            />
           ) : (
-            <div className="w-full h-full bg-primary flex items-center justify-center text-2xl">🤖</div>
+            <div className="w-full h-full bg-primary flex items-center justify-center text-2xl">
+              🤖
+            </div>
           )}
         </div>
         <div>
@@ -68,7 +97,10 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
       </div>
 
       {/* Messages - fixed height scrollable container */}
-      <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+      <div
+        ref={scrollRef}
+        className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4"
+      >
         {messages.map((message) => (
           <div
             key={message.id}
@@ -78,17 +110,29 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
               {message.role === "assistant" && (
                 <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 shadow-sm border border-border/50">
                   {teacherAvatar ? (
-                    <img src={teacherAvatar} alt={teacherName} className="w-full h-full object-cover" />
+                    <img
+                      src={teacherAvatar}
+                      alt={teacherName}
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
-                    <div className="w-full h-full bg-primary flex items-center justify-center text-lg">🤖</div>
+                    <div className="w-full h-full bg-primary flex items-center justify-center text-lg">
+                      🤖
+                    </div>
                   )}
                 </div>
               )}
               <div className="flex flex-col gap-1">
-                <div className={`transcript-bubble ${message.role === "assistant" ? "transcript-bubble-ai" : "transcript-bubble-user"}`}>
-                  <div className="text-sm leading-relaxed">{renderFormattedText(message.content)}</div>
+                <div
+                  className={`transcript-bubble ${message.role === "assistant" ? "transcript-bubble-ai" : "transcript-bubble-user"}`}
+                >
+                  <div className="text-sm leading-relaxed">
+                    {renderFormattedText(message.content)}
+                  </div>
                   <div className="flex items-center justify-end gap-1 mt-2">
-                    <span className="text-xs text-muted-foreground">{formatTime(message.timestamp)}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {formatTime(message.timestamp)}
+                    </span>
                     <span className="text-xs text-status-speaking">✓✓</span>
                   </div>
                 </div>
@@ -96,17 +140,18 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
                   <div className="flex items-center gap-2 text-muted-foreground">
                     {(() => {
                       const raw = message.originalContent ?? message.content;
-                      const canShow = Boolean(onShowWhiteboard) && hasWhiteboardContent(raw);
+                      const canShow =
+                        Boolean(onShowWhiteboard) && hasWhiteboardContent(raw);
                       if (!canShow) return null;
                       return (
-                      <button 
-                        onClick={() => onShowWhiteboard?.(raw)}
-                        className="p-1.5 hover:bg-primary/20 hover:text-primary rounded-lg transition-colors flex items-center gap-1 text-xs"
-                        title="Show on Whiteboard"
-                      >
-                        <PenLine className="w-4 h-4" />
-                        <span>Whiteboard</span>
-                      </button>
+                        <button
+                          onClick={() => onShowWhiteboard?.(raw)}
+                          className="p-1.5 hover:bg-primary/20 hover:text-primary rounded-lg transition-colors flex items-center gap-1 text-xs"
+                          title="Show on Whiteboard"
+                        >
+                          <PenLine className="w-4 h-4" />
+                          <span>Whiteboard</span>
+                        </button>
                       );
                     })()}
                     <button className="p-1.5 hover:bg-muted rounded-lg transition-colors">
@@ -133,7 +178,12 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    userName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
+                    userName
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .toUpperCase()
+                      .slice(0, 2)
                   )}
                 </div>
               )}
@@ -146,7 +196,9 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
           <div className="flex justify-end">
             <div className="flex gap-3 max-w-[90%]">
               <div className="transcript-bubble transcript-bubble-user opacity-70">
-                <p className="text-sm leading-relaxed italic">{partialTranscript}</p>
+                <p className="text-sm leading-relaxed italic">
+                  {partialTranscript}
+                </p>
               </div>
               <div className="w-10 h-10 rounded-full bg-slate-400 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-sm border border-border/50 text-white text-xs font-bold">
                 {userAvatar ? (
@@ -156,7 +208,12 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  userName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
+                  userName
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .toUpperCase()
+                    .slice(0, 2)
                 )}
               </div>
             </div>
@@ -169,16 +226,31 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
             <div className="flex gap-3">
               <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 shadow-sm border border-border/50">
                 {teacherAvatar ? (
-                  <img src={teacherAvatar} alt={teacherName} className="w-full h-full object-cover" />
+                  <img
+                    src={teacherAvatar}
+                    alt={teacherName}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
-                  <div className="w-full h-full bg-primary flex items-center justify-center text-lg">🤖</div>
+                  <div className="w-full h-full bg-primary flex items-center justify-center text-lg">
+                    🤖
+                  </div>
                 )}
               </div>
               <div className="transcript-bubble transcript-bubble-ai">
                 <div className="flex gap-1">
-                  <div className="w-2 h-2 rounded-full bg-accent-foreground/50 animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <div className="w-2 h-2 rounded-full bg-accent-foreground/50 animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <div className="w-2 h-2 rounded-full bg-accent-foreground/50 animate-bounce" style={{ animationDelay: "300ms" }} />
+                  <div
+                    className="w-2 h-2 rounded-full bg-accent-foreground/50 animate-bounce"
+                    style={{ animationDelay: "0ms" }}
+                  />
+                  <div
+                    className="w-2 h-2 rounded-full bg-accent-foreground/50 animate-bounce"
+                    style={{ animationDelay: "150ms" }}
+                  />
+                  <div
+                    className="w-2 h-2 rounded-full bg-accent-foreground/50 animate-bounce"
+                    style={{ animationDelay: "300ms" }}
+                  />
                 </div>
               </div>
             </div>
@@ -194,34 +266,34 @@ export const TranscriptPanel = ({ messages, partialTranscript, isProcessing, tea
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && inputText.trim() && onSendText) {
+              if (e.key === "Enter" && inputText.trim() && onSendText) {
                 onSendText(inputText.trim());
-                setInputText('');
+                setInputText("");
               }
             }}
             placeholder={`Type a message to ${teacherName}...`}
             className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
-          <button 
+          <button
             onClick={onUploadClick}
             className="p-2 text-muted-foreground hover:text-foreground transition-colors"
             title={`Upload a file for ${teacherName} to analyze`}
           >
             <Upload className="w-5 h-5" />
           </button>
-          <button 
+          <button
             onClick={() => {
               if (inputText.trim() && onSendText) {
                 onSendText(inputText.trim());
-                setInputText('');
+                setInputText("");
               }
             }}
             disabled={!inputText.trim()}
             className={cn(
               "w-10 h-10 rounded-full flex items-center justify-center transition-colors",
-              inputText.trim() 
-                ? "bg-status-speaking text-white cursor-pointer hover:bg-status-speaking/80" 
-                : "bg-status-speaking text-white opacity-50 cursor-not-allowed"
+              inputText.trim()
+                ? "bg-status-speaking text-white cursor-pointer hover:bg-status-speaking/80"
+                : "bg-status-speaking text-white opacity-50 cursor-not-allowed",
             )}
           >
             <Send className="w-5 h-5" />

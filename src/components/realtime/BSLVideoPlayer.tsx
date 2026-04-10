@@ -1,6 +1,6 @@
 /**
  * BSL Video Player Component
- * 
+ *
  * A specialized video player for displaying BSL sign videos.
  * Features:
  * - Smooth video playback with looping
@@ -10,11 +10,11 @@
  * - Preloading for smooth transitions
  */
 
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { loadVideo, getVideoOrFallback } from '@/lib/bslVideoService';
-import { getFallbackEmoji } from '@/lib/bslVideoLibrary';
+import { Loader2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getFallbackEmoji } from "@/lib/bslVideoLibrary";
+import { getVideoOrFallback, loadVideo } from "@/lib/bslVideoService";
+import { cn } from "@/lib/utils";
 
 interface BSLVideoPlayerProps {
   sign: string;
@@ -42,16 +42,16 @@ export const BSLVideoPlayer = ({
   const [isLoading, setIsLoading] = useState(true);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [isVideoMode, setIsVideoMode] = useState(false);
-  const [fallbackEmoji, setFallbackEmoji] = useState('✋');
+  const [fallbackEmoji, setFallbackEmoji] = useState("✋");
   const videoRef = useRef<HTMLVideoElement>(null);
-  const previousSign = useRef<string>('');
+  const previousSign = useRef<string>("");
 
   // Load video when sign changes
   useEffect(() => {
-    if (!sign || sign === ' ') {
+    if (!sign || sign === " ") {
       setIsLoading(false);
       setIsVideoMode(false);
-      setFallbackEmoji('⏸️');
+      setFallbackEmoji("⏸️");
       return;
     }
 
@@ -106,9 +106,9 @@ export const BSLVideoPlayer = ({
   }, [loop, onVideoEnd]);
 
   const handleVideoError = useCallback(() => {
-    console.error('Video playback error for sign:', sign);
+    console.error("Video playback error for sign:", sign);
     setIsVideoMode(false);
-    onError?.('Video playback failed');
+    onError?.("Video playback failed");
   }, [sign, onError]);
 
   const handleVideoLoaded = useCallback(() => {
@@ -118,29 +118,38 @@ export const BSLVideoPlayer = ({
     }
   }, [autoPlay]);
 
-  const containerSize = isCompact ? 'w-16 h-16' : 'w-24 h-24';
-  const emojiSize = isCompact ? 'text-3xl' : 'text-4xl';
+  const containerSize = isCompact ? "w-16 h-16" : "w-24 h-24";
+  const emojiSize = isCompact ? "text-3xl" : "text-4xl";
 
   // Render loading state
   if (isLoading) {
     return (
-      <div className={cn(
-        'rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30',
-        containerSize,
-        className
-      )}>
-        <Loader2 className={cn('text-primary animate-spin', isCompact ? 'w-5 h-5' : 'w-6 h-6')} />
+      <div
+        className={cn(
+          "rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30",
+          containerSize,
+          className,
+        )}
+      >
+        <Loader2
+          className={cn(
+            "text-primary animate-spin",
+            isCompact ? "w-5 h-5" : "w-6 h-6",
+          )}
+        />
       </div>
     );
   }
 
   // Render video or emoji
   return (
-    <div className={cn(
-      'rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30 overflow-hidden',
-      containerSize,
-      className
-    )}>
+    <div
+      className={cn(
+        "rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30 overflow-hidden",
+        containerSize,
+        className,
+      )}
+    >
       {isVideoMode && videoUrl ? (
         <video
           ref={videoRef}
@@ -157,9 +166,7 @@ export const BSLVideoPlayer = ({
           onLoadedData={handleVideoLoaded}
         />
       ) : (
-        <span className={cn(emojiSize, 'animate-pulse')}>
-          {fallbackEmoji}
-        </span>
+        <span className={cn(emojiSize, "animate-pulse")}>{fallbackEmoji}</span>
       )}
     </div>
   );

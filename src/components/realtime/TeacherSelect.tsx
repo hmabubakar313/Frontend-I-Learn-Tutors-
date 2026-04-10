@@ -1,9 +1,7 @@
-import { useState, useEffect, useRef, useCallback } from "react";
-import { TEACHERS, type Teacher } from "@/lib/teachers";
-import { BookOpen, GraduationCap, Globe, Mic, MicOff } from "lucide-react";
+import { BookOpen, Globe, GraduationCap, Mic, MicOff } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useVoiceNavigation } from "@/hooks/useVoiceNavigation";
-
-
+import { TEACHERS, type Teacher } from "@/lib/teachers";
 
 const TEACHER_DESCRIPTIONS: Record<string, string> = {
   lina: "Lina, for primary foundations",
@@ -35,18 +33,21 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
       setSelected(teacher.id);
       setTimeout(() => onSelect(teacher), 350);
     },
-    [onSelect, onMicUserGesture]
+    [onSelect, onMicUserGesture],
   );
 
-  const handleVoiceMatch = useCallback((keyword: string) => {
-    const teacher = TEACHERS.find(
-      (t) => t.name.toLowerCase() === keyword.toLowerCase()
-    );
-    if (teacher) {
-      setVoiceHighlight(teacher.id);
-      setTimeout(() => handleSelect(teacher), 800);
-    }
-  }, [handleSelect]);
+  const handleVoiceMatch = useCallback(
+    (keyword: string) => {
+      const teacher = TEACHERS.find(
+        (t) => t.name.toLowerCase() === keyword.toLowerCase(),
+      );
+      if (teacher) {
+        setVoiceHighlight(teacher.id);
+        setTimeout(() => handleSelect(teacher), 800);
+      }
+    },
+    [handleSelect],
+  );
 
   const { isListening, transcript, isSupported } = useVoiceNavigation({
     keywords: TEACHERS.map((t) => t.name),
@@ -56,14 +57,20 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
 
   // TTS announcement on voice enable
   useEffect(() => {
-    if (voiceEnabled && !hasAnnouncedRef.current && "speechSynthesis" in window) {
+    if (
+      voiceEnabled &&
+      !hasAnnouncedRef.current &&
+      "speechSynthesis" in window
+    ) {
       hasAnnouncedRef.current = true;
       // Cancel any ongoing speech
       window.speechSynthesis.cancel();
 
-      const descriptions = TEACHERS.map((t) => TEACHER_DESCRIPTIONS[t.id]).join(", ");
+      const descriptions = TEACHERS.map((t) => TEACHER_DESCRIPTIONS[t.id]).join(
+        ", ",
+      );
       const utterance = new SpeechSynthesisUtterance(
-        `Welcome. You can choose a teacher by saying their name. Available teachers are: ${descriptions}. Which teacher would you like?`
+        `Welcome. You can choose a teacher by saying their name. Available teachers are: ${descriptions}. Which teacher would you like?`,
       );
       utterance.rate = 0.95;
       utterance.pitch = 1;
@@ -98,22 +105,33 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
                   setVoiceEnabled((v) => !v);
                 }}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
-                  ${voiceEnabled
-                    ? "bg-primary text-primary-foreground shadow-md"
-                    : "bg-muted text-muted-foreground hover:bg-accent"
+                  ${
+                    voiceEnabled
+                      ? "bg-primary text-primary-foreground shadow-md"
+                      : "bg-muted text-muted-foreground hover:bg-accent"
                   }`}
-                aria-label={voiceEnabled ? "Disable voice control" : "Enable voice control"}
+                aria-label={
+                  voiceEnabled
+                    ? "Disable voice control"
+                    : "Enable voice control"
+                }
               >
                 {voiceEnabled ? (
                   <Mic className="w-4 h-4 animate-pulse" />
                 ) : (
                   <MicOff className="w-4 h-4" />
                 )}
-                {voiceEnabled ? "Listening... say a teacher's name" : "Enable voice control"}
+                {voiceEnabled
+                  ? "Listening... say a teacher's name"
+                  : "Enable voice control"}
               </button>
               {isListening && transcript && (
                 <p className="text-xs text-muted-foreground animate-in fade-in">
-                  Heard: "<span className="text-foreground font-medium">{transcript}</span>"
+                  Heard: "
+                  <span className="text-foreground font-medium">
+                    {transcript}
+                  </span>
+                  "
                 </p>
               )}
             </div>
@@ -134,15 +152,20 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
                 onMouseEnter={() => setExpanded(teacher.id)}
                 onMouseLeave={() => setExpanded(null)}
                 className={`relative rounded-2xl p-5 text-left transition-all duration-300 border-2 group
-                  ${isSelected || isVoiceHighlighted
-                    ? "border-primary scale-[1.03] shadow-lg ring-2 ring-primary/30"
-                    : "border-border hover:border-primary/40 hover:shadow-md"
+                  ${
+                    isSelected || isVoiceHighlighted
+                      ? "border-primary scale-[1.03] shadow-lg ring-2 ring-primary/30"
+                      : "border-border hover:border-primary/40 hover:shadow-md"
                   } bg-card`}
               >
                 {/* Avatar + Name */}
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden shadow-sm shrink-0">
-                    <img src={teacher.avatar} alt={teacher.name} className="w-full h-full object-cover" />
+                    <img
+                      src={teacher.avatar}
+                      alt={teacher.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display font-bold text-lg text-foreground truncate">
@@ -159,7 +182,8 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
                   <BookOpen className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
                   <p className="text-xs text-muted-foreground line-clamp-2">
                     {teacher.subjects.slice(0, 3).join(" · ")}
-                    {teacher.subjects.length > 3 && ` +${teacher.subjects.length - 3} more`}
+                    {teacher.subjects.length > 3 &&
+                      ` +${teacher.subjects.length - 3} more`}
                   </p>
                 </div>
 
@@ -177,7 +201,9 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
                     <div className="flex items-start gap-1.5 mb-1">
                       <GraduationCap className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
                       <div>
-                        <p className="text-xs font-medium text-foreground mb-0.5">Adult Support</p>
+                        <p className="text-xs font-medium text-foreground mb-0.5">
+                          Adult Support
+                        </p>
                         <p className="text-xs text-muted-foreground">
                           {teacher.adultSupport.join(" · ")}
                         </p>
@@ -189,8 +215,18 @@ const TeacherSelect = ({ onSelect, onMicUserGesture }: TeacherSelectProps) => {
                 {/* Selection indicator */}
                 {(isSelected || isVoiceHighlighted) && (
                   <div className="absolute top-3 right-3 w-6 h-6 rounded-full bg-primary flex items-center justify-center">
-                    <svg className="w-3.5 h-3.5 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    <svg
+                      className="w-3.5 h-3.5 text-primary-foreground"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={3}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M5 13l4 4L19 7"
+                      />
                     </svg>
                   </div>
                 )}

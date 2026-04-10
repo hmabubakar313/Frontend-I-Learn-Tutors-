@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface UseVoiceNavigationOptions {
   keywords: string[];
@@ -26,18 +26,24 @@ export const useVoiceNavigation = ({
   const onMatchRef = useRef(onMatch);
   const keywordsRef = useRef(keywords);
 
-  useEffect(() => { onMatchRef.current = onMatch; }, [onMatch]);
-  useEffect(() => { keywordsRef.current = keywords; }, [keywords]);
+  useEffect(() => {
+    onMatchRef.current = onMatch;
+  }, [onMatch]);
+  useEffect(() => {
+    keywordsRef.current = keywords;
+  }, [keywords]);
 
   useEffect(() => {
     const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
     setIsSupported(!!SpeechRecognition);
   }, []);
 
   const startListening = useCallback(() => {
     const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) return;
 
     const recognition = new SpeechRecognition();
@@ -57,7 +63,9 @@ export const useVoiceNavigation = ({
         }
       }
 
-      const combined = (finalTranscript + " " + interimTranscript).toLowerCase().trim();
+      const combined = (finalTranscript + " " + interimTranscript)
+        .toLowerCase()
+        .trim();
       setTranscript(combined);
 
       // Check for keyword matches
@@ -80,7 +88,9 @@ export const useVoiceNavigation = ({
     recognition.onend = () => {
       // Restart if still enabled
       if (isListening) {
-        try { recognition.start(); } catch {}
+        try {
+          recognition.start();
+        } catch {}
       }
     };
 
@@ -119,5 +129,11 @@ export const useVoiceNavigation = ({
     };
   }, [enabled, isSupported]);
 
-  return { isListening, transcript, startListening, stopListening, isSupported };
+  return {
+    isListening,
+    transcript,
+    startListening,
+    stopListening,
+    isSupported,
+  };
 };

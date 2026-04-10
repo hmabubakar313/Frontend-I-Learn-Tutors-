@@ -20,8 +20,6 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Landing() {
   useTranslation(["landing"]);
 
-  console.log(navigator.language);
-
   return (
     <Box
       sx={{

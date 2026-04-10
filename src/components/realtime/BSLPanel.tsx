@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Hand, Volume2, Play, Pause, RotateCcw, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Slider } from '@/components/ui/slider';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Hand, Loader2, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Slider } from "@/components/ui/slider";
 
 interface BSLPanelProps {
   text: string;
@@ -15,103 +15,307 @@ interface BSLPanelProps {
 // In production, these would be GIF/WebM URLs
 const signLibrary: Record<string, string> = {
   // Alphabet
-  'A': '👊', 'B': '🖐️', 'C': '🤲', 'D': '👆', 'E': '✊',
-  'F': '👌', 'G': '🤙', 'H': '✌️', 'I': '🤙', 'J': '🤙',
-  'K': '✌️', 'L': '🤟', 'M': '✊', 'N': '✊', 'O': '👌',
-  'P': '👇', 'Q': '👇', 'R': '✌️', 'S': '✊', 'T': '✊',
-  'U': '✌️', 'V': '✌️', 'W': '🤟', 'X': '👆', 'Y': '🤙',
-  'Z': '👆',
+  A: "👊",
+  B: "🖐️",
+  C: "🤲",
+  D: "👆",
+  E: "✊",
+  F: "👌",
+  G: "🤙",
+  H: "✌️",
+  I: "🤙",
+  J: "🤙",
+  K: "✌️",
+  L: "🤟",
+  M: "✊",
+  N: "✊",
+  O: "👌",
+  P: "👇",
+  Q: "👇",
+  R: "✌️",
+  S: "✊",
+  T: "✊",
+  U: "✌️",
+  V: "✌️",
+  W: "🤟",
+  X: "👆",
+  Y: "🤙",
+  Z: "👆",
   // Numbers
-  '0': '👌', '1': '☝️', '2': '✌️', '3': '🤟', '4': '🖐️',
-  '5': '🖐️', '6': '🤙', '7': '🤟', '8': '🤘', '9': '👆',
-  
+  "0": "👌",
+  "1": "☝️",
+  "2": "✌️",
+  "3": "🤟",
+  "4": "🖐️",
+  "5": "🖐️",
+  "6": "🤙",
+  "7": "🤟",
+  "8": "🤘",
+  "9": "👆",
+
   // === EDUCATION & TECHNOLOGY WORDS ===
-  'ARTIFICIAL': '🤖', 'INTELLIGENCE': '🧠', 'AI': '🤖',
-  'COMPUTER': '💻', 'TECHNOLOGY': '⚙️', 'DIGITAL': '📱',
-  'LEARN': '📖', 'LEARNING': '📖', 'STUDY': '📚', 'STUDYING': '📚',
-  'TEACH': '👨‍🏫', 'TEACHING': '👨‍🏫', 'EDUCATION': '🎓',
-  'SCIENCE': '🔬', 'MATH': '🔢', 'MATHS': '🔢', 'MATHEMATICS': '🔢',
-  'PHYSICS': '⚛️', 'CHEMISTRY': '🧪', 'BIOLOGY': '🧬',
-  'ENGLISH': '📝', 'LANGUAGE': '🗣️', 'READING': '📖', 'WRITING': '✍️',
-  'HISTORY': '📜', 'GEOGRAPHY': '🌍', 'ART': '🎨', 'MUSIC': '🎵',
-  'PROGRAM': '💻', 'PROGRAMMING': '💻', 'CODE': '👨‍💻', 'CODING': '👨‍💻',
-  'DATA': '📊', 'INTERNET': '🌐', 'WEBSITE': '🌐', 'APP': '📱',
-  'ROBOT': '🤖', 'MACHINE': '⚙️', 'SOFTWARE': '💾', 'HARDWARE': '🖥️',
-  
+  ARTIFICIAL: "🤖",
+  INTELLIGENCE: "🧠",
+  AI: "🤖",
+  COMPUTER: "💻",
+  TECHNOLOGY: "⚙️",
+  DIGITAL: "📱",
+  LEARN: "📖",
+  LEARNING: "📖",
+  STUDY: "📚",
+  STUDYING: "📚",
+  TEACH: "👨‍🏫",
+  TEACHING: "👨‍🏫",
+  EDUCATION: "🎓",
+  SCIENCE: "🔬",
+  MATH: "🔢",
+  MATHS: "🔢",
+  MATHEMATICS: "🔢",
+  PHYSICS: "⚛️",
+  CHEMISTRY: "🧪",
+  BIOLOGY: "🧬",
+  ENGLISH: "📝",
+  LANGUAGE: "🗣️",
+  READING: "📖",
+  WRITING: "✍️",
+  HISTORY: "📜",
+  GEOGRAPHY: "🌍",
+  ART: "🎨",
+  MUSIC: "🎵",
+  PROGRAM: "💻",
+  PROGRAMMING: "💻",
+  CODE: "👨‍💻",
+  CODING: "👨‍💻",
+  DATA: "📊",
+  INTERNET: "🌐",
+  WEBSITE: "🌐",
+  APP: "📱",
+  ROBOT: "🤖",
+  MACHINE: "⚙️",
+  SOFTWARE: "💾",
+  HARDWARE: "🖥️",
+
   // === COMMON VERBS ===
-  'UNDERSTAND': '💡', 'REMEMBER': '🧠', 'FORGET': '❓',
-  'THINK': '🤔', 'KNOW': '💡', 'BELIEVE': '🙏',
-  'WANT': '👈', 'NEED': '👐', 'LIKE': '👍', 'LOVE': '🤟',
-  'MAKE': '🔨', 'CREATE': '✨', 'BUILD': '🏗️',
-  'USE': '👆', 'WORK': '💼', 'PLAY': '🎮',
-  'READ': '📖', 'WRITE': '✍️', 'SPEAK': '🗣️', 'LISTEN': '👂',
-  'SEE': '👀', 'LOOK': '👁️', 'WATCH': '👀', 'SHOW': '👉',
-  'ASK': '❓', 'ANSWER': '💬', 'EXPLAIN': '💡', 'DESCRIBE': '📝',
-  'TRY': '💪', 'PRACTICE': '🏃', 'FINISH': '✅', 'START': '▶️',
-  'OPEN': '📂', 'CLOSE': '📁', 'SEND': '📤', 'GET': '📥',
-  'FIND': '🔍', 'SEARCH': '🔎', 'SOLVE': '✅', 'CALCULATE': '🔢',
-  
+  UNDERSTAND: "💡",
+  REMEMBER: "🧠",
+  FORGET: "❓",
+  THINK: "🤔",
+  KNOW: "💡",
+  BELIEVE: "🙏",
+  WANT: "👈",
+  NEED: "👐",
+  LIKE: "👍",
+  LOVE: "🤟",
+  MAKE: "🔨",
+  CREATE: "✨",
+  BUILD: "🏗️",
+  USE: "👆",
+  WORK: "💼",
+  PLAY: "🎮",
+  READ: "📖",
+  WRITE: "✍️",
+  SPEAK: "🗣️",
+  LISTEN: "👂",
+  SEE: "👀",
+  LOOK: "👁️",
+  WATCH: "👀",
+  SHOW: "👉",
+  ASK: "❓",
+  ANSWER: "💬",
+  EXPLAIN: "💡",
+  DESCRIBE: "📝",
+  TRY: "💪",
+  PRACTICE: "🏃",
+  FINISH: "✅",
+  START: "▶️",
+  OPEN: "📂",
+  CLOSE: "📁",
+  SEND: "📤",
+  GET: "📥",
+  FIND: "🔍",
+  SEARCH: "🔎",
+  SOLVE: "✅",
+  CALCULATE: "🔢",
+
   // === COMMON NOUNS ===
-  'TEACHER': '👨‍🏫', 'STUDENT': '👨‍🎓', 'CLASS': '🏫', 'CLASSROOM': '🏫',
-  'SCHOOL': '📚', 'UNIVERSITY': '🎓', 'COLLEGE': '🏛️',
-  'BOOK': '📕', 'NOTEBOOK': '📓', 'PEN': '🖊️', 'PENCIL': '✏️',
-  'PAPER': '📄', 'PAGE': '📃', 'DOCUMENT': '📄',
-  'QUESTION': '❓', 'PROBLEM': '🤔', 'SOLUTION': '💡', 'IDEA': '💡',
-  'EXAMPLE': '📌', 'LESSON': '📝', 'TEST': '📝', 'EXAM': '📋',
-  'HOMEWORK': '📝', 'PROJECT': '📊', 'ASSIGNMENT': '📝',
-  'WORD': '📝', 'SENTENCE': '📃', 'PARAGRAPH': '📄', 'ESSAY': '📝',
-  'NUMBER': '🔢', 'EQUATION': '➗', 'FORMULA': '📐',
-  'PICTURE': '🖼️', 'IMAGE': '🖼️', 'VIDEO': '📹', 'AUDIO': '🔊',
-  'FILE': '📁', 'FOLDER': '📂', 'SCREEN': '🖥️', 'KEYBOARD': '⌨️',
-  'FRIEND': '🤝', 'FAMILY': '👨‍👩‍👧', 'PERSON': '🧑', 'PEOPLE': '👥',
-  'TIME': '⏰', 'DAY': '☀️', 'TODAY': '📅', 'TOMORROW': '📆',
-  'YEAR': '📅', 'WEEK': '📅', 'MONTH': '📅',
-  
+  TEACHER: "👨‍🏫",
+  STUDENT: "👨‍🎓",
+  CLASS: "🏫",
+  CLASSROOM: "🏫",
+  SCHOOL: "📚",
+  UNIVERSITY: "🎓",
+  COLLEGE: "🏛️",
+  BOOK: "📕",
+  NOTEBOOK: "📓",
+  PEN: "🖊️",
+  PENCIL: "✏️",
+  PAPER: "📄",
+  PAGE: "📃",
+  DOCUMENT: "📄",
+  QUESTION: "❓",
+  PROBLEM: "🤔",
+  SOLUTION: "💡",
+  IDEA: "💡",
+  EXAMPLE: "📌",
+  LESSON: "📝",
+  TEST: "📝",
+  EXAM: "📋",
+  HOMEWORK: "📝",
+  PROJECT: "📊",
+  ASSIGNMENT: "📝",
+  WORD: "📝",
+  SENTENCE: "📃",
+  PARAGRAPH: "📄",
+  ESSAY: "📝",
+  NUMBER: "🔢",
+  EQUATION: "➗",
+  FORMULA: "📐",
+  PICTURE: "🖼️",
+  IMAGE: "🖼️",
+  VIDEO: "📹",
+  AUDIO: "🔊",
+  FILE: "📁",
+  FOLDER: "📂",
+  SCREEN: "🖥️",
+  KEYBOARD: "⌨️",
+  FRIEND: "🤝",
+  FAMILY: "👨‍👩‍👧",
+  PERSON: "🧑",
+  PEOPLE: "👥",
+  TIME: "⏰",
+  DAY: "☀️",
+  TODAY: "📅",
+  TOMORROW: "📆",
+  YEAR: "📅",
+  WEEK: "📅",
+  MONTH: "📅",
+
   // === ADJECTIVES ===
-  'GOOD': '👍', 'BAD': '👎', 'GREAT': '⭐', 'BEST': '🏆',
-  'EASY': '😊', 'HARD': '😓', 'DIFFICULT': '😓',
-  'RIGHT': '✅', 'WRONG': '❌', 'CORRECT': '✅', 'INCORRECT': '❌',
-  'NEW': '✨', 'OLD': '📜', 'SAME': '🔄', 'DIFFERENT': '↔️',
-  'BIG': '⬆️', 'SMALL': '⬇️', 'LONG': '↔️', 'SHORT': '↕️',
-  'FAST': '⚡', 'SLOW': '🐢', 'QUICK': '⚡',
-  'HAPPY': '😊', 'SAD': '😢', 'ANGRY': '😠', 'TIRED': '😴',
-  'HUNGRY': '🍽️', 'IMPORTANT': '⭐', 'INTERESTING': '✨',
-  'SIMPLE': '✔️', 'COMPLEX': '🔄', 'CLEAR': '💎', 'CONFUSED': '😕',
-  
+  GOOD: "👍",
+  BAD: "👎",
+  GREAT: "⭐",
+  BEST: "🏆",
+  EASY: "😊",
+  HARD: "😓",
+  DIFFICULT: "😓",
+  RIGHT: "✅",
+  WRONG: "❌",
+  CORRECT: "✅",
+  INCORRECT: "❌",
+  NEW: "✨",
+  OLD: "📜",
+  SAME: "🔄",
+  DIFFERENT: "↔️",
+  BIG: "⬆️",
+  SMALL: "⬇️",
+  LONG: "↔️",
+  SHORT: "↕️",
+  FAST: "⚡",
+  SLOW: "🐢",
+  QUICK: "⚡",
+  HAPPY: "😊",
+  SAD: "😢",
+  ANGRY: "😠",
+  TIRED: "😴",
+  HUNGRY: "🍽️",
+  IMPORTANT: "⭐",
+  INTERESTING: "✨",
+  SIMPLE: "✔️",
+  COMPLEX: "🔄",
+  CLEAR: "💎",
+  CONFUSED: "😕",
+
   // === COMMON PHRASES & GREETINGS ===
-  'HELLO': '👋', 'HI': '👋', 'GOODBYE': '👋', 'BYE': '👋',
-  'THANK': '🙏', 'THANKS': '🙏', 'PLEASE': '🙏', 'SORRY': '✊',
-  'YES': '👍', 'NO': '👎', 'MAYBE': '🤷', 'OK': '👌', 'OKAY': '👌',
-  'HELP': '👍', 'DONT': '🚫', 'NOT': '🚫', 'CANT': '🚫', 'CANNOT': '🚫',
-  'WELCOME': '🤗', 'CONGRATULATIONS': '🎉', 'WELL': '👍', 'DONE': '✅',
-  
+  HELLO: "👋",
+  HI: "👋",
+  GOODBYE: "👋",
+  BYE: "👋",
+  THANK: "🙏",
+  THANKS: "🙏",
+  PLEASE: "🙏",
+  SORRY: "✊",
+  YES: "👍",
+  NO: "👎",
+  MAYBE: "🤷",
+  OK: "👌",
+  OKAY: "👌",
+  HELP: "👍",
+  DONT: "🚫",
+  NOT: "🚫",
+  CANT: "🚫",
+  CANNOT: "🚫",
+  WELCOME: "🤗",
+  CONGRATULATIONS: "🎉",
+  WELL: "👍",
+  DONE: "✅",
+
   // === QUESTION WORDS ===
-  'WHAT': '❓', 'WHERE': '📍', 'WHEN': '⏰', 'WHY': '🤔',
-  'HOW': '💭', 'WHO': '👤', 'WHICH': '👈',
-  
+  WHAT: "❓",
+  WHERE: "📍",
+  WHEN: "⏰",
+  WHY: "🤔",
+  HOW: "💭",
+  WHO: "👤",
+  WHICH: "👈",
+
   // === PRONOUNS & ARTICLES (avoid duplicating 'A' and 'I' which are alphabet letters) ===
-  'YOU': '👉', 'WE': '👥', 'THEY': '👥',
-  'HE': '👤', 'SHE': '👤', 'IT': '👇',
-  'MY': '✋', 'YOUR': '👉', 'OUR': '👥', 'THEIR': '👥',
-  'THE': '⏸️', 'AN': '👊',
-  'THIS': '👇', 'THAT': '👉', 'THESE': '👇', 'THOSE': '👉',
-  'IS': '⏸️', 'ARE': '⏸️', 'WAS': '⏸️', 'WERE': '⏸️',
-  'HAVE': '✋', 'HAS': '✋', 'HAD': '✋',
-  'CAN': '💪', 'WILL': '➡️', 'WOULD': '🤔',
-  'AND': '➕', 'OR': '↔️', 'BUT': '✋', 'SO': '➡️', 'BECAUSE': '💭',
-  'WITH': '🤝', 'FOR': '➡️', 'TO': '➡️', 'FROM': '⬅️',
-  'IN': '📥', 'ON': '⬆️', 'AT': '📍', 'OF': '↔️',
-  'ABOUT': '💭', 'VERY': '⭐', 'MORE': '➕', 'LESS': '➖',
-  
+  YOU: "👉",
+  WE: "👥",
+  THEY: "👥",
+  HE: "👤",
+  SHE: "👤",
+  IT: "👇",
+  MY: "✋",
+  YOUR: "👉",
+  OUR: "👥",
+  THEIR: "👥",
+  THE: "⏸️",
+  AN: "👊",
+  THIS: "👇",
+  THAT: "👉",
+  THESE: "👇",
+  THOSE: "👉",
+  IS: "⏸️",
+  ARE: "⏸️",
+  WAS: "⏸️",
+  WERE: "⏸️",
+  HAVE: "✋",
+  HAS: "✋",
+  HAD: "✋",
+  CAN: "💪",
+  WILL: "➡️",
+  WOULD: "🤔",
+  AND: "➕",
+  OR: "↔️",
+  BUT: "✋",
+  SO: "➡️",
+  BECAUSE: "💭",
+  WITH: "🤝",
+  FOR: "➡️",
+  TO: "➡️",
+  FROM: "⬅️",
+  IN: "📥",
+  ON: "⬆️",
+  AT: "📍",
+  OF: "↔️",
+  ABOUT: "💭",
+  VERY: "⭐",
+  MORE: "➕",
+  LESS: "➖",
+
   // Punctuation
-  '.': '⏸️', ',': '⏸️', '?': '❓', '!': '❗', ' ': '⏸️'
+  ".": "⏸️",
+  ",": "⏸️",
+  "?": "❓",
+  "!": "❗",
+  " ": "⏸️",
 };
 
 // Convert text to sign sequence
 const textToSigns = (text: string): string[] => {
   const words = text.toUpperCase().split(/\s+/);
   const signs: string[] = [];
-  
+
   for (const word of words) {
     // Check if word exists as a whole sign
     if (signLibrary[word]) {
@@ -124,32 +328,38 @@ const textToSigns = (text: string): string[] => {
         }
       }
     }
-    signs.push(' '); // Add pause between words
+    signs.push(" "); // Add pause between words
   }
-  
-  return signs.filter(s => s.trim() || s === ' ');
+
+  return signs.filter((s) => s.trim() || s === " ");
 };
 
-export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSLPanelProps) => {
+export const BSLPanel = ({
+  text,
+  isActive,
+  onSignComplete,
+  className = "",
+}: BSLPanelProps) => {
   const [currentSignIndex, setCurrentSignIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [signs, setSigns] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const intervalRef = useRef<number | null>(null);
-  const lastTextRef = useRef<string>('');
+  const lastTextRef = useRef<string>("");
 
   // Parse text into signs when text changes.
-  // STREAMING-AWARE: If new text is an extension of old text (streaming), 
+  // STREAMING-AWARE: If new text is an extension of old text (streaming),
   // only add new signs without resetting currentSignIndex.
   useEffect(() => {
     if (!text) return;
-    
+
     const newSigns = textToSigns(text);
-    
+
     // Check if this is a streaming extension (new text starts with old text)
-    const isExtension = text.startsWith(lastTextRef.current) && lastTextRef.current.length > 0;
-    
+    const isExtension =
+      text.startsWith(lastTextRef.current) && lastTextRef.current.length > 0;
+
     if (isExtension) {
       // Streaming update - just extend the signs array without resetting playback position
       setSigns(newSigns);
@@ -165,7 +375,7 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
       setIsPlaying(true);
       setIsLoading(false);
     }
-    
+
     lastTextRef.current = text;
   }, [text, isPlaying]);
 
@@ -178,10 +388,10 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
   // Playback logic - uses ref for callback to avoid timer resets on parent re-renders
   useEffect(() => {
     if (isPlaying && signs.length > 0 && currentSignIndex < signs.length) {
-      const delay = signs[currentSignIndex] === ' ' ? 300 : 800 / playbackSpeed;
-      
+      const delay = signs[currentSignIndex] === " " ? 300 : 800 / playbackSpeed;
+
       intervalRef.current = window.setTimeout(() => {
-        setCurrentSignIndex(prev => {
+        setCurrentSignIndex((prev) => {
           const next = prev + 1;
           if (next >= signs.length) {
             setIsPlaying(false);
@@ -201,7 +411,7 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
   }, [isPlaying, currentSignIndex, signs, playbackSpeed]);
 
   const togglePlayback = useCallback(() => {
-    setIsPlaying(prev => !prev);
+    setIsPlaying((prev) => !prev);
   }, []);
 
   const restart = useCallback(() => {
@@ -210,15 +420,18 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
   }, []);
 
   const currentSign = signs[currentSignIndex];
-  const signEmoji = currentSign ? signLibrary[currentSign] || '✋' : null;
-  const progress = signs.length > 0 ? ((currentSignIndex + 1) / signs.length) * 100 : 0;
+  const signEmoji = currentSign ? signLibrary[currentSign] || "✋" : null;
+  const progress =
+    signs.length > 0 ? ((currentSignIndex + 1) / signs.length) * 100 : 0;
 
   if (!isActive) {
     return null;
   }
 
   return (
-    <div className={`bg-card rounded-2xl shadow-card h-full flex flex-col overflow-hidden ${className}`}>
+    <div
+      className={`bg-card rounded-2xl shadow-card h-full flex flex-col overflow-hidden ${className}`}
+    >
       {/* Header */}
       <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -227,7 +440,9 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
           </div>
           <div>
             <h3 className="font-semibold text-sm">BSL Response</h3>
-            <p className="text-xs text-muted-foreground">Sign Language Output</p>
+            <p className="text-xs text-muted-foreground">
+              Sign Language Output
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -247,7 +462,11 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
             onClick={togglePlayback}
             disabled={signs.length === 0}
           >
-            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            {isPlaying ? (
+              <Pause className="w-4 h-4" />
+            ) : (
+              <Play className="w-4 h-4" />
+            )}
           </Button>
         </div>
       </div>
@@ -269,7 +488,8 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
                 BSL Mode Active
               </p>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Ask the teacher a question! The response will be shown here as BSL hand signs.
+                Ask the teacher a question! The response will be shown here as
+                BSL hand signs.
               </p>
             </div>
             <div className="mt-2 px-3 py-2 bg-primary/10 rounded-lg">
@@ -283,17 +503,17 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
             {/* Current sign display */}
             <div className="relative mb-6">
               <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border-2 border-primary/30 shadow-lg">
-                {currentSign === ' ' ? (
+                {currentSign === " " ? (
                   <span className="text-2xl text-muted-foreground">...</span>
                 ) : (
                   <span className="text-6xl animate-pulse">{signEmoji}</span>
                 )}
               </div>
-              
+
               {/* Sign label */}
               <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-card border border-border rounded-full shadow-sm">
                 <span className="text-sm font-medium">
-                  {currentSign === ' ' ? 'pause' : currentSign}
+                  {currentSign === " " ? "pause" : currentSign}
                 </span>
               </div>
             </div>
@@ -301,7 +521,7 @@ export const BSLPanel = ({ text, isActive, onSignComplete, className = '' }: BSL
             {/* Progress indicator */}
             <div className="w-full max-w-[200px] mb-4">
               <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                <div 
+                <div
                   className="h-full bg-primary rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />

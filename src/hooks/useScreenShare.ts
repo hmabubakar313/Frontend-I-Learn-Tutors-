@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useCallback, useRef, useState } from "react";
 
 interface UseScreenShareReturn {
   isSharing: boolean;
@@ -70,7 +70,7 @@ export const useScreenShare = (): UseScreenShareReturn => {
     }
 
     const video = videoRef.current;
-    
+
     // Wait for video to be ready
     if (video.readyState < 2) {
       await new Promise<void>((resolve) => {
@@ -88,10 +88,10 @@ export const useScreenShare = (): UseScreenShareReturn => {
     if (!ctx) return null;
 
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    
+
     // Convert to base64 JPEG (smaller than PNG)
     const base64 = canvas.toDataURL("image/jpeg", 0.8).split(",")[1];
-    
+
     console.log("Screenshot captured:", {
       width: canvas.width,
       height: canvas.height,

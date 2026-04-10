@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "@/pages/ai-tutor/AiTutorIndex";
 
 const queryClient = new QueryClient({
@@ -17,7 +17,12 @@ const queryClient = new QueryClient({
 export function RealtimeAiTutorApp() {
   return (
     <div className="ai-tutor-root flex h-[95vh] w-full max-w-[98vw] flex-col overflow-hidden rounded-xl border border-border shadow-2xl">
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} forcedTheme="light">
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="light"
+        enableSystem={false}
+        forcedTheme="light"
+      >
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <Toaster />

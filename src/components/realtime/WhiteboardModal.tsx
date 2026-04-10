@@ -1,21 +1,21 @@
+import katex from "katex";
+import { Copy, PenLine, X } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Copy, X, PenLine } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import {
-  ParsedWhiteboard,
-  parseWhiteboardContent,
+  type ParsedWhiteboard,
   parseInlineLatex,
+  parseWhiteboardContent,
   sanitizeLatex,
 } from "@/lib/whiteboardParser";
-import katex from "katex";
 import "katex/dist/katex.min.css";
 
 interface WhiteboardModalProps {
@@ -25,7 +25,13 @@ interface WhiteboardModalProps {
 }
 
 // Render LaTeX math using KaTeX
-const MathBlock = ({ latex, displayMode = true }: { latex: string; displayMode?: boolean }) => {
+const MathBlock = ({
+  latex,
+  displayMode = true,
+}: {
+  latex: string;
+  displayMode?: boolean;
+}) => {
   const containerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -49,16 +55,25 @@ const MathBlock = ({ latex, displayMode = true }: { latex: string; displayMode?:
   }, [latex, displayMode]);
 
   const Tag = displayMode ? ("div" as const) : ("span" as const);
-  return <Tag ref={containerRef as any} className={displayMode ? "my-4 text-center" : "inline"} />;
+  return (
+    <Tag
+      ref={containerRef as any}
+      className={displayMode ? "my-4 text-center" : "inline"}
+    />
+  );
 };
 
 // Parse and render markdown bold (**text**) as actual bold
 const renderWithBold = (text: string) => {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
+    if (part.startsWith("**") && part.endsWith("**")) {
       const boldText = part.slice(2, -2);
-      return <strong key={i} className="font-semibold">{boldText}</strong>;
+      return (
+        <strong key={i} className="font-semibold">
+          {boldText}
+        </strong>
+      );
     }
     return <span key={i}>{part}</span>;
   });
@@ -75,13 +90,17 @@ const TextWithMath = ({ text }: { text: string }) => {
           <MathBlock key={i} latex={segment.text} displayMode={false} />
         ) : (
           <span key={i}>{renderWithBold(segment.text)}</span>
-        )
+        ),
       )}
     </span>
   );
 };
 
-const WhiteboardModal = ({ open, onOpenChange, content }: WhiteboardModalProps) => {
+const WhiteboardModal = ({
+  open,
+  onOpenChange,
+  content,
+}: WhiteboardModalProps) => {
   const parsed: ParsedWhiteboard = parseWhiteboardContent(content);
 
   const handleCopy = async () => {
@@ -115,7 +134,12 @@ const WhiteboardModal = ({ open, onOpenChange, content }: WhiteboardModalProps) 
               </DialogTitle>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={handleCopy} className="gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleCopy}
+                className="gap-2"
+              >
                 <Copy className="w-4 h-4" />
                 Copy
               </Button>
@@ -128,57 +152,82 @@ const WhiteboardModal = ({ open, onOpenChange, content }: WhiteboardModalProps) 
           <div className="py-6 space-y-6">
             {parsed.sections.map((section, index) => {
               switch (section.type) {
-                case 'problem':
+                case "problem":
                   return (
-                    <div key={index} className="p-4 rounded-lg bg-muted/50 border border-border">
-                      <h3 className="text-sm font-medium text-muted-foreground mb-2">Problem</h3>
+                    <div
+                      key={index}
+                      className="p-4 rounded-lg bg-muted/50 border border-border"
+                    >
+                      <h3 className="text-sm font-medium text-muted-foreground mb-2">
+                        Problem
+                      </h3>
                       <div className="text-foreground">
                         <TextWithMath text={section.content} />
                       </div>
                     </div>
                   );
 
-                case 'overview':
+                case "overview":
                   return (
-                    <div key={index} className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                      <h3 className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">📋 Overview</h3>
+                    <div
+                      key={index}
+                      className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20"
+                    >
+                      <h3 className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
+                        📋 Overview
+                      </h3>
                       <div className="text-foreground">
                         <TextWithMath text={section.content} />
                       </div>
                     </div>
                   );
 
-                case 'keypoints':
+                case "keypoints":
                   return (
-                    <div key={index} className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                      <h3 className="text-sm font-semibold text-amber-600 dark:text-amber-400 mb-3">🔑 Key Points</h3>
+                    <div
+                      key={index}
+                      className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20"
+                    >
+                      <h3 className="text-sm font-semibold text-amber-600 dark:text-amber-400 mb-3">
+                        🔑 Key Points
+                      </h3>
                       <div className="text-foreground space-y-2">
                         <TextWithMath text={section.content} />
                       </div>
                     </div>
                   );
 
-                case 'tips':
+                case "tips":
                   return (
-                    <div key={index} className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                      <h3 className="text-sm font-semibold text-purple-600 dark:text-purple-400 mb-2">💡 Tips & Strategy</h3>
+                    <div
+                      key={index}
+                      className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20"
+                    >
+                      <h3 className="text-sm font-semibold text-purple-600 dark:text-purple-400 mb-2">
+                        💡 Tips & Strategy
+                      </h3>
                       <div className="text-foreground">
                         <TextWithMath text={section.content} />
                       </div>
                     </div>
                   );
 
-                case 'summary':
+                case "summary":
                   return (
-                    <div key={index} className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
-                      <h3 className="text-sm font-semibold text-green-600 dark:text-green-400 mb-2">📝 Summary</h3>
+                    <div
+                      key={index}
+                      className="p-4 rounded-lg bg-green-500/10 border border-green-500/20"
+                    >
+                      <h3 className="text-sm font-semibold text-green-600 dark:text-green-400 mb-2">
+                        📝 Summary
+                      </h3>
                       <div className="text-foreground">
                         <TextWithMath text={section.content} />
                       </div>
                     </div>
                   );
 
-                case 'step':
+                case "step":
                   return (
                     <div key={index} className="flex gap-4">
                       <div className="flex-shrink-0">
@@ -194,24 +243,32 @@ const WhiteboardModal = ({ open, onOpenChange, content }: WhiteboardModalProps) 
                     </div>
                   );
 
-                case 'math':
+                case "math":
                   return (
-                    <div key={index} className="py-2 px-4 bg-muted/30 rounded-lg overflow-x-auto">
+                    <div
+                      key={index}
+                      className="py-2 px-4 bg-muted/30 rounded-lg overflow-x-auto"
+                    >
                       <MathBlock latex={section.content} />
                     </div>
                   );
 
-                case 'answer':
+                case "answer":
                   return (
-                    <div key={index} className="p-4 rounded-lg bg-primary/5 border-2 border-primary/20">
-                      <h3 className="text-sm font-semibold text-primary mb-2">✓ Answer</h3>
+                    <div
+                      key={index}
+                      className="p-4 rounded-lg bg-primary/5 border-2 border-primary/20"
+                    >
+                      <h3 className="text-sm font-semibold text-primary mb-2">
+                        ✓ Answer
+                      </h3>
                       <div className="text-lg font-medium text-foreground">
                         <TextWithMath text={section.content} />
                       </div>
                     </div>
                   );
 
-                case 'text':
+                case "text":
                 default:
                   return (
                     <div key={index} className="text-foreground">

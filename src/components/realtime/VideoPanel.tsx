@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { Mic, MicOff, Video, VideoOff, RefreshCw, Hand } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useBSLRecognition } from "@/hooks/useBSLRecognition";
-import { useEmotionDetection, type Emotion } from "@/hooks/useEmotionDetection";
+import { Hand, Mic, MicOff, RefreshCw, Video, VideoOff } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import BSLInputOverlay from "@/components/realtime/BSLInputOverlay";
 import BSLOverlay from "@/components/realtime/BSLOverlay";
+import type { BSLSettingsState } from "@/components/realtime/BSLSettings";
 import EmotionOverlay from "@/components/realtime/EmotionOverlay";
-import { type BSLSettingsState } from "@/components/realtime/BSLSettings";
+import { Button } from "@/components/ui/button";
+import { useBSLRecognition } from "@/hooks/useBSLRecognition";
+import { type Emotion, useEmotionDetection } from "@/hooks/useEmotionDetection";
 
 interface VideoPanelProps {
   userName: string;
@@ -25,16 +25,16 @@ interface VideoPanelProps {
   onEmotionChange?: (emotion: Emotion | null, confidence: number) => void;
 }
 
-export const VideoPanel = ({ 
-  userName, 
+export const VideoPanel = ({
+  userName,
   userAvatar,
-  isSpeaking, 
-  isMuted, 
-  isCameraOn = true, 
+  isSpeaking,
+  isMuted,
+  isCameraOn = true,
   teacherName,
   onBSLInput,
   isBSLEnabled = false,
-  bslText = '',
+  bslText = "",
   bslSettings,
   onBSLSettingsChange,
   onBSLClose,
@@ -79,11 +79,14 @@ export const VideoPanel = ({
   }, [currentEmotion, emotionConfidence, onEmotionChange]);
 
   // Handle BSL text send
-  const handleBSLSend = useCallback((text: string) => {
-    if (onBSLInput && text.trim()) {
-      onBSLInput(text);
-    }
-  }, [onBSLInput]);
+  const handleBSLSend = useCallback(
+    (text: string) => {
+      if (onBSLInput && text.trim()) {
+        onBSLInput(text);
+      }
+    },
+    [onBSLInput],
+  );
 
   // Get user initials for placeholder
   const getInitials = (name: string) => {
@@ -111,9 +114,9 @@ export const VideoPanel = ({
         video: { facingMode: "user", width: 640, height: 480 },
         audio: false,
       });
-      
+
       streamRef.current = stream;
-      
+
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         // Wait for video to be ready
@@ -127,9 +130,12 @@ export const VideoPanel = ({
       }
     } catch (err: any) {
       console.error("Camera access error:", err);
-      
+
       // Provide helpful error messages
-      if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+      if (
+        err.name === "NotAllowedError" ||
+        err.name === "PermissionDeniedError"
+      ) {
         setError("Camera permission denied. Click below to retry.");
       } else if (err.name === "NotFoundError") {
         setError("No camera found on this device.");
@@ -138,7 +144,7 @@ export const VideoPanel = ({
       } else {
         setError("Could not access camera.");
       }
-      
+
       setHasVideo(false);
       setStreamActive(false);
       setIsRetrying(false);
@@ -148,7 +154,7 @@ export const VideoPanel = ({
   const handleRetryCamera = useCallback(() => {
     // Stop existing stream
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
     }
     initCamera();
@@ -199,7 +205,7 @@ export const VideoPanel = ({
             hasVideo && isCameraOn ? "opacity-100" : "opacity-0"
           }`}
         />
-        
+
         {/* BSL Input Overlay */}
         <BSLInputOverlay
           isEnabled={isBSLInputEnabled}
@@ -215,19 +221,23 @@ export const VideoPanel = ({
           onClose={toggleBSL}
           onRetry={bslRetryLoad}
         />
-        
+
         {/* Placeholder when no video */}
         {(!hasVideo || !isCameraOn) && (
           <div className="flex flex-col items-center justify-center gap-4 p-4">
             {/* User avatar circle */}
             <div className="w-24 h-24 rounded-full overflow-hidden bg-slate-400 flex items-center justify-center text-white text-3xl font-bold shadow-xl border-4 border-white/20">
               {userAvatar ? (
-                <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
+                <img
+                  src={userAvatar}
+                  alt={userName}
+                  className="w-full h-full object-cover"
+                />
               ) : (
                 getInitials(userName)
               )}
             </div>
-            
+
             {/* Status message */}
             <div className="text-white/60 text-sm text-center">
               {error ? (
@@ -276,12 +286,14 @@ export const VideoPanel = ({
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-2">
-            <div className={`status-badge ${isSpeaking ? "status-speaking" : "bg-white/20 text-white"}`}>
+            <div
+              className={`status-badge ${isSpeaking ? "status-speaking" : "bg-white/20 text-white"}`}
+            >
               {isSpeaking ? "Speaking" : "Listening"}
               {isSpeaking && <Mic className="w-4 h-4" />}
             </div>
           </div>
-          
+
           <div className="flex items-center gap-2">
             {/* BSL Input toggle button */}
             {hasVideo && isCameraOn && !isBSLInputEnabled && (
@@ -295,8 +307,10 @@ export const VideoPanel = ({
                 <Hand className="w-5 h-5" />
               </Button>
             )}
-            
-            <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isMuted ? "bg-destructive" : "bg-white/20"}`}>
+
+            <div
+              className={`w-12 h-12 rounded-full flex items-center justify-center ${isMuted ? "bg-destructive" : "bg-white/20"}`}
+            >
               {isMuted ? (
                 <MicOff className="w-6 h-6 text-white" />
               ) : (

@@ -1,5 +1,5 @@
-import { useRef, useEffect, useState, useCallback } from "react";
 import { Mic } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SimliClient } from "simli-client";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -19,24 +19,43 @@ interface AvatarPanelProps {
   audioLevel: number;
   isConnected: boolean;
   isReconnecting?: boolean;
-  onSimliReady?: (sendAudio: (data: Uint8Array) => void, clearBuffer: () => void) => void;
+  onSimliReady?: (
+    sendAudio: (data: Uint8Array) => void,
+    clearBuffer: () => void,
+  ) => void;
   onAvatarFailed?: (error: string) => void;
 }
 
-type InitPhase = "waiting" | "refs" | "token" | "connecting" | "video" | "ready" | "failed";
+type InitPhase =
+  | "waiting"
+  | "refs"
+  | "token"
+  | "connecting"
+  | "video"
+  | "ready"
+  | "failed";
 
 /* ------------------------------------------------------------------ */
 /*  Small pure components                                              */
 /* ------------------------------------------------------------------ */
 
-const WaveformVisualizer = ({ audioLevel, isActive }: { audioLevel: number; isActive: boolean }) => {
+const WaveformVisualizer = ({
+  audioLevel,
+  isActive,
+}: {
+  audioLevel: number;
+  isActive: boolean;
+}) => {
   const bars = 5;
   return (
     <div className="flex items-center gap-0.5 h-4">
       {Array.from({ length: bars }).map((_, i) => {
         const delay = i * 0.1;
         const height = isActive
-          ? Math.max(4, (audioLevel / 100) * 16 + Math.sin(Date.now() / 200 + i) * 4)
+          ? Math.max(
+              4,
+              (audioLevel / 100) * 16 + Math.sin(Date.now() / 200 + i) * 4,
+            )
           : 4;
         return (
           <div
@@ -56,7 +75,10 @@ const WaveformVisualizer = ({ audioLevel, isActive }: { audioLevel: number; isAc
 
 /** True when the <video> element has a real renderable frame */
 const hasVisibleFrame = (v: HTMLVideoElement | null) =>
-  !!v && v.videoWidth > 0 && v.videoHeight > 0 && v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+  !!v &&
+  v.videoWidth > 0 &&
+  v.videoHeight > 0 &&
+  v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
 
 /** Idempotent, safe teardown — never throws, never recurses */
 const safeDispose = async (client: SimliClient | null) => {
@@ -98,14 +120,18 @@ export const AvatarPanel = ({
   /* stable callback refs */
   const onReadyRef = useRef(onSimliReady);
   const onFailRef = useRef(onAvatarFailed);
-  useEffect(() => { onReadyRef.current = onSimliReady; }, [onSimliReady]);
-  useEffect(() => { onFailRef.current = onAvatarFailed; }, [onAvatarFailed]);
+  useEffect(() => {
+    onReadyRef.current = onSimliReady;
+  }, [onSimliReady]);
+  useEffect(() => {
+    onFailRef.current = onAvatarFailed;
+  }, [onAvatarFailed]);
 
   /* state */
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // phase is written by setPhase throughout the init flow (internal tracking only)
-  const [/* phase */, setPhase] = useState<InitPhase>("waiting");
+  const [/* phase */ , setPhase] = useState<InitPhase>("waiting");
   const [retryTrigger, setRetryTrigger] = useState(0);
 
   /* manual retry handler */
@@ -127,8 +153,12 @@ export const AvatarPanel = ({
     if (!isReady || !clientRef.current) return;
     const c = clientRef.current;
     onReadyRef.current?.(
-      (d: Uint8Array) => { if (clientRef.current === c) c.sendAudioData(d); },
-      () => { if (clientRef.current === c) c.ClearBuffer(); },
+      (d: Uint8Array) => {
+        if (clientRef.current === c) c.sendAudioData(d);
+      },
+      () => {
+        if (clientRef.current === c) c.ClearBuffer();
+      },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isReady]); // onReadyRef is stable (a ref), onSimliReady changes don't need to re-run this
@@ -169,8 +199,12 @@ export const AvatarPanel = ({
       setPhase("ready");
       console.log("[AvatarPanel] ✅ avatar ready");
       onReadyRef.current?.(
-        (d: Uint8Array) => { if (clientRef.current === c) c.sendAudioData(d); },
-        () => { if (clientRef.current === c) c.ClearBuffer(); },
+        (d: Uint8Array) => {
+          if (clientRef.current === c) c.sendAudioData(d);
+        },
+        () => {
+          if (clientRef.current === c) c.ClearBuffer();
+        },
       );
     };
 
@@ -220,9 +254,18 @@ export const AvatarPanel = ({
       let sessionToken = "";
       try {
         console.log("[AvatarPanel] requesting token for faceId:", faceId);
-        const { data, error: fnErr } = await supabase.functions.invoke("simli-token", {
-          body: { faceId, handleSilence: true, maxSessionLength: 3600, maxIdleTime: 600, model: "fasttalk" },
-        });
+        const { data, error: fnErr } = await supabase.functions.invoke(
+          "simli-token",
+          {
+            body: {
+              faceId,
+              handleSilence: true,
+              maxSessionLength: 3600,
+              maxIdleTime: 600,
+              model: "fasttalk",
+            },
+          },
+        );
         if (stale()) return;
         if (fnErr) throw new Error(fnErr.message || "Token request failed");
         sessionToken = (data as any)?.sessionToken ?? "";
@@ -244,7 +287,10 @@ export const AvatarPanel = ({
       setPhase("connecting");
       let client: SimliClient;
       try {
-        console.log("[AvatarPanel] constructing SimliClient v3 (livekit), token length:", sessionToken.length);
+        console.log(
+          "[AvatarPanel] constructing SimliClient v3 (livekit), token length:",
+          sessionToken.length,
+        );
         client = new SimliClient(
           sessionToken,
           videoRef.current,
@@ -297,11 +343,13 @@ export const AvatarPanel = ({
       const video = videoRef.current!;
       const onFrame = () => {
         if (settled || stale() || clientRef.current !== client) return;
-        const hasFrame = hasVisibleFrame(video) || (
-          video.videoWidth > 0 &&
-          video.videoHeight > 0 &&
-          (video.currentTime > 0 || video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || Boolean(video.srcObject))
-        );
+        const hasFrame =
+          hasVisibleFrame(video) ||
+          (video.videoWidth > 0 &&
+            video.videoHeight > 0 &&
+            (video.currentTime > 0 ||
+              video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ||
+              Boolean(video.srcObject)));
         if (hasFrame) {
           console.log("[AvatarPanel] visible frame detected");
           settled = true;
@@ -309,13 +357,21 @@ export const AvatarPanel = ({
         }
       };
 
-      const events = ["loadedmetadata", "loadeddata", "canplay", "playing", "timeupdate"] as const;
+      const events = [
+        "loadedmetadata",
+        "loadeddata",
+        "canplay",
+        "playing",
+        "timeupdate",
+      ] as const;
       events.forEach((eventName) => video.addEventListener(eventName, onFrame));
       onFrame();
 
-      client.start()
+      client
+        .start()
         .then(() => {
-          if (!settled && !stale()) console.log("[AvatarPanel] client.start() resolved ✔");
+          if (!settled && !stale())
+            console.log("[AvatarPanel] client.start() resolved ✔");
         })
         .catch((e: any) => {
           if (settled || stale()) return;
@@ -328,7 +384,9 @@ export const AvatarPanel = ({
         onFrame();
       }
 
-      events.forEach((eventName) => video.removeEventListener(eventName, onFrame));
+      events.forEach((eventName) =>
+        video.removeEventListener(eventName, onFrame),
+      );
     };
 
     void run();
@@ -340,7 +398,13 @@ export const AvatarPanel = ({
   }, [faceId, isConnected, isReconnecting, retryTrigger]);
 
   /* component unmount — dispose client */
-  useEffect(() => () => { void safeDispose(clientRef.current); clientRef.current = null; }, []);
+  useEffect(
+    () => () => {
+      void safeDispose(clientRef.current);
+      clientRef.current = null;
+    },
+    [],
+  );
 
   /* ---------------------------------------------------------------- */
   /*  Derived state                                                    */
@@ -348,10 +412,14 @@ export const AvatarPanel = ({
   const getStatusText = () => {
     if (error) return "Connection failed";
     switch (status) {
-      case "listening": return "Listening...";
-      case "speaking":  return "Speaking";
-      case "processing": return "Thinking...";
-      default: return isReady ? "Say something!" : "Teacher is coming...";
+      case "listening":
+        return "Listening...";
+      case "speaking":
+        return "Speaking";
+      case "processing":
+        return "Thinking...";
+      default:
+        return isReady ? "Say something!" : "Teacher is coming...";
     }
   };
 
@@ -380,8 +448,12 @@ export const AvatarPanel = ({
             <div className="text-center">
               {error ? (
                 <>
-                  <p className="text-white/90 text-sm mb-1">Could not load avatar</p>
-                  <p className="text-white/60 text-xs mb-3 max-w-[220px] mx-auto">{error}</p>
+                  <p className="text-white/90 text-sm mb-1">
+                    Could not load avatar
+                  </p>
+                  <p className="text-white/60 text-xs mb-3 max-w-[220px] mx-auto">
+                    {error}
+                  </p>
                   <button
                     onClick={handleRetry}
                     className="px-4 py-2 bg-white/20 hover:bg-white/30 text-white rounded-full text-sm font-medium transition-colors"
@@ -393,7 +465,6 @@ export const AvatarPanel = ({
                 <>
                   <div className="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-white/30 border-t-white animate-spin" />
                   <p className="text-white/80 text-sm">Teacher is coming...</p>
-
                 </>
               )}
             </div>
@@ -405,14 +476,18 @@ export const AvatarPanel = ({
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/40 to-transparent">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-display font-bold text-white drop-shadow-md">{teacherName}</h2>
-            <div className={`status-badge ${
-              isListening
-                ? "bg-white text-gray-800"
-                : status === "speaking"
-                ? "status-speaking"
-                : "bg-white/20 text-white backdrop-blur-sm"
-            }`}>
+            <h2 className="text-2xl font-display font-bold text-white drop-shadow-md">
+              {teacherName}
+            </h2>
+            <div
+              className={`status-badge ${
+                isListening
+                  ? "bg-white text-gray-800"
+                  : status === "speaking"
+                    ? "status-speaking"
+                    : "bg-white/20 text-white backdrop-blur-sm"
+              }`}
+            >
               {getStatusText()}
               {(isListening || status === "speaking") && (
                 <WaveformVisualizer
@@ -430,7 +505,9 @@ export const AvatarPanel = ({
                 : "bg-white/10 border-2 border-white/20"
             }`}
           >
-            <Mic className={`w-6 h-6 text-white ${isRecording ? "animate-pulse" : ""}`} />
+            <Mic
+              className={`w-6 h-6 text-white ${isRecording ? "animate-pulse" : ""}`}
+            />
           </div>
         </div>
       </div>

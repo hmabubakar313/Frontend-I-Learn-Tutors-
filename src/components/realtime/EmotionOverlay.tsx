@@ -1,4 +1,4 @@
-import { type Emotion } from "@/hooks/useEmotionDetection";
+import type { Emotion } from "@/hooks/useEmotionDetection";
 
 const EMOTION_MAP: Record<Emotion, { emoji: string; label: string }> = {
   happy: { emoji: "😊", label: "Happy" },
@@ -16,7 +16,11 @@ interface EmotionOverlayProps {
   isConnected: boolean;
 }
 
-const EmotionOverlay = ({ emotion, confidence, isConnected }: EmotionOverlayProps) => {
+const EmotionOverlay = ({
+  emotion,
+  confidence,
+  isConnected,
+}: EmotionOverlayProps) => {
   if (!emotion || confidence < 0.5) return null;
 
   const { emoji, label } = EMOTION_MAP[emotion];
@@ -31,7 +35,9 @@ const EmotionOverlay = ({ emotion, confidence, isConnected }: EmotionOverlayProp
       />
       <span className="text-base">{emoji}</span>
       <span>{label}</span>
-      <span className="text-white/60 text-xs">{Math.round(confidence * 100)}%</span>
+      <span className="text-white/60 text-xs">
+        {Math.round(confidence * 100)}%
+      </span>
     </div>
   );
 };

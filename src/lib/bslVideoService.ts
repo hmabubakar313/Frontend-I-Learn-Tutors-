@@ -1,14 +1,18 @@
 /**
  * BSL Video Service
- * 
+ *
  * Handles fetching, caching, and preloading of BSL sign videos.
  * Supports fallback to emoji if videos are unavailable or fail to load.
  */
 
-import { getVideoEntry, getFallbackEmoji, type BSLVideoEntry } from './bslVideoLibrary';
+import {
+  type BSLVideoEntry,
+  getFallbackEmoji,
+  getVideoEntry,
+} from "./bslVideoLibrary";
 
 // Video cache using IndexedDB for persistence
-const VIDEO_CACHE_NAME = 'bsl-video-cache';
+const VIDEO_CACHE_NAME = "bsl-video-cache";
 const VIDEO_CACHE_VERSION = 1;
 
 interface CachedVideo {
@@ -38,12 +42,15 @@ const pendingLoads: Map<string, Promise<VideoLoadResult>> = new Map();
 // in the <video> tag (which avoids CORS-fetching blobs from the browser).
 // Default to streaming directly; enable proxy only if it's proven to work.
 // This avoids floods of 500s when the backend runtime can't resolve SignBank DNS.
-let proxyState: 'unknown' | 'available' | 'unavailable' = 'unavailable';
+let proxyState: "unknown" | "available" | "unavailable" = "unavailable";
 
 const markProxyUnavailable = (reason: unknown) => {
-  proxyState = 'unavailable';
+  proxyState = "unavailable";
   // Keep this a warn (not error) to avoid blank-screen noise.
-  console.warn('BSL video proxy marked unavailable; using direct streaming URLs.', reason);
+  console.warn(
+    "BSL video proxy marked unavailable; using direct streaming URLs.",
+    reason,
+  );
 };
 
 /**
@@ -59,8 +66,8 @@ const getProxyUrl = (originalUrl: string): string => {
  * Preload a video and return a blob URL
  */
 const loadVideoBlobViaProxy = async (url: string): Promise<Blob> => {
-  if (proxyState === 'unavailable') {
-    throw new Error('Proxy unavailable');
+  if (proxyState === "unavailable") {
+    throw new Error("Proxy unavailable");
   }
 
   const fetchUrl = getProxyUrl(url);
@@ -68,9 +75,9 @@ const loadVideoBlobViaProxy = async (url: string): Promise<Blob> => {
   let response: Response;
   try {
     response = await fetch(fetchUrl, {
-      method: 'GET',
+      method: "GET",
       headers: {
-        Accept: 'video/mp4,video/*',
+        Accept: "video/mp4,video/*",
       },
     });
   } catch (err) {
@@ -81,19 +88,21 @@ const loadVideoBlobViaProxy = async (url: string): Promise<Blob> => {
 
   if (!response.ok) {
     // The proxy returns JSON for failures; use it to detect DNS issues and disable proxy.
-    const contentType = response.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
-      const bodyText = await response.text().catch(() => '');
-      if (bodyText.toLowerCase().includes('dns error')) {
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
+      const bodyText = await response.text().catch(() => "");
+      if (bodyText.toLowerCase().includes("dns error")) {
         markProxyUnavailable(bodyText);
       }
     }
 
-    throw new Error(`Failed to load video via proxy: ${response.status} ${response.statusText}`);
+    throw new Error(
+      `Failed to load video via proxy: ${response.status} ${response.statusText}`,
+    );
   }
 
   // If we got this far, proxy is usable.
-  proxyState = 'available';
+  proxyState = "available";
   return await response.blob();
 };
 
@@ -102,7 +111,7 @@ const loadVideoBlobViaProxy = async (url: string): Promise<Blob> => {
  */
 export const loadVideo = async (sign: string): Promise<VideoLoadResult> => {
   const normalizedSign = sign.toUpperCase();
-  
+
   // Check if already loading
   const pending = pendingLoads.get(normalizedSign);
   if (pending) {
@@ -125,7 +134,7 @@ export const loadVideo = async (sign: string): Promise<VideoLoadResult> => {
   // Create loading promise
   const loadPromise = (async (): Promise<VideoLoadResult> => {
     const entry = getVideoEntry(normalizedSign);
-    
+
     if (!entry || !entry.videoUrl) {
       return {
         sign: normalizedSign,
@@ -138,7 +147,7 @@ export const loadVideo = async (sign: string): Promise<VideoLoadResult> => {
 
     try {
       // If proxy isn't usable, don't fetch blobs (CORS + noisy failures). Stream directly.
-      if (proxyState === 'unavailable') {
+      if (proxyState === "unavailable") {
         const streamUrl = entry.videoUrl;
         urlCache.set(normalizedSign, streamUrl);
         return {
@@ -172,7 +181,10 @@ export const loadVideo = async (sign: string): Promise<VideoLoadResult> => {
           objectUrl: streamUrl,
           fallbackEmoji: entry.fallbackEmoji,
           isVideo: true,
-          error: proxyError instanceof Error ? proxyError.message : 'Proxy failed; streaming directly',
+          error:
+            proxyError instanceof Error
+              ? proxyError.message
+              : "Proxy failed; streaming directly",
         };
       }
     } catch (error) {
@@ -183,7 +195,7 @@ export const loadVideo = async (sign: string): Promise<VideoLoadResult> => {
         objectUrl: null,
         fallbackEmoji: entry.fallbackEmoji,
         isVideo: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : "Unknown error",
       };
     } finally {
       pendingLoads.delete(normalizedSign);
@@ -197,9 +209,11 @@ export const loadVideo = async (sign: string): Promise<VideoLoadResult> => {
 /**
  * Preload multiple videos
  */
-export const preloadVideos = async (signs: string[]): Promise<Map<string, VideoLoadResult>> => {
+export const preloadVideos = async (
+  signs: string[],
+): Promise<Map<string, VideoLoadResult>> => {
   const results = new Map<string, VideoLoadResult>();
-  
+
   const loadPromises = signs.map(async (sign) => {
     const result = await loadVideo(sign);
     results.set(sign.toUpperCase(), result);
@@ -212,10 +226,12 @@ export const preloadVideos = async (signs: string[]): Promise<Map<string, VideoL
 /**
  * Get cached video URL or fallback
  */
-export const getVideoOrFallback = (sign: string): { url: string | null; isVideo: boolean; emoji: string } => {
+export const getVideoOrFallback = (
+  sign: string,
+): { url: string | null; isVideo: boolean; emoji: string } => {
   const normalizedSign = sign.toUpperCase();
   const cachedUrl = urlCache.get(normalizedSign);
-  
+
   if (cachedUrl) {
     return {
       url: cachedUrl,
@@ -228,7 +244,7 @@ export const getVideoOrFallback = (sign: string): { url: string | null; isVideo:
   return {
     url: null,
     isVideo: false,
-    emoji: entry?.fallbackEmoji || '✋',
+    emoji: entry?.fallbackEmoji || "✋",
   };
 };
 
@@ -238,7 +254,7 @@ export const getVideoOrFallback = (sign: string): { url: string | null; isVideo:
 export const clearVideoCache = (): void => {
   // Revoke all object URLs
   for (const url of urlCache.values()) {
-    if (url.startsWith('blob:')) {
+    if (url.startsWith("blob:")) {
       URL.revokeObjectURL(url);
     }
   }

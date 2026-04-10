@@ -55,6 +55,7 @@ export default function Hero() {
             fontWeight={800}
             lineHeight={{ xs: "40px", md: "64px" }}
             className="title-text"
+            sx={{ mt: "10px" }}
           >
             <Trans
               i18nKey="landing:hero.title"

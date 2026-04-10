@@ -1,12 +1,26 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Hand, Settings, Play, Pause, RotateCcw, X, Loader2, Video, Image } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
-import BSLSettings, { type BSLSettingsState } from './BSLSettings';
-import BSLVideoPlayer from './BSLVideoPlayer';
-import { getVideoEntry, getFallbackEmoji, hasVideo } from '@/lib/bslVideoLibrary';
-import { preloadForText } from '@/lib/bslVideoService';
+import {
+  Hand,
+  Image,
+  Loader2,
+  Pause,
+  Play,
+  RotateCcw,
+  Settings,
+  Video,
+  X,
+} from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import {
+  getFallbackEmoji,
+  getVideoEntry,
+  hasVideo,
+} from "@/lib/bslVideoLibrary";
+import { preloadForText } from "@/lib/bslVideoService";
+import { cn } from "@/lib/utils";
+import BSLSettings, { type BSLSettingsState } from "./BSLSettings";
+import BSLVideoPlayer from "./BSLVideoPlayer";
 
 // Sign library with video support - now references bslVideoLibrary
 const getSignDisplay = (sign: string): { emoji: string; hasVideo: boolean } => {
@@ -16,16 +30,20 @@ const getSignDisplay = (sign: string): { emoji: string; hasVideo: boolean } => {
   }
   // Fallback for punctuation and spaces
   const punctuation: Record<string, string> = {
-    '.': '⏸️', ',': '⏸️', '?': '❓', '!': '❗', ' ': '⏸️'
+    ".": "⏸️",
+    ",": "⏸️",
+    "?": "❓",
+    "!": "❗",
+    " ": "⏸️",
   };
-  return { emoji: punctuation[sign] || '✋', hasVideo: false };
+  return { emoji: punctuation[sign] || "✋", hasVideo: false };
 };
 
 // Convert text to sign sequence - prioritize full words over fingerspelling
 const textToSigns = (text: string): string[] => {
   const words = text.toUpperCase().split(/\s+/);
   const signs: string[] = [];
-  
+
   for (const word of words) {
     // Check if word exists in video library
     const entry = getVideoEntry(word);
@@ -39,10 +57,10 @@ const textToSigns = (text: string): string[] => {
         }
       }
     }
-    signs.push(' ');
+    signs.push(" ");
   }
-  
-  return signs.filter(s => s.trim() || s === ' ');
+
+  return signs.filter((s) => s.trim() || s === " ");
 };
 
 interface BSLOverlayProps {
@@ -54,10 +72,10 @@ interface BSLOverlayProps {
 }
 
 const positionClasses = {
-  'top-left': 'top-20 left-4',
-  'top-right': 'top-20 right-4',
-  'bottom-left': 'bottom-20 left-4',
-  'bottom-right': 'bottom-20 right-4',
+  "top-left": "top-20 left-4",
+  "top-right": "top-20 right-4",
+  "bottom-left": "bottom-20 left-4",
+  "bottom-right": "bottom-20 right-4",
 };
 
 export const BSLOverlay = ({
@@ -74,15 +92,16 @@ export const BSLOverlay = ({
   const [showSettings, setShowSettings] = useState(false);
   const [useVideoMode, setUseVideoMode] = useState(true); // Toggle between video and emoji
   const intervalRef = useRef<number | null>(null);
-  const lastTextRef = useRef<string>('');
+  const lastTextRef = useRef<string>("");
 
   // Parse text into signs when text changes + preload videos
   useEffect(() => {
     if (!text) return;
-    
+
     const newSigns = textToSigns(text);
-    const isExtension = text.startsWith(lastTextRef.current) && lastTextRef.current.length > 0;
-    
+    const isExtension =
+      text.startsWith(lastTextRef.current) && lastTextRef.current.length > 0;
+
     if (isExtension) {
       setSigns(newSigns);
       if (!isPlaying && newSigns.length > 0 && settings.autoPlay) {
@@ -92,7 +111,7 @@ export const BSLOverlay = ({
       setIsLoading(true);
       setSigns(newSigns);
       setCurrentSignIndex(0);
-      
+
       // Preload videos for smooth playback
       if (useVideoMode) {
         preloadForText(text).finally(() => {
@@ -108,7 +127,7 @@ export const BSLOverlay = ({
         }
       }
     }
-    
+
     lastTextRef.current = text;
   }, [text, isPlaying, settings.autoPlay, useVideoMode]);
 
@@ -117,10 +136,11 @@ export const BSLOverlay = ({
     if (isPlaying && signs.length > 0 && currentSignIndex < signs.length) {
       // Base delay of 2000ms at 1x speed for comfortable reading
       // 0.25x = 8000ms, 0.5x = 4000ms, 1x = 2000ms, 2x = 1000ms
-      const delay = signs[currentSignIndex] === ' ' ? 800 : 2000 / settings.speed;
-      
+      const delay =
+        signs[currentSignIndex] === " " ? 800 : 2000 / settings.speed;
+
       intervalRef.current = window.setTimeout(() => {
-        setCurrentSignIndex(prev => {
+        setCurrentSignIndex((prev) => {
           const next = prev + 1;
           if (next >= signs.length) {
             setIsPlaying(false);
@@ -139,7 +159,7 @@ export const BSLOverlay = ({
   }, [isPlaying, currentSignIndex, signs, settings.speed]);
 
   const togglePlayback = useCallback(() => {
-    setIsPlaying(prev => !prev);
+    setIsPlaying((prev) => !prev);
   }, []);
 
   const restart = useCallback(() => {
@@ -148,39 +168,42 @@ export const BSLOverlay = ({
   }, []);
 
   const currentSign = signs[currentSignIndex];
-  const signDisplay = currentSign ? getSignDisplay(currentSign) : { emoji: '✋', hasVideo: false };
-  const progress = signs.length > 0 ? ((currentSignIndex + 1) / signs.length) * 100 : 0;
+  const signDisplay = currentSign
+    ? getSignDisplay(currentSign)
+    : { emoji: "✋", hasVideo: false };
+  const progress =
+    signs.length > 0 ? ((currentSignIndex + 1) / signs.length) * 100 : 0;
   const currentSignHasVideo = currentSign ? hasVideo(currentSign) : false;
 
   if (!isActive) {
     return null;
   }
 
-  const overlaySize = settings.isCompact 
-    ? 'w-32 h-36' 
-    : 'w-44 h-52';
+  const overlaySize = settings.isCompact ? "w-32 h-36" : "w-44 h-52";
 
-  const signSize = settings.isCompact ? 'text-4xl' : 'text-5xl';
-  const containerSize = settings.isCompact ? 'w-16 h-16' : 'w-24 h-24';
+  const signSize = settings.isCompact ? "text-4xl" : "text-5xl";
+  const containerSize = settings.isCompact ? "w-16 h-16" : "w-24 h-24";
 
   return (
     <div
       className={cn(
-        'absolute z-30 transition-all duration-300 animate-scale-in',
-        positionClasses[settings.position]
+        "absolute z-30 transition-all duration-300 animate-scale-in",
+        positionClasses[settings.position],
       )}
     >
       <div
         className={cn(
-          'bg-card/95 backdrop-blur-md rounded-xl shadow-lg border border-border/50 flex flex-col overflow-hidden transition-all duration-300',
-          overlaySize
+          "bg-card/95 backdrop-blur-md rounded-xl shadow-lg border border-border/50 flex flex-col overflow-hidden transition-all duration-300",
+          overlaySize,
         )}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-2 py-1.5 border-b border-border/50 bg-muted/30">
           <div className="flex items-center gap-1">
             <Hand className="w-3 h-3 text-primary" />
-            <span className="text-[10px] font-medium text-muted-foreground">BSL</span>
+            <span className="text-[10px] font-medium text-muted-foreground">
+              BSL
+            </span>
             {currentSignHasVideo && useVideoMode && (
               <Video className="w-2.5 h-2.5 text-green-500" />
             )}
@@ -190,11 +213,18 @@ export const BSLOverlay = ({
             <Button
               variant="ghost"
               size="icon"
-              className={cn("h-5 w-5", useVideoMode ? "text-green-500" : "text-muted-foreground")}
+              className={cn(
+                "h-5 w-5",
+                useVideoMode ? "text-green-500" : "text-muted-foreground",
+              )}
               onClick={() => setUseVideoMode(!useVideoMode)}
               title={useVideoMode ? "Using video mode" : "Using emoji mode"}
             >
-              {useVideoMode ? <Video className="w-2.5 h-2.5" /> : <Image className="w-2.5 h-2.5" />}
+              {useVideoMode ? (
+                <Video className="w-2.5 h-2.5" />
+              ) : (
+                <Image className="w-2.5 h-2.5" />
+              )}
             </Button>
             <Button
               variant="ghost"
@@ -231,11 +261,18 @@ export const BSLOverlay = ({
               <Loader2 className="w-8 h-8 text-muted-foreground animate-spin" />
             ) : signs.length === 0 ? (
               <div className="flex flex-col items-center gap-1 text-center px-2">
-                <div className={cn(
-                  'rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30',
-                  containerSize
-                )}>
-                  <Hand className={cn('text-primary', settings.isCompact ? 'w-6 h-6' : 'w-8 h-8')} />
+                <div
+                  className={cn(
+                    "rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30",
+                    containerSize,
+                  )}
+                >
+                  <Hand
+                    className={cn(
+                      "text-primary",
+                      settings.isCompact ? "w-6 h-6" : "w-8 h-8",
+                    )}
+                  />
                 </div>
                 <p className="text-[10px] text-muted-foreground">
                   Waiting for response...
@@ -245,11 +282,13 @@ export const BSLOverlay = ({
               <>
                 {/* Sign display - Video or Emoji */}
                 <div className="relative mb-2">
-                  {currentSign === ' ' ? (
-                    <div className={cn(
-                      'rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30',
-                      containerSize
-                    )}>
+                  {currentSign === " " ? (
+                    <div
+                      className={cn(
+                        "rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30",
+                        containerSize,
+                      )}
+                    >
                       <span className="text-lg text-muted-foreground">...</span>
                     </div>
                   ) : useVideoMode && currentSignHasVideo ? (
@@ -262,18 +301,22 @@ export const BSLOverlay = ({
                       className={containerSize}
                     />
                   ) : (
-                    <div className={cn(
-                      'rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30',
-                      containerSize
-                    )}>
-                      <span className={cn(signSize, 'animate-pulse')}>{signDisplay.emoji}</span>
+                    <div
+                      className={cn(
+                        "rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/30",
+                        containerSize,
+                      )}
+                    >
+                      <span className={cn(signSize, "animate-pulse")}>
+                        {signDisplay.emoji}
+                      </span>
                     </div>
                   )}
-                  
+
                   {/* Sign label */}
                   <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 bg-card border border-border rounded-full shadow-sm">
                     <span className="text-[9px] font-medium">
-                      {currentSign === ' ' ? '...' : currentSign}
+                      {currentSign === " " ? "..." : currentSign}
                     </span>
                   </div>
                 </div>
@@ -304,9 +347,15 @@ export const BSLOverlay = ({
                     onClick={togglePlayback}
                     disabled={signs.length === 0}
                   >
-                    {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                    {isPlaying ? (
+                      <Pause className="w-3 h-3" />
+                    ) : (
+                      <Play className="w-3 h-3" />
+                    )}
                   </Button>
-                  <span className="text-[9px] text-muted-foreground">{settings.speed}x</span>
+                  <span className="text-[9px] text-muted-foreground">
+                    {settings.speed}x
+                  </span>
                 </div>
               </>
             )}
