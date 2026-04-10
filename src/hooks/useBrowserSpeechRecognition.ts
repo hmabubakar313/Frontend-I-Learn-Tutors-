@@ -105,10 +105,15 @@ export const useBrowserSpeechRecognition = ({
 
     if (navigator.mediaDevices?.getUserMedia) {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+        });
         stream.getTracks().forEach((track) => track.stop());
       } catch (e) {
-        console.warn("getUserMedia before SpeechRecognition failed (will still try STT):", e);
+        console.warn(
+          "getUserMedia before SpeechRecognition failed (will still try STT):",
+          e,
+        );
       }
     }
 
@@ -156,7 +161,11 @@ export const useBrowserSpeechRecognition = ({
         return;
       }
 
-      if (code === "network" || code === "audio-capture" || code === "not-found") {
+      if (
+        code === "network" ||
+        code === "audio-capture" ||
+        code === "not-found"
+      ) {
         onServiceErrorRef.current?.(code);
       }
     };

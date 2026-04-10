@@ -1,15 +1,19 @@
 import {
-  useState,
-  useCallback,
-  useRef,
-  useEffect,
   type MutableRefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
 } from "react";
+import { toast } from "@/hooks/use-toast";
 import { AudioQueue } from "@/lib/audioUtils";
 import { PCMChunkBuffer } from "@/lib/pcmChunkBuffer";
 import { PCM16Resampler } from "@/lib/pcmResampler";
-import { toast } from "@/hooks/use-toast";
-import { extractWhiteboardContent, removeWhiteboardMarkers, parseWhiteboardContent } from "@/lib/whiteboardParser";
+import {
+  extractWhiteboardContent,
+  parseWhiteboardContent,
+  removeWhiteboardMarkers,
+} from "@/lib/whiteboardParser";
 
 const SIMLI_PCM_SAMPLES_PER_CHUNK = 3000;
 const SIMLI_PCM_CHUNK_BYTES = SIMLI_PCM_SAMPLES_PER_CHUNK * 2;
@@ -18,7 +22,8 @@ const WHITEBOARD_OPEN_DELAY_MIN_MS = 500;
 const WHITEBOARD_OPEN_DELAY_MAX_MS = 3500;
 
 // Short affirmation patterns that mean "yes, show me the whiteboard"
-const AFFIRMATION_PATTERN = /^(yes|yeah|yea|yep|yup|sure|ok|okay|please|go ahead|explain|explain more|show me|tell me more|do it|go on|yeah sure|yes sure|yes please|alright|absolutely|definitely|of course)[\s!.?]*$/i;
+const AFFIRMATION_PATTERN =
+  /^(yes|yeah|yea|yep|yup|sure|ok|okay|please|go ahead|explain|explain more|show me|tell me more|do it|go on|yeah sure|yes sure|yes please|alright|absolutely|definitely|of course)[\s!.?]*$/i;
 
 const cleanSpeechText = (text: string): string =>
   text
@@ -31,7 +36,7 @@ const cleanSpeechText = (text: string): string =>
 const splitSpeechHighlights = (text: string): string[] =>
   cleanSpeechText(text)
     .replace(/\s*\d+\.\s+/g, " | ")
-    .replace(/\s*[•\-]\s+/g, " | ")
+    .replace(/\s*[•-]\s+/g, " | ")
     .replace(/\s*\n+\s*/g, " | ")
     .split("|")
     .map((part) => part.trim())
@@ -40,7 +45,10 @@ const splitSpeechHighlights = (text: string): string[] =>
 const estimateSpeechDelayMs = (text: string): number => {
   const words = cleanSpeechText(text).split(/\s+/).filter(Boolean).length;
   const estimated = Math.round((words / 2.6) * 1000);
-  return Math.min(WHITEBOARD_OPEN_DELAY_MAX_MS, Math.max(WHITEBOARD_OPEN_DELAY_MIN_MS, estimated));
+  return Math.min(
+    WHITEBOARD_OPEN_DELAY_MAX_MS,
+    Math.max(WHITEBOARD_OPEN_DELAY_MIN_MS, estimated),
+  );
 };
 
 const normalizeAssistantText = (value: unknown): string => {
@@ -97,7 +105,10 @@ export interface UseRealtimeChatReturn {
   disconnect: () => void;
   startRecording: () => void;
   stopRecording: () => void;
-  setSimliAudioHandler: (sendAudio: (data: Uint8Array) => void, clearBuffer: () => void) => void;
+  setSimliAudioHandler: (
+    sendAudio: (data: Uint8Array) => void,
+    clearBuffer: () => void,
+  ) => void;
   sendImage: (base64: string, mimeType: string, prompt?: string) => void;
   sendTextContent: (text: string, fileName?: string) => void;
   sendPlainText: (text: string) => void;
@@ -116,7 +127,7 @@ export interface UseRealtimeChatReturn {
 export const useRealtimeChat = (
   teacherVoice?: string,
   teacherInstructions?: string,
-  elevenLabsVoiceId?: string
+  elevenLabsVoiceId?: string,
 ): UseRealtimeChatReturn => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [partialTranscript, setPartialTranscript] = useState("");
@@ -126,7 +137,9 @@ export const useRealtimeChat = (
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [audioLevel, setAudioLevel] = useState(0);
-  const [status, setStatus] = useState<"idle" | "listening" | "speaking" | "processing">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "listening" | "speaking" | "processing"
+  >("idle");
   const [whiteboardContent, setWhiteboardContent] = useState("");
   const [showWhiteboard, setShowWhiteboard] = useState(false);
 
@@ -138,7 +151,9 @@ export const useRealtimeChat = (
   const isConnectedRef = useRef(false);
   const isProcessingRef = useRef(false);
   const hasGreetedRef = useRef(false);
-  const queueRef = useRef<{ parts: any[]; display: string; skip: boolean }[]>([]);
+  const queueRef = useRef<{ parts: any[]; display: string; skip: boolean }[]>(
+    [],
+  );
 
   // Session-locked TTS provider: once the first TTS call succeeds,
   // lock to that provider for the rest of the session to prevent voice changes
@@ -156,12 +171,24 @@ export const useRealtimeChat = (
   const whiteboardAutoOpenTimeoutRef = useRef<number | null>(null);
   const avatarSpeakingRef = useRef(false);
 
-  useEffect(() => { messagesRef.current = messages; }, [messages]);
-  useEffect(() => { teacherVoiceRef.current = teacherVoice; }, [teacherVoice]);
-  useEffect(() => { teacherInstructionsRef.current = teacherInstructions; }, [teacherInstructions]);
-  useEffect(() => { elevenLabsVoiceIdRef.current = elevenLabsVoiceId; }, [elevenLabsVoiceId]);
-  useEffect(() => { isConnectingRef.current = isConnecting; }, [isConnecting]);
-  useEffect(() => { isConnectedRef.current = isConnected; }, [isConnected]);
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+  useEffect(() => {
+    teacherVoiceRef.current = teacherVoice;
+  }, [teacherVoice]);
+  useEffect(() => {
+    teacherInstructionsRef.current = teacherInstructions;
+  }, [teacherInstructions]);
+  useEffect(() => {
+    elevenLabsVoiceIdRef.current = elevenLabsVoiceId;
+  }, [elevenLabsVoiceId]);
+  useEffect(() => {
+    isConnectingRef.current = isConnecting;
+  }, [isConnecting]);
+  useEffect(() => {
+    isConnectedRef.current = isConnected;
+  }, [isConnected]);
 
   const clearWhiteboardAutoOpen = useCallback(() => {
     if (whiteboardAutoOpenTimeoutRef.current !== null) {
@@ -176,123 +203,139 @@ export const useRealtimeChat = (
       simliSendAudioRef.current = sendAudio;
       simliClearBufferRef.current = clearBuffer;
     },
-    []
+    [],
   );
 
-  const streamTTS = useCallback(async (
-    text: string,
-    voiceId: string,
-    onPlaybackStart?: () => void
-  ) => {
-    if (!text?.trim()) return false;
+  const streamTTS = useCallback(
+    async (text: string, voiceId: string, onPlaybackStart?: () => void) => {
+      if (!text?.trim()) return false;
 
-    console.log("Streaming TTS:", { voiceId, textLength: text.length, lockedProvider: lockedProviderRef.current });
-    let playbackStarted = false;
-    try {
-      const url = import.meta.env.VITE_SUPABASE_URL;
-      const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      const res = await fetch(`${url}/functions/v1/elevenlabs-tts-stream`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: key, Authorization: `Bearer ${key}` },
-        body: JSON.stringify({
-          text,
-          voiceId,
-          fallbackVoice: teacherVoiceRef.current,
-          preferProvider: lockedProviderRef.current || undefined,
-        }),
+      console.log("Streaming TTS:", {
+        voiceId,
+        textLength: text.length,
+        lockedProvider: lockedProviderRef.current,
       });
-
-      if (!res.ok) {
-        const errorText = await res.text();
-        console.error("TTS error:", res.status, errorText);
-        toast({
-          title: "Voice synthesis error",
-          description: `The avatar couldn't speak (Error ${res.status}). Check if the ElevenLabs Edge Function is deployed and configured.`,
-          variant: "destructive",
+      let playbackStarted = false;
+      try {
+        const url = import.meta.env.VITE_SUPABASE_URL;
+        const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+        const res = await fetch(`${url}/functions/v1/elevenlabs-tts-stream`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+          },
+          body: JSON.stringify({
+            text,
+            voiceId,
+            fallbackVoice: teacherVoiceRef.current,
+            preferProvider: lockedProviderRef.current || undefined,
+          }),
         });
-        return false;
-      }
 
-      // Lock provider from the first successful TTS response
-      const provider = res.headers.get("X-TTS-Provider");
-      if (provider && !lockedProviderRef.current) {
-        lockedProviderRef.current = provider;
-        console.log("TTS provider locked for session:", provider);
-      }
+        if (!res.ok) {
+          const errorText = await res.text();
+          console.error("TTS error:", res.status, errorText);
+          toast({
+            title: "Voice synthesis error",
+            description: `The avatar couldn't speak (Error ${res.status}). Check if the ElevenLabs Edge Function is deployed and configured.`,
+            variant: "destructive",
+          });
+          return false;
+        }
 
-      if (!res.body) {
-        console.error("TTS error: missing response body");
-        simliClearBufferRef.current?.();
-        return false;
-      }
+        // Lock provider from the first successful TTS response
+        const provider = res.headers.get("X-TTS-Provider");
+        if (provider && !lockedProviderRef.current) {
+          lockedProviderRef.current = provider;
+          console.log("TTS provider locked for session:", provider);
+        }
 
-      const reader = res.body.getReader();
-      resamplerRef.current.reset();
-      simliChunkBufferRef.current.reset();
-      audioQueueRef.current?.clear();
+        if (!res.body) {
+          console.error("TTS error: missing response body");
+          simliClearBufferRef.current?.();
+          return false;
+        }
 
-      // Snapshot the Simli handler at the START of the stream so we use
-      // a consistent reference throughout — avoids any mid-stream ref changes.
-      const simliSend = simliSendAudioRef.current;
-      const simliFlusher = simliClearBufferRef.current;
-      console.log("[streamTTS] Simli handler available:", !!simliSend);
+        const reader = res.body.getReader();
+        resamplerRef.current.reset();
+        simliChunkBufferRef.current.reset();
+        audioQueueRef.current?.clear();
 
-      if (!simliSend && simliFlusher) simliFlusher();
+        // Snapshot the Simli handler at the START of the stream so we use
+        // a consistent reference throughout — avoids any mid-stream ref changes.
+        const simliSend = simliSendAudioRef.current;
+        const simliFlusher = simliClearBufferRef.current;
+        console.log("[streamTTS] Simli handler available:", !!simliSend);
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (value?.length) {
-          if (!playbackStarted) {
-            playbackStarted = true;
-            onPlaybackStart?.();
-            avatarSpeakingRef.current = true;
-            setIsSpeaking(true);
-            setStatus("speaking");
-            console.log("[streamTTS] Playback started. Routing to:", simliSend ? "Simli Avatar 👄" : "Background Audio 🔊");
-          }
-          if (simliSend) {
-            const resampledChunk = resamplerRef.current.process(value);
-            if (resampledChunk.length > 0) {
-              const framedChunks = simliChunkBufferRef.current.push(resampledChunk);
-              for (const framedChunk of framedChunks) {
-                simliSend(framedChunk);
-              }
+        if (!simliSend && simliFlusher) simliFlusher();
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value?.length) {
+            if (!playbackStarted) {
+              playbackStarted = true;
+              onPlaybackStart?.();
+              avatarSpeakingRef.current = true;
+              setIsSpeaking(true);
+              setStatus("speaking");
+              console.log(
+                "[streamTTS] Playback started. Routing to:",
+                simliSend ? "Simli Avatar 👄" : "Background Audio 🔊",
+              );
             }
-          } else if (audioQueueRef.current) {
-            audioQueueRef.current.addToQueue(value);
+            if (simliSend) {
+              const resampledChunk = resamplerRef.current.process(value);
+              if (resampledChunk.length > 0) {
+                const framedChunks =
+                  simliChunkBufferRef.current.push(resampledChunk);
+                for (const framedChunk of framedChunks) {
+                  simliSend(framedChunk);
+                }
+              }
+            } else if (audioQueueRef.current) {
+              audioQueueRef.current.addToQueue(value);
+            }
           }
         }
-      }
 
-      if (simliSend) {
-        const trailingChunks = simliChunkBufferRef.current.flush(true);
-        for (const trailingChunk of trailingChunks) {
-          simliSend(trailingChunk);
+        if (simliSend) {
+          const trailingChunks = simliChunkBufferRef.current.flush(true);
+          for (const trailingChunk of trailingChunks) {
+            simliSend(trailingChunk);
+          }
         }
-      }
 
-      console.log("TTS stream complete");
-      return playbackStarted;
-    } catch (e) {
-      console.error("TTS error:", e);
-      simliClearBufferRef.current?.();
-      audioQueueRef.current?.clear();
-      simliChunkBufferRef.current.reset();
-      return false;
-    } finally {
-      avatarSpeakingRef.current = false;
-      setIsSpeaking(false);
-      setStatus("idle");
-    }
-  }, []);
+        console.log("TTS stream complete");
+        return playbackStarted;
+      } catch (e) {
+        console.error("TTS error:", e);
+        simliClearBufferRef.current?.();
+        audioQueueRef.current?.clear();
+        simliChunkBufferRef.current.reset();
+        return false;
+      } finally {
+        avatarSpeakingRef.current = false;
+        setIsSpeaking(false);
+        setStatus("idle");
+      }
+    },
+    [],
+  );
 
   // Generate a spoken summary from whiteboard sections when the model's
   // spoken portion is too short/generic
   const generateWhiteboardSummary = useCallback((wbContent: string): string => {
     const parsed = parseWhiteboardContent(wbContent);
     const parts: string[] = [];
-    const pushSection = (label: string, content: string, maxItems = 2, maxChars = 180) => {
+    const pushSection = (
+      label: string,
+      content: string,
+      maxItems = 2,
+      maxChars = 180,
+    ) => {
       const highlights = splitSpeechHighlights(content).slice(0, maxItems);
       if (!highlights.length) return;
       const joined = highlights.join(". ");
@@ -309,7 +352,12 @@ export const useRealtimeChat = (
       } else if (section.type === "summary") {
         pushSection("To summarise:", section.content, 1, 140);
       } else if (section.type === "step" && parts.length < 4) {
-        pushSection(`Step ${section.stepNumber || ""}:`, section.content, 1, 130);
+        pushSection(
+          `Step ${section.stepNumber || ""}:`,
+          section.content,
+          1,
+          130,
+        );
       } else if (section.type === "answer") {
         pushSection("The answer is:", section.content, 1, 140);
       }
@@ -322,173 +370,235 @@ export const useRealtimeChat = (
     return parts.join(" ").slice(0, 560);
   }, []);
 
-  const scheduleWhiteboardAutoOpen = useCallback((content: string, introText: string) => {
-    clearWhiteboardAutoOpen();
-    setWhiteboardContent(content);
+  const scheduleWhiteboardAutoOpen = useCallback(
+    (content: string, introText: string) => {
+      clearWhiteboardAutoOpen();
+      setWhiteboardContent(content);
 
-    const delay = estimateSpeechDelayMs(introText);
-    whiteboardAutoOpenTimeoutRef.current = window.setTimeout(() => {
-      setShowWhiteboard(true);
-      whiteboardAutoOpenTimeoutRef.current = null;
-    }, delay);
-  }, [clearWhiteboardAutoOpen]);
+      const delay = estimateSpeechDelayMs(introText);
+      whiteboardAutoOpenTimeoutRef.current = window.setTimeout(() => {
+        setShowWhiteboard(true);
+        whiteboardAutoOpenTimeoutRef.current = null;
+      }, delay);
+    },
+    [clearWhiteboardAutoOpen],
+  );
 
-  const processWithLLMRef = useRef<((parts: any[], display: string, skip?: boolean) => Promise<void>) | undefined>(undefined);
+  const processWithLLMRef = useRef<
+    | ((parts: any[], display: string, skip?: boolean) => Promise<void>)
+    | undefined
+  >(undefined);
 
-  const processWithLLM = useCallback(async (
-    userParts: any[],
-    displayContent: string,
-    skipUserMessage = false
-  ) => {
-    if (isProcessingRef.current) {
-      queueRef.current.push({ parts: userParts, display: displayContent, skip: skipUserMessage });
-      return;
-    }
-    isProcessingRef.current = true;
-    setIsProcessing(true);
-    setStatus("processing");
+  const processWithLLM = useCallback(
+    async (
+      userParts: any[],
+      displayContent: string,
+      skipUserMessage = false,
+    ) => {
+      if (isProcessingRef.current) {
+        queueRef.current.push({
+          parts: userParts,
+          display: displayContent,
+          skip: skipUserMessage,
+        });
+        return;
+      }
+      isProcessingRef.current = true;
+      setIsProcessing(true);
+      setStatus("processing");
 
-    if (!skipUserMessage && displayContent) {
-      setMessages(prev => [...prev, {
-        id: crypto.randomUUID(),
-        role: "user" as const,
-        content: displayContent,
-        timestamp: new Date(),
-      }]);
-      await new Promise(r => setTimeout(r, 10));
-    }
-
-    try {
-      const url = import.meta.env.VITE_SUPABASE_URL;
-      const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-
-      const history = messagesRef.current.slice(-MAX_HISTORY_MESSAGES).map(m => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.originalContent || m.content }],
-      }));
-
-      if (skipUserMessage) {
-        history.push({ role: "user", parts: userParts });
+      if (!skipUserMessage && displayContent) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: crypto.randomUUID(),
+            role: "user" as const,
+            content: displayContent,
+            timestamp: new Date(),
+          },
+        ]);
+        await new Promise((r) => setTimeout(r, 10));
       }
 
-      console.log("Calling text-chat with", history.length, "messages");
+      try {
+        const url = import.meta.env.VITE_SUPABASE_URL;
+        const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-      const res = await fetch(`${url}/functions/v1/text-chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: key, Authorization: `Bearer ${key}` },
-        body: JSON.stringify({
-          messages: history,
-          systemPrompt: teacherInstructionsRef.current || "You are a helpful AI teacher. Answer educational questions clearly and concisely.",
-        }),
-      });
+        const history = messagesRef.current
+          .slice(-MAX_HISTORY_MESSAGES)
+          .map((m) => ({
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.originalContent || m.content }],
+          }));
 
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`LLM error ${res.status}: ${errText}`);
-      }
+        if (skipUserMessage) {
+          history.push({ role: "user", parts: userParts });
+        }
 
-      const data = await res.json();
-      const aiText = normalizeAssistantText(data?.text) || "I'm sorry, I couldn't generate a response.";
+        console.log("Calling text-chat with", history.length, "messages");
 
-      const { hasWhiteboard, content: wbContent } = extractWhiteboardContent(aiText);
-      const cleaned = removeWhiteboardMarkers(aiText);
+        const res = await fetch(`${url}/functions/v1/text-chat`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+          },
+          body: JSON.stringify({
+            messages: history,
+            systemPrompt:
+              teacherInstructionsRef.current ||
+              "You are a helpful AI teacher. Answer educational questions clearly and concisely.",
+          }),
+        });
 
-      // Track whether this response offers a whiteboard explanation
-      whiteboardOfferPendingRef.current = aiText.toLowerCase().includes("would you like me to explain") ||
-        aiText.toLowerCase().includes("on the whiteboard");
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`LLM error ${res.status}: ${errText}`);
+        }
 
-      const display = cleaned || (hasWhiteboard ? "I've prepared a detailed explanation. Click 'Whiteboard' to view." : aiText);
+        const data = await res.json();
+        const aiText =
+          normalizeAssistantText(data?.text) ||
+          "I'm sorry, I couldn't generate a response.";
 
-      const showAssistantMessage = () => {
-        setMessages(prev => [...prev, {
-          id: crypto.randomUUID(),
-          role: "assistant" as const,
-          content: display,
-          originalContent: aiText,
-          timestamp: new Date(),
-        }]);
-      };
+        const { hasWhiteboard, content: wbContent } =
+          extractWhiteboardContent(aiText);
+        const cleaned = removeWhiteboardMarkers(aiText);
 
-      // Determine what the avatar should speak
-      let ttsText = cleaned || aiText;
-      let whiteboardIntroText = "";
+        // Track whether this response offers a whiteboard explanation
+        whiteboardOfferPendingRef.current =
+          aiText.toLowerCase().includes("would you like me to explain") ||
+          aiText.toLowerCase().includes("on the whiteboard");
 
-      // When whiteboard content exists, always append a spoken walkthrough
-      // so the teacher verbally explains what's on the whiteboard
-      if (hasWhiteboard && wbContent) {
-        const summary = generateWhiteboardSummary(wbContent);
-        if (summary) {
-          // Clean the chat portion of generic placeholders
-          const spokenBase = ttsText
-            .replace(/I've prepared a detailed explanation.*$/i, "")
-            .replace(/Click.*whiteboard.*$/i, "")
-            .trim();
+        const display =
+          cleaned ||
+          (hasWhiteboard
+            ? "I've prepared a detailed explanation. Click 'Whiteboard' to view."
+            : aiText);
 
-          whiteboardIntroText = spokenBase;
+        const showAssistantMessage = () => {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: crypto.randomUUID(),
+              role: "assistant" as const,
+              content: display,
+              originalContent: aiText,
+              timestamp: new Date(),
+            },
+          ]);
+        };
 
-          if (spokenBase.length < 50) {
-            // Chat text is too short — replace entirely with the summary
-            ttsText = summary;
-            whiteboardIntroText = "";
-          } else {
-            // Chat text exists — append the whiteboard walkthrough
-            ttsText = spokenBase + ". Now, let me walk you through the whiteboard. " + summary;
+        // Determine what the avatar should speak
+        let ttsText = cleaned || aiText;
+        let whiteboardIntroText = "";
+
+        // When whiteboard content exists, always append a spoken walkthrough
+        // so the teacher verbally explains what's on the whiteboard
+        if (hasWhiteboard && wbContent) {
+          const summary = generateWhiteboardSummary(wbContent);
+          if (summary) {
+            // Clean the chat portion of generic placeholders
+            const spokenBase = ttsText
+              .replace(/I've prepared a detailed explanation.*$/i, "")
+              .replace(/Click.*whiteboard.*$/i, "")
+              .trim();
+
+            whiteboardIntroText = spokenBase;
+
+            if (spokenBase.length < 50) {
+              // Chat text is too short — replace entirely with the summary
+              ttsText = summary;
+              whiteboardIntroText = "";
+            } else {
+              // Chat text exists — append the whiteboard walkthrough
+              ttsText =
+                spokenBase +
+                ". Now, let me walk you through the whiteboard. " +
+                summary;
+            }
           }
         }
-      }
 
-      if (ttsText.trim()) {
-        if (simliClearBufferRef.current) simliClearBufferRef.current();
-        const started = await streamTTS(ttsText, elevenLabsVoiceIdRef.current || "", () => {
+        if (ttsText.trim()) {
+          if (simliClearBufferRef.current) simliClearBufferRef.current();
+          const started = await streamTTS(
+            ttsText,
+            elevenLabsVoiceIdRef.current || "",
+            () => {
+              showAssistantMessage();
+              if (hasWhiteboard && wbContent) {
+                scheduleWhiteboardAutoOpen(wbContent, whiteboardIntroText);
+              }
+            },
+          );
+          if (!started) showAssistantMessage();
+        } else {
           showAssistantMessage();
-          if (hasWhiteboard && wbContent) {
-            scheduleWhiteboardAutoOpen(wbContent, whiteboardIntroText);
-          }
+        }
+      } catch (error) {
+        console.error("LLM processing error:", error);
+        toast({
+          title: "Error",
+          description: "Failed to get a response. Please try again.",
+          variant: "destructive",
         });
-        if (!started) showAssistantMessage();
-      } else {
-        showAssistantMessage();
+      } finally {
+        isProcessingRef.current = false;
+        setIsProcessing(false);
+        setStatus("idle");
+        const next = queueRef.current.shift();
+        if (next) {
+          processWithLLMRef.current?.(next.parts, next.display, next.skip);
+        }
       }
-    } catch (error) {
-      console.error("LLM processing error:", error);
-      toast({ title: "Error", description: "Failed to get a response. Please try again.", variant: "destructive" });
-    } finally {
-      isProcessingRef.current = false;
-      setIsProcessing(false);
-      setStatus("idle");
-      const next = queueRef.current.shift();
-      if (next) {
-        processWithLLMRef.current?.(next.parts, next.display, next.skip);
-      }
-    }
-  }, [streamTTS, generateWhiteboardSummary, scheduleWhiteboardAutoOpen]);
+    },
+    [streamTTS, generateWhiteboardSummary, scheduleWhiteboardAutoOpen],
+  );
 
-  useEffect(() => { processWithLLMRef.current = processWithLLM; }, [processWithLLM]);
-
-  const processTranscript = useCallback((text: string) => {
-    if (!text?.trim() || !isConnectedRef.current) return;
-    console.log("Processing user transcript:", text);
-
-    // If the last assistant message offered a whiteboard and user affirms,
-    // transform the message into an explicit request
-    if (whiteboardOfferPendingRef.current && AFFIRMATION_PATTERN.test(text.trim())) {
-      console.log("User affirmed whiteboard offer, transforming to explicit request");
-      whiteboardOfferPendingRef.current = false;
-      processWithLLM(
-        [{ text: "Yes, please explain this in detail on the whiteboard. Give a spoken walkthrough of the key points first, then provide the full structured explanation inside [WHITEBOARD_START]...[WHITEBOARD_END] markers." }],
-        text
-      );
-      return;
-    }
-
-    whiteboardOfferPendingRef.current = false;
-    processWithLLM([{ text }], text);
+  useEffect(() => {
+    processWithLLMRef.current = processWithLLM;
   }, [processWithLLM]);
+
+  const processTranscript = useCallback(
+    (text: string) => {
+      if (!text?.trim() || !isConnectedRef.current) return;
+      console.log("Processing user transcript:", text);
+
+      // If the last assistant message offered a whiteboard and user affirms,
+      // transform the message into an explicit request
+      if (
+        whiteboardOfferPendingRef.current &&
+        AFFIRMATION_PATTERN.test(text.trim())
+      ) {
+        console.log(
+          "User affirmed whiteboard offer, transforming to explicit request",
+        );
+        whiteboardOfferPendingRef.current = false;
+        processWithLLM(
+          [
+            {
+              text: "Yes, please explain this in detail on the whiteboard. Give a spoken walkthrough of the key points first, then provide the full structured explanation inside [WHITEBOARD_START]...[WHITEBOARD_END] markers.",
+            },
+          ],
+          text,
+        );
+        return;
+      }
+
+      whiteboardOfferPendingRef.current = false;
+      processWithLLM([{ text }], text);
+    },
+    [processWithLLM],
+  );
 
   const connect = useCallback(async () => {
     if (isConnectingRef.current || isConnectedRef.current) return;
 
-    console.log("Connecting (ElevenLabs STT + Gemini Text + ElevenLabs TTS)...");
+    console.log(
+      "Connecting (ElevenLabs STT + Gemini Text + ElevenLabs TTS)...",
+    );
     hasGreetedRef.current = false;
     lockedProviderRef.current = null; // Reset provider lock for new session
     whiteboardOfferPendingRef.current = false;
@@ -496,7 +606,10 @@ export const useRealtimeChat = (
     clearWhiteboardAutoOpen();
     setWhiteboardContent("");
     setShowWhiteboard(false);
-    if (!audioContextRef.current || audioContextRef.current.state === "closed") {
+    if (
+      !audioContextRef.current ||
+      audioContextRef.current.state === "closed"
+    ) {
       audioContextRef.current = new AudioContext({ sampleRate: 24000 });
     }
     audioQueueRef.current = new AudioQueue(audioContextRef.current);
@@ -550,7 +663,11 @@ export const useRealtimeChat = (
     simliChunkBufferRef.current.reset();
   }, [clearWhiteboardAutoOpen]);
 
-  useEffect(() => { return () => { disconnect(); }; }, [disconnect]);
+  useEffect(() => {
+    return () => {
+      disconnect();
+    };
+  }, [disconnect]);
 
   const startRecording = useCallback(() => {
     setIsRecording(true);
@@ -563,63 +680,89 @@ export const useRealtimeChat = (
     setStatus("idle");
   }, []);
 
-  const sendImage = useCallback((base64: string, mimeType: string, prompt?: string) => {
-    if (!isConnectedRef.current) return;
-    processWithLLM(
-      [{ inlineData: { mimeType, data: base64 } }, { text: prompt || "Please analyze this image and help me." }],
-      prompt || "[Shared image for analysis]"
-    );
-  }, [processWithLLM]);
+  const sendImage = useCallback(
+    (base64: string, mimeType: string, prompt?: string) => {
+      if (!isConnectedRef.current) return;
+      processWithLLM(
+        [
+          { inlineData: { mimeType, data: base64 } },
+          { text: prompt || "Please analyze this image and help me." },
+        ],
+        prompt || "[Shared image for analysis]",
+      );
+    },
+    [processWithLLM],
+  );
 
   // For file uploads only — wraps content with file context
-  const sendTextContent = useCallback((text: string, fileName?: string) => {
-    if (!isConnectedRef.current) return;
-    const prompt = fileName
-      ? `I've uploaded a file called "${fileName}". Here's its content:\n\n${text}\n\nPlease analyze this.`
-      : text;
-    const display = fileName ? `[Uploaded file: ${fileName}]` : text.slice(0, 100) + "...";
-    processWithLLM([{ text: prompt }], display);
-  }, [processWithLLM]);
+  const sendTextContent = useCallback(
+    (text: string, fileName?: string) => {
+      if (!isConnectedRef.current) return;
+      const prompt = fileName
+        ? `I've uploaded a file called "${fileName}". Here's its content:\n\n${text}\n\nPlease analyze this.`
+        : text;
+      const display = fileName
+        ? `[Uploaded file: ${fileName}]`
+        : text.slice(0, 100) + "...";
+      processWithLLM([{ text: prompt }], display);
+    },
+    [processWithLLM],
+  );
 
   // For plain text messages from the transcript input or BSL
-  const sendPlainText = useCallback((text: string) => {
-    if (!isConnectedRef.current || !text.trim()) return;
-    processTranscript(text);
-  }, [processTranscript]);
+  const sendPlainText = useCallback(
+    (text: string) => {
+      if (!isConnectedRef.current || !text.trim()) return;
+      processTranscript(text);
+    },
+    [processTranscript],
+  );
 
-  const sendBSLModeChange = useCallback((enabled: boolean) => {
-    if (!isConnectedRef.current) return;
-    const msg = enabled
-      ? "[BSL mode enabled. Keep responses short (2-3 sentences max), use clear concrete vocabulary for sign language.]"
-      : "[BSL mode disabled. Return to normal teaching style.]";
-    processWithLLM([{ text: msg }], "", true);
-  }, [processWithLLM]);
+  const sendBSLModeChange = useCallback(
+    (enabled: boolean) => {
+      if (!isConnectedRef.current) return;
+      const msg = enabled
+        ? "[BSL mode enabled. Keep responses short (2-3 sentences max), use clear concrete vocabulary for sign language.]"
+        : "[BSL mode disabled. Return to normal teaching style.]";
+      processWithLLM([{ text: msg }], "", true);
+    },
+    [processWithLLM],
+  );
 
   // Deterministic greeting: sends fixed text directly through TTS without LLM
-  const sendGreeting = useCallback((greetingText: string) => {
-    if (hasGreetedRef.current || !isConnectedRef.current) return;
-    hasGreetedRef.current = true;
-    console.log("Sending fixed greeting via TTS:", greetingText);
+  const sendGreeting = useCallback(
+    (greetingText: string) => {
+      if (hasGreetedRef.current || !isConnectedRef.current) return;
+      hasGreetedRef.current = true;
+      console.log("Sending fixed greeting via TTS:", greetingText);
 
-    // Add the greeting message to the transcript immediately
-    setMessages(prev => [...prev, {
-      id: crypto.randomUUID(),
-      role: "assistant" as const,
-      content: greetingText,
-      timestamp: new Date(),
-    }]);
+      // Add the greeting message to the transcript immediately
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          role: "assistant" as const,
+          content: greetingText,
+          timestamp: new Date(),
+        },
+      ]);
 
-    // Stream the greeting through TTS directly (no LLM call needed)
-    if (simliClearBufferRef.current) simliClearBufferRef.current();
-    streamTTS(greetingText, elevenLabsVoiceIdRef.current || "");
-  }, [streamTTS]);
+      // Stream the greeting through TTS directly (no LLM call needed)
+      if (simliClearBufferRef.current) simliClearBufferRef.current();
+      streamTTS(greetingText, elevenLabsVoiceIdRef.current || "");
+    },
+    [streamTTS],
+  );
 
-  const openWhiteboard = useCallback((content: string) => {
-    clearWhiteboardAutoOpen();
-    const { content: wbContent } = extractWhiteboardContent(content);
-    setWhiteboardContent(wbContent || content);
-    setShowWhiteboard(true);
-  }, [clearWhiteboardAutoOpen]);
+  const openWhiteboard = useCallback(
+    (content: string) => {
+      clearWhiteboardAutoOpen();
+      const { content: wbContent } = extractWhiteboardContent(content);
+      setWhiteboardContent(wbContent || content);
+      setShowWhiteboard(true);
+    },
+    [clearWhiteboardAutoOpen],
+  );
 
   const closeWhiteboard = useCallback(() => {
     clearWhiteboardAutoOpen();

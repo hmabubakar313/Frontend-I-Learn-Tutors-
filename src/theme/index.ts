@@ -3,6 +3,7 @@ import { createTheme } from "@mui/material";
 export function appTheme(language: string = "en") {
   const isArabic = language === "ar";
   const isUrdu = language === "ur";
+
   return createTheme({
     breakpoints: {
       values: {

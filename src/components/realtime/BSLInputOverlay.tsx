@@ -1,7 +1,7 @@
-import { useState, useCallback, useEffect } from 'react';
-import { Hand, Send, X, Loader2, Trash2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Hand, Loader2, Send, Trash2, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface BSLInputOverlayProps {
   isEnabled: boolean;
@@ -26,7 +26,7 @@ export const BSLInputOverlay = ({
   confidence,
   recognizedText,
   error,
-  teacherName = 'Teacher',
+  teacherName = "Teacher",
   onSend,
   onClear,
   onClose,
@@ -54,7 +54,10 @@ export const BSLInputOverlay = ({
     <div className="absolute inset-0 pointer-events-none">
       {/* Top bar - BSL mode indicator */}
       <div className="absolute top-2 left-2 right-2 flex items-center justify-between pointer-events-auto">
-        <Badge variant="secondary" className="bg-primary/90 text-primary-foreground gap-1.5">
+        <Badge
+          variant="secondary"
+          className="bg-primary/90 text-primary-foreground gap-1.5"
+        >
           <Hand className="w-3.5 h-3.5" />
           BSL Input Active
         </Badge>
@@ -73,7 +76,9 @@ export const BSLInputOverlay = ({
         <div className="absolute inset-0 flex items-center justify-center bg-black/30">
           <div className="bg-card/95 rounded-xl p-4 flex flex-col items-center gap-2 shadow-lg">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
-            <span className="text-sm font-medium">Loading hand tracking...</span>
+            <span className="text-sm font-medium">
+              Loading hand tracking...
+            </span>
           </div>
         </div>
       )}
@@ -84,7 +89,12 @@ export const BSLInputOverlay = ({
           <div className="bg-destructive/90 text-destructive-foreground rounded-lg px-3 py-2 text-sm flex items-center justify-between gap-2">
             <span>{error}</span>
             {onRetry && (
-              <Button variant="secondary" size="sm" onClick={onRetry} className="shrink-0 text-xs h-6">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onRetry}
+                className="shrink-0 text-xs h-6"
+              >
                 Retry
               </Button>
             )}
@@ -97,9 +107,11 @@ export const BSLInputOverlay = ({
         <div className="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none">
           <div className="bg-card/95 rounded-xl px-4 py-3 shadow-lg border border-primary/30 flex flex-col items-center gap-1">
             <span className="text-3xl">{getSignEmoji(detectedSign)}</span>
-            <span className="text-sm font-bold text-primary">{detectedSign}</span>
+            <span className="text-sm font-bold text-primary">
+              {detectedSign}
+            </span>
             <div className="w-16 h-1 bg-muted rounded-full overflow-hidden">
-              <div 
+              <div
                 className="h-full bg-primary rounded-full transition-all duration-200"
                 style={{ width: `${confidence * 100}%` }}
               />
@@ -122,7 +134,8 @@ export const BSLInputOverlay = ({
       {showHelp && !isLoading && !error && (
         <div className="absolute top-20 left-1/2 -translate-x-1/2 max-w-[200px] pointer-events-none">
           <div className="bg-muted/95 text-muted-foreground rounded-lg px-3 py-2 text-xs text-center">
-            Hold a BSL sign in front of the camera for 0.5 seconds to recognize it
+            Hold a BSL sign in front of the camera for 0.5 seconds to recognize
+            it
           </div>
         </div>
       )}
@@ -132,10 +145,14 @@ export const BSLInputOverlay = ({
         <div className="bg-card/95 rounded-xl p-3 shadow-lg border border-border">
           {/* Recognized text display */}
           <div className="mb-2">
-            <div className="text-xs text-muted-foreground mb-1">Recognized Signs:</div>
+            <div className="text-xs text-muted-foreground mb-1">
+              Recognized Signs:
+            </div>
             <div className="min-h-[2rem] bg-muted/50 rounded-lg px-3 py-2 text-sm font-medium">
               {recognizedText || (
-                <span className="text-muted-foreground italic">Show signs to camera...</span>
+                <span className="text-muted-foreground italic">
+                  Show signs to camera...
+                </span>
               )}
             </div>
           </div>
@@ -172,20 +189,53 @@ export const BSLInputOverlay = ({
 const getSignEmoji = (sign: string): string => {
   const signEmojis: Record<string, string> = {
     // Letters
-    'A': '👊', 'B': '🖐️', 'C': '🤲', 'D': '👆', 'E': '✊',
-    'F': '👌', 'G': '🤙', 'H': '✌️', 'I': '🤙', 'K': '✌️',
-    'L': '🤟', 'O': '👌', 'V': '✌️', 'W': '🤟', 'Y': '🤙',
+    A: "👊",
+    B: "🖐️",
+    C: "🤲",
+    D: "👆",
+    E: "✊",
+    F: "👌",
+    G: "🤙",
+    H: "✌️",
+    I: "🤙",
+    K: "✌️",
+    L: "🤟",
+    O: "👌",
+    V: "✌️",
+    W: "🤟",
+    Y: "🤙",
     // Numbers
-    '0': '👌', '1': '☝️', '2': '✌️', '3': '🤟', '4': '🖐️', '5': '🖐️',
+    "0": "👌",
+    "1": "☝️",
+    "2": "✌️",
+    "3": "🤟",
+    "4": "🖐️",
+    "5": "🖐️",
     // Words
-    'Hello': '👋', 'Thank you': '🙏', 'Yes': '👍', 'No': '👎',
-    'Help': '👍', 'Good': '👍', 'Bad': '👎', 'Question': '❓',
-    'Stop': '✋', 'Learn': '📖', 'Think': '🤔', 'Understand': '💡',
-    'Computer': '💻', 'Science': '🔬', 'Math': '🔢', 'Book': '📕',
-    'Write': '✍️', 'Read': '📖', 'AI': '🤖', 'Technology': '⚙️',
-    'Internet': '🌐', 'Please': '🙏',
+    Hello: "👋",
+    "Thank you": "🙏",
+    Yes: "👍",
+    No: "👎",
+    Help: "👍",
+    Good: "👍",
+    Bad: "👎",
+    Question: "❓",
+    Stop: "✋",
+    Learn: "📖",
+    Think: "🤔",
+    Understand: "💡",
+    Computer: "💻",
+    Science: "🔬",
+    Math: "🔢",
+    Book: "📕",
+    Write: "✍️",
+    Read: "📖",
+    AI: "🤖",
+    Technology: "⚙️",
+    Internet: "🌐",
+    Please: "🙏",
   };
-  return signEmojis[sign] || '✋';
+  return signEmojis[sign] || "✋";
 };
 
 export default BSLInputOverlay;

@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { detectSign, HandLandmark } from '@/lib/bslGestures';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { detectSign, type HandLandmark } from "@/lib/bslGestures";
 
 interface BSLRecognitionResult {
   sign: string;
@@ -15,12 +15,12 @@ interface UseBSLRecognitionOptions {
 
 export const useBSLRecognition = (
   videoRef: React.RefObject<HTMLVideoElement>,
-  options: UseBSLRecognitionOptions = {}
+  options: UseBSLRecognitionOptions = {},
 ) => {
   const {
     confidenceThreshold = 0.65,
     detectionInterval = 100, // 10 FPS
-    signHoldTime = 500 // Hold sign for 500ms to confirm
+    signHoldTime = 500, // Hold sign for 500ms to confirm
   } = options;
 
   const [isEnabled, setIsEnabled] = useState(false);
@@ -29,7 +29,7 @@ export const useBSLRecognition = (
   const [detectedSign, setDetectedSign] = useState<string | null>(null);
   const [confidence, setConfidence] = useState<number>(0);
   const [error, setError] = useState<string | null>(null);
-  const [recognizedText, setRecognizedText] = useState<string>('');
+  const [recognizedText, setRecognizedText] = useState<string>("");
 
   const handsRef = useRef<any>(null);
   const cameraRef = useRef<any>(null);
@@ -41,8 +41,8 @@ export const useBSLRecognition = (
 
   // CDN sources for MediaPipe Hands script
   const cdnScripts = useRef([
-    'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js',
-    'https://unpkg.com/@mediapipe/hands@0.4.1675469240/hands.js',
+    "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js",
+    "https://unpkg.com/@mediapipe/hands@0.4.1675469240/hands.js",
   ]);
 
   // Load a script tag and return a promise
@@ -56,12 +56,12 @@ export const useBSLRecognition = (
       }
       // Remove stale script tag that didn't produce the global
       if (existingScript) {
-        console.log('[BSL] Removing stale script tag:', src);
+        console.log("[BSL] Removing stale script tag:", src);
         existingScript.remove();
       }
-      const script = document.createElement('script');
+      const script = document.createElement("script");
       script.src = src;
-      script.crossOrigin = 'anonymous';
+      script.crossOrigin = "anonymous";
       script.onload = () => {
         // Verify global was actually created (some browsers delay assignment)
         const checkGlobal = (attempts = 0) => {
@@ -70,7 +70,9 @@ export const useBSLRecognition = (
           } else if (attempts < 10) {
             setTimeout(() => checkGlobal(attempts + 1), 100);
           } else {
-            reject(new Error('Hands constructor not available after script load'));
+            reject(
+              new Error("Hands constructor not available after script load"),
+            );
           }
         };
         checkGlobal();
@@ -88,12 +90,12 @@ export const useBSLRecognition = (
     try {
       // Try each CDN until one works
       let loaded = false;
-      let cdnBase = '';
+      let cdnBase = "";
       for (const src of cdnScripts.current) {
         try {
           console.log(`[BSL] Loading script: ${src}`);
           await loadScript(src);
-          cdnBase = src.replace(/hands\.js$/, '');
+          cdnBase = src.replace(/hands\.js$/, "");
           loaded = true;
           console.log(`[BSL] Script loaded from: ${src}`);
           break;
@@ -103,15 +105,17 @@ export const useBSLRecognition = (
       }
 
       if (!loaded) {
-        throw new Error('All CDN sources failed to load MediaPipe script');
+        throw new Error("All CDN sources failed to load MediaPipe script");
       }
 
       const Hands = (window as any).Hands;
-      if (!Hands || typeof Hands !== 'function') {
-        throw new Error('MediaPipe Hands constructor not found on window after script load');
+      if (!Hands || typeof Hands !== "function") {
+        throw new Error(
+          "MediaPipe Hands constructor not found on window after script load",
+        );
       }
 
-      console.log('[BSL] Hands constructor found on window, initializing...');
+      console.log("[BSL] Hands constructor found on window, initializing...");
 
       const hands = new Hands({
         locateFile: (file: string) => {
@@ -132,7 +136,12 @@ export const useBSLRecognition = (
       if (hands.initialize) {
         await Promise.race([
           hands.initialize(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('MediaPipe init timeout after 30s')), 30000))
+          new Promise((_, reject) =>
+            setTimeout(
+              () => reject(new Error("MediaPipe init timeout after 30s")),
+              30000,
+            ),
+          ),
         ]);
       }
 
@@ -141,90 +150,103 @@ export const useBSLRecognition = (
       });
 
       handsRef.current = hands;
-      console.log('[BSL] MediaPipe Hands ready!');
+      console.log("[BSL] MediaPipe Hands ready!");
       setIsLoading(false);
       return hands;
     } catch (err: any) {
-      console.error('[BSL] Failed to load MediaPipe Hands:', err);
-      setError(`Hand tracking failed to load: ${err?.message || 'Unknown error'}. Tap Retry.`);
+      console.error("[BSL] Failed to load MediaPipe Hands:", err);
+      setError(
+        `Hand tracking failed to load: ${err?.message || "Unknown error"}. Tap Retry.`,
+      );
       setIsLoading(false);
       return null;
     }
   }, [loadScript]);
 
   // Process hand detection results
-  const processHandResults = useCallback((results: any) => {
-    const now = Date.now();
-    
-    // Rate limit processing
-    if (now - lastDetectionRef.current < detectionInterval) {
-      return;
-    }
-    lastDetectionRef.current = now;
+  const processHandResults = useCallback(
+    (results: any) => {
+      const now = Date.now();
 
-    if (!results.multiHandLandmarks || results.multiHandLandmarks.length === 0) {
-      setDetectedSign(null);
-      setConfidence(0);
-      setIsProcessing(false);
-      return;
-    }
+      // Rate limit processing
+      if (now - lastDetectionRef.current < detectionInterval) {
+        return;
+      }
+      lastDetectionRef.current = now;
 
-    setIsProcessing(true);
+      if (
+        !results.multiHandLandmarks ||
+        results.multiHandLandmarks.length === 0
+      ) {
+        setDetectedSign(null);
+        setConfidence(0);
+        setIsProcessing(false);
+        return;
+      }
 
-    // Process first detected hand
-    const landmarks: HandLandmark[] = results.multiHandLandmarks[0].map((lm: any) => ({
-      x: lm.x,
-      y: lm.y,
-      z: lm.z
-    }));
+      setIsProcessing(true);
 
-    const result = detectSign(landmarks);
+      // Process first detected hand
+      const landmarks: HandLandmark[] = results.multiHandLandmarks[0].map(
+        (lm: any) => ({
+          x: lm.x,
+          y: lm.y,
+          z: lm.z,
+        }),
+      );
 
-    if (result && result.confidence >= confidenceThreshold) {
-      setDetectedSign(result.sign);
-      setConfidence(result.confidence);
+      const result = detectSign(landmarks);
 
-      // Check if sign is held long enough
-      if (lastSignRef.current?.sign === result.sign) {
-        const holdDuration = now - lastSignRef.current.timestamp;
-        
-        if (holdDuration >= signHoldTime) {
-          // Sign confirmed! Add to buffer
-          if (signBufferRef.current[signBufferRef.current.length - 1] !== result.sign) {
-            signBufferRef.current.push(result.sign);
-            
-            // Build recognized text
-            const newText = signBufferRef.current.join('');
-            setRecognizedText(newText);
+      if (result && result.confidence >= confidenceThreshold) {
+        setDetectedSign(result.sign);
+        setConfidence(result.confidence);
+
+        // Check if sign is held long enough
+        if (lastSignRef.current?.sign === result.sign) {
+          const holdDuration = now - lastSignRef.current.timestamp;
+
+          if (holdDuration >= signHoldTime) {
+            // Sign confirmed! Add to buffer
+            if (
+              signBufferRef.current[signBufferRef.current.length - 1] !==
+              result.sign
+            ) {
+              signBufferRef.current.push(result.sign);
+
+              // Build recognized text
+              const newText = signBufferRef.current.join("");
+              setRecognizedText(newText);
+            }
+
+            // Reset for next sign
+            lastSignRef.current = { ...result, timestamp: now };
           }
-          
-          // Reset for next sign
+        } else {
+          // New sign detected, start timing
           lastSignRef.current = { ...result, timestamp: now };
         }
       } else {
-        // New sign detected, start timing
-        lastSignRef.current = { ...result, timestamp: now };
+        setDetectedSign(null);
+        setConfidence(0);
       }
-    } else {
-      setDetectedSign(null);
-      setConfidence(0);
-    }
 
-    setIsProcessing(false);
-  }, [confidenceThreshold, detectionInterval, signHoldTime]);
+      setIsProcessing(false);
+    },
+    [confidenceThreshold, detectionInterval, signHoldTime],
+  );
 
   // Start camera processing
   const startDetection = useCallback(async () => {
     if (!videoRef.current) {
-      setError('Video element not found');
+      setError("Video element not found");
       return;
     }
 
-    console.log('Starting BSL detection...');
+    console.log("Starting BSL detection...");
     setIsLoading(true);
 
     let hands = handsRef.current;
-    
+
     if (!hands) {
       hands = await loadMediaPipe();
       if (!hands) {
@@ -235,13 +257,13 @@ export const useBSLRecognition = (
 
     setIsLoading(false);
     const video = videoRef.current;
-    
+
     const processFrame = async () => {
       // Use ref to check enabled state (avoids stale closure)
       if (!isEnabledRef.current) {
         return; // Stop loop when disabled
       }
-      
+
       if (!video || video.readyState !== 4) {
         animationRef.current = requestAnimationFrame(processFrame);
         return;
@@ -250,7 +272,7 @@ export const useBSLRecognition = (
       try {
         await hands.send({ image: video });
       } catch (err) {
-        console.error('Error processing frame:', err);
+        console.error("Error processing frame:", err);
       }
 
       animationRef.current = requestAnimationFrame(processFrame);
@@ -265,7 +287,7 @@ export const useBSLRecognition = (
       cancelAnimationFrame(animationRef.current);
       animationRef.current = null;
     }
-    
+
     setDetectedSign(null);
     setConfidence(0);
     setIsProcessing(false);
@@ -273,10 +295,10 @@ export const useBSLRecognition = (
 
   // Toggle BSL mode
   const toggleBSL = useCallback(() => {
-    setIsEnabled(prev => {
+    setIsEnabled((prev) => {
       const next = !prev;
       isEnabledRef.current = next; // Keep ref in sync
-      console.log('BSL mode toggled:', next);
+      console.log("BSL mode toggled:", next);
       if (!next) {
         stopDetection();
       }
@@ -286,7 +308,7 @@ export const useBSLRecognition = (
 
   // Clear recognized text
   const clearRecognizedText = useCallback(() => {
-    setRecognizedText('');
+    setRecognizedText("");
     signBufferRef.current = [];
   }, []);
 

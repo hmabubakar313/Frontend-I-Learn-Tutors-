@@ -1,32 +1,35 @@
 /**
  * BSL TensorFlow Model Loader
- * 
+ *
  * Provides infrastructure for loading and using trained BSL recognition models.
  * Currently supports:
  * 1. Rule-based detection (using MediaPipe landmarks)
  * 2. Future: TensorFlow.js models for classification
- * 
+ *
  * Model sources:
  * - SlingoModels (University of Bath): Object detection models
  * - BSL-Fingerspelling-Recognizer: MobileNetV2 for alphabet
  */
 
-import * as tf from '@tensorflow/tfjs';
-import type { HandLandmark } from './bslGestures';
+import * as tf from "@tensorflow/tfjs";
+import type { HandLandmark } from "./bslGestures";
 
 // Model categories and their sign labels
 export const MODEL_CATEGORIES = {
-  greetings: ['HELLO', 'GOODBYE', 'THANK_YOU', 'PLEASE', 'SORRY', 'YES', 'NO'],
-  family: ['MOTHER', 'FATHER', 'BROTHER', 'SISTER', 'BABY', 'FAMILY'],
-  alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
-  numbers: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+  greetings: ["HELLO", "GOODBYE", "THANK_YOU", "PLEASE", "SORRY", "YES", "NO"],
+  family: ["MOTHER", "FATHER", "BROTHER", "SISTER", "BABY", "FAMILY"],
+  alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
+  numbers: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
 } as const;
 
 // Model URLs (for future integration with trained models)
 const MODEL_URLS = {
-  greetings_v1: 'https://raw.githubusercontent.com/dp846/SlingoModels/main/greetings_v1/model.json',
-  greetings_v2: 'https://raw.githubusercontent.com/dp846/SlingoModels/main/greetings_v2/model.json',
-  family_v1: 'https://raw.githubusercontent.com/dp846/SlingoModels/main/family_v1/model.json',
+  greetings_v1:
+    "https://raw.githubusercontent.com/dp846/SlingoModels/main/greetings_v1/model.json",
+  greetings_v2:
+    "https://raw.githubusercontent.com/dp846/SlingoModels/main/greetings_v2/model.json",
+  family_v1:
+    "https://raw.githubusercontent.com/dp846/SlingoModels/main/family_v1/model.json",
 } as const;
 
 export interface BSLPrediction {
@@ -44,7 +47,7 @@ export interface ModelState {
 
 // Cached models
 const modelCache: Map<string, tf.GraphModel> = new Map();
-let modelState: ModelState = {
+const modelState: ModelState = {
   isLoaded: false,
   isLoading: false,
   error: null,
@@ -56,7 +59,9 @@ let modelState: ModelState = {
  * Note: SlingoModels are object detection models (SSD MobileNet),
  * not landmark classification. For now, we use enhanced heuristics.
  */
-export const loadModel = async (modelName: keyof typeof MODEL_URLS): Promise<tf.GraphModel | null> => {
+export const loadModel = async (
+  modelName: keyof typeof MODEL_URLS,
+): Promise<tf.GraphModel | null> => {
   if (modelCache.has(modelName)) {
     return modelCache.get(modelName)!;
   }
@@ -67,17 +72,17 @@ export const loadModel = async (modelName: keyof typeof MODEL_URLS): Promise<tf.
   try {
     const url = MODEL_URLS[modelName];
     console.log(`Loading BSL model: ${modelName} from ${url}`);
-    
+
     const model = await tf.loadGraphModel(url);
     modelCache.set(modelName, model);
     modelState.isLoaded = true;
     modelState.isLoading = false;
-    
+
     console.log(`BSL model ${modelName} loaded successfully`);
     return model;
   } catch (error) {
     console.error(`Failed to load BSL model ${modelName}:`, error);
-    modelState.error = `Failed to load model: ${error instanceof Error ? error.message : 'Unknown error'}`;
+    modelState.error = `Failed to load model: ${error instanceof Error ? error.message : "Unknown error"}`;
     modelState.isLoading = false;
     return null;
   }
@@ -97,9 +102,11 @@ export const normalizeLandmarks = (landmarks: HandLandmark[]): number[] => {
   const normalized: number[] = [];
 
   // Calculate bounding box for scale normalization
-  let minX = Infinity, maxX = -Infinity;
-  let minY = Infinity, maxY = -Infinity;
-  
+  let minX = Infinity,
+    maxX = -Infinity;
+  let minY = Infinity,
+    maxY = -Infinity;
+
   for (const lm of landmarks) {
     minX = Math.min(minX, lm.x);
     maxX = Math.max(maxX, lm.x);
@@ -116,7 +123,7 @@ export const normalizeLandmarks = (landmarks: HandLandmark[]): number[] => {
     normalized.push(
       (lm.x - wrist.x) / scale,
       (lm.y - wrist.y) / scale,
-      lm.z / scale
+      lm.z / scale,
     );
   }
 
@@ -137,20 +144,14 @@ export const extractFeatures = (landmarks: HandLandmark[]): number[] => {
 
   // Finger tip indices
   const tips = [4, 8, 12, 16, 20]; // thumb, index, middle, ring, pinky
-  const mcps = [1, 5, 9, 13, 17];  // MCP joints
+  const mcps = [1, 5, 9, 13, 17]; // MCP joints
 
   // Feature 1: Finger extension ratios
   for (let i = 0; i < tips.length; i++) {
     const tip = landmarks[tips[i]];
     const mcp = landmarks[mcps[i]];
-    const tipDist = Math.sqrt(
-      Math.pow(tip.x - wrist.x, 2) + 
-      Math.pow(tip.y - wrist.y, 2)
-    );
-    const mcpDist = Math.sqrt(
-      Math.pow(mcp.x - wrist.x, 2) + 
-      Math.pow(mcp.y - wrist.y, 2)
-    );
+    const tipDist = Math.sqrt((tip.x - wrist.x) ** 2 + (tip.y - wrist.y) ** 2);
+    const mcpDist = Math.sqrt((mcp.x - wrist.x) ** 2 + (mcp.y - wrist.y) ** 2);
     features.push(tipDist / (mcpDist || 1));
   }
 
@@ -165,10 +166,7 @@ export const extractFeatures = (landmarks: HandLandmark[]): number[] => {
 
   // Feature 3: Hand orientation (wrist to middle finger MCP)
   const middleMcp = landmarks[9];
-  const handAngle = Math.atan2(
-    middleMcp.y - wrist.y,
-    middleMcp.x - wrist.x
-  );
+  const handAngle = Math.atan2(middleMcp.y - wrist.y, middleMcp.x - wrist.x);
   features.push(handAngle / Math.PI);
 
   // Feature 4: Thumb position relative to palm
@@ -182,10 +180,7 @@ export const extractFeatures = (landmarks: HandLandmark[]): number[] => {
   for (let i = 0; i < tips.length; i++) {
     const tip = landmarks[tips[i]];
     const pip = landmarks[pips[i]];
-    const dist = Math.sqrt(
-      Math.pow(tip.x - pip.x, 2) + 
-      Math.pow(tip.y - pip.y, 2)
-    );
+    const dist = Math.sqrt((tip.x - pip.x) ** 2 + (tip.y - pip.y) ** 2);
     features.push(dist);
   }
 
@@ -195,10 +190,12 @@ export const extractFeatures = (landmarks: HandLandmark[]): number[] => {
 /**
  * Create a tensor from normalized landmarks
  */
-export const landmarksToTensor = (landmarks: HandLandmark[]): tf.Tensor | null => {
+export const landmarksToTensor = (
+  landmarks: HandLandmark[],
+): tf.Tensor | null => {
   const normalized = normalizeLandmarks(landmarks);
   if (normalized.length === 0) return null;
-  
+
   return tf.tensor2d([normalized], [1, normalized.length]);
 };
 

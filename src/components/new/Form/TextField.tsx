@@ -107,20 +107,6 @@ export default function TextField({
         error={invalid}
         helperText={showErrorMessage ? t(error?.message || "") : ""}
         multiline={multiline}
-        {...(inputType == "password" && {
-          type: showPassword ? "text" : "password",
-          slotProps: {
-            input: {
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={() => setShowPassword((prev) => !prev)}>
-                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
-                  </IconButton>
-                </InputAdornment>
-              ),
-            },
-          },
-        })}
         slotProps={{
           htmlInput: {
             ...props.slotProps?.htmlInput,
@@ -130,6 +116,18 @@ export default function TextField({
             }),
             ...(maxLength && { maxLength }),
           },
+          ...(inputType === "password" && {
+            input: {
+              type: showPassword ? "text" : "password",
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword((prev) => !prev)}>
+                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
+          }),
         }}
         onChange={(e) => {
           let value = e.target.value;

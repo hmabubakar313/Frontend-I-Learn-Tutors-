@@ -1,13 +1,21 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const API_BASE = "https://ai-chat-i-learn-tutors-development.up.railway.app";
-const WS_URL = "wss://ai-chat-i-learn-tutors-development.up.railway.app/emotion-recognition/ws/detect";
+const WS_URL =
+  "wss://ai-chat-i-learn-tutors-development.up.railway.app/emotion-recognition/ws/detect";
 const FRAME_INTERVAL = 500;
 const MAX_WIDTH = 320;
 const RECONNECT_BASE_DELAY = 1000;
 const MAX_RECONNECT_DELAY = 16000;
 
-export type Emotion = "angry" | "disgust" | "fear" | "happy" | "neutral" | "sad" | "surprise";
+export type Emotion =
+  | "angry"
+  | "disgust"
+  | "fear"
+  | "happy"
+  | "neutral"
+  | "sad"
+  | "surprise";
 
 interface EmotionResult {
   emotion: Emotion;
@@ -25,7 +33,7 @@ export interface UseEmotionDetectionReturn {
 
 export const useEmotionDetection = (
   videoRef: React.RefObject<HTMLVideoElement>,
-  enabled: boolean
+  enabled: boolean,
 ): UseEmotionDetectionReturn => {
   const [currentEmotion, setCurrentEmotion] = useState<Emotion | null>(null);
   const [confidence, setConfidence] = useState(0);
@@ -143,8 +151,8 @@ export const useEmotionDetection = (
 
           // Reconnect with exponential backoff
           const delay = Math.min(
-            RECONNECT_BASE_DELAY * Math.pow(2, reconnectAttempts.current),
-            MAX_RECONNECT_DELAY
+            RECONNECT_BASE_DELAY * 2 ** reconnectAttempts.current,
+            MAX_RECONNECT_DELAY,
           );
           reconnectAttempts.current++;
           console.log(`[EmotionDetection] Reconnecting in ${delay}ms...`);
@@ -156,8 +164,8 @@ export const useEmotionDetection = (
         setError("Emotion API unavailable");
         // Retry after delay
         const delay = Math.min(
-          RECONNECT_BASE_DELAY * Math.pow(2, reconnectAttempts.current),
-          MAX_RECONNECT_DELAY
+          RECONNECT_BASE_DELAY * 2 ** reconnectAttempts.current,
+          MAX_RECONNECT_DELAY,
         );
         reconnectAttempts.current++;
         reconnectTimer.current = window.setTimeout(connect, delay);

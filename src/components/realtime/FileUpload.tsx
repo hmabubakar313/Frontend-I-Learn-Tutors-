@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { Upload, File, X, Image, FileText } from "lucide-react";
+import { type File, FileText, Image, Upload, X } from "lucide-react";
+import { useRef, useState } from "react";
 
 interface UploadedFile {
   id: string;
@@ -33,7 +33,8 @@ const FileUpload = ({ onFileProcessed, disabled }: FileUploadProps) => {
   ];
 
   // For the input accept attribute, include extensions too
-  const acceptString = ".pdf,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.json,.md,application/pdf,image/*,text/*";
+  const acceptString =
+    ".pdf,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.json,.md,application/pdf,image/*,text/*";
 
   const getFileIcon = (type: string) => {
     if (type.startsWith("image/")) return <Image className="w-4 h-4" />;
@@ -81,7 +82,11 @@ const FileUpload = ({ onFileProcessed, disabled }: FileUploadProps) => {
 
   const handleFiles = async (files: FileList) => {
     for (const file of Array.from(files)) {
-      if (!acceptedMimeTypes.includes(file.type) && !file.name.endsWith(".md") && !file.name.endsWith(".txt")) {
+      if (
+        !acceptedMimeTypes.includes(file.type) &&
+        !file.name.endsWith(".md") &&
+        !file.name.endsWith(".txt")
+      ) {
         console.warn(`File type not supported: ${file.type}`);
         continue;
       }
@@ -145,8 +150,12 @@ const FileUpload = ({ onFileProcessed, disabled }: FileUploadProps) => {
         <div className="flex flex-col items-center gap-2 text-center">
           <Upload className="w-6 h-6 text-muted-foreground" />
           <div>
-            <p className="text-sm font-medium text-foreground">Drop files here</p>
-            <p className="text-xs text-muted-foreground">PDF, Images, Text files</p>
+            <p className="text-sm font-medium text-foreground">
+              Drop files here
+            </p>
+            <p className="text-xs text-muted-foreground">
+              PDF, Images, Text files
+            </p>
           </div>
         </div>
       </div>
@@ -161,7 +170,9 @@ const FileUpload = ({ onFileProcessed, disabled }: FileUploadProps) => {
             >
               <div className="flex items-center gap-2 min-w-0">
                 {getFileIcon(file.type)}
-                <span className="text-xs font-medium truncate">{file.name}</span>
+                <span className="text-xs font-medium truncate">
+                  {file.name}
+                </span>
                 <span className="text-xs text-muted-foreground flex-shrink-0">
                   {formatSize(file.size)}
                 </span>

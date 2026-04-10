@@ -8,9 +8,10 @@
  *
  * We provide them here so the main App layout is not affected.
  */
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/toaster";
+
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "@/pages/ai-tutor/AiTutorIndex";
 
 export default function AiTutorPage() {
@@ -28,4 +29,3 @@ export default function AiTutorPage() {
 
 // React Router v6 lazy() requires a named `Component` export
 export { AiTutorPage as Component };
-

@@ -29,7 +29,7 @@ export class AudioRecorder {
 
       // Create AudioContext - let browser choose its native sample rate first
       this.audioContext = new AudioContext();
-      
+
       // Some browsers keep AudioContext suspended until a user gesture.
       if (this.audioContext.state === "suspended") {
         await this.audioContext.resume();
@@ -37,8 +37,10 @@ export class AudioRecorder {
 
       const nativeSampleRate = this.audioContext.sampleRate;
       this.resampleRatio = nativeSampleRate / TARGET_SAMPLE_RATE;
-      
-      console.log(`AudioRecorder: Native sample rate ${nativeSampleRate}Hz, target ${TARGET_SAMPLE_RATE}Hz, ratio ${this.resampleRatio.toFixed(3)}`);
+
+      console.log(
+        `AudioRecorder: Native sample rate ${nativeSampleRate}Hz, target ${TARGET_SAMPLE_RATE}Hz, ratio ${this.resampleRatio.toFixed(3)}`,
+      );
 
       this.source = this.audioContext.createMediaStreamSource(this.stream);
       this.analyser = this.audioContext.createAnalyser();
@@ -51,7 +53,7 @@ export class AudioRecorder {
       this.processor = this.audioContext.createScriptProcessor(4096, 1, 1);
       this.processor.onaudioprocess = (e) => {
         const inputData = e.inputBuffer.getChannelData(0);
-        
+
         // Resample to 16kHz if needed
         if (this.resampleRatio !== 1) {
           const resampled = this.resampleAudio(inputData);
@@ -79,19 +81,20 @@ export class AudioRecorder {
   private resampleAudio(input: Float32Array): Float32Array {
     const outputLength = Math.floor(input.length / this.resampleRatio);
     if (outputLength === 0) return new Float32Array(0);
-    
+
     const output = new Float32Array(outputLength);
-    
+
     for (let i = 0; i < outputLength; i++) {
       const srcIndex = i * this.resampleRatio;
       const srcIndexFloor = Math.floor(srcIndex);
       const srcIndexCeil = Math.min(srcIndexFloor + 1, input.length - 1);
       const fraction = srcIndex - srcIndexFloor;
-      
+
       // Linear interpolation between samples
-      output[i] = input[srcIndexFloor] * (1 - fraction) + input[srcIndexCeil] * fraction;
+      output[i] =
+        input[srcIndexFloor] * (1 - fraction) + input[srcIndexCeil] * fraction;
     }
-    
+
     return output;
   }
 
@@ -146,7 +149,10 @@ export const encodeAudioForAPI = (float32Array: Float32Array): string => {
   const chunkSize = 0x8000;
 
   for (let i = 0; i < uint8Array.length; i += chunkSize) {
-    const chunk = uint8Array.subarray(i, Math.min(i + chunkSize, uint8Array.length));
+    const chunk = uint8Array.subarray(
+      i,
+      Math.min(i + chunkSize, uint8Array.length),
+    );
     binary += String.fromCharCode.apply(null, Array.from(chunk));
   }
 
@@ -230,7 +236,9 @@ export class AudioQueue {
 
     try {
       const wavData = createWavFromPCM(audioData);
-      const audioBuffer = await this.audioContext.decodeAudioData(wavData.buffer.slice(0) as ArrayBuffer);
+      const audioBuffer = await this.audioContext.decodeAudioData(
+        wavData.buffer.slice(0) as ArrayBuffer,
+      );
 
       const source = this.audioContext.createBufferSource();
       source.buffer = audioBuffer;
